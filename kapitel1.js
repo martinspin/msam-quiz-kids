@@ -39,14 +39,14 @@ function baueKaertchenHTML(buchstabe, onclickCode = "", klein = false) {
     </button>`;
 }
 
-// Baut die 8er-Auswahlreihe C – D – E – F – G – A – H – C (mit hohem C oben)
+// Baut die 7er-Auswahlreihe der Stammtöne in zufälliger Reihenfolge (gegen Ablesen!)
 function baueOktavAuswahlHTML(handlerName) {
+  const gemischt = mischeListe(REIHENFOLGE);
   return `
     <div class="cards-pool" style="justify-content:center; gap:8px; margin-top:14px;">
-      ${OKTAV_REIHE.map((code) => {
-        const ton = code === "C2" ? "C" : code;
-        const midi = code === "C2" ? 72 : STAMM_KAERTCHEN[ton].midi;
-        return baueKaertchenHTML(code, `${handlerName}('${ton}', ${midi})`, true);
+      ${gemischt.map((ton) => {
+        const midi = STAMM_KAERTCHEN[ton].midi;
+        return baueKaertchenHTML(ton, `${handlerName}('${ton}', ${midi})`, true);
       }).join("")}
     </div>`;
 }
@@ -225,32 +225,34 @@ function starteKap1Nachbar() {
   };
   render();
 }
-// 1.4 Lücken-Detektiv (10 zufällig gemischte Aufgaben – Frage in 1 Zeile, Auswahl in 1 Zeile)
+// 1.4 (im Menü 2.4) Lücken-Detektiv (12 Aufgaben: 6 aufwärts & 6 abwärts)
 function starteKap1Fehlt() {
   const aufgaben = mischeListe(Array.of(
-    { reihe: Array.of("C", "?", "E", "F"), ziel: "D", tipp: "Zwischen C und E liegt D." },
-    { reihe: Array.of("E", "F", "?", "A"), ziel: "G", tipp: "Nach F und vor A steht G." },
-    { reihe: Array.of("G", "A", "?", "C"), ziel: "H", tipp: "Nach A und vor dem oberen C liegt H." },
-    { reihe: Array.of("A", "H", "?", "D"), ziel: "C", tipp: "Nach H startet die Tonleiter wieder mit C!" },
-    { reihe: Array.of("D", "?", "F", "G"), ziel: "E", tipp: "Zwischen D und F steht E." },
-    { reihe: Array.of("F", "G", "?", "H"), ziel: "A", tipp: "Zwischen G und H liegt A." },
-    { reihe: Array.of("H", "?", "D", "E"), ziel: "C", tipp: "Nach H kommt wieder C!" },
-    { reihe: Array.of("C", "D", "E", "?"), ziel: "F", tipp: "Direkt nach E folgt F." },
-    { reihe: Array.of("G", "?", "H", "C"), ziel: "A", tipp: "Zwischen G und H wohnt A." },
-    { reihe: Array.of("F", "E", "?", "C"), ziel: "D", tipp: "Hier geht es rückwärts: F – E – D – C!" }
+    { reihe: Array.of("C", "?", "E", "F"), ziel: "D", tipp: "Aufwärts: Zwischen C und E liegt D." },
+    { reihe: Array.of("E", "F", "?", "A"), ziel: "G", tipp: "Aufwärts: Nach F und vor A steht G." },
+    { reihe: Array.of("G", "A", "?", "C"), ziel: "H", tipp: "Aufwärts: Nach A und vor C liegt H." },
+    { reihe: Array.of("A", "H", "?", "D"), ziel: "C", tipp: "Aufwärts: Nach H startet wieder C!" },
+    { reihe: Array.of("D", "?", "F", "G"), ziel: "E", tipp: "Aufwärts: Zwischen D und F steht E." },
+    { reihe: Array.of("F", "G", "?", "H"), ziel: "A", tipp: "Aufwärts: Zwischen G und H liegt A." },
+    { reihe: Array.of("F", "E", "?", "C"), ziel: "D", tipp: "Abwärts: F – E – D – C!" },
+    { reihe: Array.of("H", "?", "G", "F"), ziel: "A", tipp: "Abwärts: Von H geht es über A nach G!" },
+    { reihe: Array.of("G", "F", "?", "D"), ziel: "E", tipp: "Abwärts: G – F – E – D!" },
+    { reihe: Array.of("C", "?", "A", "G"), ziel: "H", tipp: "Abwärts: Direkt unter C liegt H (C – H – A – G)!" },
+    { reihe: Array.of("A", "G", "F", "?"), ziel: "E", tipp: "Abwärts: A – G – F – E!" },
+    { reihe: Array.of("E", "?", "C", "H"), ziel: "D", tipp: "Abwärts: E – D – C – H!" }
   ));
   let idx = 0;
 
   const render = (hinweis = "Welcher Stammton fehlt an der Stelle mit dem Fragezeichen?") => {
     if (idx >= aufgaben.length) {
       if (typeof starteFanfareUndKonfetti === "function") starteFanfareUndKonfetti();
-      abschliessenSpiel("kap1_4", 140, "Lücken-Detektiv!", "Keine Tonleiter-Lücke bleibt vor dir verborgen!");
+      abschliessenSpiel("kap1_4", 140, "Lücken-Detektiv!", "Du erkennst jede Lücke – egal ob die Reihe steigt oder fällt!");
       return;
     }
     const akt = aufgaben[idx];
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>1.4 Lücken in der Tonleiter</span><span>${idx + 1} / ${aufgaben.length}</span></div>
+        <div class="quiz-meta"><span>2.4 Lücken in der Tonleiter</span><span>${idx + 1} / ${aufgaben.length}</span></div>
         <h2>Welcher Ton fehlt in der Reihe?</h2>
         <p class="quiz-hint">${hinweis}</p>
         <div style="display:flex; flex-wrap:nowrap; justify-content:center; align-items:center; gap:10px; margin:18px 0;">
@@ -329,7 +331,7 @@ function starteKap1Doppelschritte() {
   render();
 }
 
-// 1.6 Stammtöne-Meister (12 zufällig gemischte Abschluss-Fragen ohne verräterische Klammern)
+// 1.6 (im Menü 2.6) Stammtöne-Meister (12 zufällig gemischte Abschluss-Fragen)
 function starteKap1Boss() {
   const fragen = mischeListe(Array.of(
     { frage: "Wie viele Stammtöne gibt es insgesamt?", antworten: Array.of("5", "7", "8", "12"), ziel: "7", tipp: "Zähle C, D, E, F, G, A, H zusammen." },
@@ -337,12 +339,12 @@ function starteKap1Boss() {
     { frage: "Welcher Ton liegt genau in der Mitte zwischen E und G?", antworten: Array.of("D", "F", "A", "H"), ziel: "F", tipp: "C – D – E – F – G!" },
     { frage: "Was ist KEIN echter Stammton?", antworten: Array.of("D", "F", "Fis", "A"), ziel: "Fis", tipp: "Stammtöne haben keine Vorzeichen wie -is oder -es." },
     { frage: "Welcher Stammton kommt direkt vor G?", antworten: Array.of("E", "F", "A", "H"), ziel: "F", tipp: "E – F – G – A!" },
-    { frage: "Doppelschritt von C nach oben:", antworten: Array.of("D", "E", "F", "G"), ziel: "E", tipp: "Von C zwei Schritte hoch landet auf E!" },
+    { frage: "Ein Schritt nach oben von D landet auf:", antworten: Array.of("C", "E", "F", "G"), ziel: "E", tipp: "Direkt nach D kommt E (C – D – E)!" },
     { frage: "Welcher Ton liegt direkt unter C?", antworten: Array.of("D", "G", "A", "H"), ziel: "H", tipp: "Unter dem C wohnt der 7. Stammton H." },
     { frage: "Welche Reihe stimmt rückwärts?", antworten: Array.of("H – A – G – F", "H – G – A – F", "A – H – G – F", "G – H – A – F"), ziel: "H – A – G – F", tipp: "Von oben nach unten: H, A, G, F, E, D, C." },
     { frage: "Welcher Ton liegt zwischen G und H?", antworten: Array.of("F", "A", "B", "C"), ziel: "A", tipp: "G – A – H!" },
     { frage: "Wie heisst der 4. Stammton (C = 1, D = 2, E = 3)?", antworten: Array.of("F", "G", "A", "H"), ziel: "F", tipp: "1=C, 2=D, 3=E, 4=F!" },
-    { frage: "Doppelschritt von G nach oben:", antworten: Array.of("F", "A", "H", "C"), ziel: "H", tipp: "Von G zwei Schritte hoch landet auf H!" },
+    { frage: "Ein Schritt nach unten von A landet auf:", antworten: Array.of("F", "G", "H", "C"), ziel: "G", tipp: "Direkt unter A liegt G (G – A – H)!" },
     { frage: "Welcher Stammton fehlt: A – H – C – ? – E", antworten: Array.of("B", "D", "F", "G"), ziel: "D", tipp: "Nach C kommt D!" }
   ));
   let idx = 0;
@@ -360,7 +362,7 @@ function starteKap1Boss() {
         <h2>${akt.frage}</h2>
         <p class="quiz-hint">${hinweis}</p>
         <div class="answer-grid" style="grid-template-columns: 1fr 1fr; margin-top:18px;">
-          ${akt.antworten.map((a) => `
+          ${mischeListe(akt.antworten).map((a) => `
             <button class="answer-btn" onclick="checkBossKap1('${a}')">${a}</button>
           `).join("")}
         </div>
@@ -380,3 +382,4 @@ function starteKap1Boss() {
   };
   render();
 }
+

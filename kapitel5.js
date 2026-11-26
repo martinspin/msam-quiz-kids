@@ -187,26 +187,45 @@ function starteKap5SongTrackEngine(cfg) {
         const msgEl = document.getElementById(cfg.msgId);
         if (msgEl && !gedrueckt) msgEl.textContent = "🔥 Jetzt im Takt tippen & lange Noten halten!";
       }, startVerzoegerung);
-    } else {
-      const akkorde4 = Array.of(Array.of(48, 60, 64, 67), Array.of(43, 59, 62, 67), Array.of(45, 60, 64, 69), Array.of(41, 60, 65, 69));
-      const melodie4 = Array.of(72, 71, 69, 67, 69, 71, 72, 74, 72, 69, 67, 64, 65, 67, 69, 72);
-      const melodie3 = Array.of(72, 67, 64, 71, 67, 62, 69, 64, 60, 72, 71, 67);
+        } else {
+      const akkorde = Array.of(
+        { bass: 48, quint: 55, tri: Array.of(60, 64, 67, 72) }, // C-Dur
+        { bass: 43, quint: 50, tri: Array.of(59, 62, 67, 71) }, // G-Dur
+        { bass: 45, quint: 52, tri: Array.of(60, 64, 69, 72) }, // a-Moll
+        { bass: 41, quint: 48, tri: Array.of(60, 65, 69, 72) }  // F-Dur
+      );
+      const melodie4 = Array.of(76, 74, 72, 67, 74, 72, 71, 67, 72, 71, 69, 64, 69, 67, 65, 67);
+      const melodie3 = Array.of(76, 72, 67, 74, 71, 67, 72, 69, 64, 74, 72, 67);
       for (let b = 0; b < gesamtBeats; b++) {
         setTimeout(() => {
           if (!aktiv || !document.getElementById(cfg.svgId)) return;
           const vor = b < vorlauf;
           if (vor) {
-            klavierAudio.spieleMidi(b === 0 ? 84 : 79, 0.12, 0.35);
+            klavierAudio.spieleMidi(b === 0 ? 84 : 79, 0.14, 0.42);
           } else {
-            const sb = b - vorlauf, akk = akkorde4.at(Math.floor(sb / song.takt) % 4), schlag = sb % song.takt;
+            const sb = b - vorlauf;
+            const akk = akkorde.at(Math.floor(sb / song.takt) % 4);
+            const schlag = sb % song.takt;
             if (song.takt === 3) {
-              if (schlag === 0) klavierAudio.spieleMidi(akk.at(0), 0.7, 0.42);
-              else akk.slice(1).forEach((t) => klavierAudio.spieleMidi(t, 0.35, 0.25));
-              klavierAudio.spieleMidi(melodie3.at(sb % melodie3.length), 0.45, 0.32);
+              if (schlag === 0) {
+                klavierAudio.spieleMidi(akk.bass, 0.85, 0.48);
+                klavierAudio.spieleMidi(akk.quint, 0.55, 0.26);
+              } else {
+                akk.tri.slice(0, 3).forEach((t, i) => setTimeout(() => klavierAudio.spieleMidi(t, 0.35, 0.24), i * 35));
+              }
+              klavierAudio.spieleMidi(melodie3.at(sb % melodie3.length), 0.5, 0.34);
             } else {
-              if (schlag === 0 || schlag === 2) akk.forEach((t) => klavierAudio.spieleMidi(t, 0.75, schlag === 0 ? 0.36 : 0.24));
-              else klavierAudio.spieleMidi(akk.at(0) + 12, 0.3, 0.22);
-              klavierAudio.spieleMidi(melodie4.at(sb % melodie4.length), 0.45, 0.32);
+              if (schlag === 0) {
+                klavierAudio.spieleMidi(akk.bass, 0.85, 0.48);
+                akk.tri.forEach((t, i) => setTimeout(() => klavierAudio.spieleMidi(t, 0.45, 0.25), i * 30));
+              } else if (schlag === 2) {
+                klavierAudio.spieleMidi(akk.quint, 0.65, 0.36);
+                akk.tri.slice(0, 3).forEach((t, i) => setTimeout(() => klavierAudio.spieleMidi(t, 0.4, 0.24), i * 30));
+              } else {
+                klavierAudio.spieleMidi(akk.tri.at(1), 0.28, 0.22);
+                klavierAudio.spieleMidi(akk.tri.at(2), 0.28, 0.22);
+              }
+              klavierAudio.spieleMidi(melodie4.at(sb % melodie4.length), 0.5, 0.35);
             }
           }
           const msgEl = document.getElementById(cfg.msgId);
@@ -346,23 +365,14 @@ function starteKap5SongTrackViertel() {
     onFertig: () => abschliessenSpiel("kap5_3", 140, "5-Song-Champion! 🥁", "Alle 5 Songs im 3/4- und 4/4-Takt gemeistert!")
   });
 }
-// 5.4 Lange Noten (inkl. sounds/dancepop_76bpm.mp3 über zentrale audio.js)
+// 5.4 Lange Noten (mit eingebautem Pop-Piano-Groove in JS)
 function starteKap5SongTrackLangeNoten() {
   starteKap5SongTrackEngine({
     svgId: "kap5-svg-4", msgId: "kap5-msg-4", padId: "kap5-pad-4", tapFnName: "tapKap5LangeNoten",
     zoneFill: "#e0f2fe", zoneStroke: "#0284c7", btnBorder: "#0284c7", btnBg: "linear-gradient(135deg,#0ea5e9,#0369a1)", btnShadow: "#0c4a6e",
     btnLabel: "🎹 DRÜCKEN & HALTEN!",
     songs: Array.of(
-      {
-        titel: "5.4 Song 1: Dance-Pop Drop",
-        takt: 4,
-        bpm: 76,
-        mp3: "sounds/dancepop_76bpm.mp3",
-        vorlauf: 4,
-        offsetMs: 3158,
-        hatIntro: true,
-        seq: Array.of({ t: "h", d: 2, w: "bon-bon" }, { t: "h", d: 2, w: "bon-bon" }, { t: "h", d: 2, w: "bon-bon" }, { t: "v", d: 1, w: "da" }, { t: "v", d: 1, w: "da" })
-      },
+      { titel: "5.4 Song 1: Pop-Piano Einstieg", takt: 4, seq: Array.of({ t: "h", d: 2, w: "bon-bon" }, { t: "h", d: 2, w: "bon-bon" }, { t: "h", d: 2, w: "bon-bon" }, { t: "v", d: 1, w: "da" }, { t: "v", d: 1, w: "da" }) },
       { titel: "5.4 Song 2: Kaugummi-Walzer", takt: 3, seq: Array.of({ t: "ph", d: 3, w: "kau-gum-mi" }, { t: "h", d: 2, w: "bon-bon" }, { t: "v", d: 1, w: "da" }, { t: "ph", d: 3, w: "kau-gum-mi" }) },
       { titel: "5.4 Song 3: Gummibärchen-Riese", takt: 4, seq: Array.of({ t: "g", d: 4, w: "gum-mi-bärch-en" }, { t: "h", d: 2, w: "bon-bon" }, { t: "h", d: 2, w: "bon-bon" }, { t: "g", d: 4, w: "gum-mi-bärch-en" }) },
       { titel: "5.4 Song 4: Süssigkeiten-Mix", takt: 3, seq: Array.of({ t: "ph", d: 3, w: "kau-gum-mi" }, { t: "h", d: 2, w: "bon-bon" }, { t: "vp", d: 1, w: "sch" }, { t: "ph", d: 3, w: "kau-gum-mi" }) },

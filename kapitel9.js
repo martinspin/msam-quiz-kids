@@ -1,4 +1,15 @@
-// kapitel9.js – Stufe 2, Kapitel 3: Schwarze Tasten & Kreuz-Töne (ohne Notation)
+// =========================================================
+// KAPITEL 9: Schwarze Tasten & Kreuz (♯) – Kreativ-Edition
+// =========================================================
+
+const KAP9_SCHWARZE = Array.of(
+  { name: "cis", stamm: "C", stammMidi: 60, midi: 61, left: 8.5, farbe: "#f59e0b", gruppe: "Zwillinge (2er-Gruppe)" },
+  { name: "dis", stamm: "D", stammMidi: 62, midi: 63, left: 21,  farbe: "#ec4899", gruppe: "Zwillinge (2er-Gruppe)" },
+  { name: "fis", stamm: "F", stammMidi: 65, midi: 66, left: 46,  farbe: "#10b981", gruppe: "Drillinge (3er-Gruppe)" },
+  { name: "gis", stamm: "G", stammMidi: 67, midi: 68, left: 58.5,farbe: "#3b82f6", gruppe: "Drillinge (3er-Gruppe)" },
+  { name: "ais", stamm: "A", stammMidi: 69, midi: 70, left: 71,  farbe: "#8b5cf6", gruppe: "Drillinge (3er-Gruppe)" }
+);
+
 function mischeZufallKap9(arr) {
   const kopie = arr.slice();
   for (let i = kopie.length - 1; i > 0; i--) {
@@ -11,247 +22,455 @@ function mischeZufallKap9(arr) {
 function starteKap9Spiel(nummer) {
   if (typeof appMusik !== "undefined") appMusik.stop();
   if (nummer === 1) starteKap9KreuzRegel();
-  if (nummer === 2) starteKap9Zwillinge();
-  if (nummer === 3) starteKap9Drillinge();
-  if (nummer === 4) starteKap9AlleFuenf();
+  if (nummer === 2) starteKap9ZauberUndSchatz();
+  if (nummer === 3) starteKap9KaertchenZiehen();
+  if (nummer === 4) starteKap9OhrwurmMelodien();
   if (nummer === 5 || nummer === 6) starteKap9Boss();
 }
 
-function baueKap9Klaviatur(callbackName, zeigeWeisseNamen = true) {
-  const weisse = Array.of("C", "D", "E", "F", "G", "A", "H", "C");
-  const schwarze = Array.of(
-    { name: "cis", left: 8.5, midi: 61 },
-    { name: "dis", left: 21, midi: 63 },
-    { name: "fis", left: 46, midi: 66 },
-    { name: "gis", left: 58.5, midi: 68 },
-    { name: "ais", left: 71, midi: 70 }
-  );
-  const wHtml = weisse.map((t, i) => `
-    <button onclick="klavierAudio.spieleMidi(${Array.of(60, 62, 64, 65, 67, 69, 71, 72).at(i)}, 0.5)"
-            style="flex:1; height:145px; background:#fff; border:1.5px solid #94a3b8; border-radius:0 0 10px 10px;
-                   display:flex; align-items:flex-end; justify-content:center; padding-bottom:10px;
-                   font-weight:700; font-size:15px; color:#64748b; cursor:pointer;">${zeigeWeisseNamen ? t : ""}</button>`).join("");
-  const sHtml = schwarze.map((s) => `
-    <button onclick="${callbackName}('${s.name}', ${s.midi})"
-            style="position:absolute; top:0; left:${s.left}%; width:8%; height:90px; background:#1e293b;
-                   border:2px solid #0f172a; border-radius:0 0 8px 8px; cursor:pointer; z-index:2;"></button>`).join("");
-  return `<div style="position:relative; display:flex; max-width:460px; margin:12px auto 0; user-select:none;">${wHtml}${sHtml}</div>`;
-}
+function baueKap9KlangKlaviatur(opts = {}) {
+  const {
+    onSchwarzClick = "",
+    onWeissClick = "",
+    markierteWeisse = "",
+    markierteSchwarze = Array.of(),
+    labelsAufSchwarz = {},
+    dropModus = false
+  } = opts;
 
-// 9.1 Was macht das Kreuz (♯)? (10 Runden)
+  const weisse = Array.of(
+    { name: "C", midi: 60 },
+    { name: "D", midi: 62 },
+    { name: "E", midi: 64 },
+    { name: "F", midi: 65 },
+    { name: "G", midi: 67 },
+    { name: "A", midi: 69 },
+    { name: "H", midi: 71 },
+    { name: "C'", midi: 72 }
+  );
+
+  const wHtml = weisse.map((w) => {
+    const aktiv = markierteWeisse === w.name;
+    const clickAttr = onWeissClick
+      ? `${onWeissClick}('${w.name}', ${w.midi})`
+      : `klavierAudio.spieleMidi(${w.midi}, 0.55)`;
+    return `
+      <button type="button" onclick="${clickAttr}"
+        style="flex:1; height:165px; background:${aktiv ? "#dbeafe" : "#ffffff"};
+               border:2px solid ${aktiv ? "#2563eb" : "#94a3b8"}; border-radius:0 0 12px 12px;
+               display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:10px;
+               font-weight:800; font-size:17px; color:${aktiv ? "#1d4ed8" : "#475569"}; cursor:pointer;
+               box-shadow:${aktiv ? "inset 0 0 0 3px rgba(37,99,235,0.25)" : "0 3px 0 #cbd5e1"};">
+        ${aktiv ? `<span style="font-size:15px; background:#2563eb; color:#fff; border-radius:8px; padding:2px 6px; margin-bottom:6px;">+ ♯</span>` : ""}
+        <span>${w.name}</span>
+      </button>`;
+  }).join("");
+
+  const sHtml = KAP9_SCHWARZE.map((s) => {
+    const istMarkiert = markierteSchwarze.includes(s.name);
+    const labelText = labelsAufSchwarz[s.name] || "";
+    const clickAttr = onSchwarzClick
+      ? `${onSchwarzClick}('${s.name}', ${s.midi})`
+      : `klavierAudio.spieleMidi(${s.midi}, 0.55)`;
+    const dropAttrs = dropModus
+      ? `ondragover="event.preventDefault(); this.style.transform='scale(1.06)';"
+         ondragleave="this.style.transform='scale(1)';"
+         ondrop="kap9DropAufTaste(event, '${s.name}', ${s.midi})"`
+      : "";
+    return `
+      <button type="button" onclick="${clickAttr}" ${dropAttrs}
+        style="position:absolute; top:0; left:${s.left}%; width:8.8%; height:104px;
+               background:${istMarkiert ? s.farbe : labelText ? "#0f172a" : "#1e293b"};
+               border:3px solid ${istMarkiert ? "#ffffff" : dropModus ? "#f59e0b" : "#0f172a"};
+               box-shadow:${istMarkiert ? `0 0 0 4px ${s.farbe}, 0 6px 14px rgba(0,0,0,0.3)` : "0 4px 8px rgba(0,0,0,0.35)"};
+               border-radius:0 0 10px 10px; cursor:pointer; z-index:3;
+               display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding-bottom:8px;
+               color:#ffffff; font-weight:900; font-size:14px; transition:transform 0.12s;">
+        ${labelText ? `<span style="background:rgba(255,255,255,0.22); padding:2px 5px; border-radius:6px;">${labelText}</span>` : ""}
+        ${istMarkiert && !labelText ? `<span style="width:14px; height:14px; border-radius:50%; background:#fff; display:block;"></span>` : ""}
+      </button>`;
+  }).join("");
+
+  return `<div style="position:relative; display:flex; max-width:540px; margin:12px auto; user-select:none;">${wHtml}${sHtml}</div>`;
+}
+// 9.1 Hörbare Merkkarte & Halbton-Fahrstuhl (10 Runden)
 function starteKap9KreuzRegel() {
-  const runden = mischeZufallKap9(Array.of(
-    { frage: "Was macht ein Kreuz (♯) vor einem Ton?", antwort: "hoeher", opt: Array.of("hoeher|⬆️ Es macht den Ton einen halben Schritt höher", "tiefer|⬇️ Es macht den Ton tiefer") },
-    { frage: "In welche Richtung gehst du beim Kreuz (♯) auf den Tasten?", antwort: "rechts", opt: Array.of("rechts|➡️ Nach rechts (höher)", "links|⬅️ Nach links (tiefer)") },
-    { frage: "Welche Endung bekommen Töne mit einem Kreuz (♯)?", antwort: "is", opt: Array.of("is|✨ -is (z. B. cis, fis)", "es|🎈 -es (z. B. ces, fes)") },
-    { frage: "Wie heisst der erhöhte Ton direkt rechts neben C?", antwort: "cis", opt: Array.of("cis|🎹 cis", "dis|🎹 dis") },
-    { frage: "Wie heisst der erhöhte Ton direkt rechts neben F?", antwort: "fis", opt: Array.of("fis|🎹 fis", "gis|🎹 gis") },
-    { frage: "Wie heisst der erhöhte Ton direkt rechts neben G?", antwort: "gis", opt: Array.of("gis|🎹 gis", "ais|🎹 ais") },
-    { frage: "Wie heisst der erhöhte Ton direkt rechts neben D?", antwort: "dis", opt: Array.of("dis|🎹 dis", "cis|🎹 cis") },
-    { frage: "Wie heisst der erhöhte Ton direkt rechts neben A?", antwort: "ais", opt: Array.of("ais|🎹 ais", "gis|🎹 gis") },
-    { frage: "Aus welchem Stammton entsteht «fis»?", antwort: "F", opt: Array.of("F|🎵 Aus dem F (F + ♯)", "G|🎵 Aus dem G (G + ♯)") },
-    { frage: "Aus welchem Stammton entsteht «cis»?", antwort: "C", opt: Array.of("C|🎵 Aus dem C (C + ♯)", "D|🎵 Aus dem D (D + ♯)") }
+  const fahrstuhlRunden = mischeZufallKap9(Array.of(
+    { ton1: "C", midi1: 60, ton2: "cis", midi2: 61, richtung: "hoch", frage: "Hör genau hin: C ➡️ cis! Was hat das Kreuz (♯) gemacht?" },
+    { ton1: "F", midi1: 65, ton2: "fis", midi2: 66, richtung: "hoch", frage: "Hör genau hin: F ➡️ fis! Wohin fährt der Ton-Fahrstuhl?" },
+    { ton1: "fis", midi1: 66, ton2: "F", midi2: 65, richtung: "runter", frage: "Achtung! Hör genau hin: fis ➡️ F! Ging es hoch oder runter?" },
+    { ton1: "G", midi1: 67, ton2: "gis", midi2: 68, richtung: "hoch", frage: "G ➡️ gis: Wie verändert das Kreuz (♯) den Ton G?" },
+    { ton1: "cis", midi1: 61, ton2: "C", midi2: 60, richtung: "runter", frage: "Hör-Check: cis ➡️ C! Ging es einen halben Ton hoch oder runter?" },
+    { ton1: "D", midi1: 62, ton2: "dis", midi2: 63, richtung: "hoch", frage: "D ➡️ dis: Nach rechts auf die schwarze Taste fährt der Ton..." },
+    { ton1: "A", midi1: 69, ton2: "ais", midi2: 70, richtung: "hoch", frage: "A ➡️ ais: Wohin schiebt das Kreuz (♯) den Ton A?" },
+    { ton1: "gis", midi1: 68, ton2: "G", midi2: 67, richtung: "runter", frage: "gis ➡️ G: Fährt der Ton-Fahrstuhl hoch oder runter?" },
+    { ton1: "dis", midi1: 63, ton2: "D", midi2: 62, richtung: "runter", frage: "Hör-Check: dis ➡️ D! Fährt der Ton-Fahrstuhl hoch oder runter?" },
+    { ton1: "ais", midi1: 70, ton2: "A", midi2: 69, richtung: "runter", frage: "Hör-Check: ais ➡️ A! Ging es einen halben Ton hoch oder runter?" }
   ));
   let idx = 0;
 
+  const spielePaar = (r) => {
+    klavierAudio.spieleMidi(r.midi1, 0.45);
+    setTimeout(() => klavierAudio.spieleMidi(r.midi2, 0.55), 480);
+  };
+
+  const zeigeMerkkarte = () => {
+    document.getElementById("main-content").innerHTML = `
+      <div class="card" style="text-align:center;">
+        <div class="quiz-meta"><span>9.1 Das Zauber-Kreuz (♯)</span><span>Ausprobieren!</span></div>
+        <div style="font-size:46px; font-weight:900; color:#b45309; margin:2px 0;">♯</div>
+        <h3 style="margin:4px 0 8px;">Tippe auf die Tasten und hör den Halbton-Sprung!</h3>
+        ${baueKap9KlangKlaviatur({ markierteWeisse: "C", markierteSchwarze: Array.of("cis", "fis") })}
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:10px 0;">
+          <button type="button" class="answer-btn" style="background:#dbeafe; border-color:#2563eb; color:#1e3a8a; font-size:16px;"
+                  onclick="klavierAudio.spieleMidi(60,0.45); setTimeout(()=>klavierAudio.spieleMidi(61,0.55),450);">🔊 C ➡️ cis anhören</button>
+          <button type="button" class="answer-btn" style="background:#d1fae5; border-color:#059669; color:#065f46; font-size:16px;"
+                  onclick="klavierAudio.spieleMidi(65,0.45); setTimeout(()=>klavierAudio.spieleMidi(66,0.55),450);">🔊 F ➡️ fis anhören</button>
+        </div>
+        <div style="background:#fffbeb; border:2px solid #f59e0b; border-radius:14px; padding:12px; max-width:540px; margin:8px auto; text-align:left; font-size:15px; line-height:1.5; color:#78350f;">
+          <div>⬆️ <strong>Halber Ton höher:</strong> Das Kreuz (♯) macht den Ton um einen <strong>halben Ton höher</strong> (eine Taste nach rechts).</div>
+          <div style="margin-top:4px;">✨ <strong>«-is» anhängen:</strong> C ➡️ <strong>cis</strong> • D ➡️ <strong>dis</strong> • F ➡️ <strong>fis</strong> • G ➡️ <strong>gis</strong> • A ➡️ <strong>ais</strong></div>
+        </div>
+        <button type="button" class="answer-btn" style="background:#f59e0b; border-color:#b45309; color:#fff; font-size:19px; padding:14px 28px; margin-top:8px;"
+                onclick="starteKap9_1Fahrstuhl()">Los geht's zum Halbton-Fahrstuhl! 🚀</button>
+      </div>`;
+  };
+
   const render = (hinweis = "") => {
-    if (idx >= runden.length) {
-      abschliessenSpiel("kap9_1", 140, "Kreuz-Kenner!", "Die -is-Regel und das Kreuz (♯) hast du jetzt voll im Griff!");
+    if (idx >= fahrstuhlRunden.length) {
+      abschliessenSpiel("kap9_1", 150, "Halbton-Meister!", "Du hörst und erkennst jeden Halbtonschritt mit Kreuz (♯)!");
       return;
     }
-    const akt = runden.at(idx);
-    const btns = akt.opt.map((e) => {
-      const [val, label] = e.split("|");
-      return `<button class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f;" onclick="checkKap9_1('${val}')">${label}</button>`;
+    const r = fahrstuhlRunden.at(idx);
+    const btnsHTML = `
+      <button type="button" class="answer-btn" style="background:#dcfce7; border-color:#16a34a; color:#14532d; font-size:19px;" onclick="checkKap9_1('hoch')">⬆️ Halber Ton höher (Kreuz ♯)</button>
+      <button type="button" class="answer-btn" style="background:#fee2e2; border-color:#dc2626; color:#7f1d1d; font-size:19px;" onclick="checkKap9_1('runter')">⬇️ Halber Ton tiefer</button>`;
+
+    document.getElementById("main-content").innerHTML = `
+      <div class="card" style="text-align:center;">
+        <div class="quiz-meta"><span>9.1 Halbton-Fahrstuhl (♯)</span><span>${idx + 1} / ${fahrstuhlRunden.length}</span></div>
+        <button type="button" class="answer-btn" style="background:#e0f2fe; border-color:#0284c7; color:#0c4a6e; font-size:17px; padding:10px 20px; margin:6px 0;"
+                onclick="spieleKap9FahrstuhlNochmal()">🔊 Ton-Paar nochmal hören (${r.ton1} ➡️ ${r.ton2})</button>
+        ${baueKap9KlangKlaviatur({
+          markierteWeisse: r.ton1.length <= 2 && r.ton1 === r.ton1.toUpperCase() ? r.ton1 : r.ton2,
+          markierteSchwarze: Array.of(r.ton1, r.ton2).filter((t) => t.endsWith("is"))
+        })}
+        <p class="quiz-hint">${hinweis || r.frage}</p>
+        <div class="answer-grid" style="grid-template-columns:1fr 1fr; margin-top:14px;">${btnsHTML}</div>
+      </div>`;
+  };
+
+  window.spieleKap9FahrstuhlNochmal = () => spielePaar(fahrstuhlRunden.at(idx));
+  window.starteKap9_1Fahrstuhl = () => {
+    render();
+    spielePaar(fahrstuhlRunden.at(0));
+  };
+  window.checkKap9_1 = (wahl) => {
+    const r = fahrstuhlRunden.at(idx);
+    if (wahl === r.richtung) {
+      idx++;
+      render("Volltreffer! ✅");
+      if (idx < fahrstuhlRunden.length) spielePaar(fahrstuhlRunden.at(idx));
+    } else {
+      klavierAudio.spieleQuietsch();
+      render("Hör nochmal hin: Geht der zweite Ton nach rechts (höher) oder nach links (tiefer)?");
+      spielePaar(r);
+    }
+  };
+  zeigeMerkkarte();
+}
+
+// 9.2 Zauber-Kreuz (+ ♯) & Edelstein-Schatzsuche (10 Runden)
+function starteKap9ZauberUndSchatz() {
+  const runden = mischeZufallKap9(Array.of(
+    { modus: "zauber", stamm: "F", ziel: "fis", frage: "Zauber-Kreuz auf F! Tippe die verwandelte schwarze Taste rechts daneben an!" },
+    { modus: "zauber", stamm: "C", ziel: "cis", frage: "Zauber-Kreuz auf C! Welche schwarze Taste entsteht mit + ♯?" },
+    { modus: "zauber", stamm: "G", ziel: "gis", frage: "Zauber-Kreuz auf G! Tippe G + ♯ (= gis) an!" },
+    { modus: "zauber", stamm: "D", ziel: "dis", frage: "Zauber-Kreuz auf D! Tippe D + ♯ (= dis) an!" },
+    { modus: "zauber", stamm: "A", ziel: "ais", frage: "Zauber-Kreuz auf A! Tippe A + ♯ (= ais) an!" },
+    { modus: "schatz", ziel: "fis", frage: "💎 Schatzsuche: Wo versteckt sich das «fis»?" },
+    { modus: "schatz", ziel: "cis", frage: "💎 Schatzsuche: Wo versteckt sich das «cis»?" },
+    { modus: "schatz", ziel: "ais", frage: "💎 Schatzsuche: Wo versteckt sich das «ais»?" },
+    { modus: "schatz", ziel: "dis", frage: "💎 Schatzsuche: Wo versteckt sich das «dis»?" },
+    { modus: "schatz", ziel: "gis", frage: "💎 Schatzsuche: Wo versteckt sich das «gis»?" }
+  ));
+  let idx = 0;
+  let letzterFund = "";
+  let gesperrt = false;
+
+  const render = (hinweis = "") => {
+    if (idx >= runden.length) {
+      abschliessenSpiel("kap9_2", 180, "Schwarze-Tasten-Entdecker!", "Alle 10 Edelsteine gefunden – du kennst alle 5 schwarzen Tasten!");
+      return;
+    }
+    const r = runden.at(idx);
+    const edelsteine = runden.map((_, i) => i < idx ? "💎" : "▫️").join(" ");
+    const labels = letzterFund ? { [letzterFund]: "💎 " + letzterFund } : {};
+
+    document.getElementById("main-content").innerHTML = `
+      <div class="card" style="text-align:center;">
+        <div class="quiz-meta"><span>9.2 Zauber-Kreuz & Schatzsuche</span><span>${idx + 1} / ${runden.length}</span></div>
+        <div style="font-size:22px; letter-spacing:2px; margin:6px 0; background:#f8fafc; border-radius:12px; padding:6px;">${edelsteine}</div>
+        ${hinweis ? `<div style="font-weight:800; color:#059669; margin-top:4px;">${hinweis}</div>` : ""}
+        <p class="quiz-hint" style="font-size:19px; margin-top:4px;">${r.frage}</p>
+        ${baueKap9KlangKlaviatur({
+          onSchwarzClick: "checkKap9_2Schwarz",
+          markierteWeisse: r.modus === "zauber" ? r.stamm : "",
+          markierteSchwarze: letzterFund ? Array.of(letzterFund) : Array.of(),
+          labelsAufSchwarz: labels
+        })}
+      </div>`;
+  };
+
+  window.checkKap9_2Schwarz = (tonName, midi) => {
+    if (gesperrt) return;
+    const r = runden.at(idx);
+    klavierAudio.spieleMidi(midi, 0.55);
+    if (tonName === r.ziel) {
+      gesperrt = true;
+      letzterFund = tonName;
+      render(`💎 Edelstein gefunden! Das war ${tonName}!`);
+      setTimeout(() => {
+        letzterFund = "";
+        gesperrt = false;
+        idx++;
+        render();
+      }, 1800);
+    } else {
+      letzterFund = "";
+      klavierAudio.spieleQuietsch();
+      const info = KAP9_SCHWARZE.find((s) => s.name === r.ziel);
+      render(`❌ Das war ${tonName}. Gesucht ist ${r.ziel} (${info.stamm} + ♯, ${info.gruppe})!`);
+    }
+  };
+  render();
+}
+
+// 9.3 Kärtchen auf die schwarzen Tasten ziehen (Drag & Drop + Touch-Unterstützung)
+function starteKap9KaertchenZiehen() {
+  const aufgaben = mischeZufallKap9(Array.of(
+    Array.of("cis", "fis"),
+    Array.of("dis", "gis"),
+    Array.of("cis", "dis", "ais"),
+    Array.of("fis", "gis", "ais"),
+    Array.of("cis", "dis", "fis", "gis", "ais")
+  ));
+  let rundeIdx = 0;
+  let geloest = {};
+  let ausgewaehltesKaertchen = "";
+
+  const render = (hinweis = "Ziehe ein Namenskärtchen auf die passende schwarze Taste (oder tippe erst Kärtchen, dann Taste)!") => {
+    if (rundeIdx >= aufgaben.length) {
+      abschliessenSpiel("kap9_3", 210, "Tasten-Beschrifter-Profi! 🏷️", "Alle 5 schwarzen Tasten sitzen wie angegossen!");
+      return;
+    }
+    const zielListe = aufgaben.at(rundeIdx);
+    const offene = zielListe.filter((t) => !geloest[t]);
+
+    const kaertchenHTML = mischeZufallKap9(offene).map((t) => {
+      const info = KAP9_SCHWARZE.find((s) => s.name === t);
+      const istAktiv = ausgewaehltesKaertchen === t;
+      return `
+        <div draggable="true"
+             ondragstart="event.dataTransfer.setData('text/plain', '${t}'); kap9WaehleKaertchen('${t}', false);"
+             onclick="kap9WaehleKaertchen('${t}', true)"
+             style="padding:12px 22px; border-radius:14px; background:${info.farbe}; color:#ffffff;
+                    font-weight:900; font-size:22px; cursor:grab; user-select:none;
+                    border:3px solid ${istAktiv ? "#0f172a" : "#ffffff"};
+                    transform:${istAktiv ? "scale(1.1)" : "scale(1)"};
+                    box-shadow:0 4px 10px rgba(0,0,0,0.2);">
+          🏷️ ${t}
+        </div>`;
     }).join("");
 
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>9.1 Was macht das Kreuz (♯)?</span><span>${idx + 1} / ${runden.length}</span></div>
-        <div style="font-size:42px; margin:10px 0;">♯</div>
-        <p class="quiz-hint">${hinweis || akt.frage}</p>
-        <div class="answer-grid" style="grid-template-columns:1fr 1fr; margin-top:16px;">${btns}</div>
+        <div class="quiz-meta"><span>9.3 Kärtchen auf Tasten ziehen</span><span>Runde ${rundeIdx + 1} / ${aufgaben.length}</span></div>
+        <p class="quiz-hint">${hinweis}</p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; min-height:62px; margin:10px 0;">
+          ${kaertchenHTML}
+        </div>
+        ${baueKap9KlangKlaviatur({
+          onSchwarzClick: "kap9KlickAufDropTaste",
+          markierteSchwarze: Object.keys(geloest),
+          labelsAufSchwarz: geloest,
+          dropModus: true
+        })}
       </div>`;
   };
 
-  window.checkKap9_1 = (wahl) => {
-    if (wahl === runden.at(idx).antwort) {
-      klavierAudio.spieleMidi(66, 0.4);
-      idx++;
-      render("Goldrichtig! ✅");
-    } else {
-      klavierAudio.spieleQuietsch();
-      render("Merkregel: Das Kreuz (♯) schiebt den Ton nach rechts (höher) und hängt ein «-is» an!");
-    }
-  };
-  render();
-}
-// 9.2 Zwillinge mit Kreuz: cis & dis (10 Runden)
-function starteKap9Zwillinge() {
-  const runden = mischeZufallKap9(Array.of(
-    "cis", "dis", "cis", "dis", "cis", "dis", "dis", "cis", "cis", "dis"
-  ));
-  let idx = 0;
-
-  const render = (hinweis = "") => {
-    if (idx >= runden.length) {
-      abschliessenSpiel("kap9_2", 150, "Zwillings-Profi!", "cis und dis bei den 2 schwarzen Tasten findest du sofort!");
+  const pruefeZuordnung = (kaertchen, tasteName, midi) => {
+    if (!kaertchen) {
+      klavierAudio.spieleMidi(midi, 0.45);
+      render("Schnapp dir zuerst oben ein buntes Namenskärtchen! 🏷️");
       return;
     }
-    const ziel = runden.at(idx);
-    document.getElementById("main-content").innerHTML = `
-      <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>9.2 Zwillinge: cis & dis</span><span>${idx + 1} / ${runden.length}</span></div>
-        <h3 style="margin:10px 0; font-size:24px; color:#0f172a;">Tippe auf: <span style="color:#d97706;">${ziel}</span></h3>
-        <p class="quiz-hint">${hinweis || "Schau auf die Zwillinge (2 schwarze Tasten): Links ist cis, rechts ist dis!"}</p>
-        ${baueKap9Klaviatur("checkKap9_2", true)}
-      </div>`;
-  };
-
-  window.checkKap9_2 = (taste, midi) => {
-    klavierAudio.spieleMidi(midi, 0.6);
-    const ziel = runden.at(idx);
-    if (taste === ziel) {
-      idx++;
-      render(`Super, das ist ${ziel}! ✅`);
+    if (kaertchen === tasteName) {
+      klavierAudio.spieleMidi(midi, 0.6);
+      geloest[tasteName] = tasteName;
+      ausgewaehltesKaertchen = "";
+      const zielListe = aufgaben.at(rundeIdx);
+      if (zielListe.every((t) => geloest[t])) {
+        setTimeout(() => {
+          rundeIdx++;
+          geloest = {};
+          render("Runde komplett! Nächste Kärtchen warten! 🎉");
+        }, 550);
+        render(`Perfekt! ${tasteName} sitzt! ✅`);
+      } else {
+        render(`Klasse! ${tasteName} ist eingerastet! ✅`);
+      }
     } else {
       klavierAudio.spieleQuietsch();
-      render(`Das war ${taste}. Gesucht ist ${ziel} (bei den 2 schwarzen Zwillingen)!`);
+      const info = KAP9_SCHWARZE.find((s) => s.name === kaertchen);
+      render(`Das war ${tasteName}. Das Kärtchen «${kaertchen}» gehört rechts neben ${info.stamm}!`);
     }
+  };
+
+  window.kap9WaehleKaertchen = (ton, neuZeichnen) => {
+    ausgewaehltesKaertchen = ton;
+    if (neuZeichnen) render(`Kärtchen «${ton}» gewählt – tippe jetzt die passende schwarze Taste an!`);
+  };
+  window.kap9DropAufTaste = (ev, tasteName, midi) => {
+    ev.preventDefault();
+    const gezogen = ev.dataTransfer.getData("text/plain") || ausgewaehltesKaertchen;
+    pruefeZuordnung(gezogen, tasteName, midi);
+  };
+  window.kap9KlickAufDropTaste = (tasteName, midi) => {
+    pruefeZuordnung(ausgewaehltesKaertchen, tasteName, midi);
   };
   render();
 }
+// 9.4 Ohrwurm-Melodien mit schwarzen Tasten spielen (8 Melodien)
+function starteKap9OhrwurmMelodien() {
+  const melodien = Array.of(
+    { titel: "1. Für Elise (Wippe)", tipp: "Spiele E – dis – E – dis – E!", toene: Array.of("E", "dis", "E", "dis", "E") },
+    { titel: "2. Pink-Panther-Schleicher", tipp: "Schleiche von dis zu E und von fis zu G!", toene: Array.of("dis", "E", "fis", "G") },
+    { titel: "3. Alle meine Entchen (mit fis & gis)", tipp: "Starte auf D: D – E – fis – G – A!", toene: Array.of("D", "E", "fis", "G", "A") },
+    { titel: "4. Hänschen klein (mit cis)", tipp: "Starte auf A: A – fis – fis – G – E – E!", toene: Array.of("A", "fis", "fis", "G", "E", "E") },
+    { titel: "5. Morgen kommt der Weihnachtsmann", tipp: "Starte auf D: D – D – A – A – H – H – A!", toene: Array.of("D", "D", "A", "A", "H", "H", "A") },
+    { titel: "6. Geheimes Agenten-Motiv", tipp: "Spiele C – cis – D – dis – E!", toene: Array.of("C", "cis", "D", "dis", "E") },
+    { titel: "7. Fis-Dur-Dreiklang", tipp: "Hüpfe über 3 schwarze Tasten: fis – ais – cis!", toene: Array.of("fis", "ais", "cis", "ais", "fis") },
+    { titel: "8. Sternen-Finale auf schwarzen Tasten", tipp: "Spiele cis – dis – fis – gis – ais!", toene: Array.of("cis", "dis", "fis", "gis", "ais") }
+  );
+  const midiMap = { C: 60, cis: 61, D: 62, dis: 63, E: 64, F: 65, fis: 66, G: 67, gis: 68, A: 69, ais: 70, H: 71, "C'": 72 };
+  let mIdx = 0;
+  let schritt = 0;
 
-// 9.3 Drillinge mit Kreuz: fis, gis & ais (10 Runden)
-function starteKap9Drillinge() {
-  const runden = mischeZufallKap9(Array.of(
-    "fis", "gis", "ais", "fis", "gis", "ais", "fis", "ais", "gis", "fis"
-  ));
-  let idx = 0;
+  const spieleVor = (mel) => {
+    mel.toene.forEach((t, i) => {
+      setTimeout(() => klavierAudio.spieleMidi(midiMap[t], 0.42), i * 380);
+    });
+  };
 
   const render = (hinweis = "") => {
-    if (idx >= runden.length) {
-      abschliessenSpiel("kap9_3", 170, "Drillings-Profi!", "fis, gis und ais bei den 3 schwarzen Tasten sitzen bombenfest!");
+    if (mIdx >= melodien.length) {
+      abschliessenSpiel("kap9_4", 230, "Ohrwurm-Virtuose! 🎶", "Du spielst bekannte Melodien mit schwarzen Tasten wie ein Profi!");
       return;
     }
-    const ziel = runden.at(idx);
+    const mel = melodien.at(mIdx);
+    const zielTon = mel.toene.at(schritt);
+    const perlenHTML = mel.toene.map((t, i) => {
+      const done = i < schritt;
+      const akt = i === schritt;
+      const istSchwarz = t.endsWith("is");
+      return `<span style="padding:6px 12px; border-radius:10px; font-weight:800; font-size:17px;
+                           background:${done ? "#16a34a" : akt ? "#f59e0b" : istSchwarz ? "#1e293b" : "#e2e8f0"};
+                           color:${done || akt || istSchwarz ? "#ffffff" : "#334155"};
+                           border:2px solid ${akt ? "#b45309" : "transparent"};">${t}</span>`;
+    }).join("");
+
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>9.3 Drillinge: fis, gis & ais</span><span>${idx + 1} / ${runden.length}</span></div>
-        <h3 style="margin:10px 0; font-size:24px; color:#0f172a;">Tippe auf: <span style="color:#d97706;">${ziel}</span></h3>
-        <p class="quiz-hint">${hinweis || "Schau auf die Drillinge (3 schwarze Tasten): fis (links), gis (Mitte), ais (rechts)!"}</p>
-        ${baueKap9Klaviatur("checkKap9_3", true)}
+        <div class="quiz-meta"><span>9.4 ${mel.titel}</span><span>${mIdx + 1} / ${melodien.length}</span></div>
+        <div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap; margin:10px 0;">${perlenHTML}</div>
+        <button type="button" class="answer-btn" style="background:#e0f2fe; border-color:#0284c7; color:#0c4a6e; font-size:15px; padding:8px 16px;"
+                onclick="kap9MelodieVorspielen()">🔊 Melodie anhören</button>
+        <p class="quiz-hint">${hinweis || mel.tipp}</p>
+        ${baueKap9KlangKlaviatur({
+          onSchwarzClick: "kap9MelodieTaste",
+          onWeissClick: "kap9MelodieTaste",
+          markierteWeisse: !zielTon.endsWith("is") ? zielTon : "",
+          markierteSchwarze: zielTon.endsWith("is") ? Array.of(zielTon) : Array.of()
+        })}
       </div>`;
   };
 
-  window.checkKap9_3 = (taste, midi) => {
-    klavierAudio.spieleMidi(midi, 0.6);
-    const ziel = runden.at(idx);
-    if (taste === ziel) {
-      idx++;
-      render(`Volltreffer, das ist ${ziel}! ✅`);
+  window.kap9MelodieVorspielen = () => spieleVor(melodien.at(mIdx));
+  window.kap9MelodieTaste = (tonName, midi) => {
+    const mel = melodien.at(mIdx);
+    const zielTon = mel.toene.at(schritt);
+    klavierAudio.spieleMidi(midi, 0.5);
+    if (tonName === zielTon) {
+      schritt++;
+      if (schritt >= mel.toene.length) {
+        mIdx++;
+        schritt = 0;
+        render("Ohrwurm gemeistert! Weiter zum nächsten! 🎉");
+      } else {
+        render(`Super (${tonName})! Jetzt die nächste leuchtende Taste!`);
+      }
     } else {
       klavierAudio.spieleQuietsch();
-      render(`Das war ${taste}. Gesucht ist ${ziel} (bei den 3 schwarzen Drillingen)!`);
-    }
-  };
-  render();
-}
-// 9.4 Alle 5 Kreuz-Tasten gemischt (cis, dis, fis, gis, ais) (10 Runden)
-function starteKap9AlleFuenf() {
-  const runden = mischeZufallKap9(Array.of(
-    "cis", "fis", "gis", "dis", "ais", "fis", "cis", "ais", "gis", "dis"
-  ));
-  let idx = 0;
-
-  const render = (hinweis = "") => {
-    if (idx >= runden.length) {
-      abschliessenSpiel("kap9_4", 190, "Schwarze-Tasten-Profi!", "Du findest alle 5 erhöhten Töne blitzschnell!");
-      return;
-    }
-    const ziel = runden.at(idx);
-    document.getElementById("main-content").innerHTML = `
-      <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>9.4 Alle 5 Kreuz-Tasten</span><span>${idx + 1} / ${runden.length}</span></div>
-        <h3 style="margin:10px 0; font-size:24px; color:#0f172a;">Tippe auf: <span style="color:#d97706;">${ziel}</span></h3>
-        <p class="quiz-hint">${hinweis || "Zwillinge (cis, dis) oder Drillinge (fis, gis, ais) – tippe die richtige Taste!"}</p>
-        ${baueKap9Klaviatur("checkKap9_4", false)}
-      </div>`;
-  };
-
-  window.checkKap9_4 = (taste, midi) => {
-    klavierAudio.spieleMidi(midi, 0.6);
-    const ziel = runden.at(idx);
-    if (taste === ziel) {
-      idx++;
-      render(`Perfekt, das war ${ziel}! ✅`);
-    } else {
-      klavierAudio.spieleQuietsch();
-      render(`Das war ${taste}. Tipp: Such zuerst den Stammton (ohne -is) und geh 1 Schritt nach rechts!`);
+      render(`Das war ${tonName}. Gesucht ist gerade «${zielTon}»!`);
     }
   };
   render();
 }
 
-// 9.5 Boss-Challenge: Kreuz-Entdecker (10 Runden)
+// 9.5 Boss-Challenge: Schwarze-Tasten-Detektiv (10 gemischte Runden)
 function starteKap9Boss() {
   const aufgaben = mischeZufallKap9(Array.of(
-    { typ: "taste", ziel: "fis", frage: "Boss-Taste: Tippe auf fis (links bei den Drillingen)!" },
-    { typ: "taste", ziel: "cis", frage: "Boss-Taste: Tippe auf cis (links bei den Zwillingen)!" },
-    { typ: "taste", ziel: "ais", frage: "Boss-Taste: Tippe auf ais (rechts bei den Drillingen)!" },
-    { typ: "taste", ziel: "dis", frage: "Boss-Taste: Tippe auf dis (rechts bei den Zwillingen)!" },
-    { typ: "taste", ziel: "gis", frage: "Boss-Taste: Tippe auf gis (in der Mitte der Drillinge)!" },
-    { typ: "quiz", frage: "Wohin schiebt das Kreuz (♯) einen Ton?", antwort: "rechts", opt: Array.of("rechts|➡️ Einen halben Schritt nach rechts (höher)", "links|⬅️ Einen halben Schritt nach links (tiefer)") },
-    { typ: "quiz", frage: "Wie heisst G mit einem Kreuz (♯) davor?", antwort: "gis", opt: Array.of("gis|✨ gis", "ges|🎈 ges") },
-    { typ: "quiz", frage: "Wie heisst D mit einem Kreuz (♯) davor?", antwort: "dis", opt: Array.of("dis|✨ dis", "des|🎈 des") },
-    { typ: "taste", ziel: "fis", frage: "Boss-Taste: Tippe nochmals auf fis!" },
-    { typ: "taste", ziel: "cis", frage: "Boss-Finale: Tippe auf cis!" }
+    { typ: "fehlt", fehlend: "fis", frage: "🕵️ Detektiv-Rätsel: Vier schwarze Tasten sind beschriftet – welcher Name fehlt beim «?»?" },
+    { typ: "fehlt", fehlend: "cis", frage: "🕵️ Detektiv-Rätsel: Welche Zwillings-Taste trägt noch das «?»?" },
+    { typ: "fehlt", fehlend: "ais", frage: "🕵️ Detektiv-Rätsel: Welche Taste fehlt ganz rechts beim «?»?" },
+    { typ: "fehlt", fehlend: "dis", frage: "🕵️ Detektiv-Rätsel: Welche Taste fehlt direkt links neben E beim «?»?" },
+    { typ: "fehlt", fehlend: "gis", frage: "🕵️ Detektiv-Rätsel: Welche Taste fehlt mitten in den Drillingen beim «?»?" },
+    { typ: "taste", ziel: "fis", frage: "⚡ Schnell-Check: Tippe das «fis» direkt auf der Klaviatur an!" },
+    { typ: "taste", ziel: "ais", frage: "⚡ Schnell-Check: Tippe das «ais» direkt auf der Klaviatur an!" },
+    { typ: "taste", ziel: "cis", frage: "⚡ Schnell-Check: Tippe das «cis» direkt auf der Klaviatur an!" },
+    { typ: "taste", ziel: "gis", frage: "⚡ Schnell-Check: Tippe das «gis» direkt auf der Klaviatur an!" },
+    { typ: "taste", ziel: "dis", frage: "⚡ Boss-Finale: Tippe das «dis» direkt auf der Klaviatur an!" }
   ));
   let idx = 0;
 
   const render = (hinweis = "") => {
     if (idx >= aufgaben.length) {
-      abschliessenSpiel("kap9_5", 230, "Kreuz-Entdecker Boss! 🏆", "Du beherrschst alle 5 Kreuz-Töne (cis, dis, fis, gis, ais) meisterhaft!");
+      abschliessenSpiel("kap9_6", 250, "Schwarze-Tasten-Profi! 🏆", "Du beherrschst alle 5 schwarzen Tasten und das Kreuz (♯) meisterhaft!");
       return;
     }
     const akt = aufgaben.at(idx);
-    const bodyHTML = akt.typ === "taste"
-      ? baueKap9Klaviatur("checkKap9BossTaste", false)
-      : `<div class="answer-grid" style="grid-template-columns:1fr 1fr; margin-top:16px;">
-           ${akt.opt.map((e) => {
-             const [v, l] = e.split("|");
-             return `<button class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f;" onclick="checkKap9BossQuiz('${v}')">${l}</button>`;
-           }).join("")}
-         </div>`;
+    const istFehlt = akt.typ === "fehlt";
+    const labels = {};
+    if (istFehlt) {
+      KAP9_SCHWARZE.forEach((s) => { labels[s.name] = s.name === akt.fehlend ? "?" : s.name; });
+    }
+    const btns = istFehlt ? `<div class="answer-grid" style="grid-template-columns:repeat(5, 1fr); margin-top:14px;">` +
+      mischeZufallKap9(KAP9_SCHWARZE).map((s) =>
+        `<button type="button" class="answer-btn" style="background:${s.farbe}; border-color:#ffffff; color:#ffffff; font-size:20px;" onclick="checkKap9BossName('${s.name}', ${s.midi})">${s.name}</button>`
+      ).join("") + `</div>` : "";
 
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>9.5 Boss-Challenge: Kreuz-Töne</span><span>${idx + 1} / ${aufgaben.length}</span></div>
-        <p class="quiz-hint" style="margin-top:14px;">${hinweis || akt.frage}</p>
-        ${bodyHTML}
+        <div class="quiz-meta"><span>9.5 Schwarze-Tasten-Detektiv (Boss)</span><span>${idx + 1} / ${aufgaben.length}</span></div>
+        ${hinweis ? `<div style="font-weight:800; color:#059669; margin:4px 0;">${hinweis}</div>` : ""}
+        <p class="quiz-hint">${akt.frage}</p>
+        ${baueKap9KlangKlaviatur({ labelsAufSchwarz: labels, onSchwarzClick: "checkKap9BossName" })}
+        ${btns}
       </div>`;
   };
 
-  window.checkKap9BossTaste = (taste, midi) => {
-    klavierAudio.spieleMidi(midi, 0.6);
+  window.checkKap9BossName = (tonName, midi) => {
     const akt = aufgaben.at(idx);
-    if (taste === akt.ziel) {
+    const gesucht = akt.fehlend || akt.ziel;
+    klavierAudio.spieleMidi(midi, 0.55);
+    if (tonName === gesucht) {
       idx++;
-      render("Boss-Punkt geholt! ✅");
+      render("Detektiv-Punkt geholt! ✅");
     } else {
       klavierAudio.spieleQuietsch();
-      render(`Das war ${taste}. Gesucht ist ${akt.ziel}!`);
-    }
-  };
-
-  window.checkKap9BossQuiz = (wahl) => {
-    if (wahl === aufgaben.at(idx).antwort) {
-      klavierAudio.spieleMidi(66, 0.4);
-      idx++;
-      render("Boss-Punkt geholt! ✅");
-    } else {
-      klavierAudio.spieleQuietsch();
-      render("Merkregel: Kreuz (♯) = nach rechts (höher) + Endung «-is»!");
+      const info = KAP9_SCHWARZE.find((s) => s.name === gesucht);
+      render(`Fast! Gesucht war ${gesucht} (${info.stamm} + ♯, ${info.gruppe}).`);
     }
   };
   render();

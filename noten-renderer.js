@@ -1,12 +1,13 @@
-// Zeichnet Violin- und Bassschlüssel-Notensysteme inkl. Hilfslinien & Spickzettel
+// Zeichnet Violin- und Bassschlüssel-Notensysteme inkl. Hilfslinien, Kreuz (sharp.svg) & Spickzettel
 function renderNotenSystem(containerId, config) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
   const {
     schluessel = "violin", // "violin" oder "bass"
-    noten = [],            // [{ stufe: 2, farbe: "#4f46e5", label: "g'" }]
-    zeigeSpickzettel = false
+    noten = [],            // [{ stufe: 2, farbe: "#4f46e5", label: "g'", kreuz: true, mitHals: true }]
+    zeigeSpickzettel = false,
+    taktstrichNach = null  // Index der Note, nach der ein Taktstrich gezeichnet wird
   } = config;
 
   const breite = 640;
@@ -56,15 +57,15 @@ function renderNotenSystem(containerId, config) {
     });
   }
 
-  // Dein eigenes SVG-Symbol links einbinden (exakt auf die Linien kalibriert)
+  // Notenschlüssel links einbinden
   if (schluessel === "violin") {
     svg += `<image href="violin.svg" x="22" y="19" width="81" height="180" preserveAspectRatio="xMidYMid meet" />`;
   } else {
-    svg += `<image href="bass.svg" x="30" y="56" width="52" height="92" preserveAspectRatio="xMidYMid meet" />`;
+    svg += `<image href="bass.svg" x="26" y="64" height="72" />`;
   }
 
   // Spiel-Noten zeichnen
-  const linksOffset = zeigeSpickzettel ? 226 : 124;
+  const linksOffset = zeigeSpickzettel ? 226 : 138;
   const verfuegbar = breite - linksOffset - 60;
 
   noten.forEach((note, idx) => {
@@ -74,15 +75,39 @@ function renderNotenSystem(containerId, config) {
         : linksOffset + (verfuegbar / (noten.length - 1)) * idx;
     const y = yFuerStufe(note.stufe);
 
-    // Hilfslinie für c' im Violinschlüssel (<= -2) oder c' im Bassschlüssel (>= 10)
+    // Hilfslinie
     if ((schluessel === "violin" && note.stufe <= -2) || (schluessel === "bass" && note.stufe >= 10)) {
       svg += `<line x1="${x - 22}" y1="${y}" x2="${x + 22}" y2="${y}" stroke="#1e293b" stroke-width="2.5" />`;
+    }
+
+    // Deine sharp.svg (6x19 -> skaliert auf 18x57) direkt vor der Note
+    if (note.kreuz) {
+      const kreuzY = typeof note.kreuzStufe === "number" ? yFuerStufe(note.kreuzStufe) : y;
+      svg += `<image href="sharp.svg" x="${x - 36}" y="${kreuzY - 28.5}" width="18" height="57" preserveAspectRatio="xMidYMid meet" />`;
+    }
+
+    svg += `<g class="nr-note-item" data-idx="${idx}" style="cursor:pointer;">`;
+
+    // Notenhals optional
+    if (note.mitHals) {
+      if (note.stufe <= 4) {
+        svg += `<line x1="${x + 12.5}" y1="${y}" x2="${x + 12.5}" y2="${y - 48}" stroke="${note.farbe}" stroke-width="3" />`;
+      } else {
+        svg += `<line x1="${x - 12.5}" y1="${y}" x2="${x - 12.5}" y2="${y + 48}" stroke="${note.farbe}" stroke-width="3" />`;
+      }
     }
 
     svg += `<ellipse cx="${x}" cy="${y}" rx="14" ry="10.5" transform="rotate(-14 ${x} ${y})" fill="${note.farbe}" />`;
 
     if (note.label) {
       svg += `<text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">${note.label}</text>`;
+    }
+    svg += `</g>`;
+
+    // Taktstrich optional
+    if (typeof taktstrichNach === "number" && idx === taktstrichNach && noten.length > 1) {
+      const tx = x + (verfuegbar / (noten.length - 1)) * 0.5;
+      svg += `<line x1="${tx}" y1="${yFuerStufe(8)}" x2="${tx}" y2="${yFuerStufe(0)}" stroke="#dc2626" stroke-width="4" />`;
     }
   });
 

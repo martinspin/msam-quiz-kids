@@ -1,317 +1,401 @@
-// kapitel7.js – Stufe 2, Kapitel 1: Gehörbildung Aufbau (ab 8 Jahren)
-function mischeZufallKap7(arr) {
-  const kopie = arr.slice();
-  for (let i = kopie.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [kopie[i], kopie[j]] = [kopie[j], kopie[i]];
+// ============================================================
+// KAPITEL 7: Hoerbildung Stufe 2 (Einzelton, Halbton/Ganzton, Richtung)
+// ============================================================
+(function () {
+  function mische7(liste) {
+    var kopie = Array.from(liste);
+    for (var i = kopie.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = kopie[i]; kopie[i] = kopie[j]; kopie[j] = t;
+    }
+    return kopie;
   }
-  return kopie;
-}
 
-function spieleKap7Klang(toene, gleichzeitig = false, abstandMs = 620) {
-  if (typeof klavierAudio === "undefined") return;
-  if (gleichzeitig) {
-    toene.forEach((midi) => klavierAudio.spieleMidi(midi, 1.1));
-  } else {
-    toene.forEach((midi, i) => {
-      setTimeout(() => klavierAudio.spieleMidi(midi, 0.75), i * abstandMs);
-    });
+  function spieleKlang7(toene, gleichzeitig, abstandMs) {
+    if (typeof klavierAudio === "undefined" || !klavierAudio.spieleMidi) return;
+    if (gleichzeitig) {
+      toene.forEach(function (m) { klavierAudio.spieleMidi(m, 0.9, 0.7); });
+    } else {
+      toene.forEach(function (m, idx) {
+        setTimeout(function () { klavierAudio.spieleMidi(m, 0.65, 0.8); }, idx * (abstandMs || 520));
+      });
+    }
   }
-}
 
-function starteKap7Spiel(nummer) {
-  if (typeof appMusik !== "undefined") appMusik.stop();
-  if (nummer === 1) starteKap7EinzelOderAkkord();
-  if (nummer === 2) starteKap7SchrittOderSprung();
-  if (nummer === 3) starteKap7KuckuckFeuerwehr();
-  if (nummer === 4) starteKap7EchoSpiel();
-  if (nummer === 5 || nummer === 6) starteKap7Boss();
-}
+  function fehler7() {
+    if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
+  }
 
-// 7.1 Einzelton oder Zusammenklang? (10 Runden)
-function starteKap7EinzelOderAkkord() {
-  const runden = mischeZufallKap7(Array.of(
-    { toene: Array.of(60), mehrstimmig: false },
-    { toene: Array.of(60, 64, 67), mehrstimmig: true },
-    { toene: Array.of(65), mehrstimmig: false },
-    { toene: Array.of(62, 65, 69), mehrstimmig: true },
-    { toene: Array.of(67), mehrstimmig: false },
-    { toene: Array.of(64, 67, 72), mehrstimmig: true },
-    { toene: Array.of(62), mehrstimmig: false },
-    { toene: Array.of(60, 67), mehrstimmig: true },
-    { toene: Array.of(69), mehrstimmig: false },
-    { toene: Array.of(65, 69, 72), mehrstimmig: true }
-  ));
-  let idx = 0;
+  function fanfare7() {
+    spieleKlang7(Array.of(60, 64, 67, 72), false, 120);
+  }
 
-  const render = (hinweis = "Klingt hier nur ein einzelner Ton oder ein ganzer Zusammenklang?", autoPlay = true) => {
-    if (idx >= runden.length) {
-      abschliessenSpiel("kap7_1", 140, "Klang-Detektiv!", "Einzeltöne und volle Zusammenklänge unterscheidest du sofort!");
-      return;
-    }
-    const akt = runden.at(idx);
-    if (autoPlay) spieleKap7Klang(akt.toene, akt.mehrstimmig);
+  function styles7() {
+    return (
+      "<style>" +
+      ".k7-wrap { max-width: 740px; margin: 0 auto; padding: 14px; text-align: center; }" +
+      ".k7-head { display: flex; justify-content: space-between; align-items: center; background: #ecfeff; border: 2px solid #06b6d4; border-radius: 16px; padding: 10px 16px; margin-bottom: 12px; }" +
+      ".k7-badge { background: #06b6d4; color: #fff; font-weight: 800; padding: 5px 12px; border-radius: 999px; }" +
+      ".k7-card { background: #fff; border: 3px solid #cffafe; border-radius: 22px; padding: 20px; box-shadow: 0 8px 22px rgba(0,0,0,0.07); }" +
+      ".k7-btn { background: #06b6d4; color: #fff; border: none; border-radius: 14px; padding: 12px 20px; font-size: 1.05rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 #0e7490; }" +
+      ".k7-btn-hear { background: #fef3c7; color: #92400e; box-shadow: 0 4px 0 #f59e0b; }" +
+      ".k7-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 460px; margin: 16px auto; }" +
+      ".k7-opt { padding: 16px; font-size: 1.25rem; font-weight: 800; border-radius: 16px; border: 3px solid #e2e8f0; background: #fff; cursor: pointer; box-shadow: 0 4px 0 #cbd5e1; }" +
+      ".k7-fb { min-height: 28px; font-weight: 700; font-size: 1.1rem; margin-top: 10px; }" +
+      ".k7-ok { color: #059669; } .k7-err { color: #dc2626; }" +
+      "</style>"
+    );
+  }
 
-    document.getElementById("main-content").innerHTML = `
-      <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>7.1 Einzelton oder Zusammenklang?</span><span>${idx + 1} / ${runden.length}</span></div>
-        <div style="margin:18px 0;">
-          <button class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f; max-width:260px;"
-                  onclick="replayKap7_1()">🔊 Nochmals hören</button>
-        </div>
-        <p class="quiz-hint">${hinweis}</p>
-        <div class="answer-grid" style="grid-template-columns:1fr 1fr; margin-top:16px;">
-          <button class="answer-btn" style="background:#e0f2fe; border-color:#0284c7; color:#0c4a6e;" onclick="checkKap7_1(false)">☝️ Nur 1 Einzelton</button>
-          <button class="answer-btn" style="background:#ede9fe; border-color:#7c3aed; color:#4c1d95;" onclick="checkKap7_1(true)">🎹 Zusammenklang (mehrere Töne)</button>
-        </div>
-      </div>`;
-  };
+   // 7.1 Die Klang-Lupe: Halbton vs. Ganzton entdecken
+  function spiel7_1() {
+    var karten = Array.of(
+      { titel: "Start bei C", stamm: "C", halb: "Cis", ganz: "D", m0: 60, mHalb: 61, mGanz: 62 },
+      { titel: "Start bei D", stamm: "D", halb: "Dis", ganz: "E", m0: 62, mHalb: 63, mGanz: 64 },
+      { titel: "Start bei F", stamm: "F", halb: "Fis", ganz: "G", m0: 65, mHalb: 66, mGanz: 67 },
+      { titel: "Start bei G", stamm: "G", halb: "Gis", ganz: "A", m0: 67, mHalb: 68, mGanz: 69 },
+      { titel: "Start bei A", stamm: "A", halb: "Ais", ganz: "H", m0: 69, mHalb: 70, mGanz: 71 }
+    );
+    var idx = 0, gehoertHalb = false, gehoertGanz = false;
 
-  window.replayKap7_1 = () => spieleKap7Klang(runden.at(idx).toene, runden.at(idx).mehrstimmig);
-  window.checkKap7_1 = (wahlMehr) => {
-    if (wahlMehr === runden.at(idx).mehrstimmig) {
-      idx++;
-      render("Super gehört! ✅", true);
-    } else {
-      klavierAudio.spieleQuietsch();
-      render("Hör nochmals hin: Klingt es ganz schlank (1 Ton) oder voll und breit (mehrere Töne)?", true);
-    }
-  };
-  render();
-}
+    function render() {
+      var k = karten[idx];
+      var fertigeKarte = gehoertHalb && gehoertGanz;
+      document.getElementById("main-content").innerHTML =
+        styles7() +
+        '<div class="k7-wrap">' +
+          '<div class="k7-head"><span class="k7-badge">7.1 Die Klang-Lupe</span><span>Beispiel ' + (idx + 1) + ' von 5</span></div>' +
+          '<div class="k7-card">' +
+            '<h2 style="color:#0e7490;">' + k.titel + ': Vergleiche den kleinen & großen Schritt!</h2>' +
+            '<p style="color:#4b5563;">Höre dir beide Schritte an und achte auf den Unterschied:</p>' +
+            '<div class="k7-grid">' +
+              '<button id="k7-btn-halb" class="k7-opt" style="background:#fef3c7;border-color:#f59e0b;">🐭 Halbton<br><span style="font-size:1rem;">' + k.stamm + ' → ' + k.halb + '</span></button>' +
+              '<button id="k7-btn-ganz" class="k7-opt" style="background:#e0f2fe;border-color:#0284c7;">🐘 Ganzton<br><span style="font-size:1rem;">' + k.stamm + ' → ' + k.ganz + '</span></button>' +
+            '</div>' +
+            '<div style="margin-top:16px;">' +
+              (idx < 4
+                ? '<button id="k7-next" class="k7-btn"' + (!fertigeKarte ? " disabled" : "") + '>Nächstes Beispiel ➡</button>'
+                : '<button id="k7-fin" class="k7-btn"' + (!fertigeKarte ? " disabled" : "") + '>Fertig! ⭐</button>') +
+            '</div>' +
+          '</div>' +
+        '</div>';
 
-// 7.2 Kleiner Schritt oder grosser Sprung? (10 Runden)
-function starteKap7SchrittOderSprung() {
-  const runden = mischeZufallKap7(Array.of(
-    { toene: Array.of(60, 62), typ: "schritt" },
-    { toene: Array.of(60, 72), typ: "sprung" },
-    { toene: Array.of(65, 64), typ: "schritt" },
-    { toene: Array.of(60, 67), typ: "sprung" },
-    { toene: Array.of(64, 65), typ: "schritt" },
-    { toene: Array.of(72, 60), typ: "sprung" },
-    { toene: Array.of(67, 69), typ: "schritt" },
-    { toene: Array.of(62, 71), typ: "sprung" },
-    { toene: Array.of(62, 60), typ: "schritt" },
-    { toene: Array.of(69, 60), typ: "sprung" }
-  ));
-  let idx = 0;
-
-  const render = (hinweis = "Liegen die zwei Töne direkt nebeneinander (Schritt) oder weit auseinander (Sprung)?", autoPlay = true) => {
-    if (idx >= runden.length) {
-      abschliessenSpiel("kap7_2", 160, "Abstands-Profi!", "Kleine Schritte und weite Sprünge hörst du jetzt sofort heraus!");
-      return;
-    }
-    const akt = runden.at(idx);
-    if (autoPlay) spieleKap7Klang(akt.toene, false, 640);
-
-    document.getElementById("main-content").innerHTML = `
-      <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>7.2 Kleiner Schritt oder grosser Sprung?</span><span>${idx + 1} / ${runden.length}</span></div>
-        <div style="margin:18px 0;">
-          <button class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f; max-width:260px;"
-                  onclick="replayKap7_2()">🔊 Nochmals hören</button>
-        </div>
-        <p class="quiz-hint">${hinweis}</p>
-        <div class="answer-grid" style="grid-template-columns:1fr 1fr; margin-top:16px;">
-          <button class="answer-btn" style="background:#dcfce7; border-color:#16a34a; color:#14532d;" onclick="checkKap7_2('schritt')">👣 Kleiner Schritt</button>
-          <button class="answer-btn" style="background:#fef9c3; border-color:#eab308; color:#713f12;" onclick="checkKap7_2('sprung')">🦘 Grosser Sprung</button>
-        </div>
-      </div>`;
-  };
-
-  window.replayKap7_2 = () => spieleKap7Klang(runden.at(idx).toene, false, 640);
-  window.checkKap7_2 = (wahl) => {
-    if (wahl === runden.at(idx).typ) {
-      idx++;
-      render("Volltreffer! ✅", true);
-    } else {
-      klavierAudio.spieleQuietsch();
-      render("Tipp: Beim kleinen Schritt sind die Töne direkte Nachbarn!", true);
-    }
-  };
-  render();
-}
-// 7.3 Kuckuck oder Feuerwehrhorn? (10 Runden)
-function starteKap7KuckuckFeuerwehr() {
-  const runden = mischeZufallKap7(Array.of(
-    { toene: Array.of(67, 64), typ: "kuckuck" },
-    { toene: Array.of(60, 67), typ: "feuerwehr" },
-    { toene: Array.of(69, 65), typ: "kuckuck" },
-    { toene: Array.of(62, 69), typ: "feuerwehr" },
-    { toene: Array.of(64, 60), typ: "kuckuck" },
-    { toene: Array.of(65, 72), typ: "feuerwehr" },
-    { toene: Array.of(72, 69), typ: "kuckuck" },
-    { toene: Array.of(60, 67), typ: "feuerwehr" },
-    { toene: Array.of(67, 64), typ: "kuckuck" },
-    { toene: Array.of(64, 71), typ: "feuerwehr" }
-  ));
-  let idx = 0;
-
-  const render = (hinweis = "Ruft hier der Kuckuck (abwärts) oder das Feuerwehrhorn (aufwärts)?", autoPlay = true) => {
-    if (idx >= runden.length) {
-      abschliessenSpiel("kap7_3", 180, "Ruf-Experte!", "Kuckuck und Feuerwehrhorn erkennst du an jedem Klang!");
-      return;
-    }
-    const akt = runden.at(idx);
-    if (autoPlay) spieleKap7Klang(akt.toene, false, 580);
-
-    document.getElementById("main-content").innerHTML = `
-      <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>7.3 Kuckuck oder Feuerwehrhorn?</span><span>${idx + 1} / ${runden.length}</span></div>
-        <div style="margin:18px 0;">
-          <button class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f; max-width:260px;"
-                  onclick="replayKap7_3()">🔊 Nochmals hören</button>
-        </div>
-        <p class="quiz-hint">${hinweis}</p>
-        <div class="answer-grid" style="grid-template-columns:1fr 1fr; margin-top:16px;">
-          <button class="answer-btn" style="background:#dcfce7; border-color:#16a34a; color:#14532d;" onclick="checkKap7_3('kuckuck')">🐦 Kuckuck (Ku-ckuck!)</button>
-          <button class="answer-btn" style="background:#fee2e2; border-color:#ef4444; color:#7f1d1d;" onclick="checkKap7_3('feuerwehr')">🚒 Feuerwehrhorn (Ta-tü!)</button>
-        </div>
-      </div>`;
-  };
-
-  window.replayKap7_3 = () => spieleKap7Klang(runden.at(idx).toene, false, 580);
-  window.checkKap7_3 = (wahl) => {
-    if (wahl === runden.at(idx).typ) {
-      idx++;
-      render("Goldrichtig! ✅", true);
-    } else {
-      klavierAudio.spieleQuietsch();
-      render("Tipp: Der Kuckuck ruft nach unten, das Feuerwehrhorn ruft hoch hinauf!", true);
-    }
-  };
-  render();
-}
-
-// 7.4 Echo-Spiel: 2–3 Töne nachtippen (10 Runden)
-function starteKap7EchoSpiel() {
-  const tasten = Array.of(
-    { ton: "C", midi: 60 }, { ton: "D", midi: 62 },
-    { ton: "E", midi: 64 }, { ton: "F", midi: 65 }, { ton: "G", midi: 67 }
-  );
-  const runden = Array.of(
-    Array.of("C", "D"),
-    Array.of("E", "D"),
-    Array.of("C", "E"),
-    Array.of("G", "E"),
-    Array.of("C", "D", "E"),
-    Array.of("E", "D", "C"),
-    Array.of("C", "E", "G"),
-    Array.of("G", "E", "C"),
-    Array.of("D", "E", "F"),
-    Array.of("G", "F", "E")
-  );
-  let idx = 0;
-  let eingabe = Array.of();
-
-  const spieleEcho = () => {
-    const folge = runden.at(idx).map((t) => tasten.find((x) => x.ton === t).midi);
-    spieleKap7Klang(folge, false, 600);
-  };
-
-  const render = (hinweis = "Höre gut zu und tippe die Melodie als Echo nach!", autoPlay = true) => {
-    if (idx >= runden.length) {
-      abschliessenSpiel("kap7_4", 200, "Echo-Champion!", "Du hast alle 10 Melodien nach dem Gehör nachgespielt!");
-      return;
-    }
-    const ziel = runden.at(idx);
-    if (autoPlay) spieleEcho();
-
-    const punkteAnzeige = ziel.map((_, i) => (i < eingabe.length ? `✅ ${eingabe.at(i)}` : "⭕")).join("  ");
-    const btns = tasten.map((t) => `
-      <button onclick="checkKap7Echo('${t.ton}', ${t.midi})"
-              style="flex:1; height:120px; background:#fff; border:2px solid #0284c7; border-radius:0 0 12px 12px;
-                     display:flex; align-items:flex-end; justify-content:center; padding-bottom:12px;
-                     font-weight:800; font-size:20px; color:#0c4a6e; cursor:pointer;">${t.ton}</button>`).join("");
-
-    document.getElementById("main-content").innerHTML = `
-      <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>7.4 Echo-Spiel (${ziel.length} Töne)</span><span>${idx + 1} / ${runden.length}</span></div>
-        <div style="margin:12px 0; display:flex; justify-content:center; gap:12px; align-items:center;">
-          <button class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f; max-width:210px;"
-                  onclick="replayKap7Echo()">🔊 Melodie hören</button>
-          <span style="font-size:18px; font-weight:800;">${punkteAnzeige}</span>
-        </div>
-        <p class="quiz-hint">${hinweis}</p>
-        <div style="display:flex; gap:6px; max-width:380px; margin:12px auto 0;">${btns}</div>
-      </div>`;
-  };
-
-  window.replayKap7Echo = () => spieleEcho();
-  window.checkKap7Echo = (ton, midi) => {
-    klavierAudio.spieleMidi(midi, 0.6);
-    const ziel = runden.at(idx);
-    const erwartet = ziel.at(eingabe.length);
-    if (ton === erwartet) {
-      eingabe.push(ton);
-      if (eingabe.length >= ziel.length) {
-        idx++;
-        eingabe = Array.of();
-        setTimeout(() => render("Echo perfekt nachgespielt! ✅", true), 450);
-      } else {
-        render(`Super (${ton})! Welcher Ton kommt als Nächstes?`, false);
+      document.getElementById("k7-btn-halb").onclick = function () {
+        gehoertHalb = true;
+        spieleKlang7(Array.of(k.m0, k.mHalb), false, 480);
+        setTimeout(render, 600);
+      };
+      document.getElementById("k7-btn-ganz").onclick = function () {
+        gehoertGanz = true;
+        spieleKlang7(Array.of(k.m0, k.mGanz), false, 480);
+        setTimeout(render, 600);
+      };
+      if (document.getElementById("k7-next")) {
+        document.getElementById("k7-next").onclick = function () { idx++; gehoertHalb = false; gehoertGanz = false; render(); };
       }
-    } else {
-      klavierAudio.spieleQuietsch();
-      eingabe = Array.of();
-      render(`Das war ${ton}. Hör dir das Echo nochmals von vorne an!`, true);
+      if (document.getElementById("k7-fin")) {
+        document.getElementById("k7-fin").onclick = function () {
+          fanfare7();
+          abschliessenSpiel("kap7_1", 100, "7.1 Klang-Lupe gemeistert!", "Du hast den Unterschied zwischen Halbton und Ganzton genau im Ohr!");
+        };
+      }
     }
-  };
-  render();
-}
-// 7.5 Boss-Challenge: Ohren-Profi (10 gemischte Runden)
-function starteKap7Boss() {
-  const aufgaben = mischeZufallKap7(Array.of(
-    { frage: "Einzelton oder Zusammenklang?", toene: Array.of(60, 64, 67), mehr: true, antwort: "mehr", opt: Array.of("ein|☝️ 1 Einzelton", "mehr|🎹 Zusammenklang") },
-    { frage: "Einzelton oder Zusammenklang?", toene: Array.of(64), mehr: false, antwort: "ein", opt: Array.of("ein|☝️ 1 Einzelton", "mehr|🎹 Zusammenklang") },
-    { frage: "Kleiner Schritt oder grosser Sprung?", toene: Array.of(62, 64), mehr: false, antwort: "schritt", opt: Array.of("schritt|👣 Schritt", "sprung|🦘 Sprung") },
-    { frage: "Kleiner Schritt oder grosser Sprung?", toene: Array.of(60, 72), mehr: false, antwort: "sprung", opt: Array.of("schritt|👣 Schritt", "sprung|🦘 Sprung") },
-    { frage: "Kuckuck oder Feuerwehrhorn?", toene: Array.of(67, 64), mehr: false, antwort: "kuckuck", opt: Array.of("kuckuck|🐦 Kuckuck", "feuerwehr|🚒 Feuerwehr") },
-    { frage: "Kuckuck oder Feuerwehrhorn?", toene: Array.of(60, 67), mehr: false, antwort: "feuerwehr", opt: Array.of("kuckuck|🐦 Kuckuck", "feuerwehr|🚒 Feuerwehr") },
-    { frage: "Einzelton oder Zusammenklang?", toene: Array.of(62, 65, 69), mehr: true, antwort: "mehr", opt: Array.of("ein|☝️ 1 Einzelton", "mehr|🎹 Zusammenklang") },
-    { frage: "Kleiner Schritt oder grosser Sprung?", toene: Array.of(67, 65), mehr: false, antwort: "schritt", opt: Array.of("schritt|👣 Schritt", "sprung|🦘 Sprung") },
-    { frage: "Kuckuck oder Feuerwehrhorn?", toene: Array.of(69, 65), mehr: false, antwort: "kuckuck", opt: Array.of("kuckuck|🐦 Kuckuck", "feuerwehr|🚒 Feuerwehr") },
-    { frage: "Kuckuck oder Feuerwehrhorn?", toene: Array.of(65, 72), mehr: false, antwort: "feuerwehr", opt: Array.of("kuckuck|🐦 Kuckuck", "feuerwehr|🚒 Feuerwehr") }
-  ));
-  let idx = 0;
+    render();
+  }
+ // 7.2 Kleiner Schritt (Halbton) oder großer Schritt (Ganzton)?
+  function spiel7_2() {
+    var runden = mische7(Array.of(
+      { toene: Array.of(60, 61), typ: "halb" },
+      { toene: Array.of(60, 62), typ: "ganz" },
+      { toene: Array.of(64, 65), typ: "halb" },
+      { toene: Array.of(65, 67), typ: "ganz" },
+      { toene: Array.of(67, 68), typ: "halb" },
+      { toene: Array.of(67, 69), typ: "ganz" },
+      { toene: Array.of(71, 72), typ: "halb" },
+      { toene: Array.of(62, 64), typ: "ganz" }
+    ));
+    var idx = 0, sperre = false;
 
-  const render = (hinweis = "", autoPlay = true) => {
-    if (idx >= aufgaben.length) {
-      abschliessenSpiel("kap7_5", 240, "Ohren-Profi Boss! 🏆", "Du hast alle 10 Gehör-Prüfungen der Stufe 2 gemeistert!");
-      return;
+    function render() {
+      var akt = runden[idx];
+      var container = document.getElementById("main-content");
+      container.innerHTML =
+        styles7() +
+        '<div class="k7-wrap">' +
+          '<div class="k7-head"><span class="k7-badge">7.2 Halbton oder Ganzton?</span><span>Runde ' + (idx + 1) + ' von 8</span></div>' +
+          '<div class="k7-card">' +
+            '<h2 style="color:#0e7490;">Ist der Tonschritt winzig (Halbton) oder größer (Ganzton)?</h2>' +
+            '<button id="k7-play" class="k7-btn k7-btn-hear" style="margin:14px 0;">🔊 Tonschritt hören</button>' +
+            '<div class="k7-grid">' +
+              '<button class="k7-opt" data-val="halb">🐭 Kleiner Halbton</button>' +
+              '<button class="k7-opt" data-val="ganz">🐘 Großer Ganzton</button>' +
+            '</div>' +
+            '<div class="k7-fb"></div>' +
+          '</div>' +
+        '</div>';
+
+      spieleKlang7(akt.toene, false, 520);
+      document.getElementById("k7-play").onclick = function () { spieleKlang7(akt.toene, false, 520); };
+
+      container.querySelectorAll(".k7-opt").forEach(function (btn) {
+        btn.onclick = function () {
+          if (sperre) return;
+          var fb = container.querySelector(".k7-fb");
+          if (btn.getAttribute("data-val") === akt.typ) {
+            sperre = true; btn.style.background = "#d1fae5"; btn.style.borderColor = "#10b981";
+            fb.className = "k7-fb k7-ok"; fb.textContent = "Volltreffer! ✅";
+            setTimeout(function () {
+              idx++; sperre = false;
+              if (idx >= runden.length) {
+                fanfare7();
+                abschliessenSpiel("kap7_2", 120, "7.2 Schritt-Profi!", "Du hörst Halbtöne und Ganztöne genau heraus!");
+              } else { render(); }
+            }, 900);
+          } else {
+            fehler7(); btn.style.background = "#fee2e2";
+            fb.className = "k7-fb k7-err"; fb.textContent = "Nicht ganz – hör nochmals genau hin!";
+          }
+        };
+      });
     }
-    const akt = aufgaben.at(idx);
-    if (autoPlay) spieleKap7Klang(akt.toene, akt.mehr, 600);
+    render();
+  }
 
-    const btns = akt.opt.map((entry) => {
-      const [val, label] = entry.split("|");
-      return `<button class="answer-btn" style="background:#e0f2fe; border-color:#0284c7; color:#0c4a6e;" onclick="checkKap7Boss('${val}')">${label}</button>`;
-    }).join("");
+  // 7.3 Geht der Halbton nach oben oder nach unten?
+  function spiel7_3() {
+    var runden = mische7(Array.of(
+      { toene: Array.of(60, 61), dir: "hoch" },
+      { toene: Array.of(61, 60), dir: "tief" },
+      { toene: Array.of(65, 66), dir: "hoch" },
+      { toene: Array.of(66, 65), dir: "tief" },
+      { toene: Array.of(67, 68), dir: "hoch" },
+      { toene: Array.of(68, 67), dir: "tief" }
+    ));
+    var idx = 0, sperre = false;
 
-    document.getElementById("main-content").innerHTML = `
-      <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>7.5 Boss-Challenge: Ohren-Profi</span><span>${idx + 1} / ${aufgaben.length}</span></div>
-        <div style="margin:18px 0;">
-          <button class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f; max-width:260px;"
-                  onclick="replayKap7Boss()">🔊 Nochmals hören</button>
-        </div>
-        <p class="quiz-hint">${hinweis || akt.frage}</p>
-        <div class="answer-grid" style="grid-template-columns:1fr 1fr; margin-top:16px;">${btns}</div>
-      </div>`;
-  };
+    function render() {
+      var akt = runden[idx];
+      var container = document.getElementById("main-content");
+      container.innerHTML =
+        styles7() +
+        '<div class="k7-wrap">' +
+          '<div class="k7-head"><span class="k7-badge">7.3 Nach oben oder unten?</span><span>Runde ' + (idx + 1) + ' von 6</span></div>' +
+          '<div class="k7-card">' +
+            '<h2 style="color:#0e7490;">Rutscht der zweite Ton nach oben oder nach unten?</h2>' +
+            '<button id="k7-play" class="k7-btn k7-btn-hear" style="margin:14px 0;">🔊 Nochmals hören</button>' +
+            '<div class="k7-grid">' +
+              '<button class="k7-opt" data-val="hoch">⬆ Nach oben (höher)</button>' +
+              '<button class="k7-opt" data-val="tief">⬇ Nach unten (tiefer)</button>' +
+            '</div>' +
+            '<div class="k7-fb"></div>' +
+          '</div>' +
+        '</div>';
 
-  window.replayKap7Boss = () => {
-    const akt = aufgaben.at(idx);
-    spieleKap7Klang(akt.toene, akt.mehr, 600);
-  };
-  window.checkKap7Boss = (wahl) => {
-    if (wahl === aufgaben.at(idx).antwort) {
-      idx++;
-      render("Boss-Punkt geholt! ✅", true);
-    } else {
-      klavierAudio.spieleQuietsch();
-      render("Hör dir den Klang nochmals in Ruhe an!", true);
+      spieleKlang7(akt.toene, false, 520);
+      document.getElementById("k7-play").onclick = function () { spieleKlang7(akt.toene, false, 520); };
+
+      container.querySelectorAll(".k7-opt").forEach(function (btn) {
+        btn.onclick = function () {
+          if (sperre) return;
+          var fb = container.querySelector(".k7-fb");
+          if (btn.getAttribute("data-val") === akt.dir) {
+            sperre = true; btn.style.background = "#d1fae5"; btn.style.borderColor = "#10b981";
+            fb.className = "k7-fb k7-ok"; fb.textContent = "Genau richtig! ✅";
+            setTimeout(function () {
+              idx++; sperre = false;
+              if (idx >= runden.length) {
+                fanfare7();
+                abschliessenSpiel("kap7_3", 130, "7.3 Richtungs-Spürnase!", "Du erkennst sofort, ob ein Halbton steigt oder fällt!");
+              } else { render(); }
+            }, 900);
+          } else {
+            fehler7(); btn.style.background = "#fee2e2";
+            fb.className = "k7-fb k7-err"; fb.textContent = "Hör nochmals auf den zweiten Ton!";
+          }
+        };
+      });
     }
+    render();
+  }
+  // 7.4 Melodie-Treppe erkennen (3 Töne)
+  function spiel7_4() {
+    var runden = mische7(Array.of(
+      { toene: Array.of(60, 62, 64), form: "rauf" },
+      { toene: Array.of(67, 65, 64), form: "runter" },
+      { toene: Array.of(60, 64, 60), form: "berg" },
+      { toene: Array.of(65, 67, 69), form: "rauf" },
+      { toene: Array.of(69, 67, 65), form: "runter" },
+      { toene: Array.of(64, 67, 64), form: "berg" }
+    ));
+    var idx = 0, sperre = false;
+
+    function render() {
+      var akt = runden[idx];
+      var container = document.getElementById("main-content");
+      container.innerHTML =
+        styles7() +
+        '<div class="k7-wrap">' +
+          '<div class="k7-head"><span class="k7-badge">7.4 Melodie-Treppe</span><span>Runde ' + (idx + 1) + ' von 6</span></div>' +
+          '<div class="k7-card">' +
+            '<h2 style="color:#0e7490;">Wie bewegt sich die 3-Ton-Melodie?</h2>' +
+            '<button id="k7-play" class="k7-btn k7-btn-hear" style="margin:14px 0;">🔊 Melodie hören</button>' +
+            '<div class="k7-grid" style="grid-template-columns:repeat(3,1fr);max-width:540px;">' +
+              '<button class="k7-opt" data-val="rauf">📈 Treppe rauf</button>' +
+              '<button class="k7-opt" data-val="runter">📉 Treppe runter</button>' +
+              '<button class="k7-opt" data-val="berg">⛰️ Hoch & zurück</button>' +
+            '</div>' +
+            '<div class="k7-fb"></div>' +
+          '</div>' +
+        '</div>';
+
+      spieleKlang7(akt.toene, false, 450);
+      document.getElementById("k7-play").onclick = function () { spieleKlang7(akt.toene, false, 450); };
+
+      container.querySelectorAll(".k7-opt").forEach(function (btn) {
+        btn.onclick = function () {
+          if (sperre) return;
+          var fb = container.querySelector(".k7-fb");
+          if (btn.getAttribute("data-val") === akt.form) {
+            sperre = true; btn.style.background = "#d1fae5"; btn.style.borderColor = "#10b981";
+            fb.className = "k7-fb k7-ok"; fb.textContent = "Klasse! ✅";
+            setTimeout(function () {
+              idx++; sperre = false;
+              if (idx >= runden.length) {
+                fanfare7();
+                abschliessenSpiel("kap7_4", 150, "7.4 Melodie-Maler!", "Du hörst jede Ton-Bewegung genau mit!");
+              } else { render(); }
+            }, 900);
+          } else {
+            fehler7(); btn.style.background = "#fee2e2";
+            fb.className = "k7-fb k7-err"; fb.textContent = "Hör nochmals genau auf Anfang und Ende!";
+          }
+        };
+      });
+    }
+    render();
+  }
+
+    // 7.5 Wo versteckt sich der enge Halbton-Schritt? (Anfang oder Ende?)
+  function spiel7_5() {
+    var runden = mische7(Array.of(
+      { toene: Array.of(60, 61, 63), ort: "anfang" },
+      { toene: Array.of(60, 62, 63), ort: "ende" },
+      { toene: Array.of(65, 66, 68), ort: "anfang" },
+      { toene: Array.of(65, 67, 68), ort: "ende" },
+      { toene: Array.of(67, 68, 70), ort: "anfang" },
+      { toene: Array.of(67, 69, 70), ort: "ende" }
+    ));
+    var idx = 0, sperre = false;
+
+    function render() {
+      var akt = runden[idx];
+      var container = document.getElementById("main-content");
+      container.innerHTML =
+        styles7() +
+        '<div class="k7-wrap">' +
+          '<div class="k7-head"><span class="k7-badge">7.5 Halbton-Versteck</span><span>Runde ' + (idx + 1) + ' von 6</span></div>' +
+          '<div class="k7-card">' +
+            '<h2 style="color:#0e7490;">3 Töne nacheinander: Wo liegt der winzige Halbton-Schritt?</h2>' +
+            '<button id="k7-play" class="k7-btn k7-btn-hear" style="margin:14px 0;">🔊 3 Töne hören</button>' +
+            '<div class="k7-grid">' +
+              '<button class="k7-opt" data-val="anfang">1️⃣ Gleich am Anfang<br><span style="font-size:0.95rem;">(Ton 1 → Ton 2)</span></button>' +
+              '<button class="k7-opt" data-val="ende">2️⃣ Erst am Ende<br><span style="font-size:0.95rem;">(Ton 2 → Ton 3)</span></button>' +
+            '</div>' +
+            '<div class="k7-fb"></div>' +
+          '</div>' +
+        '</div>';
+
+      spieleKlang7(akt.toene, false, 520);
+      document.getElementById("k7-play").onclick = function () { spieleKlang7(akt.toene, false, 520); };
+
+      container.querySelectorAll(".k7-opt").forEach(function (btn) {
+        btn.onclick = function () {
+          if (sperre) return;
+          var fb = container.querySelector(".k7-fb");
+          if (btn.getAttribute("data-val") === akt.ort) {
+            sperre = true; btn.style.background = "#d1fae5"; btn.style.borderColor = "#10b981";
+            fb.className = "k7-fb k7-ok"; fb.textContent = "Adler-Ohren! ✅";
+            setTimeout(function () {
+              idx++; sperre = false;
+              if (idx >= runden.length) {
+                fanfare7();
+                abschliessenSpiel("kap7_5", 170, "7.5 Halbton-Spürhund!", "Du hörst sogar in einer 3er-Folge genau, wo der Halbton sitzt!");
+              } else { render(); }
+            }, 900);
+          } else {
+            fehler7(); btn.style.background = "#fee2e2";
+            fb.className = "k7-fb k7-err"; fb.textContent = "Hör nochmals genau auf die Abstände!";
+          }
+        };
+      });
+    }
+    render();
+  }
+  // 7.6 Boss-Challenge: Ohren-Profi (Reine Halbton- & Ganzton-Prüfung)
+  function spiel7_6() {
+    var runden = mische7(Array.of(
+      { frage: "Kleiner Halbton oder großer Ganzton?", toene: Array.of(65, 66), antwort: "Halbton", opt: Array.of("Halbton", "Ganzton") },
+      { frage: "Kleiner Halbton oder großer Ganzton?", toene: Array.of(60, 62), antwort: "Ganzton", opt: Array.of("Halbton", "Ganzton") },
+      { frage: "Geht der Halbton nach oben oder unten?", toene: Array.of(68, 67), antwort: "Nach unten", opt: Array.of("Nach oben", "Nach unten") },
+      { frage: "Geht der Halbton nach oben oder unten?", toene: Array.of(60, 61), antwort: "Nach oben", opt: Array.of("Nach oben", "Nach unten") },
+      { frage: "Wo versteckt sich der Halbton-Schritt?", toene: Array.of(65, 66, 68), antwort: "Am Anfang", opt: Array.of("Am Anfang", "Am Ende") },
+      { frage: "Wo versteckt sich der Halbton-Schritt?", toene: Array.of(60, 62, 63), antwort: "Am Ende", opt: Array.of("Am Anfang", "Am Ende") }
+    ));
+    var idx = 0, sperre = false;
+
+    function render() {
+      var akt = runden[idx];
+      var container = document.getElementById("main-content");
+      var btns = akt.opt.map(function (o) {
+        return '<button class="k7-opt" data-val="' + o + '">' + o + '</button>';
+      }).join("");
+
+      container.innerHTML =
+        styles7() +
+        '<div class="k7-wrap">' +
+          '<div class="k7-head"><span class="k7-badge">7.6 Boss-Challenge: Ohren-Profi</span><span>Frage ' + (idx + 1) + ' von 6</span></div>' +
+          '<div class="k7-card">' +
+            '<h2 style="color:#0e7490;">' + akt.frage + '</h2>' +
+            '<button id="k7-play" class="k7-btn k7-btn-hear" style="margin:14px 0;">🔊 Nochmals hören</button>' +
+            '<div class="k7-grid">' + btns + '</div>' +
+            '<div class="k7-fb"></div>' +
+          '</div>' +
+        '</div>';
+
+      spieleKlang7(akt.toene, false, 520);
+      document.getElementById("k7-play").onclick = function () { spieleKlang7(akt.toene, false, 520); };
+
+      container.querySelectorAll(".k7-opt").forEach(function (btn) {
+        btn.onclick = function () {
+          if (sperre) return;
+          var fb = container.querySelector(".k7-fb");
+          if (btn.getAttribute("data-val") === akt.antwort) {
+            sperre = true; btn.style.background = "#d1fae5"; btn.style.borderColor = "#10b981";
+            fb.className = "k7-fb k7-ok"; fb.textContent = "Boss-Punkt geholt! ✅";
+            setTimeout(function () {
+              idx++; sperre = false;
+              if (idx >= runden.length) {
+                fanfare7();
+                abschliessenSpiel("kap7_6", 200, "7.6 Kapitel 7 gemeistert!", "Fantastisch! Du hast ein echtes Halbton- & Ganzton-Profi-Gehör!");
+              } else { render(); }
+            }, 900);
+          } else {
+            fehler7(); btn.style.background = "#fee2e2";
+            fb.className = "k7-fb k7-err"; fb.textContent = "Hör dir die Töne nochmals in Ruhe an!";
+          }
+        };
+      });
+    }
+    render();
+  }
+
+  window.starteKap7Spiel = function (nr) {
+    if (typeof appMusik !== "undefined" && appMusik.stop) appMusik.stop();
+    if (nr === 1) spiel7_1();
+    else if (nr === 2) spiel7_2();
+    else if (nr === 3) spiel7_3();
+    else if (nr === 4) spiel7_4();
+    else if (nr === 5) spiel7_5();
+    else if (nr === 6) spiel7_6();
   };
-  render();
-}
+})();

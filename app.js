@@ -95,68 +95,108 @@ const KAPITEL_DATEN = Array.of(
     )
   },
 
-    {
+   {
     id: 7,
     stufe: 2,
-    titel: "7. Gehörbildung Aufbau",
-    icon: "🎧",
-    farbe: "#0284c7",
-    beschreibung: "Einzelton oder Zusammenklang, Schritte & Sprünge, Kuckuck, Feuerwehrhorn und Echo-Spiel!",
-    spiele: Array.of(
-      { id: "kap7_1", titel: "7.1 Einzelton oder Zusammenklang?", punkte: 140, startFn: "starteKap7Spiel(1)" },
-      { id: "kap7_2", titel: "7.2 Kleiner Schritt oder grosser Sprung?", punkte: 160, startFn: "starteKap7Spiel(2)" },
-      { id: "kap7_3", titel: "7.3 Kuckuck oder Feuerwehrhorn?", punkte: 180, startFn: "starteKap7Spiel(3)" },
-      { id: "kap7_4", titel: "7.4 Echo-Spiel (Melodie nachtippen)", punkte: 200, startFn: "starteKap7Spiel(4)" },
-      { id: "kap7_5", titel: "7.5 Boss-Challenge: Ohren-Profi", punkte: 240, startFn: "starteKap7Spiel(5)" }
-    )
+    titel: "Kapitel 7: Hörübung – Halbton & Ganzton",
+    icon: "👂",
+    farbe: "#06b6d4",
+    beschreibung: "Kleine und große Tonschritte genau heraushören",
+    spiele: [
+      { id: "kap7_1", titel: "7.1 Die Klang-Lupe", punkte: 100, startFn: "starteKap7Spiel(1)" },
+      { id: "kap7_2", titel: "7.2 Halbton oder Ganzton?", punkte: 120, startFn: "starteKap7Spiel(2)" },
+      { id: "kap7_3", titel: "7.3 Nach oben oder unten?", punkte: 130, startFn: "starteKap7Spiel(3)" },
+      { id: "kap7_4", titel: "7.4 Melodie-Treppe", punkte: 150, startFn: "starteKap7Spiel(4)" },
+      { id: "kap7_5", titel: "7.5 Halbton-Versteck", punkte: 170, startFn: "starteKap7Spiel(5)" },
+      { id: "kap7_6", titel: "7.6 Boss-Challenge: Ohren-Profi", punkte: 200, startFn: "starteKap7Spiel(6)" }
+    ]
   },
+
 
   {
     id: 8,
     stufe: 2,
-    titel: "8. Bassschlüssel (Linke Hand)",
-    icon: "𝄢",
-    farbe: "#2563eb",
-    beschreibung: "Tiefe Töne entdecken: Lerne den Bassschlüssel von c bis c' für die linke Hand!",
+     titel: "Kapitel 8: Tonnamen mit Kreuz (♯)",
+    icon: "♯",
+    farbe: "#f59e0b",
+    beschreibung: "Theorie: Aus F wird Fis – wie das Kreuz die Namen verändert",
     spiele: Array.of(
-      { id: "kap8_1", titel: "8.1 Anker-Töne im Bass (f – a – c')", punkte: 160, startFn: "starteKap8Spiel(1)" },
-      { id: "kap8_2", titel: "8.2 Notennamen lesen (f bis c')", punkte: 180, startFn: "starteKap8Spiel(2)" },
-      { id: "kap8_3", titel: "8.3 Bass-Note auf dem Klavier (ganze Oktave c bis c')", punkte: 200, startFn: "starteKap8Spiel(3)" },
-      { id: "kap8_4", titel: "8.4 Kleine Bass-Melodien", punkte: 230, startFn: "starteKap8Spiel(4)" },
-      { id: "kap8_6", titel: "8.5 Bassschlüssel-Profi", punkte: 250, startFn: "starteKap8Spiel(5)" }
+      { id: "kap8_1", titel: "8.1 Die Zauber-Endung „-is“", punkte: 100, startFn: "starteKap8Spiel(1)" },
+      { id: "kap8_2", titel: "8.2 Die „-is“ Wort-Fabrik", punkte: 120, startFn: "starteKap8Spiel(2)" },
+      { id: "kap8_3", titel: "8.3 Sortier-Maschine", punkte: 130, startFn: "starteKap8Spiel(3)" },
+      { id: "kap8_4", titel: "8.4 Paare-Memory", punkte: 150, startFn: "starteKap8Spiel(4)" },
+      { id: "kap8_5", titel: "8.5 Kreuz-Detektiv", punkte: 150, startFn: "starteKap8Spiel(5)" },
+      { id: "kap8_6", titel: "8.6 Meister-Übersetzer", punkte: 200, startFn: "starteKap8Spiel(6)" }
     )
   },
     {
     id: 9,
     stufe: 2,
-    titel: "9. Schwarze Tasten & Kreuz (♯)",
-    icon: "♯",
-    farbe: "#d97706",
-    beschreibung: "Zwillinge (cis, dis) und Drillinge (fis, gis, ais) – erhöhte Töne entdecken!",
+    titel: "Kapitel 9: Schwarze Tasten & Kreuz",
+    icon: "🎹",
+    farbe: "#3b82f6",
+    beschreibung: "Tastatur: Cis, Dis, Fis, Gis und Ais auf dem Klavier finden",
     spiele: Array.of(
-      { id: "kap9_1", titel: "9.1 Was macht das Kreuz (♯)?", punkte: 140, startFn: "starteKap9Spiel(1)" },
-      { id: "kap9_2", titel: "9.2 Zwillinge: cis & dis", punkte: 150, startFn: "starteKap9Spiel(2)" },
-      { id: "kap9_3", titel: "9.3 Drillinge: fis, gis & ais", punkte: 170, startFn: "starteKap9Spiel(3)" },
-      { id: "kap9_4", titel: "9.4 Alle 5 Kreuz-Tasten", punkte: 190, startFn: "starteKap9Spiel(4)" },
-      { id: "kap9_5", titel: "9.5 Boss-Challenge: Kreuz-Entdecker", punkte: 230, startFn: "starteKap9Spiel(5)" }
+      { id: "kap9_1", titel: "9.1 Zwillinge & Drillinge", punkte: 100, startFn: "starteKap9Spiel(1)" },
+      { id: "kap9_2", titel: "9.2 Schwarze Tasten finden", punkte: 120, startFn: "starteKap9Spiel(2)" },
+      { id: "kap9_3", titel: "9.3 Halbton hoch zum Kreuz", punkte: 130, startFn: "starteKap9Spiel(3)" },
+      { id: "kap9_4", titel: "9.4 Tasten-Detektiv", punkte: 150, startFn: "starteKap9Spiel(4)" },
+      { id: "kap9_5", titel: "9.5 Kreuztöne spielen", punkte: 150, startFn: "starteKap9Spiel(5)" },
+      { id: "kap9_6", titel: "9.6 Tasten-Meister", punkte: 200, startFn: "starteKap9Spiel(6)" }
     )
   },
+
   {
     id: 10,
     stufe: 2,
-    titel: "10. Lautstärke & Ausdruck",
-    icon: "🔊",
-    farbe: "#7c3aed",
-    beschreibung: "Leise (p), mittellaut (mf), laut (f), crescendo und decrescendo hören & erkennen!",
+   titel: "Kapitel 10: Kreuz im Violinschlüssel",
+    icon: "𝄞",
+    farbe: "#8b5cf6",
+    beschreibung: "Notation: Versetzungszeichen ♯ vor der Note (gilt 1 Takt lang)",
     spiele: Array.of(
-      { id: "kap10_1", titel: "10.1 Leise (p), mittellaut (mf) & laut (f)", punkte: 140, startFn: "starteKap10Spiel(1)" },
-      { id: "kap10_2", titel: "10.2 Piano oder Forte hören?", punkte: 160, startFn: "starteKap10Spiel(2)" },
-      { id: "kap10_3", titel: "10.3 Crescendo & Decrescendo", punkte: 170, startFn: "starteKap10Spiel(3)" },
-      { id: "kap10_4", titel: "10.4 Wird es lauter oder leiser?", punkte: 190, startFn: "starteKap10Spiel(4)" },
-      { id: "kap10_5", titel: "10.5 Boss-Challenge: Dynamik-Dirigent", punkte: 230, startFn: "starteKap10Spiel(5)" }
+      { id: "kap10_1", titel: "10.1 Das ♯ vor der Note", punkte: 100, startFn: "starteKap10Spiel(1)" },
+      { id: "kap10_2", titel: "10.2 Kreuz-Platzierer", punkte: 120, startFn: "starteKap10Spiel(2)" },
+      { id: "kap10_3", titel: "10.3 Die Taktstrich-Mauer", punkte: 130, startFn: "starteKap10Spiel(3)" },
+      { id: "kap10_4", titel: "10.4 Takt-Detektiv", punkte: 150, startFn: "starteKap10Spiel(4)" },
+      { id: "kap10_5", titel: "10.5 Noten & Tasten verbinden", punkte: 150, startFn: "starteKap10Spiel(5)" },
+      { id: "kap10_6", titel: "10.6 Meister-Melodien", punkte: 200, startFn: "starteKap10Spiel(6)" }
     )
   },
-);
+  {
+    id: 11,
+    stufe: 2,
+    titel: "Kapitel 11: Rhythmik – Achtel (lo-li) & Notenwerte",
+    icon: "🥁",
+    farbe: "#ec4899",
+    beschreibung: "Süssigkeiten-Rhythmen mit lo-li, da, bon-bon & Pop-Band spielen",
+    spiele: Array.of(
+      { id: "kap11_1", titel: "11.1 Süssigkeiten-Notenwerte: lo-li", punkte: 100, startFn: "starteKap11Spiel(1)" },
+      { id: "kap11_2", titel: "11.2 Schläge zusammenzählen", punkte: 120, startFn: "starteKap11Spiel(2)" },
+      { id: "kap11_3", titel: "11.3 Live-Tap-Groove: da & lo-li", punkte: 130, startFn: "starteKap11Spiel(3)" },
+      { id: "kap11_4", titel: "11.4 Live-Tap-Groove: Lange Noten & sch", punkte: 150, startFn: "starteKap11Spiel(4)" },
+      { id: "kap11_5", titel: "11.5 Rhythmus-Entdecker (Hören)", punkte: 150, startFn: "starteKap11Spiel(5)" },
+      { id: "kap11_6", titel: "11.6 Trommel-Meister", punkte: 200, startFn: "starteKap11Spiel(6)" }
+    )
+  },
+
+{
+    id: 12,
+    stufe: 2,
+    titel: "Kapitel 12: Stufe-2-Spielewelt",
+    icon: "🎲",
+    farbe: "#10b981",
+    beschreibung: "Spiel: Memory, Schatzsuche & Rätselspaß zu allem aus Stufe 2",
+    spiele: Array.of(
+      { id: "kap12_1", titel: "12.1 Klang-Memory", punkte: 100, startFn: "starteKap12Spiel(1)" },
+      { id: "kap12_2", titel: "12.2 Noten- & Tasten-Memory", punkte: 120, startFn: "starteKap12Spiel(2)" },
+      { id: "kap12_3", titel: "12.3 Der Kreuz-Schatz", punkte: 130, startFn: "starteKap12Spiel(3)" },
+      { id: "kap12_4", titel: "12.4 Rhythmus-Domino", punkte: 150, startFn: "starteKap12Spiel(4)" },
+      { id: "kap12_5", titel: "12.5 Blitz-Sortierer", punkte: 150, startFn: "starteKap12Spiel(5)" },
+      { id: "kap12_6", titel: "12.6 Großes Stufe-2-Finale", punkte: 250, startFn: "starteKap12Spiel(6)" }
+    )
+  },
+); 
+
 
 // 2/3 APP.JS: Fortschritts-Speicher & Startseite (mit Auto-Schliessen erledigter Stufen)
 
