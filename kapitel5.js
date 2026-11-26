@@ -185,9 +185,9 @@ function starteKap5SongTrackEngine(cfg) {
         if (!aktiv || !document.getElementById(cfg.svgId) || !aktAudio) return;
         aktAudio.play().catch((err) => console.warn("Audio-Start:", err));
         const msgEl = document.getElementById(cfg.msgId);
-        if (msgEl && !gedrueckt) msgEl.textContent = "🔥 Jetzt im Takt tippen & lange Noten halten!";
+        if (msgEl && !gedrueckt) msgEl.textContent = "🔥 Jetzt im Takt tippen & Noten-Balken halten!";
       }, startVerzoegerung);
-        } else {
+    } else {
       const akkorde = Array.of(
         { bass: 48, quint: 55, tri: Array.of(60, 64, 67, 72) }, // C-Dur
         { bass: 43, quint: 50, tri: Array.of(59, 62, 67, 71) }, // G-Dur
@@ -229,7 +229,7 @@ function starteKap5SongTrackEngine(cfg) {
             }
           }
           const msgEl = document.getElementById(cfg.msgId);
-          if (msgEl && !gedrueckt) msgEl.textContent = vor ? `🥁 Einzählen (${song.takt}/4-Takt – ${vorlauf} Schläge): ${b + 1} ...` : "🔥 Antippen & bei langen Noten GEDRÜCKT HALTEN!";
+          if (msgEl && !gedrueckt) msgEl.textContent = vor ? `🥁 Einzählen (${song.takt}/4-Takt – ${vorlauf} Schläge): ${b + 1} ...` : "🔥 Drücken & den Balken bis zum Ende halten!";
         }, b * beatMs);
       }
     }
@@ -252,7 +252,9 @@ function starteKap5SongTrackEngine(cfg) {
       }
       if (gedrueckt && aktiveNote && aktiveNote.status === "halten") {
         aktiveNote.gehalten = Math.max(0, Math.min(aktiveNote.d, aktBeat - aktiveNote.beat));
-        if (aktiveNote.gehalten >= aktiveNote.d - 0.32) {
+        const zielHalten = aktiveNote.d === 1 ? 0.62 : aktiveNote.d - 0.32;
+        if (aktiveNote.gehalten >= zielHalten) {
+          aktiveNote.gehalten = aktiveNote.d;
           aktiveNote.status = "ok";
           if (msgEl) msgEl.textContent = `🔥 SUPER GEHALTEN! (${aktiveNote.w})`;
         }
@@ -260,20 +262,28 @@ function starteKap5SongTrackEngine(cfg) {
 
       let svg = `<line x1="20" y1="68" x2="540" y2="68" stroke="#cbd5e1" stroke-width="3"/>`;
       svg += `<rect x="${zielX - 28}" y="16" width="56" height="104" rx="14" fill="${gedrueckt ? "#bbf7d0" : cfg.zoneFill}" stroke="${cfg.zoneStroke}" stroke-width="3.2"/>`;
-
       notenListe.forEach((n) => {
         const x = zielX + (n.beat - aktBeat) * pxProBeat;
-        const balkenBreite = Math.max(0, n.d * pxProBeat - 22);
+        const balkenBreite = Math.max(24, n.d * pxProBeat - 22);
         if (n.status === "offen" && aktBeat - n.beat > 0.58) n.status = n.t === "vp" ? "ok" : "verpasst";
         if (n.status === "halten" && !gedrueckt) {
-          n.status = n.gehalten >= n.d - 0.35 ? "ok" : "verpasst";
-          if (n.status === "verpasst" && msgEl) msgEl.textContent = `✋ «${n.w}» noch länger gedrückt halten!`;
+          const minHalten = n.d === 1 ? 0.42 : n.d - 0.35;
+          if (n.gehalten >= minHalten) {
+            n.gehalten = n.d;
+            n.status = "ok";
+          } else {
+            n.status = "verpasst";
+            if (msgEl) msgEl.textContent = `✋ «${n.w}» noch etwas länger gedrückt halten!`;
+          }
         }
-        if (n.status === "halten" && aktBeat > n.beat + n.d + 0.25) n.status = "ok";
+        if (n.status === "halten" && aktBeat > n.beat + n.d + 0.25) {
+          n.gehalten = n.d;
+          n.status = "ok";
+        }
         if (x + balkenBreite < -40 || x > 580) return;
 
         const f = n.status === "ok" ? "#16a34a" : n.status === "verpasst" ? "#ef4444" : n.status === "halten" ? "#0284c7" : "#1e293b";
-        if (n.t !== "vp" && n.d > 1) {
+        if (n.t !== "vp") {
           const fuellBreite = Math.min(balkenBreite, (n.gehalten / n.d) * balkenBreite);
           svg += `<rect x="${x + 12}" y="58" width="${balkenBreite}" height="20" rx="10" fill="#e2e8f0" stroke="${f}" stroke-width="2"/>`;
           if (fuellBreite > 2) svg += `<rect x="${x + 12}" y="58" width="${fuellBreite}" height="20" rx="10" fill="#22c55e"/>`;
@@ -284,10 +294,9 @@ function starteKap5SongTrackEngine(cfg) {
           if (n.t === "ph") svg += `<circle cx="${x + 19}" cy="66" r="4" fill="${f}"/>`;
         } else if (n.t === "g") svg += `<ellipse cx="${x}" cy="68" rx="13" ry="8.5" fill="#fff" stroke="${f}" stroke-width="3.2"/>`;
         else svg += `<path d="M ${x - 4} 46 L ${x + 6} 58 L ${x - 4} 68 L ${x + 5} 79" fill="none" stroke="${f}" stroke-width="3.2" stroke-linecap="round"/>`;
-        const textX = n.t !== "vp" && n.d > 1 ? x + 12 + balkenBreite / 2 : x + 5;
+        const textX = n.t !== "vp" ? x + 12 + balkenBreite / 2 : x + 5;
         svg += `<text x="${textX}" y="114" font-size="13" font-weight="800" fill="${f}" text-anchor="middle">${n.w}</text>`;
       });
-
       const el = document.getElementById(cfg.svgId);
       if (el) el.innerHTML = svg;
       if (aktBeat >= gesamtBeats) {
@@ -297,13 +306,14 @@ function starteKap5SongTrackEngine(cfg) {
           songIdx++;
           if (songIdx >= cfg.songs.length) { window.onkeydown = null; window.onkeyup = null; cfg.onFertig(); }
           else renderUI(`Super! Song ${songIdx}/${cfg.songs.length} geschafft – nächster Song startet! ✅`);
-        } else renderUI("Fast! Halte die langen Balken ganz bis zum Ende gedrückt.");
+        } else renderUI("Fast! Halte die Balken schön bis zum Ende gedrückt.");
         return;
       }
       animId = requestAnimationFrame(loop);
     };
     animId = requestAnimationFrame(loop);
   };
+
   const renderUI = (msg = "") => {
     const song = cfg.songs.at(songIdx);
     const vorlauf = song.vorlauf ?? song.takt;
@@ -316,8 +326,11 @@ function starteKap5SongTrackEngine(cfg) {
           onpointerdown="${cfg.tapFnName}Down()" onpointerup="${cfg.tapFnName}Up()"
           onpointerleave="${cfg.tapFnName}Up()" onpointercancel="${cfg.tapFnName}Up()"
           style="width:100%; max-width:350px; height:120px; margin-top:8px; border-radius:22px; border:3px solid ${cfg.btnBorder}; background:${cfg.btnBg}; color:#fff; font-size:23px; font-weight:900; box-shadow:0 6px 0 ${cfg.btnShadow}; cursor:pointer; touch-action:none; user-select:none;">
-          🎹 DRÜCKEN & HALTEN!
+          ${cfg.btnLabel || "🎹 DRÜCKEN & HALTEN!"}
         </button>
+        <div style="margin-top:12px; font-size:13px; font-weight:700; color:#475569; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:10px; padding:7px 12px; display:inline-block;">
+          💻 Tipp am Computer: Du kannst auch die <strong>Leertaste (SPACE)</strong> drücken &amp; halten!
+        </div>
       </div>`;
     starteSong();
   };
@@ -335,8 +348,14 @@ function starteKap5SongTrackEngine(cfg) {
     const msgEl = document.getElementById(cfg.msgId);
     if (!k) return;
     if (k.t === "vp") { k.status = "verpasst"; klavierAudio.spieleQuietsch(); if (msgEl) msgEl.textContent = "🤫 Bei «sch» ist Pause – nicht drücken!"; }
-    else if (k.d === 1) { k.status = "ok"; aktiveNote = k; if (msgEl) msgEl.textContent = "🔥 PERFEKT! (da)"; }
-    else { k.status = "halten"; aktiveNote = k; if (msgEl) msgEl.textContent = `✋ Halten für «${k.w}» (${k.d} Schläge)...`; }
+    else {
+      k.status = "halten";
+      k.gehalten = Math.max(0.15, aktBeat - k.beat);
+      aktiveNote = k;
+      if (msgEl) msgEl.textContent = k.d === 1
+        ? "✋ Halten für «da» (1 Schlag)..."
+        : `✋ Halten für «${k.w}» (${k.d} Schläge)...`;
+    }
   };
   window[cfg.tapFnName + "Up"] = () => {
     if (!gedrueckt) return;
@@ -348,7 +367,6 @@ function starteKap5SongTrackEngine(cfg) {
   window.onkeyup = (e) => { if (e.code === "Space" && document.getElementById(cfg.padId)) { e.preventDefault(); window[cfg.tapFnName + "Up"](); } };
   renderUI();
 }
-
 // 5.3 Viertel & Pause (da & sch)
 function starteKap5SongTrackViertel() {
   starteKap5SongTrackEngine({
@@ -365,6 +383,7 @@ function starteKap5SongTrackViertel() {
     onFertig: () => abschliessenSpiel("kap5_3", 140, "5-Song-Champion! 🥁", "Alle 5 Songs im 3/4- und 4/4-Takt gemeistert!")
   });
 }
+
 // 5.4 Lange Noten (mit eingebautem Pop-Piano-Groove in JS)
 function starteKap5SongTrackLangeNoten() {
   starteKap5SongTrackEngine({
@@ -381,50 +400,36 @@ function starteKap5SongTrackLangeNoten() {
     onFertig: () => abschliessenSpiel("kap5_4", 160, "Lange-Noten-Champion! 🎸", "bon-bon, kau-gum-mi und gum-mi-bärch-en im 3/4- und 4/4-Takt gemeistert!")
   });
 }
+// 5.3 Viertel & Pause (da & sch)
+function starteKap5SongTrackViertel() {
+  starteKap5SongTrackEngine({
+    svgId: "kap5-svg-3", msgId: "kap5-msg-3", padId: "kap5-pad-3", tapFnName: "tapKap5Viertel",
+    zoneFill: "#fef3c7", zoneStroke: "#f59e0b", btnBorder: "#16a34a", btnBg: "linear-gradient(135deg,#22c55e,#15803d)", btnShadow: "#14532d",
+    btnLabel: "🎹 DRÜCKEN & HALTEN!",
+    songs: Array.of(
+      { titel: "5.3 Song 1: Gemütlicher Start", takt: 4, seq: Array.of({ t: "v", d: 1, w: "da" }, { t: "v", d: 1, w: "da" }, { t: "v", d: 1, w: "da" }, { t: "v", d: 1, w: "da" }, { t: "v", d: 1, w: "da" }, { t: "v", d: 1, w: "da" }) },
+      { titel: "5.3 Song 2: Erste Pause", takt: 4, seq: Array.of({ t: "v", d: 1, w: "da" }, { t: "v", d: 1, w: "da" }, { t: "v", d: 1, w: "da" }, { t: "vp", d: 1, w: "sch" }, { t: "v", d: 1, w: "da" }, { t: "v", d: 1, w: "da" }, { t: "vp", d: 1, w: "sch" }, { t: "v", d: 1, w: "da" }) },
+      { titel: "5.3 Song 3: Walzer-Schritt", takt: 3, seq: Array.of({ t: "v", d: 1, w: "da" }, { t: "v", d: 1, w: "da" }, { t: "vp", d: 1, w: "sch" }, { t: "v", d: 1, w: "da" }, { t: "vp", d: 1, w: "sch" }, { t: "v", d: 1, w: "da" }) },
+      { titel: "5.3 Song 4: Echo-Hüpfer", takt: 4, seq: Array.of({ t: "v", d: 1, w: "da" }, { t: "vp", d: 1, w: "sch" }, { t: "v", d: 1, w: "da" }, { t: "vp", d: 1, w: "sch" }, { t: "v", d: 1, w: "da" }, { t: "v", d: 1, w: "da" }, { t: "vp", d: 1, w: "sch" }, { t: "v", d: 1, w: "da" }) },
+      { titel: "5.3 Song 5: Viertel-Finale", takt: 3, seq: Array.of({ t: "v", d: 1, w: "da" }, { t: "vp", d: 1, w: "sch" }, { t: "v", d: 1, w: "da" }, { t: "v", d: 1, w: "da" }, { t: "v", d: 1, w: "da" }, { t: "vp", d: 1, w: "sch" }) }
+    ),
+    onFertig: () => abschliessenSpiel("kap5_3", 140, "5-Song-Champion! 🥁", "Alle 5 Songs im 3/4- und 4/4-Takt gemeistert!")
+  });
+}
 
-// 5.5 Boss-Challenge
-function starteKap5Boss() {
-  const aufgaben = mischeZufallKap5(Array.of(
-    { bild: Array.of({ typ: "g", dauer: 4, wort: "" }), frage: "Boss-Check 1/5: Wie heisst dieses 4-Schlag-Wort?", antwort: "gum-mi-bärch-en", opt: Array.of("gum-mi-bärch-en|4️⃣ gum-mi-bärch-en", "kau-gum-mi|3️⃣ kau-gum-mi") },
-    { bild: Array.of({ typ: "ph", dauer: 3, wort: "" }), frage: "Boss-Check 2/5: Wie viele Schläge hat «kau-gum-mi»?", antwort: "3", opt: Array.of("3|3️⃣ 3 Schläge", "2|2️⃣ 2 Schläge") },
-    { bild: Array.of({ typ: "h", dauer: 2, wort: "bon-bon" }, { typ: "v", dauer: 1, wort: "da" }), frage: "Boss-Check 3/5: «bon-bon» + «da» ergeben welchen Takt?", antwort: "3", opt: Array.of("3|3️⃣ 3/4-Takt (3 Schläge)", "4|4️⃣ 4/4-Takt (4 Schläge)") },
-    { bild: Array.of({ typ: "v", dauer: 1, wort: "da" }, { typ: "vp", dauer: 1, wort: "sch" }), frage: "Boss-Check 4/5: Was machst du bei «sch»?", antwort: "pause", opt: Array.of("pause|🤫 1 Schlag Pause", "lang|🎵 Lang spielen") },
-    { bild: Array.of({ typ: "ph", dauer: 3, wort: "kau-gum-mi" }, { typ: "v", dauer: 1, wort: "da" }), frage: "Boss-Check 5/5: «kau-gum-mi» (3) + «da» (1) = ?", antwort: "4", opt: Array.of("4|4️⃣ 4 Schläge", "3|3️⃣ 3 Schläge") }
-  ));
-  let idx = 0;
-
-  const renderFrage = (hinweis = "") => {
-    if (idx >= aufgaben.length) {
-      starteKap5SongTrackEngine({
-        svgId: "kap5-svg-boss", msgId: "kap5-msg-boss", padId: "kap5-pad-boss", tapFnName: "tapKap5Boss", beatMs: 860,
-        zoneFill: "#fef3c7", zoneStroke: "#d97706", btnBorder: "#d97706", btnBg: "linear-gradient(135deg,#f59e0b,#b45309)", btnShadow: "#78350f",
-        btnLabel: "🏆 DRÜCKEN & HALTEN!",
-        songs: Array.of(
-          { titel: "5.5 Boss-Song 1: Süssigkeiten-Mix", takt: 4, seq: Array.of({ t: "v", d: 1, w: "da" }, { t: "h", d: 2, w: "bon-bon" }, { t: "vp", d: 1, w: "sch" }, { t: "ph", d: 3, w: "kau-gum-mi" }, { t: "v", d: 1, w: "da" }) },
-          { titel: "5.5 Boss-Song 2: Kaugummi-Walzer", takt: 3, seq: Array.of({ t: "ph", d: 3, w: "kau-gum-mi" }, { t: "h", d: 2, w: "bon-bon" }, { t: "vp", d: 1, w: "sch" }) },
-          { titel: "5.5 Boss-Song 3: Meister-Medley", takt: 4, seq: Array.of({ t: "g", d: 4, w: "gum-mi-bärch-en" }, { t: "h", d: 2, w: "bon-bon" }, { t: "v", d: 1, w: "da" }, { t: "vp", d: 1, w: "sch" }) }
-        ),
-        onFertig: () => abschliessenSpiel("kap5_5", 200, "Rhythmus-Entdecker Boss! 🏆", "Blitz-Check UND alle 3 Boss-Songs gemeistert!")
-      });
-      return;
-    }
-    const akt = aufgaben.at(idx);
-    const btns = akt.opt.map((e) => {
-      const [v, l] = e.split("|");
-      return `<button class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f;" onclick="checkKap5Boss('${v}')">${l}</button>`;
-    }).join("");
-    document.getElementById("main-content").innerHTML = `
-      <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>5.5 Boss Phase 1: Blitz-Check</span><span>${idx + 1} / ${aufgaben.length}</span></div>
-        ${baueKap5RhythmusSVG(akt.bild, "")}
-        <p class="quiz-hint">${hinweis || akt.frage}</p>
-        <div class="answer-grid" style="grid-template-columns:1fr 1fr; margin-top:14px;">${btns}</div>
-      </div>`;
-  };
-
-  window.checkKap5Boss = (wahl) => {
-    if (wahl === aufgaben.at(idx).antwort) { klavierAudio.spieleMidi(72, 0.3); idx++; renderFrage("Treffer! ✅"); }
-    else { klavierAudio.spieleQuietsch(); renderFrage("Zähle die Silben mit: da (1), bon-bon (2), kau-gum-mi (3), gum-mi-bärch-en (4)!"); }
-  };
-  renderFrage();
+// 5.4 Lange Noten (mit eingebautem Pop-Piano-Groove in JS)
+function starteKap5SongTrackLangeNoten() {
+  starteKap5SongTrackEngine({
+    svgId: "kap5-svg-4", msgId: "kap5-msg-4", padId: "kap5-pad-4", tapFnName: "tapKap5LangeNoten",
+    zoneFill: "#e0f2fe", zoneStroke: "#0284c7", btnBorder: "#0284c7", btnBg: "linear-gradient(135deg,#0ea5e9,#0369a1)", btnShadow: "#0c4a6e",
+    btnLabel: "🎹 DRÜCKEN & HALTEN!",
+    songs: Array.of(
+      { titel: "5.4 Song 1: Pop-Piano Einstieg", takt: 4, seq: Array.of({ t: "h", d: 2, w: "bon-bon" }, { t: "h", d: 2, w: "bon-bon" }, { t: "h", d: 2, w: "bon-bon" }, { t: "v", d: 1, w: "da" }, { t: "v", d: 1, w: "da" }) },
+      { titel: "5.4 Song 2: Kaugummi-Walzer", takt: 3, seq: Array.of({ t: "ph", d: 3, w: "kau-gum-mi" }, { t: "h", d: 2, w: "bon-bon" }, { t: "v", d: 1, w: "da" }, { t: "ph", d: 3, w: "kau-gum-mi" }) },
+      { titel: "5.4 Song 3: Gummibärchen-Riese", takt: 4, seq: Array.of({ t: "g", d: 4, w: "gum-mi-bärch-en" }, { t: "h", d: 2, w: "bon-bon" }, { t: "h", d: 2, w: "bon-bon" }, { t: "g", d: 4, w: "gum-mi-bärch-en" }) },
+      { titel: "5.4 Song 4: Süssigkeiten-Mix", takt: 3, seq: Array.of({ t: "ph", d: 3, w: "kau-gum-mi" }, { t: "h", d: 2, w: "bon-bon" }, { t: "vp", d: 1, w: "sch" }, { t: "ph", d: 3, w: "kau-gum-mi" }) },
+      { titel: "5.4 Song 5: Lange-Noten-Finale", takt: 4, seq: Array.of({ t: "v", d: 1, w: "da" }, { t: "h", d: 2, w: "bon-bon" }, { t: "v", d: 1, w: "da" }, { t: "g", d: 4, w: "gum-mi-bärch-en" }, { t: "ph", d: 3, w: "kau-gum-mi" }, { t: "vp", d: 1, w: "sch" }) }
+    ),
+    onFertig: () => abschliessenSpiel("kap5_4", 160, "Lange-Noten-Champion! 🎸", "bon-bon, kau-gum-mi und gum-mi-bärch-en im 3/4- und 4/4-Takt gemeistert!")
+  });
 }

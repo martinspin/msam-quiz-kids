@@ -1,7 +1,9 @@
-// 1/3 APP.JS: Kapitel-Daten (Stufe 1 & Stufe 2)
+// =========================================================
+// APP.JS (TEIL 1 VON 6): KAPITEL_DATEN (Stufe 1)
+// =========================================================
 
 const KAPITEL_DATEN = Array.of(
-    {
+  {
     id: 0,
     stufe: 1,
     titel: "1. Gehör & Klang-Entdecker",
@@ -16,8 +18,7 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap0_boss", titel: "1.5 Boss-Challenge: Gehör-Entdecker", punkte: 220, startFn: "starteKap0Spiel(5)" }
     )
   },
-
-   {
+  {
     id: 1,
     stufe: 1,
     titel: "2. Die 7 Stammtöne",
@@ -32,7 +33,7 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap1_6", titel: "2.5 Stammtöne-Meister", punkte: 200, startFn: "starteKap1Spiel(6)" }
     )
   },
- {
+  {
     id: 2,
     stufe: 1,
     titel: "3. Klaviatur-Entdecker",
@@ -47,7 +48,7 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap2_6", titel: "3.5 Klaviertasten-Meister", punkte: 250, startFn: "starteKap2Spiel(6)" }
     )
   },
-{
+  {
     id: 4,
     stufe: 1,
     titel: "4. Noten lesen lernen",
@@ -62,8 +63,7 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap4_5", titel: "4.5 Noten-Detektiv Boss", punkte: 250, startFn: "starteKap4Spiel(5)" }
     )
   },
-  
-      {
+  {
     id: 5,
     stufe: 1,
     titel: "5. Rhythmus & Notenwerte",
@@ -78,8 +78,7 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap5_5", titel: "5.5 Boss-Challenge: Rhythmus-Entdecker", punkte: 200, startFn: "starteKap5Spiel(5)" }
     )
   },
-
-    {
+  {
     id: 6,
     stufe: 1,
     titel: "6. Violinschlüssel & Notennamen",
@@ -94,29 +93,29 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap6_5", titel: "6.5 Violinschlüssel-Meister", punkte: 280, startFn: "starteKap6Spiel(5)" }
     )
   },
-
-   {
+  // =========================================================
+  // APP.JS (TEIL 2 VON 6): KAPITEL_DATEN (Stufe 2)
+  // =========================================================
+  {
     id: 7,
     stufe: 2,
     titel: "Kapitel 7: Hörübung – Halbton & Ganzton",
     icon: "👂",
     farbe: "#06b6d4",
     beschreibung: "Kleine und große Tonschritte genau heraushören",
-    spiele: [
+    spiele: Array.of(
       { id: "kap7_1", titel: "7.1 Die Klang-Lupe", punkte: 100, startFn: "starteKap7Spiel(1)" },
       { id: "kap7_2", titel: "7.2 Halbton oder Ganzton?", punkte: 120, startFn: "starteKap7Spiel(2)" },
       { id: "kap7_3", titel: "7.3 Nach oben oder unten?", punkte: 130, startFn: "starteKap7Spiel(3)" },
       { id: "kap7_4", titel: "7.4 Melodie-Treppe", punkte: 150, startFn: "starteKap7Spiel(4)" },
       { id: "kap7_5", titel: "7.5 Halbton-Versteck", punkte: 170, startFn: "starteKap7Spiel(5)" },
       { id: "kap7_6", titel: "7.6 Boss-Challenge: Ohren-Profi", punkte: 200, startFn: "starteKap7Spiel(6)" }
-    ]
+    )
   },
-
-
   {
     id: 8,
     stufe: 2,
-     titel: "Kapitel 8: Tonnamen mit Kreuz (♯)",
+    titel: "Kapitel 8: Tonnamen mit Kreuz (♯)",
     icon: "♯",
     farbe: "#f59e0b",
     beschreibung: "Theorie: Aus F wird Fis – wie das Kreuz die Namen verändert",
@@ -129,7 +128,7 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap8_6", titel: "8.6 Meister-Übersetzer", punkte: 200, startFn: "starteKap8Spiel(6)" }
     )
   },
-    {
+  {
     id: 9,
     stufe: 2,
     titel: "Kapitel 9: Schwarze Tasten & Kreuz",
@@ -145,11 +144,10 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap9_6", titel: "9.6 Tasten-Meister", punkte: 200, startFn: "starteKap9Spiel(6)" }
     )
   },
-
   {
     id: 10,
     stufe: 2,
-   titel: "Kapitel 10: Kreuz im Violinschlüssel",
+    titel: "Kapitel 10: Kreuz im Violinschlüssel",
     icon: "𝄞",
     farbe: "#8b5cf6",
     beschreibung: "Notation: Versetzungszeichen ♯ vor der Note (gilt 1 Takt lang)",
@@ -178,8 +176,7 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap11_6", titel: "11.6 Trommel-Meister", punkte: 200, startFn: "starteKap11Spiel(6)" }
     )
   },
-
-{
+  {
     id: 12,
     stufe: 2,
     titel: "Kapitel 12: Stufe-2-Spielewelt",
@@ -194,11 +191,11 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap12_5", titel: "12.5 Blitz-Sortierer", punkte: 150, startFn: "starteKap12Spiel(5)" },
       { id: "kap12_6", titel: "12.6 Großes Stufe-2-Finale", punkte: 250, startFn: "starteKap12Spiel(6)" }
     )
-  },
-); 
-
-
-// 2/3 APP.JS: Fortschritts-Speicher & Startseite (mit Auto-Schliessen erledigter Stufen)
+  }
+);
+// =========================================================
+// APP.JS (TEIL 3 VON 6): Fortschritts-Speicher & Startseite-Kopf
+// =========================================================
 
 function speicherSchluessel() {
   const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
@@ -277,9 +274,9 @@ function zeigeStartseite() {
     ? `Hallo ${profil.vorname}! 🎹`
     : `Willkommen bei <span style="text-transform:lowercase;">msam quiz kids</span>! 🎹`;
 
-   const stufenMeta = Array.of(
+  const stufenMeta = Array.of(
     { nr: 1, titel: "Stufe 1 · Einsteiger-Kids", untertitel: "Gehör, Stammtöne, Klaviatur, Violinschlüssel (c'–g') & Rhythmus", farbe: "#e11d48", duellTitel: "🐎 Musik-Pferderennen gegen Blitz-Huf" },
-    { nr: 2, titel: "Stufe 2 · Entdecker-Kids", untertitel: "Violinschlüssel bis g'', Bassschlüssel (c–c'), Achtel & Vorzeichen", farbe: "#7c3aed", duellTitel: "🐸 Frosch-Hüpfen gegen Quak-Bot" },
+    { nr: 2, titel: "Stufe 2 · Entdecker-Kids", untertitel: "Halbton & Ganzton, Kreuz (♯), Taktstrich-Mauer & Achtel (lo-li)", farbe: "#7c3aed", duellTitel: "🐸 Frosch-Hüpfen gegen Quak-Bot" },
     { nr: 3, titel: "Stufe 3 · Rhythmus-Profis", untertitel: "Auflösungszeichen, punktierte Noten, Taktarten & Pausenwerte", farbe: "#0d9488", duellTitel: "🐢 Schildkröten-Sprint gegen Turbo-Panzer" },
     { nr: 4, titel: "Stufe 4 · Tonleiter-Surfer", untertitel: "Halbton- & Ganztonschritte, Oktave & erste Dur-Tonleitern", farbe: "#2563eb", duellTitel: "🐬 Delfin-Wellenreiten gegen Sonar-Bot" },
     { nr: 5, titel: "Stufe 5 · Intervall-Flieger", untertitel: "Prime bis Oktave hören & bestimmen, Dynamik & Tempozeichen", farbe: "#6d28d9", duellTitel: "🦅 Adler-Gipfelflug gegen Sturm-Schwinge" },
@@ -287,7 +284,9 @@ function zeigeStartseite() {
     { nr: 7, titel: "Stufe 7 · Akkord-Bändiger", untertitel: "Dur- & Moll-Dreiklänge, Umkehrungen & Begleitmuster", farbe: "#dc2626", duellTitel: "🐉 Drachen-Wolkenritt gegen Funken-Flug" },
     { nr: 8, titel: "Stufe 8 · Musik-Meister:innen", untertitel: "Kadenzen, Formenlehre, Gehör-Mix & grosses Abschluss-Finale", farbe: "#d97706", duellTitel: "🦁 Meister-Löwen-Finale gegen Maestro-Bot" }
   );
-
+  // =========================================================
+  // APP.JS (TEIL 4 VON 6): Stufen-Karten & Duell-Leiste
+  // =========================================================
 
   let ersteAktiveGefunden = false;
 
@@ -366,8 +365,88 @@ function zeigeStartseite() {
     ${stufenHTML}
     ${baueMsamDiplomBox(daten, profil)}`;
 }
+// =========================================================
+// APP.JS (TEIL 5 VON 6): Stufen-Diplome (1–8) & PDF-Druck
+// =========================================================
 
-function druckeMsamDiplom(name, sterne) {
+const MSAM_DIPLOM_STUFEN = {
+  1: {
+    titel: "Stufe 1 (Einsteiger-Kids)",
+    fach: "Musiklehre, Gehörbildung, Klaviatur, Notenlesen und Rhythmus",
+    farbe: "#d97706",
+    bgKarte: "linear-gradient(180deg, #fffbeb 0%, #ffffff 100%)",
+    bgUrkunde: "linear-gradient(180deg, #fffbeb 0%, #ffffff 50%, #fef3c7 100%)",
+    linie: "#fde68a",
+    emoji: "🎓🏆🎹"
+  },
+  2: {
+    titel: "Stufe 2 (Entdecker-Kids)",
+    fach: "Gehörbildung (Halb- & Ganztonschritte), Kreuz-Vorzeichen (♯), schwarzen Tasten und Achtel-Rhythmen",
+    farbe: "#7c3aed",
+    bgKarte: "linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%)",
+    bgUrkunde: "linear-gradient(180deg, #f5f3ff 0%, #ffffff 50%, #ede9fe 100%)",
+    linie: "#ddd6fe",
+    emoji: "🎓🏆🐸"
+  },
+  3: {
+    titel: "Stufe 3 (Rhythmus-Profis)",
+    fach: "Auflösungszeichen (♮), punktierten Noten, Taktarten und Pausenwerten",
+    farbe: "#0d9488",
+    bgKarte: "linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%)",
+    bgUrkunde: "linear-gradient(180deg, #f0fdfa 0%, #ffffff 50%, #ccfbf1 100%)",
+    linie: "#99f6e4",
+    emoji: "🎓🏆🐢"
+  },
+  4: {
+    titel: "Stufe 4 (Tonleiter-Surfer)",
+    fach: "Halbton- & Ganztonschritten, Oktaven und ersten Dur-Tonleitern",
+    farbe: "#2563eb",
+    bgKarte: "linear-gradient(180deg, #eff6ff 0%, #ffffff 100%)",
+    bgUrkunde: "linear-gradient(180deg, #eff6ff 0%, #ffffff 50%, #dbeafe 100%)",
+    linie: "#bfdbfe",
+    emoji: "🎓🏆🐬"
+  },
+  5: {
+    titel: "Stufe 5 (Intervall-Flieger)",
+    fach: "Intervallen von Prime bis Oktave, Dynamik und Tempozeichen",
+    farbe: "#6d28d9",
+    bgKarte: "linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%)",
+    bgUrkunde: "linear-gradient(180deg, #f5f3ff 0%, #ffffff 50%, #ede9fe 100%)",
+    linie: "#ddd6fe",
+    emoji: "🎓🏆🦅"
+  },
+  6: {
+    titel: "Stufe 6 (Vorzeichen-Füchse)",
+    fach: "dem Quintenzirkel mit Kreuzen (♯) & Bes (♭) und Moll-Parallelen",
+    farbe: "#ea580c",
+    bgKarte: "linear-gradient(180deg, #fff7ed 0%, #ffffff 100%)",
+    bgUrkunde: "linear-gradient(180deg, #fff7ed 0%, #ffffff 50%, #ffedd5 100%)",
+    linie: "#fed7aa",
+    emoji: "🎓🏆🦊"
+  },
+  7: {
+    titel: "Stufe 7 (Akkord-Bändiger)",
+    fach: "Dur- & Moll-Dreiklängen, Umkehrungen und Begleitmustern",
+    farbe: "#dc2626",
+    bgKarte: "linear-gradient(180deg, #fef2f2 0%, #ffffff 100%)",
+    bgUrkunde: "linear-gradient(180deg, #fef2f2 0%, #ffffff 50%, #fee2e2 100%)",
+    linie: "#fecaca",
+    emoji: "🎓🏆🐉"
+  },
+  8: {
+    titel: "Stufe 8 (Musik-Meister:innen)",
+    fach: "Kadenzen, Formenlehre, Gehör-Mix und dem grossen Abschluss-Finale",
+    farbe: "#d97706",
+    bgKarte: "linear-gradient(180deg, #fffbeb 0%, #ffffff 100%)",
+    bgUrkunde: "linear-gradient(180deg, #fffbeb 0%, #ffffff 50%, #fef3c7 100%)",
+    linie: "#fde68a",
+    emoji: "🎓🏆🦁"
+  }
+};
+
+function druckeMsamDiplom(name, sterne, stufeNr = 1) {
+  const nr = Number(stufeNr) || 1;
+  const info = MSAM_DIPLOM_STUFEN[nr] || MSAM_DIPLOM_STUFEN;
   const datum = new Date().toLocaleDateString("de-CH", {
     day: "2-digit",
     month: "2-digit",
@@ -382,7 +461,7 @@ function druckeMsamDiplom(name, sterne) {
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <title>Musik-Diplom – ${name}</title>
+  <title>Musik-Diplom Stufe ${nr} – ${name}</title>
   <style>
     @page { size: A4 landscape; margin: 14mm; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -399,12 +478,12 @@ function druckeMsamDiplom(name, sterne) {
     .urkunde {
       width: 100%;
       max-width: 980px;
-      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 50%, #fef3c7 100%);
-      border: 8px double #d97706;
+      background: ${info.bgUrkunde};
+      border: 8px double ${info.farbe};
       border-radius: 24px;
       padding: 44px 48px;
       text-align: center;
-      box-shadow: 0 12px 35px rgba(180, 83, 9, 0.15);
+      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
     }
     .schule {
       font-size: 16px;
@@ -417,7 +496,7 @@ function druckeMsamDiplom(name, sterne) {
     h1 {
       font-size: 40px;
       font-weight: 900;
-      color: #92400e;
+      color: ${info.farbe};
       margin: 6px 0 18px;
     }
     .sub { font-size: 18px; color: #475569; }
@@ -427,7 +506,7 @@ function druckeMsamDiplom(name, sterne) {
       color: #0f172a;
       margin: 14px auto;
       padding: 8px 28px;
-      border-bottom: 3px solid #f59e0b;
+      border-bottom: 3px solid ${info.farbe};
       display: inline-block;
     }
     .text {
@@ -443,7 +522,7 @@ function druckeMsamDiplom(name, sterne) {
       align-items: flex-end;
       margin-top: 36px;
       padding-top: 18px;
-      border-top: 1px solid #fde68a;
+      border-top: 1px solid ${info.linie};
       font-size: 15px;
       color: #64748b;
     }
@@ -454,13 +533,12 @@ function druckeMsamDiplom(name, sterne) {
 <body>
   <div class="urkunde">
     <div class="schule">🎶 musikschule appenzeller mittelland · msam quiz kids</div>
-    <div class="emoji">🎓🏆🎹</div>
+    <div class="emoji">${info.emoji}</div>
     <h1>Offizielles Musik-Diplom</h1>
     <div class="sub">Hiermit wird feierlich bestätigt, dass</div>
     <div class="name">${name}</div>
     <div class="text">
-      die <strong>Stufe 1 (Einsteiger-Kids)</strong> in Musiklehre, Gehörbildung,
-      Klaviatur, Notenlesen und Rhythmus erfolgreich gemeistert und dabei stolze
+      die <strong>${info.titel}</strong> in ${info.fach} erfolgreich gemeistert und dabei stolze
       <strong>${sterne} ⭐</strong> gesammelt hat!
     </div>
     <div class="footer">
@@ -486,113 +564,115 @@ function druckeMsamDiplom(name, sterne) {
 </html>`);
   fenster.document.close();
 }
+// =========================================================
+// APP.JS (TEIL 6 VON 6): Diplom-Box, Kapitelansicht & Abschluss
+// =========================================================
 
 function baueMsamDiplomBox(daten, profil) {
-  const stufe1Kapitel = KAPITEL_DATEN.filter((k) => (k.stufe || 1) === 1);
-  const stufe1Gesamt = stufe1Kapitel.reduce((sum, k) => sum + k.spiele.length, 0);
-  const stufe1Erledigt = stufe1Kapitel.reduce(
-    (sum, k) => sum + k.spiele.filter((s) => daten.erledigt.includes(s.id)).length,
-    0
-  );
-  const stufe1Geschafft = stufe1Erledigt >= stufe1Gesamt || stufe1Erledigt >= 20 || daten.sterne >= 2000;
   const name = profil ? `${profil.vorname} ${profil.nachname || ""}`.trim() : "Klavier-Entdecker/in";
-  const sichererName = name.replace(/'/g, "\\'");
+  const sichererName = name.replace(/'/g, "\\'").replace(/"/g, "&quot;");
 
-  if (!stufe1Geschafft) {
+  const fertigeStufen = Array.of(1, 2, 3, 4, 5, 6, 7, 8).filter((nr) => {
+    const kap = KAPITEL_DATEN.filter((k) => (k.stufe || 1) === nr);
+    const gesamt = kap.reduce((sum, k) => sum + k.spiele.length, 0);
+    const erledigt = kap.reduce(
+      (sum, k) => sum + k.spiele.filter((s) => daten.erledigt.includes(s.id)).length,
+      0
+    );
+    return gesamt > 0 && erledigt >= gesamt;
+  });
+
+  if (fertigeStufen.length === 0) {
     return `
       <div class="card" style="margin-top:20px; text-align:center; border:2px dashed #cbd5e1; background:#f8fafc;">
         <div style="font-size:34px;">🎓</div>
         <h3 style="margin:6px 0;">Dein musikschule appenzeller mittelland Diplom</h3>
-        <p style="color:#64748b; font-size:14px;">Meistere alle Kapitel der Stufe 1, um dein persönliches Diplom freizuschalten!</p>
+        <p style="font-size:14px; color:#64748b; max-width:460px; margin:6px auto 0;">
+          Meistere alle Spiele einer Stufe, um dein persönliches Musik-Diplom freizuschalten und auszudrucken!
+        </p>
       </div>`;
   }
 
-  return `
-    <div id="msam-diplom-karte" class="card" style="margin-top:22px; text-align:center; border:4px double #d97706; background:linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); padding:28px 20px;">
-      <div style="font-size:13px; font-weight:800; color:#e11d48; text-transform:lowercase; letter-spacing:0.5px;">
-        musikschule appenzeller mittelland · msam quiz kids
-      </div>
-      <div style="font-size:46px; margin:8px 0;">🎓🏆🎶</div>
-      <h2 style="font-size:24px; color:#92400e; margin:4px 0;">Offizielles Musik-Diplom</h2>
-      <p style="font-size:15px; color:#475569; margin:8px 0;">Hiermit wird bestätigt, dass</p>
-      <div style="font-size:26px; font-weight:900; color:#0f172a; margin:6px 0;">${name}</div>
-      <p style="font-size:15px; color:#334155; max-width:480px; margin:8px auto;">
-        die <strong>Stufe 1 (Einsteiger-Kids)</strong> erfolgreich gemeistert und dabei stolze
-        <strong>${daten.sterne} ⭐</strong> gesammelt hat!
-      </p>
-      <div style="margin-top:16px;">
-        <button class="btn-primary" style="background:#d97706;" onclick="druckeMsamDiplom('${sichererName}', ${daten.sterne})">🖨️ Diplom drucken / als PDF speichern</button>
-      </div>
-    </div>`;
+  return fertigeStufen.map((nr) => {
+    const d = MSAM_DIPLOM_STUFEN[nr] || MSAM_DIPLOM_STUFEN;
+    return `
+      <div id="msam-diplom-karte-${nr}" class="card" style="margin-top:22px; text-align:center; border:4px double ${d.farbe}; background:${d.bgKarte}; padding:28px 20px;">
+        <div style="font-size:13px; font-weight:800; color:#e11d48; text-transform:lowercase; letter-spacing:0.5px;">
+          musikschule appenzeller mittelland · msam quiz kids
+        </div>
+        <div style="font-size:46px; margin:8px 0;">${d.emoji}</div>
+        <h2 style="font-size:24px; color:${d.farbe}; margin:4px 0;">Offizielles Musik-Diplom · Stufe ${nr}</h2>
+        <p style="font-size:15px; color:#475569; margin:8px 0;">Hiermit wird bestätigt, dass</p>
+        <div style="font-size:26px; font-weight:900; color:#0f172a; margin:6px 0;">${name}</div>
+        <p style="font-size:15px; color:#334155; max-width:520px; margin:8px auto;">
+          die <strong>${d.titel}</strong> in ${d.fach} erfolgreich gemeistert und dabei stolze
+          <strong>${daten.sterne} ⭐</strong> gesammelt hat!
+        </p>
+        <div style="margin-top:16px;">
+          <button class="btn-primary" style="background:${d.farbe};" onclick="druckeMsamDiplom('${sichererName}', ${daten.sterne}, ${nr})">🖨️ Diplom Stufe ${nr} drucken / als PDF speichern</button>
+        </div>
+      </div>`;
+  }).join("");
 }
 
 function zeigeKapitel(kapitelId) {
   const kap = KAPITEL_DATEN.find((k) => k.id === kapitelId);
-  if (!kap) { zeigeStartseite(); return; }
+  if (!kap) {
+    zeigeStartseite();
+    return;
+  }
   const daten = ladeFortschritt();
-
   const spieleHTML = kap.spiele.map((sp) => {
-    const geschafft = daten.erledigt.includes(sp.id);
+    const istFertig = daten.erledigt.includes(sp.id);
     return `
-      <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; border-left:6px solid ${geschafft ? "#16a34a" : kap.farbe};">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:12px; border-left:6px solid ${istFertig ? "#16a34a" : kap.farbe};">
         <div>
-          <div style="font-size:17px; font-weight:800; color:#0f172a;">${geschafft ? "✅ " : ""}${sp.titel}</div>
-          <div style="font-size:13px; color:#64748b;">Belohnung: +${sp.punkte} ⭐</div>
+          <div style="font-size:17px; font-weight:800; color:#0f172a;">
+            ${istFertig ? "✅" : "🎯"} ${sp.titel}
+          </div>
+          <div style="font-size:13px; color:#64748b; margin-top:2px;">
+            Belohnung: +${sp.punkte} ⭐
+          </div>
         </div>
-        <button class="btn-primary" style="background:${kap.farbe}; flex-shrink:0;" onclick="${sp.startFn}">
-          ${geschafft ? "Nochmal" : "Spielen"}
+        <button type="button" class="btn-primary" style="background:${istFertig ? "#16a34a" : kap.farbe}; flex-shrink:0;" onclick="${sp.startFn}">
+          ${istFertig ? "Nochmal spielen" : "Starten ▶"}
         </button>
       </div>`;
   }).join("");
 
   document.getElementById("main-content").innerHTML = `
-    <div style="margin-bottom:14px;">
-      <button class="btn-ghost" onclick="zeigeStartseite()">← Zurück zur Übersicht</button>
+    <div style="margin-bottom:16px;">
+      <button type="button" class="btn-ghost" onclick="zeigeStartseite()">← Zurück zur Übersicht</button>
     </div>
-    <div class="hero-box" style="border-top: 6px solid ${kap.farbe};">
-      <div style="font-size:38px;">${kap.icon}</div>
+    <div class="hero-box" style="border-top:6px solid ${kap.farbe};">
+      <div style="font-size:42px; margin-bottom:6px;">${kap.icon}</div>
       <h1>${kap.titel}</h1>
       <p>${kap.beschreibung}</p>
     </div>
     ${spieleHTML}`;
 }
 
-
 function starteKapitelKonfetti() {
-  const farben = Array.of("#ef4444", "#f59e0b", "#10b981", "#3b82f6", "#8b5cf6", "#ec4899");
-  const container = document.createElement("div");
-  container.style.cssText = "position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:9999;";
-  document.body.appendChild(container);
-
-  for (let i = 0; i < 85; i++) {
-    const schnipsel = document.createElement("div");
-    const farbe = farben.at(i % farben.length);
-    const links = Math.random() * 100;
-    const dauer = 2.2 + Math.random() * 1.8;
-    const verzoegerung = Math.random() * 0.4;
-    const groesse = 8 + Math.random() * 8;
-
-    schnipsel.style.cssText = `
-      position:absolute;
-      top:-20px;
-      left:${links}%;
-      width:${groesse}px;
-      height:${groesse * 0.6}px;
-      background:${farbe};
-      border-radius:2px;
-      opacity:0.95;
-      transform:rotate(${Math.random() * 360}deg);
-      transition: transform ${dauer}s ease-in ${verzoegerung}s, top ${dauer}s ease-in ${verzoegerung}s, opacity 0.6s ease ${dauer}s;
-    `;
-    container.appendChild(schnipsel);
-
+  const farben = Array.of("#f59e0b", "#10b981", "#3b82f6", "#ec4899", "#8b5cf6", "#ef4444");
+  for (let i = 0; i < 42; i++) {
+    const teil = document.createElement("div");
+    teil.style.position = "fixed";
+    teil.style.left = `${Math.random() * 100}vw`;
+    teil.style.top = "-14px";
+    teil.style.width = "10px";
+    teil.style.height = "10px";
+    teil.style.borderRadius = i % 2 === 0 ? "50%" : "2px";
+    teil.style.background = farben[i % farben.length];
+    teil.style.zIndex = "9999";
+    teil.style.pointerEvents = "none";
+    teil.style.transition = `transform ${1.6 + Math.random() * 1.4}s ease-in, opacity 2.6s ease-out`;
+    document.body.appendChild(teil);
     requestAnimationFrame(() => {
-      schnipsel.style.top = "105vh";
-      schnipsel.style.transform = `rotate(${360 + Math.random() * 540}deg) translateX(${(Math.random() - 0.5) * 120}px)`;
+      teil.style.transform = `translateY(${window.innerHeight + 40}px) rotate(${Math.random() * 720}deg)`;
+      teil.style.opacity = "0";
     });
+    setTimeout(() => teil.remove(), 3100);
   }
-
-  setTimeout(() => container.remove(), 4600);
 }
 
 function abschliessenSpiel(spielId, punkte, titel, text) {
@@ -652,4 +732,3 @@ if (document.readyState === "loading") {
 } else {
   zeigeStartseite();
 }
-
