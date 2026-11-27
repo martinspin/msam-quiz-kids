@@ -47,22 +47,30 @@ const MSAM_LEHRPERSONEN = Array.of(
   { id: "wolfgang_wahl", name: "Wolfgang Wahl (Drums)", pin: "1040" }
 );
 
+window._msamMemoryProfil = window._msamMemoryProfil || null;
+
 function ladeMsamProfil() {
+  if (window._msamMemoryProfil) return window._msamMemoryProfil;
   try {
     const roh = localStorage.getItem("msamSchuelerProfil");
-    return roh ? JSON.parse(roh) : null;
-  } catch (e) {
-    return null;
-  }
+    if (roh) {
+      window._msamMemoryProfil = JSON.parse(roh);
+      return window._msamMemoryProfil;
+    }
+  } catch (e) {}
+  return null;
 }
 
 function speichereMsamProfil(profil) {
+  window._msamMemoryProfil = profil;
   try {
     localStorage.setItem("msamSchuelerProfil", JSON.stringify(profil));
   } catch (e) {}
 }
 
 function abmeldenMsamKind() {
+  window._msamMemoryProfil = null;
+  window._msamMemoryStand = { sterne: 0, erledigt: [] };
   try {
     localStorage.removeItem("msamSchuelerProfil");
     localStorage.removeItem("klavierEntdeckerFortschritt");
@@ -157,12 +165,19 @@ async function msamSafeFirestorePatch(profil, body) {
   });
 }
 
-async function synchronisiereFortschrittMitCloud() {
+async function synchronisiereFortschrittMitCloud(direktStand = null) {
   const profil = ladeMsamProfil();
   if (!profil) return;
 
-  let lokaleSterne = 0;
-  let lokaleErledigt = [];
+  let lokaleSterne = Math.max(
+    Number(direktStand?.sterne) || 0,
+    Number(window._msamMemoryStand?.sterne) || 0
+  );
+  let lokaleErledigt = Array.from(new Set([
+    ...(direktStand?.erledigt || []),
+    ...(window._msamMemoryStand?.erledigt || [])
+  ]));
+
   const leseSchluessel = [
     `msam_quizkids_stand_${profil.id}`,
     "klavierEntdeckerFortschritt"
@@ -462,22 +477,10 @@ async function zeigeMsamRangliste() {
 }
 
 // === STERNE & CLOUD-STAND AUTOMATISCH SYNCHRONISIEREN ===
-window.addEventListener("DOMContentLoaded", async () => {
-  try {
-    const profil = ladeMsamProfil();
-    const key = profil ? `msam_quizkids_stand_${profil.id}` : "klavierEntdeckerFortschritt";
-    const roh = localStorage.getItem(key) || localStorage.getItem("klavierEntdeckerFortschritt");
-    if (roh) {
-      const daten = JSON.parse(roh);
-      const starEl = document.getElementById("star-count");
-      if (starEl && typeof daten.sterne === "number") {
-        starEl.textContent = String(daten.sterne);
-      }
-    }
-    if (profil) {
-      await synchronisiereFortschrittMitCloud();
-    }
-  } catch (e) {}
+window.addEventListener("pagehide", () => {
+  if (typeof ladeMsamProfil === "function" && ladeMsamProfil()) {
+    synchronisiereFortschrittMitCloud();
+  }
 });
 
 window.addEventListener("load", () => {

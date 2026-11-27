@@ -191,7 +191,107 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap12_5", titel: "12.5 Blitz-Sortierer", punkte: 150, startFn: "starteKap12Spiel(5)" },
       { id: "kap12_6", titel: "12.6 Großes Stufe-2-Finale", punkte: 250, startFn: "starteKap12Spiel(6)" }
     )
+  },
+
+
+
+  {
+    id: 13,
+    stufe: 3,
+    titel: "Kapitel 13: Gehörübung – Ausdruck & Dynamik",
+    icon: "🔊",
+    farbe: "#f59e0b",
+    beschreibung: "Laut und leise heraushören: p, mf, f, crescendo & decrescendo",
+    spiele: Array.of(
+      { id: "kap13_1", titel: "13.1 Piano (p) oder Forte (f)?", punkte: 100, startFn: "starteKap13Spiel(1)" },
+      { id: "kap13_2", titel: "13.2 Leise, mittel, laut (p – mf – f)", punkte: 120, startFn: "starteKap13Spiel(2)" },
+      { id: "kap13_3", titel: "13.3 Crescendo & Decrescendo", punkte: 140, startFn: "starteKap13Spiel(3)" },
+      { id: "kap13_4", titel: "13.4 Ausdrucks-Detektiv", punkte: 160, startFn: "starteKap13Spiel(4)" },
+      { id: "kap13_5", titel: "13.5 Dynamik-Meister (Boss)", punkte: 200, startFn: "starteKap13Spiel(5)" }
+    )
+  },
+  {
+    id: 14,
+    stufe: 3,
+    titel: "Kapitel 14: Bassschlüssel (f bis d')",
+    icon: "𝄢",
+    farbe: "#0284c7",
+    beschreibung: "Der F-Schlüssel & der Bass-Schneemann (f – a – c') bis zum Hut d'!",
+    spiele: Array.of(
+      { id: "kap14_1", titel: "14.1 Der Bass-Schneemann (f – a – c')", punkte: 100, startFn: "starteKap14Spiel(1)" },
+      { id: "kap14_2", titel: "14.2 Die Schneemann-Lücken (g & h)", punkte: 120, startFn: "starteKap14Spiel(2)" },
+      { id: "kap14_3", titel: "14.3 Der Schneemann-Hut (d') & alle 6 Töne", punkte: 140, startFn: "starteKap14Spiel(3)" },
+      { id: "kap14_4", titel: "14.4 Bass-Note auf dem Klavier finden", punkte: 160, startFn: "starteKap14Spiel(4)" },
+      { id: "kap14_5", titel: "14.5 Linke-Hand-Melodien (f bis d')", punkte: 180, startFn: "starteKap14Spiel(5)" },
+      { id: "kap14_6", titel: "14.6 Boss-Challenge: Bassschlüssel-Meister", punkte: 220, startFn: "starteKap14Spiel(6)" }
+    )
+  },
+  
+  {
+    id: 15,
+    stufe: 3,
+    titel: "Kapitel 15: ♭-Töne – Schreibweise & Tastatur",
+    icon: "♭",
+    farbe: "#0d9488",
+    beschreibung: "Aus D wird Des, aus H wird B – und wo liegen die ♭-Töne auf dem Klavier?",
+    spiele: Array.of(
+      { id: "kap15_1", titel: "15.1 Die Zauber-Endung „-es“ & H → B", punkte: 100, startFn: "starteKap15Spiel(1)" },
+      { id: "kap15_2", titel: "15.2 Die ♭-Wort-Fabrik", punkte: 120, startFn: "starteKap15Spiel(2)" },
+      { id: "kap15_3", titel: "15.3 Halbton-Fahrstuhl & ♭-Schatzsuche", punkte: 140, startFn: "starteKap15Spiel(3)" },
+      { id: "kap15_4", titel: "15.4 ♭-Kärtchen auf Tasten ziehen", punkte: 160, startFn: "starteKap15Spiel(4)" },
+      { id: "kap15_5", titel: "15.5 Geheime Zwillinge (♯ = ♭)", punkte: 180, startFn: "starteKap15Spiel(5)" },
+      { id: "kap15_6", titel: "15.6 Boss-Challenge: ♭-Tasten-Meister", punkte: 220, startFn: "starteKap15Spiel(6)" }
+    )
+  },
+   {
+    id: 16,
+    stufe: 3,
+    titel: "Kapitel 16: Relatives Lesen & Vorzeichen (♯, ♭, ♮)",
+    icon: "♮",
+    farbe: "#4f46e5",
+    beschreibung: "Ohne Notenschlüssel von einer Startnote aus weiterlesen – mit Kreuz, Be und Auflösungszeichen!",
+    spiele: Array.of(
+      { id: "kap16_1", titel: "16.1 Das Auflösungszeichen (♮) verstehen", punkte: 100, startFn: "starteKap16Spiel(1)" },
+      { id: "kap16_2", titel: "16.2 Relativ wandern ohne Notenschlüssel", punkte: 120, startFn: "starteKap16Spiel(2)" },
+      { id: "kap16_3", titel: "16.3 Relativ lesen mit ♯ und ♭", punkte: 150, startFn: "starteKap16Spiel(3)" },
+      { id: "kap16_4", titel: "16.4 Takt-Detektiv: Gilt es noch oder löst ♮ auf?", punkte: 170, startFn: "starteKap16Spiel(4)" },
+      { id: "kap16_5", titel: "16.5 Relativ lesen & auf dem Klavier spielen", punkte: 190, startFn: "starteKap16Spiel(5)" },
+      { id: "kap16_6", titel: "16.6 Boss-Challenge: Vorzeichen- & Relativ-Meister", punkte: 230, startFn: "starteKap16Spiel(6)" }
+    )
+  },
+  {
+    id: 17,
+    stufe: 3,
+    titel: "Kapitel 17: Rhythmik – da-a-li, 3/8 & 6/8 (scho-ko-la ko-ko-na)",
+    icon: "🥁",
+    farbe: "#d97706",
+    beschreibung: "Hüpf-Rhythmus (da-a-li), punktierte Viertelpause, 3/8 (scho-ko-la), 6/8 (scho-ko-la ko-ko-na) & Funk-Band!",
+    spiele: Array.of(
+      { id: "kap17_1", titel: "17.1 Süssigkeiten-Notenwerte: da-a-li & scho-ko-la", punkte: 110, startFn: "starteKap17Spiel(1)" },
+      { id: "kap17_2", titel: "17.2 Schläge & Achtel zusammenzählen", punkte: 130, startFn: "starteKap17Spiel(2)" },
+      { id: "kap17_3", titel: "17.3 Live-Tap-Groove: Funky da-a-li (4/4)", punkte: 150, startFn: "starteKap17Spiel(3)" },
+      { id: "kap17_4", titel: "17.4 Live-Tap-Groove: 3/8 & 6/8 Schaukel-Funk", punkte: 170, startFn: "starteKap17Spiel(4)" },
+      { id: "kap17_5", titel: "17.5 Rhythmus-Entdecker (Hören)", punkte: 180, startFn: "starteKap17Spiel(5)" },
+      { id: "kap17_6", titel: "17.6 Boss-Challenge: Funk-Rhythmus-Meister", punkte: 230, startFn: "starteKap17Spiel(6)" }
+    )
+  },
+  {
+    id: 18,
+    stufe: 3,
+    titel: "Kapitel 18: Großes Stufe-3-Abenteuer (Action-Finale)",
+    icon: "🏆",
+    farbe: "#7c3aed",
+    beschreibung: "Piraten-Schatzsuche, Flappy-Notenflug, Super-Mario-Parcours, Dynamik-Rakete, Vorzeichen-Ritter & Drachen-Boss!",
+    spiele: Array.of(
+      { id: "kap18_1", titel: "18.1 Piraten-Schatzsuche (Stufe-3-Inselkarte)", punkte: 140, startFn: "starteKap18Spiel(1)" },
+      { id: "kap18_2", titel: "18.2 Noten-Flieger (Flappy-Schlucht)", punkte: 160, startFn: "starteKap18Spiel(2)" },
+      { id: "kap18_3", titel: "18.3 Super-Mario-Noten-Parcours (Jump & Run)", punkte: 180, startFn: "starteKap18Spiel(3)" },
+      { id: "kap18_4", titel: "18.4 Dynamik-Rakete (Steinway-Hör-Flug)", punkte: 190, startFn: "starteKap18Spiel(4)" },
+      { id: "kap18_5", titel: "18.5 Vorzeichen-Ritter (♯, ♭ & ♮ Zugbrücken)", punkte: 200, startFn: "starteKap18Spiel(5)" },
+      { id: "kap18_6", titel: "18.6 Boss-Challenge: Drachen-Finale & Stufe-3-Diplom", punkte: 260, startFn: "starteKap18Spiel(6)" }
+    )
   }
+
 );
 // =========================================================
 // APP.JS (TEIL 3 VON 6): Fortschritts-Speicher & Startseite-Kopf
@@ -202,6 +302,8 @@ function speicherSchluessel() {
   return profil && profil.id ? `msam_quizkids_stand_${profil.id}` : "klavierEntdeckerFortschritt";
 }
 
+window._msamMemoryStand = window._msamMemoryStand || { sterne: 0, erledigt: [] };
+
 function ladeFortschritt() {
   const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
   const schluessel = Array.of(
@@ -209,8 +311,8 @@ function ladeFortschritt() {
     profil && profil.id ? `msam_quizkids_stand_${profil.id}` : null
   ).filter(Boolean);
 
-  let besteSterne = 0;
-  const erledigtSet = new Set();
+  let besteSterne = Number(window._msamMemoryStand.sterne) || 0;
+  const erledigtSet = new Set(window._msamMemoryStand.erledigt || []);
 
   schluessel.forEach((key) => {
     try {
@@ -227,7 +329,38 @@ function ladeFortschritt() {
     } catch (e) {}
   });
 
-  return { sterne: besteSterne, erledigt: Array.from(erledigtSet) };
+  const ergebnis = { sterne: besteSterne, erledigt: Array.from(erledigtSet) };
+  window._msamMemoryStand = ergebnis;
+  return ergebnis;
+}
+
+function speichereFortschritt(daten) {
+  const merged = ladeFortschritt();
+  const finaleSterne = Math.max(Number(daten.sterne) || 0, merged.sterne);
+  const finaleErledigt = Array.from(new Set([...merged.erledigt, ...(daten.erledigt || [])]));
+  const sichererStand = { sterne: finaleSterne, erledigt: finaleErledigt };
+
+  window._msamMemoryStand = sichererStand;
+
+  const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
+  const schluessel = Array.of(
+    "klavierEntdeckerFortschritt",
+    profil && profil.id ? `msam_quizkids_stand_${profil.id}` : null
+  ).filter(Boolean);
+
+  schluessel.forEach((key) => {
+    try {
+      localStorage.setItem(key, JSON.stringify(sichererStand));
+    } catch (e) {}
+  });
+
+  aktualisiereSterneAnzeige();
+
+  if (typeof synchronisiereFortschrittMitCloud === "function") {
+    synchronisiereFortschrittMitCloud(sichererStand).catch((err) => {
+      console.warn("Cloud-Sync wird beim nächsten Schritt wiederholt:", err);
+    });
+  }
 }
 
 function speichereFortschritt(daten) {
@@ -277,7 +410,7 @@ function zeigeStartseite() {
   const stufenMeta = Array.of(
     { nr: 1, titel: "Stufe 1 · Einsteiger-Kids", untertitel: "Gehör, Stammtöne, Klaviatur, Violinschlüssel (c'–g') & Rhythmus", farbe: "#e11d48", duellTitel: "🐎 Musik-Pferderennen gegen Blitz-Huf" },
     { nr: 2, titel: "Stufe 2 · Entdecker-Kids", untertitel: "Halbton & Ganzton, Kreuz (♯), Taktstrich-Mauer & Achtel (lo-li)", farbe: "#7c3aed", duellTitel: "🐸 Frosch-Hüpfen gegen Quak-Bot" },
-    { nr: 3, titel: "Stufe 3 · Rhythmus-Profis", untertitel: "Auflösungszeichen, punktierte Noten, Taktarten & Pausenwerte", farbe: "#0d9488", duellTitel: "🐢 Schildkröten-Sprint gegen Turbo-Panzer" },
+    { nr: 3, titel: "Stufe 3 · Bass-, Dynamik- & Vorzeichen-Entdecker", untertitel: "Bassschlüssel, Dynamik, ♯ & ♭, punktierte Noten & 6/8-Takt", farbe: "#0d9488", duellTitel: "🐢 Schildkröten-Sprint gegen Turbo-Panzer" },
     { nr: 4, titel: "Stufe 4 · Tonleiter-Surfer", untertitel: "Halbton- & Ganztonschritte, Oktave & erste Dur-Tonleitern", farbe: "#2563eb", duellTitel: "🐬 Delfin-Wellenreiten gegen Sonar-Bot" },
     { nr: 5, titel: "Stufe 5 · Intervall-Flieger", untertitel: "Prime bis Oktave hören & bestimmen, Dynamik & Tempozeichen", farbe: "#6d28d9", duellTitel: "🦅 Adler-Gipfelflug gegen Sturm-Schwinge" },
     { nr: 6, titel: "Stufe 6 · Vorzeichen-Füchse", untertitel: "Quintenzirkel mit Kreuzen (♯) & Bes (♭), Moll-Parallelen", farbe: "#ea580c", duellTitel: "🦊 Fuchs-Fährtenjagd gegen Schlau-Bot" },
@@ -732,3 +865,20 @@ if (document.readyState === "loading") {
 } else {
   zeigeStartseite();
 }
+function vergroessereVorzeichen() {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const knoten = [];
+  let n;
+  while ((n = walker.nextNode())) {
+    if (/[♯♭♮]/.test(n.nodeValue) && !n.parentElement.classList.contains("vz-gross")) {
+      knoten.push(n);
+    }
+  }
+  knoten.forEach((t) => {
+    const span = document.createElement("span");
+    span.innerHTML = t.nodeValue.replace(/([♯♭♮])/g, '<span class="vz-gross">$1</span>');
+    t.parentNode.replaceChild(span, t);
+  });
+}
+new MutationObserver(vergroessereVorzeichen).observe(document.body, { childList: true, subtree: true });
+vergroessereVorzeichen();

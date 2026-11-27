@@ -1,10 +1,11 @@
 // Zeichnet Violin- und Bassschlüssel-Notensysteme inkl. Hilfslinien, Kreuz (sharp.svg) & Spickzettel
+// Zeichnet Violin-, Bass- oder schlüssellose Notensysteme inkl. Hilfslinien, Vorzeichen & Spickzettel
 function renderNotenSystem(containerId, config) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
   const {
-    schluessel = "violin", // "violin" oder "bass"
+    schluessel = "violin", // "violin", "bass" oder "ohne"
     noten = [],            // [{ stufe: 2, farbe: "#4f46e5", label: "g'", kreuz: true, mitHals: true }]
     zeigeSpickzettel = false,
     taktstrichNach = null  // Index der Note, nach der ein Taktstrich gezeichnet wird
@@ -57,10 +58,10 @@ function renderNotenSystem(containerId, config) {
     });
   }
 
-  // Notenschlüssel links einbinden
+  // Notenschlüssel links einbinden (bei "ohne" bleibt er leer!)
   if (schluessel === "violin") {
     svg += `<image href="violin.svg" x="22" y="19" width="81" height="180" preserveAspectRatio="xMidYMid meet" />`;
-  } else {
+  } else if (schluessel === "bass") {
     svg += `<image href="bass.svg" x="26" y="64" height="72" />`;
   }
 
@@ -75,15 +76,36 @@ function renderNotenSystem(containerId, config) {
         : linksOffset + (verfuegbar / (noten.length - 1)) * idx;
     const y = yFuerStufe(note.stufe);
 
-    // Hilfslinie
-    if ((schluessel === "violin" && note.stufe <= -2) || (schluessel === "bass" && note.stufe >= 10)) {
-      svg += `<line x1="${x - 22}" y1="${y}" x2="${x + 22}" y2="${y}" stroke="#1e293b" stroke-width="2.5" />`;
+    // Hilfslinien korrekt auf den geraden Stufen (-2, -4 bzw. 10, 12) zeichnen
+    if (schluessel === "violin" && note.stufe <= -2) {
+      for (let hStufe = -2; hStufe >= note.stufe; hStufe -= 2) {
+        const hy = yFuerStufe(hStufe);
+        svg += `<line x1="${x - 22}" y1="${hy}" x2="${x + 22}" y2="${hy}" stroke="#1e293b" stroke-width="2.5" />`;
+      }
+    }
+    if (schluessel === "bass" && note.stufe >= 10) {
+      for (let hStufe = 10; hStufe <= note.stufe; hStufe += 2) {
+        const hy = yFuerStufe(hStufe);
+        svg += `<line x1="${x - 22}" y1="${hy}" x2="${x + 22}" y2="${hy}" stroke="#1e293b" stroke-width="2.5" />`;
+      }
     }
 
     // Deine sharp.svg (6x19 -> skaliert auf 18x57) direkt vor der Note
     if (note.kreuz) {
       const kreuzY = typeof note.kreuzStufe === "number" ? yFuerStufe(note.kreuzStufe) : y;
       svg += `<image href="sharp.svg" x="${x - 36}" y="${kreuzY - 28.5}" width="18" height="57" preserveAspectRatio="xMidYMid meet" />`;
+    }
+
+    // Deine flat.svg (6x13 -> skaliert auf 24x52) direkt vor der Note
+    if (note.be) {
+      const beY = typeof note.beStufe === "number" ? yFuerStufe(note.beStufe) : y;
+      svg += `<image href="flat.svg" x="${x - 38}" y="${beY - 34}" width="24" height="52" preserveAspectRatio="xMidYMid meet" />`;
+    }
+
+    // Deine natural.svg (Auflösungszeichen) direkt vor der Note
+    if (note.aufloesung) {
+      const natY = typeof note.aufloesungStufe === "number" ? yFuerStufe(note.aufloesungStufe) : y;
+      svg += `<image href="natural.svg" x="${x - 36}" y="${natY - 28.5}" width="18" height="57" preserveAspectRatio="xMidYMid meet" />`;
     }
 
     svg += `<g class="nr-note-item" data-idx="${idx}" style="cursor:pointer;">`;
@@ -114,3 +136,4 @@ function renderNotenSystem(containerId, config) {
   svg += `</svg>`;
   container.innerHTML = svg;
 }
+

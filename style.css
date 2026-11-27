@@ -284,3 +284,10 @@ body {
   font-weight: 900;
 }
 
+.vz-gross {
+  font-size: 1.55em;
+  font-weight: 400;
+  font-family: "Noto Music", "Apple Symbols", "Segoe UI Symbol", serif;
+  line-height: 0.85;
+  vertical-align: -0.04em;
+}

@@ -77,7 +77,7 @@ const orchesterAudio = {
   }
 };
 
-function mischeZufallKap10(arr) {
+function mischeZufallKap13(arr) {
   const kopie = arr.slice();
   for (let i = kopie.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -86,17 +86,17 @@ function mischeZufallKap10(arr) {
   return kopie;
 }
 
-function starteKap10Spiel(nummer) {
+function starteKap13Spiel(nummer) {
   if (typeof appMusik !== "undefined") appMusik.stop();
-  if (nummer === 1) starteKap10Zeichen();
-  if (nummer === 2) starteKap10HoerenPF();
-  if (nummer === 3) starteKap10CrescendoWissen();
-  if (nummer === 4) starteKap10HoerenCrescendo();
-  if (nummer === 5 || nummer === 6) starteKap10Boss();
+  if (nummer === 1) starteKap13Zeichen();
+  if (nummer === 2) starteKap13HoerenPF();
+  if (nummer === 3) starteKap13CrescendoWissen();
+  if (nummer === 4) starteKap13HoerenCrescendo();
+  if (nummer === 5 || nummer === 6) starteKap13Boss();
 }
 // 10.1 Orchester-Lexikon & Dynamik-Schilder ziehen (p, mf, f)
-function starteKap10Zeichen() {
-  const runden = mischeZufallKap10(Array.of(
+function starteKap13Zeichen() {
+  const runden = mischeZufallKap13(Array.of(
     { bild: "🐭💤", szene: "Eine kleine Maus schleicht auf Zehenspitzen durchs Zimmer", ziel: "p", inst: "streicher", midi: 64 },
     { bild: "🦁👑", szene: "Der Löwe brüllt majestätisch durch die Savanne", ziel: "f", inst: "blaeser", midi: 60 },
     { bild: "🚶‍♂️🌳", szene: "Ein entspannter Spaziergang im Park – weder flüstern noch rufen", ziel: "mf", inst: "streicher", midi: 67 },
@@ -138,13 +138,13 @@ function starteKap10Zeichen() {
           💡 <strong>Wusstest du?</strong> In der Musik kommen fast alle Ausdruckswörter aus dem <strong>Italienischen</strong> – darum verstehen Musiker auf der ganzen Welt <strong>p</strong>, <strong>mf</strong> und <strong>f</strong> sofort!
         </div>
         <button type="button" class="answer-btn" style="background:#7c3aed; border-color:#5b21b6; color:#fff; font-size:19px; padding:14px 28px;"
-                onclick="starteKap10_1Spiel()">Los zum Orchester-Schilder-Spiel! 🎭</button>
+                onclick="starteKap13_1Spiel()">Los zum Orchester-Schilder-Spiel! 🎭</button>
       </div>`;
   };
 
   const render = (hinweis = "Ziehe das passende Dynamik-Schild (p, mf oder f) auf die Orchester-Szene (oder tippe erst Schild, dann Szene)!") => {
     if (idx >= runden.length) {
-      abschliessenSpiel("kap10_1", 140, "Orchester-Regisseur! 🎭", "Du weisst genau, was piano, mezzoforte und forte bedeuten!");
+      abschliessenSpiel("kap13_1", 140, "Orchester-Regisseur! 🎭", "Du weisst genau, was piano, mezzoforte und forte bedeuten!");
       return;
     }
     const r = runden.at(idx);
@@ -154,8 +154,8 @@ function starteKap10Zeichen() {
       { id: "f", label: "f (forte)", farbe: "#dc2626" }
     ).map((s) => `
       <div draggable="true"
-           ondragstart="event.dataTransfer.setData('text/plain','${s.id}'); kap10WaehleSchild('${s.id}', false);"
-           onclick="kap10WaehleSchild('${s.id}', true)"
+           ondragstart="event.dataTransfer.setData('text/plain','${s.id}'); kap13WaehleSchild('${s.id}', false);"
+           onclick="kap13WaehleSchild('${s.id}', true)"
            style="padding:12px 18px; border-radius:14px; background:${s.farbe}; color:#fff; font-weight:900; font-size:20px;
                   font-family:Georgia,serif; font-style:italic; cursor:grab; user-select:none;
                   border:3px solid ${gewaehlt === s.id ? "#0f172a" : "#ffffff"};
@@ -170,8 +170,8 @@ function starteKap10Zeichen() {
         <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:10px 0;">${schilder}</div>
         <div ondragover="event.preventDefault(); this.style.transform='scale(1.03)';"
              ondragleave="this.style.transform='scale(1)';"
-             ondrop="kap10DropAufSzene(event)"
-             onclick="kap10KlickAufSzene()"
+             ondrop="kap13DropAufSzene(event)"
+             onclick="kap13KlickAufSzene()"
              style="max-width:480px; margin:14px auto; padding:22px 18px; border-radius:18px;
                     background:#f8fafc; border:3px dashed #7c3aed; cursor:pointer; transition:transform 0.15s;">
           <div style="font-size:48px; margin-bottom:6px;">${r.bild}</div>
@@ -199,21 +199,21 @@ function starteKap10Zeichen() {
     }
   };
 
-  window.starteKap10_1Spiel = () => render();
-  window.kap10WaehleSchild = (id, neu) => {
+  window.starteKap13_1Spiel = () => render();
+  window.kap13WaehleSchild = (id, neu) => {
     gewaehlt = id;
     if (neu) render(`Schild «${id}» gewählt – tippe jetzt auf die Szene unten!`);
   };
-  window.kap10DropAufSzene = (ev) => {
+  window.kap13DropAufSzene = (ev) => {
     ev.preventDefault();
     pruefe(ev.dataTransfer.getData("text/plain") || gewaehlt);
   };
-  window.kap10KlickAufSzene = () => pruefe(gewaehlt);
+  window.kap13KlickAufSzene = () => pruefe(gewaehlt);
   zeigeErklaerung();
 }
 // 10.2 Streicher & Bläser: Spielt das Orchester piano (p) oder forte (f)? (8 Runden)
-function starteKap10HoerenPF() {
-  const runden = mischeZufallKap10(Array.of(
+function starteKap13HoerenPF() {
+  const runden = mischeZufallKap13(Array.of(
     { toene: Array.of(60, 64, 67, 72), art: "p", inst: "streicher", label: "🎻 Streicher" },
     { toene: Array.of(60, 64, 67, 72), art: "f", inst: "blaeser", label: "🎺 Bläser" },
     { toene: Array.of(67, 65, 64, 62, 60), art: "p", inst: "streicher", label: "🎻 Streicher" },
@@ -231,7 +231,7 @@ function starteKap10HoerenPF() {
 
   const render = (hinweis = "Höre gut hin: Spielt das Orchester gerade piano (p) oder forte (f)?", autoPlay = true) => {
     if (idx >= runden.length) {
-      abschliessenSpiel("kap10_2", 160, "Orchester-Ohr! 👂", "Streicher und Bläser kannst du im piano und forte perfekt unterscheiden!");
+      abschliessenSpiel("kap13_2", 160, "Orchester-Ohr! 👂", "Streicher und Bläser kannst du im piano und forte perfekt unterscheiden!");
       return;
     }
     const akt = runden.at(idx);
@@ -242,18 +242,18 @@ function starteKap10HoerenPF() {
         <div class="quiz-meta"><span>10.2 ${akt.label}: piano (p) oder forte (f)?</span><span>${idx + 1} / ${runden.length}</span></div>
         <div style="margin:14px 0;">
           <button type="button" class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f; max-width:250px;"
-                  onclick="replayKap10_2()">🔊 Orchester nochmals hören</button>
+                  onclick="replayKap13_2()">🔊 Orchester nochmals hören</button>
         </div>
         <p class="quiz-hint">${hinweis}</p>
         <div class="answer-grid" style="grid-template-columns:1fr 1fr; margin-top:16px;">
-          <button type="button" class="answer-btn" style="background:#e0f2fe; border-color:#0284c7; color:#0c4a6e;" onclick="checkKap10_2('p')">🐭 piano (p) – sanft & leise</button>
-          <button type="button" class="answer-btn" style="background:#fee2e2; border-color:#ef4444; color:#7f1d1d;" onclick="checkKap10_2('f')">🦁 forte (f) – kräftig & laut</button>
+          <button type="button" class="answer-btn" style="background:#e0f2fe; border-color:#0284c7; color:#0c4a6e;" onclick="checkKap13_2('p')">🐭 piano (p) – sanft & leise</button>
+          <button type="button" class="answer-btn" style="background:#fee2e2; border-color:#ef4444; color:#7f1d1d;" onclick="checkKap13_2('f')">🦁 forte (f) – kräftig & laut</button>
         </div>
       </div>`;
   };
 
-  window.replayKap10_2 = () => spieleAkt(runden.at(idx));
-  window.checkKap10_2 = (wahl) => {
+  window.replayKap13_2 = () => spieleAkt(runden.at(idx));
+  window.checkKap13_2 = (wahl) => {
     if (wahl === runden.at(idx).art) {
       idx++;
       render("Super gehört! ✅", true);
@@ -266,8 +266,8 @@ function starteKap10HoerenPF() {
 }
 
 // 10.3 Crescendo (<) & Decrescendo (>) – Erklär-Atelier & Gabel-Ziehen (8 Runden)
-function starteKap10CrescendoWissen() {
-  const runden = mischeZufallKap10(Array.of(
+function starteKap13CrescendoWissen() {
+  const runden = mischeZufallKap13(Array.of(
     { links: "p", rechts: "f", ziel: "cresc", szene: "Von ganz leise (p) nach ganz laut (f) anschwellen", midi: 60, inst: "streicher" },
     { links: "f", rechts: "p", ziel: "decresc", szene: "Von ganz laut (f) nach ganz leise (p) verklingen", midi: 67, inst: "streicher" },
     { links: "🐭", rechts: "🦁", ziel: "cresc", szene: "Aus einer kleinen Maus wird ein brüllender Löwe", midi: 62, inst: "blaeser" },
@@ -303,13 +303,13 @@ function starteKap10CrescendoWissen() {
           💡 <strong>Eselsbrücke für die Gabel:</strong> Wo die Gabel <strong>spitz/eng</strong> ist, ist der Ton <strong>klein & leise</strong>. Wo sie sich <strong>weit öffnet</strong>, ist der Ton <strong>gross & laut</strong>!
         </div>
         <button type="button" class="answer-btn" style="background:#f59e0b; border-color:#b45309; color:#fff; font-size:19px; padding:14px 28px;"
-                onclick="starteKap10_3Spiel()">Los zum Gabel-Ziehen! 📐</button>
+                onclick="starteKap13_3Spiel()">Los zum Gabel-Ziehen! 📐</button>
       </div>`;
   };
 
   const render = (hinweis = "Ziehe die richtige Gabel (< oder >) in die Mitte (oder tippe erst Gabel, dann Mitte)!") => {
     if (idx >= runden.length) {
-      abschliessenSpiel("kap10_3", 170, "Gabel-Architekt! 📐", "Crescendo (<) und decrescendo (>) setzt du jetzt fehlerfrei ein!");
+      abschliessenSpiel("kap13_3", 170, "Gabel-Architekt! 📐", "Crescendo (<) und decrescendo (>) setzt du jetzt fehlerfrei ein!");
       return;
     }
     const r = runden.at(idx);
@@ -318,8 +318,8 @@ function starteKap10CrescendoWissen() {
       { id: "decresc", titel: "> decrescendo (leiser)", farbe: "#0284c7" }
     ).map((g) => `
       <div draggable="true"
-           ondragstart="event.dataTransfer.setData('text/plain','${g.id}'); kap10WaehleGabel('${g.id}', false);"
-           onclick="kap10WaehleGabel('${g.id}', true)"
+           ondragstart="event.dataTransfer.setData('text/plain','${g.id}'); kap13WaehleGabel('${g.id}', false);"
+           onclick="kap13WaehleGabel('${g.id}', true)"
            style="padding:12px 20px; border-radius:14px; background:${g.farbe}; color:#fff; font-weight:900; font-size:19px;
                   cursor:grab; user-select:none; border:3px solid ${gewaehlt === g.id ? "#0f172a" : "#ffffff"};">
         ${g.titel}
@@ -334,8 +334,8 @@ function starteKap10CrescendoWissen() {
           <div style="font-size:24px; font-weight:900; padding:12px 16px; background:#f1f5f9; border-radius:12px;">${r.links}</div>
           <div ondragover="event.preventDefault(); this.style.transform='scale(1.06)';"
                ondragleave="this.style.transform='scale(1)';"
-               ondrop="kap10DropGabel(event)"
-               onclick="kap10KlickGabel()"
+               ondrop="kap13DropGabel(event)"
+               onclick="kap13KlickGabel()"
                style="flex:1; min-height:66px; border:3px dashed #7c3aed; border-radius:14px; background:#f5f3ff;
                       display:flex; align-items:center; justify-content:center; font-weight:800; color:#7c3aed; cursor:pointer;">
             ⬇️ Gabel hier ablegen
@@ -363,21 +363,21 @@ function starteKap10CrescendoWissen() {
     }
   };
 
-  window.starteKap10_3Spiel = () => render();
-  window.kap10WaehleGabel = (id, neu) => {
+  window.starteKap13_3Spiel = () => render();
+  window.kap13WaehleGabel = (id, neu) => {
     gewaehlt = id;
     if (neu) render("Gabel gewählt – tippe jetzt auf das gestrichelte Feld in der Mitte!");
   };
-  window.kap10DropGabel = (ev) => {
+  window.kap13DropGabel = (ev) => {
     ev.preventDefault();
     pruefe(ev.dataTransfer.getData("text/plain") || gewaehlt);
   };
-  window.kap10KlickGabel = () => pruefe(gewaehlt);
+  window.kap13KlickGabel = () => pruefe(gewaehlt);
   zeigeErklaerung();
 }
 // 10.4 Orchester-Welle hören: Schwillt der gehaltene Ton an (<) oder verklingt er (>)? (8 Runden)
-function starteKap10HoerenCrescendo() {
-  const runden = mischeZufallKap10(Array.of(
+function starteKap13HoerenCrescendo() {
+  const runden = mischeZufallKap13(Array.of(
     { typ: "ton", midi: 60, art: "lauter", inst: "streicher", label: "🎻 Geigen-Bogen" },
     { typ: "ton", midi: 67, art: "leiser", inst: "streicher", label: "🎻 Geigen-Bogen" },
     { typ: "ton", midi: 62, art: "lauter", inst: "blaeser", label: "🎺 Waldhorn" },
@@ -400,7 +400,7 @@ function starteKap10HoerenCrescendo() {
 
   const render = (hinweis = "Höre auf die Orchester-Welle: Wird der Klang immer lauter (<) oder immer leiser (>)?", autoPlay = true) => {
     if (idx >= runden.length) {
-      abschliessenSpiel("kap10_4", 190, "Lautstärke-Detektiv! 🌊", "Jedes Crescendo und Decrescendo im Orchester hörst du sofort!");
+      abschliessenSpiel("kap13_4", 190, "Lautstärke-Detektiv! 🌊", "Jedes Crescendo und Decrescendo im Orchester hörst du sofort!");
       return;
     }
     const akt = runden.at(idx);
@@ -411,18 +411,18 @@ function starteKap10HoerenCrescendo() {
         <div class="quiz-meta"><span>10.4 ${akt.label}: Welle hören</span><span>${idx + 1} / ${runden.length}</span></div>
         <div style="margin:14px 0;">
           <button type="button" class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f; max-width:250px;"
-                  onclick="replayKap10_4()">🔊 Welle nochmals hören</button>
+                  onclick="replayKap13_4()">🔊 Welle nochmals hören</button>
         </div>
         <p class="quiz-hint">${hinweis}</p>
         <div class="answer-grid" style="grid-template-columns:1fr 1fr; margin-top:16px;">
-          <button type="button" class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f;" onclick="checkKap10_4('lauter')">📈 &lt; crescendo (immer lauter)</button>
-          <button type="button" class="answer-btn" style="background:#e0f2fe; border-color:#0284c7; color:#0c4a6e;" onclick="checkKap10_4('leiser')">📉 &gt; decrescendo (immer leiser)</button>
+          <button type="button" class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f;" onclick="checkKap13_4('lauter')">📈 &lt; crescendo (immer lauter)</button>
+          <button type="button" class="answer-btn" style="background:#e0f2fe; border-color:#0284c7; color:#0c4a6e;" onclick="checkKap13_4('leiser')">📉 &gt; decrescendo (immer leiser)</button>
         </div>
       </div>`;
   };
 
-  window.replayKap10_4 = () => spieleAkt(runden.at(idx));
-  window.checkKap10_4 = (wahl) => {
+  window.replayKap13_4 = () => spieleAkt(runden.at(idx));
+  window.checkKap13_4 = (wahl) => {
     if (wahl === runden.at(idx).art) {
       idx++;
       render("Goldrichtig gehört! ✅", true);
@@ -435,8 +435,8 @@ function starteKap10HoerenCrescendo() {
 }
 
 // 10.5 Boss-Challenge: Live-Dirigenten-Konzert (8 gemischte Runden)
-function starteKap10Boss() {
-  const aufgaben = mischeZufallKap10(Array.of(
+function starteKap13Boss() {
+  const aufgaben = mischeZufallKap13(Array.of(
     { typ: "quiz", frage: "Das Orchester soll wie eine leise Maus schleichen. Welches Zeichen zeigst du?", antwort: "p", opt: Array.of("p|🐭 p (piano)", "mf|🦊 mf (mezzoforte)", "f|🦁 f (forte)") },
     { typ: "quiz", frage: "Die Trompeten sollen eine strahlende Fanfare schmettern! Welches Zeichen gilt?", antwort: "f", opt: Array.of("p|🐭 p (piano)", "mf|🦊 mf (mezzoforte)", "f|🦁 f (forte)") },
     { typ: "quiz", frage: "Was bedeutet das italienische Wort «crescendo»?", antwort: "lauter", opt: Array.of("lauter|📈 Wachsend / immer lauter", "leiser|📉 Abnehmend / immer leiser") },
@@ -458,7 +458,7 @@ function starteKap10Boss() {
 
   const render = (hinweis = "", autoPlay = true) => {
     if (idx >= aufgaben.length) {
-      abschliessenSpiel("kap10_5", 230, "Meister-Dirigent! 🏆", "Du hast das ganze Orchester mit Streichern und Bläsern souverän dirigiert!");
+      abschliessenSpiel("kap13_5", 230, "Meister-Dirigent! 🏆", "Du hast das ganze Orchester mit Streichern und Bläsern souverän dirigiert!");
       return;
     }
     const akt = aufgaben.at(idx);
@@ -466,7 +466,7 @@ function starteKap10Boss() {
     if (istHoer && autoPlay) spieleBossAudio(akt);
 
     const replayBtn = istHoer
-      ? `<div style="margin:12px 0;"><button type="button" class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f; max-width:240px;" onclick="replayKap10Boss()">🔊 Orchester nochmal hören</button></div>`
+      ? `<div style="margin:12px 0;"><button type="button" class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f; max-width:240px;" onclick="replayKap13Boss()">🔊 Orchester nochmal hören</button></div>`
       : "";
 
     const opts = akt.typ === "quiz"
@@ -477,7 +477,7 @@ function starteKap10Boss() {
 
     const btns = opts.map((e) => {
       const [v, l] = e.split("|");
-      return `<button type="button" class="answer-btn" style="background:#ede9fe; border-color:#7c3aed; color:#4c1d95;" onclick="checkKap10Boss('${v}')">${l}</button>`;
+      return `<button type="button" class="answer-btn" style="background:#ede9fe; border-color:#7c3aed; color:#4c1d95;" onclick="checkKap13Boss('${v}')">${l}</button>`;
     }).join("");
 
     document.getElementById("main-content").innerHTML = `
@@ -490,8 +490,8 @@ function starteKap10Boss() {
       </div>`;
   };
 
-  window.replayKap10Boss = () => spieleBossAudio(aufgaben.at(idx));
-  window.checkKap10Boss = (wahl) => {
+  window.replayKap13Boss = () => spieleBossAudio(aufgaben.at(idx));
+  window.checkKap13Boss = (wahl) => {
     const akt = aufgaben.at(idx);
     const ziel = akt.antwort || akt.art;
     if (wahl === ziel) {

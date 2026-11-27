@@ -75,6 +75,69 @@ function baueViolinSystemSVG(notenListe, optionen = {}) {
       </svg>
     </div>`;
 }
+function baueKap6SchneemannSVG() {
+  // Nutzt exakt das Koordinatensystem aus kapitel6.js:
+  // stufe 0 = c' (Y=160), stufe 2 = e' (Y=140), stufe 4 = g' (Y=120, lila G-Linie)
+  const basisSvg = baueViolinSystemSVG(
+    Array.of(
+      { stufe: 0, schlaege: 4, farbe: "#7c3aed" },
+      { stufe: 2, schlaege: 4, farbe: "#7c3aed" },
+      { stufe: 4, schlaege: 4, farbe: "#7c3aed" }
+    ),
+    { markiereGLinie: true }
+  );
+
+  // Wir bauen eine Kombi-Grafik: links die lila G-Linie im Violinschlüssel, rechts die 3 Ganzen Noten übereinander als Schneemann!
+  const yC = 160, yE = 140, yG = 120, sx = 240;
+  const linien = [140, 120, 100, 80, 60].map((y, idx) =>
+    `<line x1="22" y1="${y}" x2="348" y2="${y}" stroke="${idx === 1 ? "#7c3aed" : "#334155"}" stroke-width="${idx === 1 ? "3.4" : "2.3"}" stroke-linecap="round" />`
+  ).join("");
+
+  return `
+    <svg viewBox="0 0 370 195" style="width:100%; max-width:390px; height:auto; background:#fff; border:2px solid #ddd6fe; border-radius:16px; display:block; margin:8px auto;">
+      ${linien}
+      <image href="violin.svg" x="22" y="19" width="74" height="164" preserveAspectRatio="xMidYMid meet" />
+      <circle cx="59" cy="${yG}" r="5.5" fill="#7c3aed" />
+      <text x="102" y="${yG - 6}" font-size="13" font-weight="900" fill="#7c3aed">g'-Linie (Bauch)</text>
+
+      <!-- Hilfslinie für c' -->
+      <line x1="${sx - 24}" y1="${yC}" x2="${sx + 24}" y2="${yC}" stroke="#0f172a" stroke-width="2.5" />
+
+      <!-- Schneemann aus 3 Ganzen Noten (c' - e' - g') -->
+      <ellipse cx="${sx}" cy="${yC}" rx="15" ry="9.5" fill="#ffffff" stroke="#7c3aed" stroke-width="3.2" />
+      <ellipse cx="${sx}" cy="${yE}" rx="13.5" ry="9" fill="#ffffff" stroke="#7c3aed" stroke-width="3.2" />
+      <ellipse cx="${sx}" cy="${yG}" rx="12" ry="8.5" fill="#ffffff" stroke="#7c3aed" stroke-width="3.2" />
+
+      <!-- Zylinder auf g' -->
+      <line x1="${sx - 14}" y1="${yG - 11}" x2="${sx + 14}" y2="${yG - 11}" stroke="#0f172a" stroke-width="2.5" />
+      <rect x="${sx - 8}" y="${yG - 22}" width="16" height="11" rx="2" fill="#0f172a" />
+
+      <!-- Beschriftung rechts daneben -->
+      <text x="${sx + 26}" y="${yC + 4}" font-size="14" font-weight="900" fill="#5b21b6">c' (Hilfslinie)</text>
+      <text x="${sx + 26}" y="${yE + 4}" font-size="14" font-weight="900" fill="#5b21b6">e' (1. Linie)</text>
+      <text x="${sx + 26}" y="${yG + 4}" font-size="14" font-weight="900" fill="#5b21b6">g' (2. Linie)</text>
+    </svg>`;
+}
+
+function zeigeKap6Erklaerung(onWeiter) {
+  document.getElementById("main-content").innerHTML = `
+    <div class="card" style="text-align:center;">
+      <div class="quiz-meta"><span>Geheimnis des Violinschlüssels</span><span>Merkkarte 🎼</span></div>
+      <h2 style="color:#5b21b6; margin:4px 0;">Der G-Schlüssel &amp; der Schneemann</h2>
+      ${baueKap6SchneemannSVG()}
+      <div style="background:#f5f3ff; border:2px solid #8b5cf6; border-radius:14px; padding:12px; max-width:520px; margin:8px auto; text-align:left; font-size:15px; line-height:1.55; color:#3b0764;">
+        <div>🎼 <strong>Ursprünglich ein G:</strong> Der Violinschlüssel war früher ein geschwungenes <strong>G</strong>. Die lila 2. Linie mitten durch seinen Bauch ist deshalb immer das <strong>g'</strong>!</div>
+        <div style="margin-top:6px;">⛄ <strong>Der Schneemann (c' – e' – g'):</strong> Drei Ganze Noten auf den drei untersten Stufen übereinander bilden einen <strong>Schneemann</strong>: Unten <strong>c'</strong>, in der Mitte <strong>e'</strong> und oben als Kopf <strong>g'</strong>!</div>
+      </div>
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:10px 0;">
+        <button type="button" class="btn-ghost" onclick="klavierAudio.spieleMidi(67, 0.7)">🔊 g' anhören</button>
+        <button type="button" class="btn-ghost" onclick="klavierAudio.spieleMidi(60,0.8); setTimeout(()=>klavierAudio.spieleMidi(64,0.8),220); setTimeout(()=>klavierAudio.spieleMidi(67,0.9),440);">🔊 Schneemann c'–e'–g' hören</button>
+      </div>
+      <button type="button" class="btn-primary" style="background:#7c3aed; margin-top:6px;" id="kap6-erklaerung-ok">Alles klar, weiter! 🚀</button>
+    </div>`;
+  document.getElementById("kap6-erklaerung-ok").onclick = onWeiter;
+}
+
 
 function starteKap6Spiel(nummer) {
   if (typeof appMusik !== "undefined") {
@@ -84,13 +147,14 @@ function starteKap6Spiel(nummer) {
   const bgAudio = document.getElementById("bg-music");
   if (bgAudio) bgAudio.pause();
 
-  if (nummer === 1) starteKap6AnkerToene();
+  if (nummer === 1) zeigeKap6Erklaerung(() => starteKap6AnkerToene());
   if (nummer === 2) starteKap6NotennamenLesen();
   if (nummer === 3) starteKap6NoteAufKlavier();
   if (nummer === 4) starteKap6KinderliederNoten();
   if (nummer === 5) starteKap6TonUndRhythmus();
   if (nummer === 6) starteKap6FinaleDiplom();
 }
+
 
 // 6.1 Die 3 Anker-Töne im Violinschlüssel (C – E – G) (10 Runden)
 function starteKap6AnkerToene() {
