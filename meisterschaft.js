@@ -1,9 +1,13 @@
-// msam quiz kids: Schüler-Login, Cloud-Datenbank & Lehrpersonen-Cockpit
+// msam quiz kids: Schüler-Login, Cloud-Datenbank & Lehrpersonen-Cockpit (Teil 1/4)
 
 const MSAM_PROTO = "https" + "://";
 const MSAM_HOST = "firestore" + ".googleapis.com";
 const MSAM_PROJECT_ID = "msam-quiz-kids";
-const MSAM_FIRESTORE_URL = `${MSAM_PROTO}${MSAM_HOST}/v1/projects/${MSAM_PROJECT_ID}/databases/(default)/documents/msam_schueler`;
+const MSAM_BASE_URL = `${MSAM_PROTO}${MSAM_HOST}/v1/projects/${MSAM_PROJECT_ID}/databases/(default)/documents`;
+const MSAM_FIRESTORE_URL = `${MSAM_BASE_URL}/msam_schueler`;
+const MSAM_LP_URL = `${MSAM_BASE_URL}/msam_lehrpersonen`;
+const LP_REG_CODE = "musik2026";
+
 const MSAM_LEHRPERSONEN = Array.of(
   { id: "adrian_popp", name: "Adrian Popp (Drumset / Perkussion)", pin: "1001" },
   { id: "albert_graf", name: "Albert Graf (Hackbrett)", pin: "1002" },
@@ -49,6 +53,23 @@ const MSAM_LEHRPERSONEN = Array.of(
 
 window._msamMemoryProfil = window._msamMemoryProfil || null;
 
+async function holeAlleLPs() {
+  try {
+    const res = await fetch(`${MSAM_LP_URL}?pageSize=200`);
+    const data = res.ok ? await res.json() : {};
+    const ext = (data.documents || []).map((d) => ({
+      id: d.name.split("/").pop(),
+      name: `${d.fields.name.stringValue} [${d.fields.schule.stringValue}]`,
+      pin: d.fields.pin.stringValue,
+      schule: d.fields.schule.stringValue,
+      extern: true
+    }));
+    return [...MSAM_LEHRPERSONEN, ...ext];
+  } catch (e) {
+    return MSAM_LEHRPERSONEN;
+  }
+}
+
 function ladeMsamProfil() {
   if (window._msamMemoryProfil) return window._msamMemoryProfil;
   try {
@@ -63,9 +84,7 @@ function ladeMsamProfil() {
 
 function speichereMsamProfil(profil) {
   window._msamMemoryProfil = profil;
-  try {
-    localStorage.setItem("msamSchuelerProfil", JSON.stringify(profil));
-  } catch (e) {}
+  try { localStorage.setItem("msamSchuelerProfil", JSON.stringify(profil)); } catch (e) {}
 }
 
 function abmeldenMsamKind() {
@@ -77,16 +96,12 @@ function abmeldenMsamKind() {
   } catch (e) {}
   const starEl = document.getElementById("star-count");
   if (starEl) starEl.textContent = "0";
-  if (typeof zeigeMsamAnmeldung === "function") {
-    zeigeMsamAnmeldung(false);
-  } else {
-    location.reload();
-  }
+  if (typeof zeigeMsamAnmeldung === "function") zeigeMsamAnmeldung(false);
+  else location.reload();
 }
 
 function baueMsamStatusLeiste() {
-  const profil = ladeMsamProfil();
-  if (!profil) return "";
+  if (!ladeMsamProfil()) return "";
   return `
     <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:12px;">
       <button class="btn-ghost" onclick="zeigeMsamRangliste(false)">🏆 Rangliste</button>
@@ -95,7 +110,7 @@ function baueMsamStatusLeiste() {
       <button class="btn-ghost" onclick="abmeldenMsamKind()" style="border-color:#fca5a5; color:#b91c1c;">🚪 Abmelden</button>
     </div>`;
 }
-
+// === TEIL 2/4: CLOUD-SYNC & DATENBANK ===
 
 async function msamSafeFirestorePatch(profil, body) {
   const docUrl = `${MSAM_FIRESTORE_URL}/${encodeURIComponent(profil.id)}`;
@@ -104,146 +119,79 @@ async function msamSafeFirestorePatch(profil, body) {
 
   try {
     const getRes = await fetch(docUrl);
-    if (getRes.ok && body && body.fields) {
-      const cloudJson = await getRes.json();
-      const cf = cloudJson.fields || {};
-
-      // 1. Höhere Sterne behalten
-      const cloudSterne = Number(cf.sterne?.integerValue || cf.sterne?.doubleValue || 0);
-      finalSterne = Math.max(cloudSterne, finalSterne);
+    if (getRes.ok && body?.fields) {
+      const cf = (await getRes.json()).fields || {};
+      finalSterne = Math.max(Number(cf.sterne?.integerValue || cf.sterne?.doubleValue || 0), finalSterne);
       body.fields.sterne = { integerValue: String(finalSterne) };
 
-      // 2. Gelöste Aufgaben-Liste (erledigt) vereinigen
       const cloudErledigt = (cf.erledigt?.arrayValue?.values || []).map((v) => v.stringValue).filter(Boolean);
       finalErledigt = Array.from(new Set([...cloudErledigt, ...finalErledigt]));
+      body.fields.erledigt = { arrayValue: { values: finalErledigt.map((id) => ({ stringValue: id })) } };
 
-      body.fields.erledigt = {
-        arrayValue: { values: finalErledigt.map((id) => ({ stringValue: id })) }
-      };
-
-      // 3. Höhere erledigtAnzahl behalten
-      const cloudAnzahl = Number(cf.erledigtAnzahl?.integerValue || 0);
-      const maxAnzahl = Math.max(cloudAnzahl, finalErledigt.length, Number(body.fields.erledigtAnzahl?.integerValue || 0));
+      const maxAnzahl = Math.max(Number(cf.erledigtAnzahl?.integerValue || 0), finalErledigt.length);
       body.fields.erledigtAnzahl = { integerValue: String(maxAnzahl) };
-    }
-  } catch (e) {
-    console.warn("Firebase Vorab-Check übersprungen:", e);
-  }
-
-  // Vereinigte Daten unter allen verwendeten Speicherschlüsseln dieses Profils sichern
-  try {
-    const schluesselListe = new Set([
-      "klavierEntdeckerFortschritt",
-      `msam_quizkids_stand_${profil.id}`
-    ]);
-    if (typeof speicherSchluessel === "function") {
-      schluesselListe.add(speicherSchluessel());
-    }
-
-    schluesselListe.forEach((key) => {
-      let lokal = { sterne: 0, erledigt: [] };
-      try {
-        const roh = localStorage.getItem(key);
-        if (roh) lokal = JSON.parse(roh);
-      } catch (e) {}
-      lokal.sterne = finalSterne;
-      lokal.erledigt = finalErledigt;
-      localStorage.setItem(key, JSON.stringify(lokal));
-    });
-
-    const starEl = document.getElementById("star-count");
-    if (starEl) starEl.textContent = String(finalSterne);
-    if (typeof aktualisiereSterneAnzeige === "function") {
-      aktualisiereSterneAnzeige();
     }
   } catch (e) {}
 
-  return fetch(docUrl, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body)
-  });
+  try {
+    const keys = new Set(["klavierEntdeckerFortschritt", `msam_quizkids_stand_${profil.id}`]);
+    if (typeof speicherSchluessel === "function") keys.add(speicherSchluessel());
+    keys.forEach((key) => {
+      let lokal = {};
+      try { lokal = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) {}
+      localStorage.setItem(key, JSON.stringify({ ...lokal, sterne: finalSterne, erledigt: finalErledigt }));
+    });
+    const starEl = document.getElementById("star-count");
+    if (starEl) starEl.textContent = String(finalSterne);
+    if (typeof aktualisiereSterneAnzeige === "function") aktualisiereSterneAnzeige();
+  } catch (e) {}
+
+  return fetch(docUrl, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 }
 
 async function synchronisiereFortschrittMitCloud(direktStand = null) {
   const profil = ladeMsamProfil();
   if (!profil) return;
 
-  let lokaleSterne = Math.max(
-    Number(direktStand?.sterne) || 0,
-    Number(window._msamMemoryStand?.sterne) || 0
-  );
-  let lokaleErledigt = Array.from(new Set([
-    ...(direktStand?.erledigt || []),
-    ...(window._msamMemoryStand?.erledigt || [])
-  ]));
+  let lokaleSterne = Math.max(Number(direktStand?.sterne) || 0, Number(window._msamMemoryStand?.sterne) || 0);
+  let lokaleErledigt = Array.from(new Set([...(direktStand?.erledigt || []), ...(window._msamMemoryStand?.erledigt || [])]));
 
-  const leseSchluessel = [
-    `msam_quizkids_stand_${profil.id}`,
-    "klavierEntdeckerFortschritt"
-  ];
-  if (typeof speicherSchluessel === "function") {
-    leseSchluessel.unshift(speicherSchluessel());
-  }
-
-  leseSchluessel.forEach((key) => {
+  const keys = [`msam_quizkids_stand_${profil.id}`, "klavierEntdeckerFortschritt"];
+  if (typeof speicherSchluessel === "function") keys.unshift(speicherSchluessel());
+  keys.forEach((key) => {
     try {
-      const roh = localStorage.getItem(key);
-      if (roh) {
-        const parsed = JSON.parse(roh);
-        if (typeof parsed.sterne === "number" && parsed.sterne > lokaleSterne) {
-          lokaleSterne = parsed.sterne;
-        }
-        if (Array.isArray(parsed.erledigt)) {
-          lokaleErledigt = Array.from(new Set([...lokaleErledigt, ...parsed.erledigt]));
-        }
-      }
+      const p = JSON.parse(localStorage.getItem(key) || "null");
+      if (p?.sterne > lokaleSterne) lokaleSterne = p.sterne;
+      if (Array.isArray(p?.erledigt)) lokaleErledigt = Array.from(new Set([...lokaleErledigt, ...p.erledigt]));
     } catch (e) {}
   });
 
-  // 1. Zuerst den aktuellen Stand aus Firebase abrufen (Zwei-Wege-Sync)
-  let cloudSterne = 0;
-  let cloudErledigt = [];
+  let cloudSterne = 0, cloudErledigt = [];
   try {
     const getRes = await fetch(`${MSAM_FIRESTORE_URL}/${profil.id}`);
     if (getRes.ok) {
-      const doc = await getRes.json();
-      const f = doc.fields || {};
-      if (f.sterne && f.sterne.integerValue) {
-        cloudSterne = Number(f.sterne.integerValue) || 0;
-      }
-      if (f.erledigt && f.erledigt.arrayValue && Array.isArray(f.erledigt.arrayValue.values)) {
-        cloudErledigt = f.erledigt.arrayValue.values
-          .map((v) => v.stringValue)
-          .filter(Boolean);
-      }
+      const f = (await getRes.json()).fields || {};
+      cloudSterne = Number(f.sterne?.integerValue || 0);
+      cloudErledigt = (f.erledigt?.arrayValue?.values || []).map((v) => v.stringValue).filter(Boolean);
     }
-  } catch (e) {
-    console.warn("Cloud-Abruf fehlgeschlagen, nutze lokalen Stand:", e);
-  }
+  } catch (e) {}
 
-  // 2. Immer den höheren Sternestand & alle erledigten Spiele zusammenführen
   const besteSterne = Math.max(lokaleSterne, cloudSterne);
   const alleErledigt = Array.from(new Set([...lokaleErledigt, ...cloudErledigt]));
-
-  // 3. Zusammengeführten Stand lokal auf diesem Gerät speichern & Anzeige aktualisieren
-  const neuerStand = { sterne: besteSterne, erledigt: alleErledigt };
-  leseSchluessel.forEach((key) => {
+  keys.forEach((key) => {
     try {
-      const altRoh = localStorage.getItem(key);
-      const altObj = altRoh ? JSON.parse(altRoh) : {};
-      localStorage.setItem(key, JSON.stringify({ ...altObj, ...neuerStand }));
+      const alt = JSON.parse(localStorage.getItem(key) || "{}");
+      localStorage.setItem(key, JSON.stringify({ ...alt, sterne: besteSterne, erledigt: alleErledigt }));
     } catch (e) {}
   });
-
   const starEl = document.getElementById("star-count");
   if (starEl) starEl.textContent = String(besteSterne);
 
-  // 4. Zusammengeführten Stand sicher in Firebase speichern
-  const body = {
+  await msamSafeFirestorePatch(profil, {
     fields: {
       vorname: { stringValue: profil.vorname },
       nachname: { stringValue: profil.nachname },
+      schule: { stringValue: profil.schule || "MSAM" },
       lehrpersonId: { stringValue: profil.lehrpersonId },
       lehrpersonName: { stringValue: profil.lehrpersonName },
       sterne: { integerValue: String(besteSterne) },
@@ -251,133 +199,129 @@ async function synchronisiereFortschrittMitCloud(direktStand = null) {
       erledigt: { arrayValue: { values: alleErledigt.map((id) => ({ stringValue: String(id) })) } },
       letztesSpiel: { stringValue: new Date().toISOString() }
     }
-  };
-  await msamSafeFirestorePatch(profil, body);
+  });
 }
 
 async function ladeAlleMsamSchuelerAusCloud() {
-  const res = await fetch(`${MSAM_FIRESTORE_URL}?pageSize=200`);
-  if (!res.ok) {
-    const err = await res.json();
-    throw new Error(err.error ? err.error.message : "HTTP " + res.status);
-  }
+  const res = await fetch(`${MSAM_FIRESTORE_URL}?pageSize=300`);
+  if (!res.ok) throw new Error("HTTP " + res.status);
   const data = await res.json();
-  if (!data.documents) return Array.of();
-  return data.documents.map((doc) => {
+  return (data.documents || []).map((doc) => {
     const f = doc.fields || {};
-    const id = doc.name.split("/").pop();
     return {
-      id,
-      vorname: f.vorname ? f.vorname.stringValue : "",
-      nachname: f.nachname ? f.nachname.stringValue : "",
-      lehrpersonId: f.lehrpersonId ? f.lehrpersonId.stringValue : "",
-      lehrpersonName: f.lehrpersonName ? f.lehrpersonName.stringValue : "",
-      sterne: f.sterne ? Number(f.sterne.integerValue) : 0,
-      erledigtAnzahl: f.erledigtAnzahl ? Number(f.erledigtAnzahl.integerValue) : 0,
-      letztesSpiel: f.letztesSpiel ? f.letztesSpiel.stringValue : ""
+      id: doc.name.split("/").pop(),
+      vorname: f.vorname?.stringValue || "",
+      nachname: f.nachname?.stringValue || "",
+      schule: f.schule?.stringValue || "MSAM",
+      lehrpersonId: f.lehrpersonId?.stringValue || "",
+      lehrpersonName: f.lehrpersonName?.stringValue || "",
+      sterne: Number(f.sterne?.integerValue || 0),
+      erledigtAnzahl: Number(f.erledigtAnzahl?.integerValue || 0),
+      letztesSpiel: f.letztesSpiel?.stringValue || ""
     };
   });
 }
-function zeigeMsamAnmeldung(alsModal = false) {
-  const aktuellesProfil = ladeMsamProfil();
-  const lpOptionen = MSAM_LEHRPERSONEN.map((lp) => {
-    const sel = aktuellesProfil && aktuellesProfil.lehrpersonId === lp.id ? "selected" : "";
-    return `<option value="${lp.id}" ${sel}>${lp.name}</option>`;
-  }).join("");
+// === TEIL 3/4: ANMELDUNG & SELBST-REGISTRIERUNG ===
 
-  const html = `
+async function zeigeMsamAnmeldung(alsModal = false) {
+  const p = ladeMsamProfil();
+  const lps = await holeAlleLPs();
+  const opts = lps.map((lp) => `<option value="${lp.id}" ${p?.lehrpersonId === lp.id ? "selected" : ""}>${lp.name}</option>`).join("");
+
+  document.getElementById("main-content").innerHTML = `
     <div class="card" style="max-width:480px; margin:20px auto; text-align:center; border-top:6px solid #e11d48;">
       <div style="font-size:48px;">🏆🎶</div>
       <h2 style="margin:6px 0;"><span style="text-transform:lowercase;">msam quiz kids</span></h2>
-      <p class="quiz-hint">Gib deinen Namen ein und wähle deine Lehrperson an der <span style="text-transform:lowercase;">musikschule appenzeller mittelland</span> aus!</p>
-
-      <div style="text-align:left; margin-top:16px; display:flex; flex-direction:column; gap:12px;">
-        <div>
-          <label style="font-weight:800; font-size:14px;">Vorname</label>
-          <input id="msam-vorname" type="text" placeholder="z. B. Mia"
-                 value="${aktuellesProfil ? aktuellesProfil.vorname : ""}"
-                 style="width:100%; padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px; margin-top:4px; box-sizing:border-box;" />
-        </div>
-        <div>
-          <label style="font-weight:800; font-size:14px;">Nachname</label>
-          <input id="msam-nachname" type="text" placeholder="z. B. Muster"
-                 value="${aktuellesProfil ? aktuellesProfil.nachname : ""}"
-                 style="width:100%; padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px; margin-top:4px; box-sizing:border-box;" />
-        </div>
-        <div>
-          <label style="font-weight:800; font-size:14px;">Meine Lehrperson (<span style="text-transform:lowercase;">msam</span>)</label>
-          <select id="msam-lehrperson"
-                  style="width:100%; padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px; margin-top:4px; background:#ffffff;">
-            ${lpOptionen}
-          </select>
-        </div>
+      <p class="quiz-hint">Gib deinen Namen ein und wähle deine Lehrperson aus!</p>
+      <div style="text-align:left; margin-top:14px; display:flex; flex-direction:column; gap:10px;">
+        <input id="msam-vorname" type="text" placeholder="Vorname (z. B. Mia)" value="${p?.vorname || ""}" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px;" />
+        <input id="msam-nachname" type="text" placeholder="Nachname (z. B. Muster)" value="${p?.nachname || ""}" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px;" />
+        <select id="msam-lehrperson" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px; background:#fff;">${opts}</select>
       </div>
-
-      <p id="msam-login-fehler" style="color:#dc2626; font-weight:700; margin-top:10px;"></p>
-
-      <div style="margin-top:16px; display:flex; gap:10px; justify-content:center;">
+      <p id="msam-login-fehler" style="color:#dc2626; font-weight:700; margin-top:8px;"></p>
+      <div style="margin-top:14px; display:flex; gap:10px; justify-content:center;">
         <button class="btn-primary" onclick="speichereMsamLogin()">Mitspielen ▶</button>
         ${alsModal ? `<button class="btn-ghost" onclick="zeigeStartseite()">Abbrechen</button>` : ""}
       </div>
+      <button class="btn-ghost" style="margin-top:14px; font-size:13px;" onclick="zeigeLpRegistrierung()">➕ Neue Lehrperson / Musikschule eintragen</button>
     </div>`;
-
-  document.getElementById("main-content").innerHTML = html;
 }
 
 window.speichereMsamLogin = async () => {
   const vorname = document.getElementById("msam-vorname").value.trim();
   const nachname = document.getElementById("msam-nachname").value.trim();
   const lpId = document.getElementById("msam-lehrperson").value;
+  if (!vorname || !nachname) return (document.getElementById("msam-login-fehler").textContent = "Bitte Vor- und Nachname eingeben!");
 
-  if (!vorname || !nachname) {
-    document.getElementById("msam-login-fehler").textContent = "Bitte Vorname und Nachname eingeben!";
-    return;
-  }
-  const lpObj = MSAM_LEHRPERSONEN.find((l) => l.id === lpId) || MSAM_LEHRPERSONEN.at(0);
-  const schuelerId = `${vorname.toLowerCase()}_${nachname.toLowerCase()}_${lpObj.id}`.replace(/[^a-z0-9_]/g, "");
+  const lps = await holeAlleLPs();
+  const lp = lps.find((l) => l.id === lpId) || MSAM_LEHRPERSONEN[0];
+  const id = `${vorname.toLowerCase()}_${nachname.toLowerCase()}_${lp.id}`.replace(/[^a-z0-9_]/g, "");
 
-  speichereMsamProfil({
-    id: schuelerId,
-    vorname,
-    nachname,
-    lehrpersonId: lpObj.id,
-    lehrpersonName: lpObj.name
-  });
-
-  try {
-    await synchronisiereFortschrittMitCloud();
-  } catch (e) {
-    console.warn("Cloud-Sync Fehler:", e);
-  }
+  speichereMsamProfil({ id, vorname, nachname, schule: lp.schule || "MSAM", lehrpersonId: lp.id, lehrpersonName: lp.name });
+  try { await synchronisiereFortschrittMitCloud(); } catch (e) {}
   if (typeof aktualisiereSterneAnzeige === "function") aktualisiereSterneAnzeige();
   zeigeStartseite();
 };
 
-function zeigeMsamLehrpersonenLogin() {
-  const lpOptionen = MSAM_LEHRPERSONEN.map((lp) => `<option value="${lp.id}">${lp.name}</option>`).join("");
+window.zeigeLpRegistrierung = () => {
+  document.getElementById("main-content").innerHTML = `
+    <div class="card" style="max-width:440px; margin:20px auto; text-align:center; border-top:6px solid #4f46e5;">
+      <h2>👩‍🏫 Lehrperson registrieren</h2>
+      <p class="quiz-hint">Trage dich ein, damit dich deine Schülerinnen und Schüler auswählen können.</p>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+        <input id="reg-name" placeholder="Name & Instrument (z. B. Anna Meier (Klavier))" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1;" />
+        <input id="reg-schule" placeholder="Musikschule (z. B. MS Romanshorn)" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1;" />
+        <input id="reg-pin" placeholder="Eigener Cockpit-PIN (mind. 4 Zeichen)" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1;" />
+        <input id="reg-code" placeholder="Freischalt-Code" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1;" />
+      </div>
+      <p id="reg-fehler" style="color:#dc2626; font-weight:700; margin-top:8px;"></p>
+      <div style="margin-top:12px; display:flex; gap:10px; justify-content:center;">
+        <button class="btn-primary" onclick="speichereNeueLp()">Speichern ✅</button>
+        <button class="btn-ghost" onclick="zeigeMsamAnmeldung(false)">Zurück</button>
+      </div>
+    </div>`;
+};
 
+window.speichereNeueLp = async () => {
+  const name = document.getElementById("reg-name").value.trim();
+  const schule = document.getElementById("reg-schule").value.trim();
+  const pin = document.getElementById("reg-pin").value.trim();
+  const code = document.getElementById("reg-code").value.trim();
+  if (!name || !schule || pin.length < 4) return (document.getElementById("reg-fehler").textContent = "Bitte alle Felder ausfüllen (PIN min. 4 Zeichen).");
+  if (code !== LP_REG_CODE) return (document.getElementById("reg-fehler").textContent = "Falscher Freischalt-Code!");
+
+  const lpId = `${schule}_${name}`.toLowerCase().replace(/[^a-z0-9]/g, "_").slice(0, 35) + "_" + Date.now().toString().slice(-3);
+  await fetch(`${MSAM_LP_URL}/${lpId}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ fields: { name: { stringValue: name }, schule: { stringValue: schule }, pin: { stringValue: pin } } })
+  });
+  zeigeMsamAnmeldung(false);
+};
+// === TEIL 4/4: COCKPIT, RANGLISTE & AUTO-SYNC ===
+
+async function zeigeMsamLehrpersonenLogin() {
+  const lps = await holeAlleLPs();
+  const opts = lps.map((lp) => `<option value="${lp.id}">${lp.name}</option>`).join("");
   document.getElementById("main-content").innerHTML = `
     <div class="card" style="max-width:440px; margin:20px auto; text-align:center;">
       <div style="font-size:44px;">👩‍🏫👨‍🏫</div>
-      <h2>Lehrpersonen-Cockpit (<span style="text-transform:lowercase;">msam</span>)</h2>
-      <p class="quiz-hint">Wähle deinen Namen und gib den PIN ein.</p>
-      <select id="lp-login-id" style="width:100%; padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px; margin-top:12px;">
-        ${lpOptionen}
-      </select>
-      <input id="lp-login-pin" type="password" placeholder="PIN"
-             style="width:100%; padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:18px; text-align:center; margin-top:10px; box-sizing:border-box;" />
+      <h2>Lehrpersonen-Cockpit</h2>
+      <select id="lp-login-id" style="width:100%; padding:12px; border-radius:12px; border:2px solid #cbd5e1; margin-top:10px;">${opts}</select>
+      <input id="lp-login-pin" type="password" placeholder="PIN" style="width:100%; padding:12px; border-radius:12px; border:2px solid #cbd5e1; text-align:center; margin-top:10px; box-sizing:border-box;" />
       <p id="lp-login-fehler" style="color:#dc2626; font-weight:700; margin-top:8px;"></p>
-      <div style="margin-top:14px; display:flex; gap:10px; justify-content:center;">
-        <button class="btn-primary" onclick="pruefeMsamLehrpersonenPin()">Cockpit öffnen</button>
+      <div style="margin-top:12px; display:flex; gap:10px; justify-content:center;">
+        <button class="btn-primary" onclick="pruefeMsamLehrpersonenPin()">Öffnen</button>
         <button class="btn-ghost" onclick="zeigeStartseite()">Zurück</button>
       </div>
     </div>`;
 }
+
 window.loescheMsamSchueler = async (schuelerId, name) => {
-  if (!confirm(`Eintrag von "${name}" wirklich aus der Rangliste löschen?`)) return;
+  if (!confirm(`Eintrag von "${name}" wirklich löschen?`)) return;
   await fetch(`${MSAM_FIRESTORE_URL}/${schuelerId}`, { method: "DELETE" });
-  const aktuellesProfil = ladeMsamProfil();
-  if (aktuellesProfil && aktuellesProfil.id === schuelerId) {
+  const p = ladeMsamProfil();
+  if (p && p.id === schuelerId) {
     localStorage.removeItem("msamSchuelerProfil");
     localStorage.removeItem("klavierEntdeckerFortschritt");
     localStorage.removeItem(`msam_quizkids_stand_${schuelerId}`);
@@ -388,111 +332,64 @@ window.loescheMsamSchueler = async (schuelerId, name) => {
 window.pruefeMsamLehrpersonenPin = async () => {
   const lpId = document.getElementById("lp-login-id").value;
   const pin = document.getElementById("lp-login-pin").value.trim();
-  const lp = MSAM_LEHRPERSONEN.find((l) => l.id === lpId);
-
-  if (!lp || pin !== "msam2026") {
-    document.getElementById("lp-login-fehler").textContent = "Falscher PIN! Bitte nochmals versuchen.";
-    return;
+  const lp = (await holeAlleLPs()).find((l) => l.id === lpId);
+  if (!lp || (lp.extern ? pin !== lp.pin : pin !== "msam2026")) {
+    return (document.getElementById("lp-login-fehler").textContent = "Falscher PIN!");
   }
 
-  let meineSchueler = Array.of();
-  let statusMeldung = "⏳ Lade Daten...";
-
-  try {
-    const alle = await ladeAlleMsamSchuelerAusCloud();
-    meineSchueler = alle.filter((s) => s.lehrpersonId === lp.id);
-    meineSchueler.sort((a, b) => (b.sterne || 0) - (a.sterne || 0));
-    statusMeldung = "✅ Online verbunden (" + meineSchueler.length + " Einträge gefunden).";
-  } catch (e) {
-    statusMeldung = "❌ Firebase-Fehler: " + e.message;
-  }
-
-  const listeHTML = meineSchueler.map((s) => {
+  const meine = (await ladeAlleMsamSchuelerAusCloud()).filter((s) => s.lehrpersonId === lp.id).sort((a, b) => b.sterne - a.sterne);
+  const liste = meine.map((s) => {
     const datum = s.letztesSpiel ? new Date(s.letztesSpiel).toLocaleDateString("de-CH") : "–";
-    return `
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:12px; border:2px solid #e2e8f0; border-radius:14px; margin-bottom:8px; background:#ffffff;">
-        <div style="text-align:left;">
-          <div style="font-weight:900; font-size:17px;">${s.vorname} ${s.nachname}</div>
-          <div style="font-size:13px; color:#475569;">Fortschritt: <b>${s.erledigtAnzahl || 0} / 30 Spiele</b> • Aktiv: ${datum}</div>
-        </div>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span style="font-weight:900; font-size:18px; color:#4f46e5;">${s.sterne || 0} ⭐</span>
-          <button class="btn-ghost" style="padding:6px 10px; color:#dc2626;" onclick="loescheMsamSchueler('${s.id}', '${s.vorname} ${s.nachname}')" title="Eintrag löschen">🗑️</button>
-        </div>
-      </div>`;
+    return `<div style="display:flex; justify-content:space-between; align-items:center; padding:10px; border:1px solid #e2e8f0; border-radius:12px; margin-bottom:6px;">
+      <div style="text-align:left;"><b>${s.vorname} ${s.nachname}</b><br><small>${s.erledigtAnzahl}/30 Spiele • ${datum}</small></div>
+      <div><b>${s.sterne} ⭐</b> <button class="btn-ghost" onclick="loescheMsamSchueler('${s.id}','${s.vorname}')">🗑️</button></div>
+    </div>`;
   }).join("");
 
   document.getElementById("main-content").innerHTML = `
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <div>
-          <h2 style="margin:0;">📋 Klasse von ${lp.name}</h2>
-          <p style="margin:6px 0 0; font-weight:700; color:#0f172a;">${statusMeldung}</p>
-        </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">📋 ${lp.name}</h3>
         <button class="btn-ghost" onclick="zeigeStartseite()">← Zurück</button>
       </div>
-      <div>${listeHTML || "<p>Es hat sich noch kein Schüler unter deinem Namen angemeldet.</p>"}</div>
+      ${liste || "<p>Noch keine Schüler angemeldet.</p>"}
     </div>`;
 };
 
-async function zeigeMsamRangliste() {
+async function zeigeMsamRangliste(alleSchulen = false) {
   const ziel = document.getElementById("main-content");
   ziel.innerHTML = `<div class="card" style="max-width:600px; margin:20px auto; text-align:center;"><h3>⏳ Lade Rangliste...</h3></div>`;
+  const meineSchule = ladeMsamProfil()?.schule || "MSAM";
 
   try {
-    const alle = await ladeAlleMsamSchuelerAusCloud();
-    alle.sort((a, b) => (b.sterne || 0) - (a.sterne || 0));
+    let alle = await ladeAlleMsamSchuelerAusCloud();
+    if (!alleSchulen) alle = alle.filter((s) => (s.schule || "MSAM") === meineSchule);
+    alle.sort((a, b) => b.sterne - a.sterne);
 
-    const zeilen = alle.map((s, index) => {
-      const rang = index === 0 ? "🥇" : index === 1 ? "🥈" : index === 2 ? "🥉" : `${index + 1}.`;
-      return `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px; border:2px solid #e2e8f0; border-radius:14px; margin-bottom:8px; background:#ffffff;">
-          <div style="display:flex; align-items:center; gap:12px; text-align:left;">
-            <span style="font-weight:900; font-size:18px; min-width:28px;">${rang}</span>
-            <div>
-              <div style="font-weight:900; font-size:16px;">${s.vorname} ${s.nachname}</div>
-              <div style="font-size:12px; color:#64748b;">${s.lehrpersonName || ""}</div>
-            </div>
-          </div>
-          <span style="font-weight:900; font-size:18px; color:#4f46e5;">${s.sterne || 0} ⭐</span>
-        </div>`;
+    const zeilen = alle.map((s, i) => {
+      const rang = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : `${i + 1}.`;
+      return `<div style="display:flex; justify-content:space-between; align-items:center; padding:10px; border:1px solid #e2e8f0; border-radius:12px; margin-bottom:6px;">
+        <div style="text-align:left;"><b>${rang} ${s.vorname} ${s.nachname}</b><br><small style="color:#64748b;">${s.lehrpersonName}</small></div>
+        <b style="color:#4f46e5;">${s.sterne} ⭐</b>
+      </div>`;
     }).join("");
 
     ziel.innerHTML = `
       <div class="card" style="max-width:600px; margin:20px auto;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-          <h2 style="margin:0;">🏆 Rangliste (<span style="text-transform:lowercase;">msam</span>)</h2>
-          <button class="btn-ghost" onclick="zeigeStartseite()">← Zurück</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <h2 style="margin:0;">🏆 Rangliste (${alleSchulen ? "Alle" : meineSchule})</h2>
+          <div>
+            <button class="btn-ghost" onclick="zeigeMsamRangliste(${!alleSchulen})">${alleSchulen ? "Nur meine Schule" : "Alle Schulen"}</button>
+            <button class="btn-ghost" onclick="zeigeStartseite()">← Zurück</button>
+          </div>
         </div>
-        <div>${zeilen || "<p>Noch keine Einträge in der Rangliste.</p>"}</div>
+        ${zeilen || "<p>Noch keine Einträge.</p>"}
       </div>`;
   } catch (e) {
-    ziel.innerHTML = `
-      <div class="card" style="max-width:600px; margin:20px auto; text-align:center; color:#dc2626;">
-        <h3>Fehler beim Laden der Rangliste</h3>
-        <p>${e.message}</p>
-        <button class="btn-ghost" onclick="zeigeStartseite()">← Zurück</button>
-      </div>`;
+    ziel.innerHTML = `<div class="card" style="text-align:center; color:#dc2626;"><p>Fehler: ${e.message}</p><button class="btn-ghost" onclick="zeigeStartseite()">← Zurück</button></div>`;
   }
 }
 
-// === STERNE & CLOUD-STAND AUTOMATISCH SYNCHRONISIEREN ===
-window.addEventListener("pagehide", () => {
-  if (typeof ladeMsamProfil === "function" && ladeMsamProfil()) {
-    synchronisiereFortschrittMitCloud();
-  }
-});
-
-window.addEventListener("load", () => {
-  if (typeof ladeMsamProfil === "function" && ladeMsamProfil()) {
-    synchronisiereFortschrittMitCloud();
-  }
-});
-
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && typeof ladeMsamProfil === "function" && ladeMsamProfil()) {
-    synchronisiereFortschrittMitCloud();
-  }
-});
-
-
+window.addEventListener("pagehide", () => { if (ladeMsamProfil()) synchronisiereFortschrittMitCloud(); });
+window.addEventListener("load", () => { if (ladeMsamProfil()) synchronisiereFortschrittMitCloud(); });
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && ladeMsamProfil()) synchronisiereFortschrittMitCloud(); });
