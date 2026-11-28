@@ -6,7 +6,7 @@ const MSAM_PROJECT_ID = "msam-quiz-kids";
 const MSAM_BASE_URL = `${MSAM_PROTO}${MSAM_HOST}/v1/projects/${MSAM_PROJECT_ID}/databases/(default)/documents`;
 const MSAM_FIRESTORE_URL = `${MSAM_BASE_URL}/msam_schueler`;
 const MSAM_LP_URL = `${MSAM_BASE_URL}/msam_lehrpersonen`;
-const LP_REG_CODE = "meister2026";
+const LP_REG_CODE = "meister2027";
 const MSAM_SCHULE = "Musikschule Appenzeller Mittelland (MSAM)";
 
 const MSAM_LEHRPERSONEN = Array.of(
@@ -383,7 +383,7 @@ window.pruefeMsamLehrpersonenPin = async () => {
   const lpId = document.getElementById("lp-login-id").value;
   const pin = document.getElementById("lp-login-pin").value.trim();
   const lp = (await holeAlleLPs()).find((l) => l.id === lpId);
-  if (!lp || (lp.extern ? pin !== lp.pin : pin !== "meister2026")) {
+  if (!lp || (lp.extern ? pin !== lp.pin : pin !== "meister2027")) {
     return (document.getElementById("lp-login-fehler").textContent = "Falscher PIN!");
   }
 
