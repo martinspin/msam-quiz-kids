@@ -1,4 +1,3 @@
-// Zeichnet Violin- und Bassschlüssel-Notensysteme inkl. Hilfslinien, Kreuz (sharp.svg) & Spickzettel
 // Zeichnet Violin-, Bass- oder schlüssellose Notensysteme inkl. Hilfslinien, Vorzeichen & Spickzettel
 function renderNotenSystem(containerId, config) {
   const container = document.getElementById(containerId);
@@ -6,6 +5,7 @@ function renderNotenSystem(containerId, config) {
 
   const {
     schluessel = "violin", // "violin", "bass" oder "ohne"
+    tonart = "",           // "G" (1#) oder "F" (1b) für Generalvorzeichen
     noten = [],            // [{ stufe: 2, farbe: "#4f46e5", label: "g'", kreuz: true, mitHals: true }]
     zeigeSpickzettel = false,
     taktstrichNach = null  // Index der Note, nach der ein Taktstrich gezeichnet wird
@@ -65,8 +65,17 @@ function renderNotenSystem(containerId, config) {
     svg += `<image href="bass.svg" x="26" y="64" height="72" />`;
   }
 
+  // Generalvorzeichen direkt hinter dem Notenschlüssel (G-Dur = 1#, F-Dur = 1b)
+  if (tonart === "G") {
+    const gy = yFuerStufe(schluessel === "bass" ? 6 : 8);
+    svg += `<image href="sharp.svg" x="103" y="${gy - 28.5}" width="18" height="57" preserveAspectRatio="xMidYMid meet" />`;
+  } else if (tonart === "F") {
+    const fy = yFuerStufe(schluessel === "bass" ? 2 : 4);
+    svg += `<image href="flat.svg" x="102" y="${fy - 34}" width="24" height="52" preserveAspectRatio="xMidYMid meet" />`;
+  }
+
   // Spiel-Noten zeichnen
-  const linksOffset = zeigeSpickzettel ? 226 : 138;
+  const linksOffset = zeigeSpickzettel ? 226 : (tonart ? 156 : 138);
   const verfuegbar = breite - linksOffset - 60;
 
   noten.forEach((note, idx) => {
@@ -77,13 +86,13 @@ function renderNotenSystem(containerId, config) {
     const y = yFuerStufe(note.stufe);
 
     // Hilfslinien korrekt auf den geraden Stufen (-2, -4 bzw. 10, 12) zeichnen
-    if (schluessel === "violin" && note.stufe <= -2) {
+    if ((schluessel === "violin" || schluessel === "bass") && note.stufe <= -2) {
       for (let hStufe = -2; hStufe >= note.stufe; hStufe -= 2) {
         const hy = yFuerStufe(hStufe);
         svg += `<line x1="${x - 22}" y1="${hy}" x2="${x + 22}" y2="${hy}" stroke="#1e293b" stroke-width="2.5" />`;
       }
     }
-    if (schluessel === "bass" && note.stufe >= 10) {
+    if ((schluessel === "violin" || schluessel === "bass") && note.stufe >= 10) {
       for (let hStufe = 10; hStufe <= note.stufe; hStufe += 2) {
         const hy = yFuerStufe(hStufe);
         svg += `<line x1="${x - 22}" y1="${hy}" x2="${x + 22}" y2="${hy}" stroke="#1e293b" stroke-width="2.5" />`;
@@ -133,7 +142,39 @@ function renderNotenSystem(containerId, config) {
     }
   });
 
+    // Artikulations-Zeichen (immer am Notenkopf gegenüber vom Hals!)
+  if (noten.length > 0 && config.artikulation) {
+    const pos = noten.map((n, i) => ({
+      x: noten.length <= 1 ? (breite + linksOffset) / 2 : linksOffset + (verfuegbar / (noten.length - 1)) * i,
+      y: yFuerStufe(n.stufe),
+      halsUnten: n.mitHals && n.stufe > 4
+    }));
+
+    if (config.artikulation === "legato" && pos.length >= 2) {
+      const p0 = pos.at(0);
+      const pEnd = pos.at(-1);
+      const alleOben = pos.every((p) => p.halsUnten);
+      if (alleOben) {
+        const hoechsterY = Math.min(...pos.map((p) => p.y));
+        svg += `<path d="M ${p0.x - 6} ${p0.y - 18} Q ${(p0.x + pEnd.x) / 2} ${hoechsterY - 46} ${pEnd.x + 6} ${pEnd.y - 18}" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" />`;
+      } else {
+        const tiefsterY = Math.max(...pos.map((p) => p.y));
+        svg += `<path d="M ${p0.x - 6} ${p0.y + 18} Q ${(p0.x + pEnd.x) / 2} ${tiefsterY + 46} ${pEnd.x + 6} ${pEnd.y + 18}" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" />`;
+      }
+    } else if (config.artikulation === "staccato") {
+      pos.forEach((p) => {
+        const py = p.halsUnten ? p.y - 18 : p.y + 18;
+        svg += `<circle cx="${p.x}" cy="${py}" r="4.5" fill="#dc2626" />`;
+      });
+    } else if (config.artikulation === "tenuto") {
+      pos.forEach((p) => {
+        const py = p.halsUnten ? p.y - 18 : p.y + 18;
+        svg += `<line x1="${p.x - 10}" y1="${py}" x2="${p.x + 10}" y2="${py}" stroke="#0d9488" stroke-width="4" stroke-linecap="round" />`;
+      });
+    }
+  }
+
   svg += `</svg>`;
   container.innerHTML = svg;
-}
 
+}

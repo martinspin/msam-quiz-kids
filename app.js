@@ -290,7 +290,109 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap18_5", titel: "18.5 Vorzeichen-Ritter (♯, ♭ & ♮ Zugbrücken)", punkte: 200, startFn: "starteKap18Spiel(5)" },
       { id: "kap18_6", titel: "18.6 Boss-Challenge: Drachen-Finale & Stufe-3-Diplom", punkte: 260, startFn: "starteKap18Spiel(6)" }
     )
-  }
+  },
+  // --- STUFE 4 (Kapitel 19–24) ---
+    {
+    id: 19,
+    stufe: 4,
+    icon: "🎭",
+    farbe: "#2563eb",
+    titel: "Kapitel 19: Artikulation & Spielweise (legato, staccato & tenuto)",
+    beschreibung: "Das Klang-Labor, Tier-Orchester, Echo-Papagei Koko, Blitz-Detektiv, Live-Dirigent:in & Konzert-Finale!",
+    spiele: Array.of(
+      { id: "kap19_1", titel: "19.1 Das Klang-Labor ✨", punkte: 120, startFn: "starteKap19HoerBasis()" },
+      { id: "kap19_2", titel: "19.2 Tier-Orchester 🐾", punkte: 130, startFn: "starteKap19Zeichen()" },
+      { id: "kap19_3", titel: "19.3 Echo-Papagei Koko 🦜", punkte: 150, startFn: "starteKap19HoerTrio()" },
+      { id: "kap19_4", titel: "19.4 Blitz-Detektiv ⚡", punkte: 150, startFn: "starteKap19Notenbild()" },
+      { id: "kap19_5", titel: "19.5 Live-Dirigent:in 🪄", punkte: 170, startFn: "starteKap19Dirigent()" },
+      { id: "kap19_6", titel: "19.6 Konzert-Finale 🏆", punkte: 200, startFn: "starteKap19Mix()" }
+    )
+  },
+
+  {
+    id: 20,
+    stufe: 4,
+    icon: "🏔️",
+    farbe: "#db2777",
+    titel: "Kapitel 20: Erweiterter Violinschlüssel (g’ bis g’’)",
+    beschreibung: "Gipfel-Seilbahn, UFO-Laser-Abwehr, Klavier-Slalom, Dschungel-Brücke & Gipfel-Drache!",
+    spiele: Array.of(
+      { id: "kap20_1", titel: "20.1 Gipfel-Seilbahn (Anker g’ – c’’ – e’’ – g’’)", punkte: 160, startFn: "starteKap20Spiel(1)" },
+      { id: "kap20_2", titel: "20.2 UFO-Laser-Abwehr (Alle Noten h’ bis g’’)", punkte: 180, startFn: "starteKap20Spiel(2)" },
+      { id: "kap20_3", titel: "20.3 Klavier-Slalom (Echtzeit-Tastenrennen)", punkte: 200, startFn: "starteKap20Spiel(3)" },
+      { id: "kap20_4", titel: "20.4 Die Dschungel-Brücke (Hohe Melodien bauen)", punkte: 230, startFn: "starteKap20Spiel(4)" },
+      { id: "kap20_5", titel: "20.5 Boss-Battle: Gipfel-Drache & Schatztruhe", punkte: 250, startFn: "starteKap20Spiel(5)" }
+    )
+  },
+
+  {
+    id: 21,
+    stufe: 4,
+    icon: "🪜",
+    farbe: "#4f46e5",
+    titel: "Kapitel 21: Die Dur-Tonleiter (C-Dur, G-Dur & F-Dur)",
+    beschreibung: "Entdecke den geheimen 4er-Baustein G-G-H, höre Gleitton & Leitton und finde heraus, warum G-Dur ein Fis (#) und F-Dur ein B (♭) braucht!",
+    spiele: Array.of(
+      { id: "kap21_1", titel: "21.1 Gehör-Check: Der 4er-Baustein (G-G-H)", punkte: 100, startFn: "starteKap21Hoeren()" },
+      { id: "kap21_2", titel: "21.2 Die Tonleiter-Treppe (G-G-H + Brücke + G-G-H)", punkte: 100, startFn: "starteKap21Bauplan()" },
+      { id: "kap21_3", titel: "21.3 C-Dur: Zwei fertige 4er-Bausteine", punkte: 120, startFn: "starteKap21CDur()" },
+      { id: "kap21_4", titel: "21.4 G-Dur & der Leitton Fis (#)", punkte: 120, startFn: "starteKap21GDur()" },
+      { id: "kap21_5", titel: "21.5 F-Dur & der Gleitton B (♭)", punkte: 130, startFn: "starteKap21FDur()" },
+      { id: "kap21_6", titel: "21.6 Tonleiter-Champion (C-Dur, G-Dur & F-Dur)", punkte: 150, startFn: "starteKap21Mix()" }
+    )
+  },
+
+  
+  {
+    id: 22,
+    stufe: 4,
+    icon: "📏",
+    farbe: "#0d9488",
+    titel: "Kapitel 22: Intervalle (Prime bis Quinte)",
+    beschreibung: "Miss den Abstand zwischen zwei Tönen: Prime, Sekunde, Terz, Quarte und Quinte hören und im Notenbild zählen!",
+    spiele: Array.of(
+      { id: "kap22_1", titel: "22.1 Gehör-Check: Schritt oder Sprung?", punkte: 100, startFn: "starteKap22Hoeren()" },
+      { id: "kap22_2", titel: "22.2 Intervalle zählen (1 bis 5: Prime bis Quinte)", punkte: 100, startFn: "starteKap22Zaehlen()" },
+      { id: "kap22_3", titel: "22.3 Linien- & Zwischenraum-Trick (Terz & Quinte)", punkte: 120, startFn: "starteKap22Trick()" },
+      { id: "kap22_4", titel: "22.4 Intervall-Klangdetektiv (Terz, Quarte, Quinte)", punkte: 120, startFn: "starteKap22Detektiv()" },
+      { id: "kap22_5", titel: "22.5 Intervall-Klavier: Spiele den gesuchten Abstand", punkte: 130, startFn: "starteKap22Klavier()" },
+      { id: "kap22_6", titel: "22.6 Intervall-Meister (Prime bis Quinte)", punkte: 150, startFn: "starteKap22Mix()" }
+    )
+  },
+
+  {
+    id: 23,
+    stufe: 4,
+    icon: "🍫",
+    farbe: "#0891b2",
+    titel: "Kapitel 23: Sechzehntelnoten & Auftakt",
+    beschreibung: "Schnelle Süssigkeiten-Rhythmen mit Scho-ko-la-de, Nuss-gip-fel, Mar-zi-pan & Pra-li-ne plus der unvollständige Auftakt!",
+    spiele: Array.of(
+      { id: "kap23_1", titel: "23.1 Süssigkeiten-Rhythmus: Scho-ko-la-de (4 Sechzehntel)", punkte: 100, startFn: "starteKap23Schokolade()" },
+      { id: "kap23_2", titel: "23.2 Nuss-gip-fel, Mar-zi-pan & Pra-li-ne", punkte: 100, startFn: "starteKap23Kombis()" },
+      { id: "kap23_3", titel: "23.3 Rhythmus-Gehör: Welche Süssigkeit hörst du?", punkte: 120, startFn: "starteKap23Hoeren()" },
+      { id: "kap23_4", titel: "23.4 Der Auftakt: Warum fehlt am Anfang etwas?", punkte: 120, startFn: "starteKap23Auftakt()" },
+      { id: "kap23_5", titel: "23.5 Auftakt & Schlusstakt zusammenrechnen", punkte: 130, startFn: "starteKap23Schlusstakt()" },
+      { id: "kap23_6", titel: "23.6 Süssigkeiten- & Auftakt-Profi", punkte: 150, startFn: "starteKap23Mix()" }
+    )
+  },
+
+  {
+    id: 24,
+    stufe: 4,
+    icon: "🐬",
+    farbe: "#1d4ed8",
+    titel: "Kapitel 24: Stufe-4-Abschluss-Abenteuer",
+    beschreibung: "Das grosse Finale von Stufe 4: Artikulation, hoher Violinschlüssel, Dur-Tonleitern, Intervalle & Sechzehntel im Mix!",
+    spiele: Array.of(
+      { id: "kap24_1", titel: "24.1 Wellen-Sprint: Artikulation & hoher Violinschlüssel", punkte: 120, startFn: "starteKap24Runde1()" },
+      { id: "kap24_2", titel: "24.2 Tonleiter-Riff: C-Dur & G-Dur im Turbo", punkte: 120, startFn: "starteKap24Runde2()" },
+      { id: "kap24_3", titel: "24.3 Sonar-Radar: Intervalle hören & erkennen", punkte: 130, startFn: "starteKap24Runde3()" },
+      { id: "kap24_4", titel: "24.4 Konditorei-Express: Sechzehntel & Auftakt", punkte: 130, startFn: "starteKap24Runde4()" },
+      { id: "kap24_5", titel: "24.5 Delfin-Slalom: Alles querbeet", punkte: 140, startFn: "starteKap24Runde5()" },
+      { id: "kap24_6", titel: "24.6 Finale: Stufe-4-Meisterprüfung", punkte: 180, startFn: "starteKap24Finale()" }
+    )
+  },
 
 );
 // =========================================================
@@ -411,7 +513,7 @@ function zeigeStartseite() {
     { nr: 1, titel: "Stufe 1 · Einsteiger-Kids", untertitel: "Gehör, Stammtöne, Klaviatur, Violinschlüssel (c'–g') & Rhythmus", farbe: "#e11d48", duellTitel: "🐎 Musik-Pferderennen gegen Blitz-Huf" },
     { nr: 2, titel: "Stufe 2 · Entdecker-Kids", untertitel: "Halbton & Ganzton, Kreuz (♯), Taktstrich-Mauer & Achtel (lo-li)", farbe: "#7c3aed", duellTitel: "🐸 Frosch-Hüpfen gegen Quak-Bot" },
     { nr: 3, titel: "Stufe 3 · Bass-, Dynamik- & Vorzeichen-Entdecker", untertitel: "Bassschlüssel, Dynamik, ♯ & ♭, punktierte Noten & 6/8-Takt", farbe: "#0d9488", duellTitel: "🐢 Schildkröten-Sprint gegen Turbo-Panzer" },
-    { nr: 4, titel: "Stufe 4 · Tonleiter-Surfer", untertitel: "Halbton- & Ganztonschritte, Oktave & erste Dur-Tonleitern", farbe: "#2563eb", duellTitel: "🐬 Delfin-Wellenreiten gegen Sonar-Bot" },
+    { nr: 4, titel: "Stufe 4 · Tonleiter- & Intervall-Surfer", untertitel: "Artikulation, hoher Violinschlüssel (g’–g’’), Dur-Tonleitern, Intervalle & Sechzehntel", farbe: "#2563eb", duellTitel: "🐬 Delfin-Wellenreiten gegen Sonar-Bot" },
     { nr: 5, titel: "Stufe 5 · Intervall-Flieger", untertitel: "Prime bis Oktave hören & bestimmen, Dynamik & Tempozeichen", farbe: "#6d28d9", duellTitel: "🦅 Adler-Gipfelflug gegen Sturm-Schwinge" },
     { nr: 6, titel: "Stufe 6 · Vorzeichen-Füchse", untertitel: "Quintenzirkel mit Kreuzen (♯) & Bes (♭), Moll-Parallelen", farbe: "#ea580c", duellTitel: "🦊 Fuchs-Fährtenjagd gegen Schlau-Bot" },
     { nr: 7, titel: "Stufe 7 · Akkord-Bändiger", untertitel: "Dur- & Moll-Dreiklänge, Umkehrungen & Begleitmuster", farbe: "#dc2626", duellTitel: "🐉 Drachen-Wolkenritt gegen Funken-Flug" },
@@ -521,9 +623,9 @@ const MSAM_DIPLOM_STUFEN = {
     linie: "#ddd6fe",
     emoji: "🎓🏆🐸"
   },
-  3: {
-    titel: "Stufe 3 (Rhythmus-Profis)",
-    fach: "Auflösungszeichen (♮), punktierten Noten, Taktarten und Pausenwerten",
+    3: {
+    titel: "Stufe 3 (Bass-, Dynamik- & Vorzeichen-Entdecker)",
+    fach: "Bassschlüssel, Dynamik (p–f), Vorzeichen (♭), relativem Notenlesen, punktierten Noten und dem 3/8- & 6/8-Takt",
     farbe: "#0d9488",
     bgKarte: "linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%)",
     bgUrkunde: "linear-gradient(180deg, #f0fdfa 0%, #ffffff 50%, #ccfbf1 100%)",
@@ -726,27 +828,39 @@ function baueMsamDiplomBox(daten, profil) {
       </div>`;
   }
 
-  return fertigeStufen.map((nr) => {
-    const d = MSAM_DIPLOM_STUFEN[nr] || MSAM_DIPLOM_STUFEN;
+  const kartenHTML = fertigeStufen.map((nr) => {
+    const d = MSAM_DIPLOM_STUFEN[nr] || MSAM_DIPLOM_STUFEN[1];
     return `
-      <div id="msam-diplom-karte-${nr}" class="card" style="margin-top:22px; text-align:center; border:4px double ${d.farbe}; background:${d.bgKarte}; padding:28px 20px;">
-        <div style="font-size:13px; font-weight:800; color:#e11d48; text-transform:lowercase; letter-spacing:0.5px;">
+      <div id="msam-diplom-karte-${nr}" style="margin-top:16px; text-align:center; border:4px double ${d.farbe}; border-radius:16px; background:${d.bgKarte}; padding:22px 18px;">
+        <div style="font-size:12px; font-weight:800; color:#e11d48; text-transform:lowercase; letter-spacing:0.5px;">
           musikschule appenzeller mittelland · msam quiz kids
         </div>
-        <div style="font-size:46px; margin:8px 0;">${d.emoji}</div>
-        <h2 style="font-size:24px; color:${d.farbe}; margin:4px 0;">Offizielles Musik-Diplom · Stufe ${nr}</h2>
-        <p style="font-size:15px; color:#475569; margin:8px 0;">Hiermit wird bestätigt, dass</p>
-        <div style="font-size:26px; font-weight:900; color:#0f172a; margin:6px 0;">${name}</div>
-        <p style="font-size:15px; color:#334155; max-width:520px; margin:8px auto;">
+        <div style="font-size:40px; margin:6px 0;">${d.emoji}</div>
+        <h3 style="font-size:21px; color:${d.farbe}; margin:4px 0;">Offizielles Musik-Diplom · Stufe ${nr}</h3>
+        <p style="font-size:14px; color:#475569; margin:6px 0;">Hiermit wird bestätigt, dass</p>
+        <div style="font-size:24px; font-weight:900; color:#0f172a; margin:4px 0;">${name}</div>
+        <p style="font-size:14px; color:#334155; max-width:520px; margin:8px auto;">
           die <strong>${d.titel}</strong> in ${d.fach} erfolgreich gemeistert und dabei stolze
           <strong>${daten.sterne} ⭐</strong> gesammelt hat!
         </p>
-        <div style="margin-top:16px;">
-          <button class="btn-primary" style="background:${d.farbe};" onclick="druckeMsamDiplom('${sichererName}', ${daten.sterne}, ${nr})">🖨️ Diplom Stufe ${nr} drucken / als PDF speichern</button>
+        <div style="margin-top:14px;">
+          <button type="button" class="btn-primary" style="background:${d.farbe};" onclick="druckeMsamDiplom('${sichererName}', ${daten.sterne}, ${nr})">🖨️ Diplom Stufe ${nr} drucken / als PDF speichern</button>
         </div>
       </div>`;
   }).join("");
+
+  return `
+    <details class="card" style="margin-top:20px; border:2px solid #f59e0b; background:linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);">
+      <summary style="cursor:pointer; font-size:18px; font-weight:900; color:#b45309; display:flex; justify-content:space-between; align-items:center; list-style:none;">
+        <span>📁 Meine Musik-Diplome (${fertigeStufen.length} ${fertigeStufen.length === 1 ? "Urkunde" : "Urkunden"})</span>
+        <span style="font-size:14px; font-weight:700; color:#d97706;">Ordner öffnen / schliessen ▾</span>
+      </summary>
+      <div style="margin-top:10px;">
+        ${kartenHTML}
+      </div>
+    </details>`;
 }
+
 
 function zeigeKapitel(kapitelId) {
   const kap = KAPITEL_DATEN.find((k) => k.id === kapitelId);

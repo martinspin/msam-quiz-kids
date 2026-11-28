@@ -1,444 +1,421 @@
-// 1/4 KAPITEL 7: Violinschlüssel bis g'' (exaktes violin.svg wie in Kapitel 6)
+// =========================================================
+// KAPITEL 20: Erweiterter Violinschlüssel (g’ bis g’’) – 10er Action-Edition
+// =========================================================
 
-const VIOLIN_NOTEN_KAP7 = Array.of(
-  { id: "g1", stufe: 4, ton: "G", label: "g'", midi: 67, merkspruch: "Schlüssel-g' liegt auf der 2. Linie (Schnecken-Linie)!" },
-  { id: "a1", stufe: 5, ton: "A", label: "a'", midi: 69, merkspruch: "Das a' wohnt im 2. Zwischenraum!" },
-  { id: "h1", stufe: 6, ton: "H", label: "h'", midi: 71, merkspruch: "Das h' liegt genau auf der 3. Linie (Mittel-Linie)!" },
-  { id: "c2", stufe: 7, ton: "C", label: "c''", midi: 72, merkspruch: "Das zweigestrichene c'' wohnt im 3. Zwischenraum!" },
-  { id: "d2", stufe: 8, ton: "D", label: "d''", midi: 74, merkspruch: "Das zweigestrichene d'' liegt auf der 4. Linie!" },
-  { id: "e2", stufe: 9, ton: "E", label: "e''", midi: 76, merkspruch: "Das zweigestrichene e'' wohnt ganz oben im 4. Zwischenraum!" },
-  { id: "f2", stufe: 10, ton: "F", label: "f''", midi: 77, merkspruch: "Das zweigestrichene f'' liegt ganz oben auf der 5. Linie (Dach-Linie)!" },
-  { id: "g2", stufe: 11, ton: "G", label: "g''", midi: 79, merkspruch: "Das zweigestrichene g'' sitzt oben AUF dem Dach (über der 5. Linie)!" }
+const KAP20_TOENE = Array.of(
+  { name: "g’", stufe: 2, midi: 67, anker: true },
+  { name: "a’", stufe: 3, midi: 69, anker: false },
+  { name: "h’", stufe: 4, midi: 71, anker: false },
+  { name: "c’’", stufe: 5, midi: 72, anker: true },
+  { name: "d’’", stufe: 6, midi: 74, anker: false },
+  { name: "e’’", stufe: 7, midi: 76, anker: true },
+  { name: "f’’", stufe: 8, midi: 77, anker: false },
+  { name: "g’’", stufe: 9, midi: 79, anker: true }
 );
 
-function mischeZufallKap7(liste) {
-  const kopie = liste.slice();
-  for (let i = kopie.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const temp = kopie.at(i);
-    kopie.splice(i, 1, kopie.at(j));
-    kopie.splice(j, 1, temp);
+function spieleKap20Ton(midi, dauer = 0.5) {
+  if (typeof klavierAudio !== "undefined") {
+    if (typeof klavierAudio.spieleMidi === "function") { klavierAudio.spieleMidi(midi, dauer); return; }
+    if (typeof klavierAudio.spieleTon === "function") { klavierAudio.spieleTon(midi, dauer); return; }
+    if (typeof klavierAudio.playNote === "function") { klavierAudio.playNote(midi, dauer); return; }
   }
-  return kopie;
 }
 
-function baueViolinSystemKap7SVG(notenListe) {
-  const anzahl = notenListe.length;
-  const breite = Math.max(340, 145 + anzahl * 66);
-  const hoehe = 195;
-  const untersteLinieY = 140;
-  const halbSchrittY = 10;
-
-  const linienSVG = Array.of(2, 4, 6, 8, 10).map((st) => {
-    const y = untersteLinieY - (st - 2) * halbSchrittY;
-    return `<line x1="22" y1="${y}" x2="${breite - 22}" y2="${y}" stroke="#334155" stroke-width="2.3" stroke-linecap="round" />`;
-  }).join("");
-
-  const schluesselSVG = `<image href="violin.svg" x="22" y="19" width="74" height="164" preserveAspectRatio="xMidYMid meet" />`;
-  const startX = 128;
-  const abstandX = anzahl <= 2 ? 90 : 62;
-
-  const notenSVG = notenListe.map((n, i) => {
-    const cx = startX + i * abstandX;
-    const cy = untersteLinieY - (n.stufe - 2) * halbSchrittY;
-    const farbe = n.farbe || "#0f172a";
-    const halsNachUnten = n.stufe >= 6;
-    const aktivRing = n.aktiv
-      ? `<circle cx="${cx}" cy="${cy}" r="20" fill="rgba(219, 39, 119, 0.2)" stroke="#db2777" stroke-width="2.5" />`
-      : "";
-    const hals = halsNachUnten
-      ? `<line x1="${cx - 11.5}" y1="${cy + 2}" x2="${cx - 11.5}" y2="${cy + 46}" stroke="${farbe}" stroke-width="3" stroke-linecap="round" />`
-      : `<line x1="${cx + 11.5}" y1="${cy - 2}" x2="${cx + 11.5}" y2="${cy - 46}" stroke="${farbe}" stroke-width="3" stroke-linecap="round" />`;
-    const kopf = `<ellipse cx="${cx}" cy="${cy}" rx="12.5" ry="9" transform="rotate(-16 ${cx} ${cy})" fill="${farbe}" />`;
-    const labelOben = n.label
-      ? `<text x="${cx}" y="24" text-anchor="middle" font-size="17" font-weight="900" fill="${farbe}">${n.label}</text>`
-      : "";
-    return `<g>${aktivRing}${hals}${kopf}${labelOben}</g>`;
-  }).join("");
-
-  return `
-    <div style="display:flex; justify-content:center; margin:8px 0;">
-      <svg viewBox="0 0 ${breite} ${hoehe}" style="width:100%; max-width:${Math.min(breite + 40, 620)}px; height:auto; background:#fdf2f8; border:2px solid #fbcfe8; border-radius:18px;">
-        ${linienSVG}${schluesselSVG}${notenSVG}
-      </svg>
-    </div>`;
-}
-
-function midiZuDeutschLabelKap7(midi) {
-  const namen = Array.of("c", "cis", "d", "dis", "e", "f", "fis", "g", "gis", "a", "ais", "h");
-  const rest = midi % 12;
-  const oktave = Math.floor(midi / 12) - 1;
-  const basis = namen.at(rest);
-  if (oktave === 4) return `${basis}'`;
-  if (oktave === 5) return `${basis}''`;
-  return basis;
-}
-
-function midiZuStammtonKap7(midi) {
-  const namen = Array.of("C", "Cis", "D", "Dis", "E", "F", "Fis", "G", "Gis", "A", "Ais", "H");
-  return namen.at(midi % 12);
-}
-
-function zeigeKap7Klaviatur(containerId, onKeyClick) {
-  baueKlaviatur(containerId, {
-    startMidi: 60,
-    endMidi: 83,
-    highlightMidis: Array.of(60, 72),
-    zeigeNotennamen: false,
-    onKeyClick: onKeyClick
+function zeichneKap20Noten(containerId, stufenListe, aktivIdx = -1, farbe = "#db2777") {
+  renderNotenSystem(containerId, {
+    schluessel: "violin",
+    noten: stufenListe.map((s, i) => ({
+      stufe: s,
+      farbe: i === aktivIdx ? farbe : "#1e293b",
+      mitHals: true
+    }))
   });
 }
 
-function starteKap7Spiel(nummer) {
-  if (typeof appMusik !== "undefined") {
-    if (typeof appMusik.pause === "function") appMusik.pause();
-    if (typeof appMusik.stop === "function") appMusik.stop();
-  }
-  const bgAudio = document.getElementById("bg-music");
-  if (bgAudio) bgAudio.pause();
-
-  if (nummer === 1) starteKap7AnkerOben();
-  if (nummer === 2) starteKap7AlleNotenOben();
-  if (nummer === 3) starteKap7HoheNoteKlavier();
-  if (nummer === 4) starteKap7MelodienTonraum();
-  if (nummer === 5) starteKap7HoehenflugMeister();
-}
-// 7.1 Anker-Töne oben (c'' – e'' – g'') – 10 Runden
-function starteKap7AnkerOben() {
-  const anker = VIOLIN_NOTEN_KAP7.filter((n) => Array.of("c2", "e2", "g2").includes(n.id));
-  const runden = mischeZufallKap7(Array.of(
-    anker.at(0), anker.at(1), anker.at(2),
-    anker.at(0), anker.at(1), anker.at(2),
-    anker.at(2), anker.at(1), anker.at(0), anker.at(2)
-  ));
-  let idx = 0;
-
-  const render = (hinweis = "Welcher obere Anker-Ton (c'', e'' oder g'') steht hier?") => {
-    if (idx >= runden.length) {
-      abschliessenSpiel("kap7_1", 160, "Höhen-Navigator!", "c'' (3. Raum), e'' (4. Raum) und g'' (auf dem Dach) sitzen bombenfest!");
-      return;
-    }
-    const ziel = runden.at(idx);
-    const buttonsHTML = Array.of("C", "E", "G").map((t) => `
-      <button class="answer-btn" style="background:#fce7f3; border-color:#db2777; color:#831843; font-size:24px;"
-              onclick="checkKap7Anker('${t}')">${t}</button>`).join("");
-
-    document.getElementById("main-content").innerHTML = `
-      <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>7.1 Anker-Töne oben (c'' – e'' – g'')</span><span>${idx + 1} / ${runden.length}</span></div>
-        ${baueViolinSystemKap7SVG(Array.of({ stufe: ziel.stufe, farbe: "#db2777" }))}
-        <p class="quiz-hint">${hinweis}</p>
-        <div class="answer-grid" style="grid-template-columns:repeat(3, 1fr); margin-top:14px;">${buttonsHTML}</div>
-      </div>`;
-  };
-
-  window.checkKap7Anker = (wahl) => {
-    const ziel = runden.at(idx);
-    klavierAudio.spieleMidi(ziel.midi);
-    if (wahl === ziel.ton) {
-      idx++;
-      render(`Super! Das ist das zweigestrichene ${ziel.label}! ✅`);
-    } else {
-      klavierAudio.spieleQuietsch();
-      render(`Merkspruch: ${ziel.merkspruch}`);
-    }
-  };
-  render();
+function starteKap20Spiel(nr) {
+  if (nr === 1) starteKap20Seilbahn();
+  else if (nr === 2) starteKap20UfoAbwehr();
+  else if (nr === 3) starteKap20Slalom();
+  else if (nr === 4) starteKap20Bruecke();
+  else starteKap20Boss();
 }
 
-// 7.2 Alle Noten von h' bis g'' sicher benennen – 10 Runden
-function starteKap7AlleNotenOben() {
-  const pool = VIOLIN_NOTEN_KAP7.filter((n) => n.stufe >= 6);
-  const runden = mischeZufallKap7(Array.of(
-    pool.at(0), pool.at(1), pool.at(2), pool.at(3), pool.at(4), pool.at(5),
-    pool.at(1), pool.at(3), pool.at(4), pool.at(5)
-  ));
-  let idx = 0;
-
-  const render = (hinweis = "Wie heisst diese Note im oberen Violinschlüssel?") => {
-    if (idx >= runden.length) {
-      abschliessenSpiel("kap7_2", 180, "Noten-Überflieger!", "Du liest h', c'', d'', e'', f'' und g'' bis ganz nach oben flüssig!");
-      return;
-    }
-    const ziel = runden.at(idx);
-    const buttonsHTML = Array.of("H", "C", "D", "E", "F", "G").map((t) => `
-      <button class="answer-btn" style="background:#fdf2f8; border-color:#db2777; color:#831843; font-size:22px;"
-              onclick="checkKap7Name('${t}')">${t}</button>`).join("");
-
-    document.getElementById("main-content").innerHTML = `
-      <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>7.2 Alle Noten von h' bis g''</span><span>${idx + 1} / ${runden.length}</span></div>
-        ${baueViolinSystemKap7SVG(Array.of({ stufe: ziel.stufe, farbe: "#db2777" }))}
-        <p class="quiz-hint">${hinweis}</p>
-        <div class="answer-grid" style="grid-template-columns:repeat(3, 1fr); margin-top:14px;">${buttonsHTML}</div>
-      </div>`;
-  };
-
-  window.checkKap7Name = (wahl) => {
-    const ziel = runden.at(idx);
-    klavierAudio.spieleMidi(ziel.midi);
-    if (wahl === ziel.ton) {
-      idx++;
-      render(`Goldrichtig – ${ziel.label}! ✅`);
-    } else {
-      klavierAudio.spieleQuietsch();
-      render(`Tipp: ${ziel.merkspruch}`);
-    }
-  };
-  render();
-}
-// 7.3 Hohe Note auf dem Klavier finden – 10 Runden
-function starteKap7HoheNoteKlavier() {
-  const pool = VIOLIN_NOTEN_KAP7.filter((n) => n.stufe >= 6);
-  const runden = mischeZufallKap7(Array.of(
-    pool.at(0), pool.at(1), pool.at(2), pool.at(3), pool.at(4), pool.at(5),
-    pool.at(5), pool.at(3), pool.at(2), pool.at(1)
-  ));
-  let idx = 0;
-
-  const render = (hinweis = "Lies die hohe Note und tippe die richtige Taste in der zweigestrichenen Oktave an!") => {
-    if (idx >= runden.length) {
-      abschliessenSpiel("kap7_3", 200, "Oktav-Entdecker!", "Du findest auch die hohen Töne bis g'' sofort auf den Tasten!");
-      return;
-    }
-    const ziel = runden.at(idx);
-
-    document.getElementById("main-content").innerHTML = `
-      <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>7.3 Hohe Note auf dem Klavier</span><span>${idx + 1} / ${runden.length}</span></div>
-        ${baueViolinSystemKap7SVG(Array.of({ stufe: ziel.stufe, farbe: "#0284c7" }))}
-        <p class="quiz-hint">${hinweis}</p>
-        <div id="kap7-klaviatur-box" style="margin-top:10px;"></div>
-        <div style="font-size:12px; color:#64748b; margin-top:6px;">
-          Links leuchtet c' (Schloss-c') · in der Mitte leuchtet das zweigestrichene c''
-        </div>
-      </div>`;
-
-    zeigeKap7Klaviatur("kap7-klaviatur-box", (midi) => {
-      const aktZiel = runden.at(idx);
-      const tasteLabel = midiZuDeutschLabelKap7(midi);
-      const tonName = midiZuStammtonKap7(midi);
-      klavierAudio.spieleMidi(midi);
-
-      if (midi === aktZiel.midi) {
-        idx++;
-        render(`Volltreffer – ${aktZiel.label}! ✅`);
-      } else if (tonName === aktZiel.ton) {
-        klavierAudio.spieleQuietsch();
-        render(`Fast! Das war ${tasteLabel} – suche ${aktZiel.label} rechts beim leuchtenden c''!`);
-      } else {
-        klavierAudio.spieleQuietsch();
-        render(`Das war ${tasteLabel}. ${aktZiel.merkspruch}`);
-      }
-    });
-  };
-  render();
-}
-
-// 7.4 Melodien im grossen Tonraum (g' bis g'') – 4 Melodien
-function starteKap7MelodienTonraum() {
-  const lieder = Array.of(
-    {
-      titel: "🐦 Kuckuck, Kuckuck",
-      startTipp: "Starte hoch auf dem g'' (oben AUF der 5. Linie) und springe hinunter zum e''!",
-      noten: Array.of(
-        { stufe: 11, ton: "G", midi: 79, label: "g''" },
-        { stufe: 9, ton: "E", midi: 76 },
-        { stufe: 11, ton: "G", midi: 79 },
-        { stufe: 9, ton: "E", midi: 76 },
-        { stufe: 8, ton: "D", midi: 74 },
-        { stufe: 7, ton: "C", midi: 72 },
-        { stufe: 8, ton: "D", midi: 74 },
-        { stufe: 7, ton: "C", midi: 72 }
-      )
-    },
-    {
-      titel: "✨ Ode an die Freude (Obere Lage)",
-      startTipp: "Starte auf dem hohen e'' (4. Zwischenraum) und klettere bis zum g''!",
-      noten: Array.of(
-        { stufe: 9, ton: "E", midi: 76, label: "e''" },
-        { stufe: 9, ton: "E", midi: 76 },
-        { stufe: 10, ton: "F", midi: 77 },
-        { stufe: 11, ton: "G", midi: 79 },
-        { stufe: 11, ton: "G", midi: 79 },
-        { stufe: 10, ton: "F", midi: 77 },
-        { stufe: 9, ton: "E", midi: 76 },
-        { stufe: 8, ton: "D", midi: 74 },
-        { stufe: 7, ton: "C", midi: 72 }
-      )
-    },
-    {
-      titel: "🐝 Summ, summ, summ (Obere Lage)",
-      startTipp: "Starte ganz oben auf dem zweigestrichenen g'' (auf dem Dach)!",
-      noten: Array.of(
-        { stufe: 11, ton: "G", midi: 79, label: "g''" },
-        { stufe: 10, ton: "F", midi: 77 },
-        { stufe: 9, ton: "E", midi: 76 },
-        { stufe: 8, ton: "D", midi: 74 },
-        { stufe: 9, ton: "E", midi: 76 },
-        { stufe: 10, ton: "F", midi: 77 },
-        { stufe: 8, ton: "D", midi: 74 },
-        { stufe: 7, ton: "C", midi: 72 }
-      )
-    },
-    {
-      titel: "🔔 Glockengeläut (g' bis g'')",
-      startTipp: "Vom g' auf der 2. Linie hoch zum c'', e'' und bis aufs Dach g''!",
-      noten: Array.of(
-        { stufe: 4, ton: "G", midi: 67, label: "g'" },
-        { stufe: 7, ton: "C", midi: 72 },
-        { stufe: 9, ton: "E", midi: 76 },
-        { stufe: 11, ton: "G", midi: 79 },
-        { stufe: 9, ton: "E", midi: 76 },
-        { stufe: 7, ton: "C", midi: 72 }
-      )
-    }
+// 20.1 Seilbahn auf den Säntis – 10 Stationen (Anker-Töne g’, c’’, e’’, g’’)
+function starteKap20Seilbahn() {
+  const anker = KAP20_TOENE.filter((t) => t.anker);
+  const ziele = Array.of(
+    anker.at(0), anker.at(1), anker.at(2), anker.at(3),
+    anker.at(1), anker.at(3), anker.at(2), anker.at(0),
+    anker.at(2), anker.at(3)
   );
+  let idx = 0;
+  let gondelPos = 0;
 
-  let liedIdx = 0;
-  let schritt = 0;
+  const zeichneBerg = () => {
+    const c = document.getElementById("k20-berg-canvas");
+    if (!c) return;
+    const ctx = c.getContext("2d");
+    ctx.clearRect(0, 0, c.width, c.height);
 
-  const render = (hinweis = "") => {
-    if (liedIdx >= lieder.length) {
-      abschliessenSpiel("kap7_4", 230, "Gipfel-Pianist!", "Du spielst Melodien sicher bis ganz nach oben zum zweigestrichenen g''!");
+    const grad = ctx.createLinearGradient(0, 0, 0, c.height);
+    grad.addColorStop(0, "#bae6fd");
+    grad.addColorStop(1, "#f0f9ff");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    ctx.fillStyle = "#64748b";
+    ctx.beginPath();
+    ctx.moveTo(0, 140);
+    ctx.lineTo(180, 65);
+    ctx.lineTo(360, 20);
+    ctx.lineTo(360, 140);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.moveTo(315, 32);
+    ctx.lineTo(360, 20);
+    ctx.lineTo(360, 48);
+    ctx.lineTo(335, 42);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = "#1e293b";
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(25, 122);
+    ctx.lineTo(338, 26);
+    ctx.stroke();
+
+    const p = gondelPos / ziele.length;
+    const gx = 25 + p * 313;
+    const gy = 122 - p * 96;
+    ctx.fillStyle = "#dc2626";
+    ctx.fillRect(gx - 14, gy + 4, 28, 16);
+    ctx.fillStyle = "#fef08a";
+    ctx.fillRect(gx - 10, gy + 7, 8, 6);
+    ctx.fillRect(gx + 2, gy + 7, 8, 6);
+    ctx.fillText("🏔️", 332, 22);
+  };
+
+  const render = (fb = "") => {
+    if (idx >= ziele.length) {
+      abschliessenSpiel("kap20_1", 160, "Gipfelstürmer:in! 🚡🏔️", "Alle 10 Seilbahn-Stationen bis auf den Gipfel gemeistert!");
       return;
     }
-    const lied = lieder.at(liedIdx);
-    const text = hinweis || lied.startTipp;
-
-    const svgNoten = lied.noten.map((n, i) => ({
-      stufe: n.stufe,
-      farbe: i < schritt ? "#16a34a" : i === schritt ? "#db2777" : "#334155",
-      aktiv: i === schritt,
-      label: n.label || ""
-    }));
+    const ziel = ziele.at(idx);
+    const btns = anker.map((a) => `<button type="button" class="answer-btn" style="font-size:19px; font-weight:900; text-align:center;" onclick="zugKap20_1('${a.name}')">${a.name}</button>`).join("");
 
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>7.4 Melodien im grossen Tonraum</span><span>Lied ${liedIdx + 1} / ${lieder.length}</span></div>
-        <h2 style="margin-bottom:4px;">${lied.titel}</h2>
-        ${baueViolinSystemKap7SVG(svgNoten)}
-        <p class="quiz-hint">${text}</p>
-        <div id="kap7-lied-klaviatur" style="margin-top:10px;"></div>
-        <div style="font-size:12px; color:#64748b; margin-top:6px;">
-          Links leuchtet c' · in der Mitte leuchtet c''
-        </div>
+        <div class="quiz-meta"><span>20.1 Gipfel-Seilbahn</span><span>Station ${idx + 1} / ${ziele.length}</span></div>
+        <canvas id="k20-berg-canvas" width="360" height="140" style="width:100%; max-width:360px; border-radius:12px; border:2px solid #cbd5e1; margin:4px auto;"></canvas>
+        <div id="kap20-noten-1" style="margin:4px 0;"></div>
+        <p class="quiz-hint" style="font-weight:800; min-height:22px;">${fb || "Gib den richtigen Ton ein, damit die Gondel weiter hochfährt!"}</p>
+        <div class="answer-grid" style="grid-template-columns:repeat(4, 1fr); margin-top:8px;">${btns}</div>
       </div>`;
+    zeichneBerg();
+    zeichneKap20Noten("kap20-noten-1", Array.of(ziel.stufe), 0);
+  };
 
-    zeigeKap7Klaviatur("kap7-lied-klaviatur", (midi) => {
-      const aktLied = lieder.at(liedIdx);
-      const ziel = aktLied.noten.at(schritt);
-      const tasteLabel = midiZuDeutschLabelKap7(midi);
-      const tonName = midiZuStammtonKap7(midi);
-
-      if (midi === ziel.midi) {
-        klavierAudio.spieleMidi(ziel.midi);
-        schritt++;
-        if (schritt >= aktLied.noten.length) {
-          liedIdx++;
-          schritt = 0;
-          render("Bravo! Wunderschön gespielt! 🎶 Auf zur nächsten Melodie!");
-        } else {
-          render("Super! Weiter zur nächsten Note 🎵");
-        }
-      } else {
-        klavierAudio.spieleMidi(midi);
-        klavierAudio.spieleQuietsch();
-        if (tonName === ziel.ton) {
-          render(`Fast! ${tasteLabel} ist in der falschen Oktave – achte auf die leuchtenden c'- und c''-Tasten!`);
-        } else {
-          render(`Das war ${tasteLabel} – schau auf die pink leuchtende Note!`);
-        }
-      }
-    });
+  window.zugKap20_1 = (wahl) => {
+    const ziel = ziele.at(idx);
+    if (wahl === ziel.name) {
+      spieleKap20Ton(ziel.midi);
+      idx++;
+      gondelPos = idx;
+      render("Ding-Dong! Nächste Stütze erreicht! 🚡✅");
+    } else {
+      if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
+      gondelPos = Math.max(0, gondelPos - 0.5);
+      render("Notbremse! Die Gondel rutscht leicht zurück! ⚠️");
+    }
   };
   render();
 }
-// 7.5 Abschluss-Challenge (ID "kap7_6" wie in KAPITEL_DATEN) – 10 Fragen
-function starteKap7HoehenflugMeister() {
-  const fragen = mischeZufallKap7(Array.of(
-    { modus: "name", stufe: 7, ton: "C", label: "c''", midi: 72 },
-    { modus: "name", stufe: 11, ton: "G", label: "g''", midi: 79 },
-    { modus: "name", stufe: 9, ton: "E", label: "e''", midi: 76 },
-    { modus: "name", stufe: 6, ton: "H", label: "h'", midi: 71 },
-    { modus: "name", stufe: 10, ton: "F", label: "f''", midi: 77 },
-    { modus: "klavier", stufe: 7, ton: "C", label: "c''", midi: 72 },
-    { modus: "klavier", stufe: 11, ton: "G", label: "g''", midi: 79 },
-    { modus: "klavier", stufe: 8, ton: "D", label: "d''", midi: 74 },
-    { modus: "klavier", stufe: 10, ton: "F", label: "f''", midi: 77 },
-    { modus: "klavier", stufe: 9, ton: "E", label: "e''", midi: 76 }
-  ));
 
-  let idx = 0;
-  let leben = 3;
+// 20.2 UFO-Laser-Abwehr – 10 UFOs (Alle Noten h’ bis g’’)
+function starteKap20UfoAbwehr() {
+  const bereich = KAP20_TOENE.filter((t) => t.stufe >= 4);
+  let abschuesse = 0;
+  const zielAbschuesse = 10;
+  let ufoY = 18;
+  let aktTon = bereich.at(Math.floor(Math.random() * bereich.length));
+  let loop = null;
+  let aktiv = true;
 
-  const render = (hinweis = "") => {
-    if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `
-        <div class="card" style="text-align:center; padding:32px;">
-          <div style="font-size:52px;">💔</div>
-          <h2>Knapp am Höhenflug-Abzeichen vorbei!</h2>
-          <p class="quiz-hint" style="margin:10px 0 20px;">Alle 3 Herzen verbraucht – starte gleich den nächsten Flug!</p>
-          <button class="btn-primary" onclick="starteKap7HoehenflugMeister()">Challenge neu starten</button>
-        </div>`;
-      return;
-    }
-    if (idx >= fragen.length) {
-      abschliessenSpiel("kap7_6", 250, "Höhenflug-Meister! 🚀", "Du beherrschst den Violinschlüssel jetzt von c' bis ganz nach oben zum g''!");
-      return;
-    }
+  const stopLoop = () => { aktiv = false; clearInterval(loop); };
 
-    const akt = fragen.at(idx);
-    const herzen = "❤️".repeat(leben) + "🤍".repeat(3 - leben);
+  const naechstesUfo = () => {
+    ufoY = 16;
+    aktTon = bereich.at(Math.floor(Math.random() * bereich.length));
+    zeichneKap20Noten("kap20-noten-2", Array.of(aktTon.stufe), 0, "#dc2626");
+  };
 
-    if (akt.modus === "name") {
-      const btns = Array.of("H", "C", "D", "E", "F", "G").map((t) => `
-        <button class="answer-btn" style="background:#fce7f3; border-color:#db2777; font-size:22px;"
-                onclick="checkKap7MeisterName('${t}')">${t}</button>`).join("");
-      document.getElementById("main-content").innerHTML = `
-        <div class="card" style="text-align:center;">
-          <div class="quiz-meta"><span>🚀 Challenge ${idx + 1} / ${fragen.length}</span><span>${herzen}</span></div>
-          ${baueViolinSystemKap7SVG(Array.of({ stufe: akt.stufe, farbe: "#db2777" }))}
-          <p class="quiz-hint">${hinweis || "Wie heisst diese hohe Note?"}</p>
-          <div class="answer-grid" style="grid-template-columns:repeat(3, 1fr); margin-top:14px;">${btns}</div>
-        </div>`;
-    } else {
-      document.getElementById("main-content").innerHTML = `
-        <div class="card" style="text-align:center;">
-          <div class="quiz-meta"><span>🚀 Challenge ${idx + 1} / ${fragen.length}</span><span>${herzen}</span></div>
-          ${baueViolinSystemKap7SVG(Array.of({ stufe: akt.stufe, farbe: "#0284c7" }))}
-          <p class="quiz-hint">${hinweis || "Tippe die richtige Taste in der zweigestrichenen Oktave an!"}</p>
-          <div id="kap7-meister-klaviatur" style="margin-top:10px;"></div>
-        </div>`;
+  const btns = bereich.map((t) => `<button type="button" class="answer-btn" style="font-size:17px; font-weight:900; text-align:center;" onclick="feuerKap20_2('${t.name}')">🔫 ${t.name}</button>`).join("");
 
-      zeigeKap7Klaviatur("kap7-meister-klaviatur", (midi) => {
-        const zielFrage = fragen.at(idx);
-        const tasteLabel = midiZuDeutschLabelKap7(midi);
-        klavierAudio.spieleMidi(midi);
-        if (midi === zielFrage.midi) {
-          idx++;
-          render("Volltreffer! ✅");
-        } else {
-          leben--;
-          klavierAudio.spieleQuietsch();
-          render(`Das war ${tasteLabel}! (-1 Herz)`);
-        }
-      });
+  document.getElementById("main-content").innerHTML = `
+    <div class="card" style="text-align:center;">
+      <div class="quiz-meta"><span>20.2 UFO-Laser-Abwehr</span><span id="k20-ufo-score">Treffer: 0 / ${zielAbschuesse}</span></div>
+      <canvas id="k20-ufo-canvas" width="360" height="130" style="width:100%; max-width:360px; border-radius:12px; background:#0f172a; margin:4px auto;"></canvas>
+      <div id="kap20-noten-2" style="margin:4px 0;"></div>
+      <p id="k20-ufo-fb" class="quiz-hint" style="font-weight:800; min-height:22px;">Schiesse alle 10 UFOs ab, bevor sie landen!</p>
+      <div class="answer-grid" style="grid-template-columns:repeat(3, 1fr); margin-top:8px;">${btns}</div>
+    </div>`;
+
+  zeichneKap20Noten("kap20-noten-2", Array.of(aktTon.stufe), 0, "#dc2626");
+
+  const zeichneUfo = (laser = false) => {
+    const c = document.getElementById("k20-ufo-canvas");
+    if (!c || !aktiv) { stopLoop(); return; }
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    ctx.fillStyle = "#16a34a";
+    ctx.fillRect(0, 118, c.width, 12);
+    ctx.font = "24px sans-serif";
+    ctx.fillText("🛸", 164, ufoY + 18);
+    ctx.fillText("🚀", 166, 114);
+
+    if (laser) {
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(180, 96);
+      ctx.lineTo(180, ufoY + 12);
+      ctx.stroke();
+      ctx.fillText("💥", 164, ufoY + 18);
     }
   };
 
-  window.checkKap7MeisterName = (wahl) => {
-    const akt = fragen.at(idx);
-    klavierAudio.spieleMidi(akt.midi);
-    if (wahl === akt.ton) {
-      idx++;
-      render("Stark! ✅");
+  loop = setInterval(() => {
+    if (!aktiv) return;
+    ufoY += 1.35;
+    if (ufoY >= 92) {
+      if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
+      const fb = document.getElementById("k20-ufo-fb");
+      if (fb) fb.textContent = `Zu spät! Das war ${aktTon.name} – nächstes UFO! 💥`;
+      naechstesUfo();
+    }
+    zeichneUfo(false);
+  }, 60);
+
+  window.feuerKap20_2 = (wahl) => {
+    if (!aktiv) return;
+    const fb = document.getElementById("k20-ufo-fb");
+    if (wahl === aktTon.name) {
+      spieleKap20Ton(aktTon.midi);
+      abschuesse++;
+      zeichneUfo(true);
+      const sc = document.getElementById("k20-ufo-score");
+      if (sc) sc.textContent = `Treffer: ${abschuesse} / ${zielAbschuesse}`;
+      if (abschuesse >= zielAbschuesse) {
+        stopLoop();
+        setTimeout(() => abschliessenSpiel("kap20_2", 180, "Galaxie-Retter:in! 🛸🏆", "Alle 10 UFOs im hohen Violinschlüssel (h’–g’’) abgeschossen!"), 300);
+        return;
+      }
+      if (fb) fb.textContent = "Direkter Laser-Treffer! 💥✅";
+      setTimeout(naechstesUfo, 220);
     } else {
-      leben--;
-      klavierAudio.spieleQuietsch();
-      render("Daneben! (-1 Herz)");
+      if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
+      ufoY += 12;
+      if (fb) fb.textContent = "Daneben! Das UFO sinkt schneller! ⚠️";
+    }
+  };
+}
+// 20.3 Ski-Slalom auf dem Klavier – 10 Tore
+function starteKap20Slalom() {
+  let tore = 0;
+  const zielTore = 10;
+  let torY = 10;
+  let aktTon = KAP20_TOENE.at(Math.floor(Math.random() * KAP20_TOENE.length));
+  let aktiv = true;
+  let loop = null;
+
+  const stopLoop = () => { aktiv = false; clearInterval(loop); };
+
+  const neuesTor = () => {
+    torY = 12;
+    aktTon = KAP20_TOENE.at(Math.floor(Math.random() * KAP20_TOENE.length));
+    zeichneKap20Noten("kap20-noten-3", Array.of(aktTon.stufe), 0, "#0284c7");
+  };
+
+  const tastenHtml = KAP20_TOENE.map((t) => `<button type="button" onclick="wedelKap20_3(${t.midi})" style="flex:1; height:112px; background:#fff; border:2px solid #334155; border-radius:0 0 12px 12px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:8px; font-weight:900; font-size:15px; color:#1e293b; cursor:pointer;">${t.name === "c’’" ? "c’’" : ""}</button>`).join("");
+
+  document.getElementById("main-content").innerHTML = `
+    <div class="card" style="text-align:center;">
+      <div class="quiz-meta"><span>20.3 Klavier-Slalom</span><span id="k20-ski-score">Tore: 0 / ${zielTore}</span></div>
+      <canvas id="k20-ski-canvas" width="360" height="120" style="width:100%; max-width:360px; border-radius:12px; background:#f8fafc; border:2px solid #cbd5e1; margin:4px auto;"></canvas>
+      <div id="kap20-noten-3" style="margin:4px 0;"></div>
+      <p id="k20-ski-fb" class="quiz-hint" style="font-weight:800; min-height:22px;">Wedle durch alle 10 Tore! (c’’ ist markiert)</p>
+      <div style="display:flex; gap:5px; max-width:460px; margin:8px auto;">${tastenHtml}</div>
+    </div>`;
+
+  zeichneKap20Noten("kap20-noten-3", Array.of(aktTon.stufe), 0, "#0284c7");
+
+  const zeichnePiste = () => {
+    const c = document.getElementById("k20-ski-canvas");
+    if (!c || !aktiv) { stopLoop(); return; }
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#f8fafc";
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    const y = 110 - torY;
+    ctx.fillStyle = "#dc2626";
+    ctx.fillRect(120, y, 8, 22);
+    ctx.fillStyle = "#2563eb";
+    ctx.fillRect(232, y, 8, 22);
+
+    ctx.font = "26px sans-serif";
+    ctx.fillText("⛷️", 166, 32);
+  };
+
+  loop = setInterval(() => {
+    if (!aktiv) return;
+    torY += 1.4;
+    if (torY >= 92) {
+      if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
+      const fb = document.getElementById("k20-ski-fb");
+      if (fb) fb.textContent = `Tor verpasst! Das war ${aktTon.name}! ❄️`;
+      neuesTor();
+    }
+    zeichnePiste();
+  }, 60);
+
+  window.wedelKap20_3 = (midi) => {
+    if (!aktiv) return;
+    const fb = document.getElementById("k20-ski-fb");
+    if (midi === aktTon.midi) {
+      spieleKap20Ton(aktTon.midi);
+      tore++;
+      const sc = document.getElementById("k20-ski-score");
+      if (sc) sc.textContent = `Tore: ${tore} / ${zielTore}`;
+      if (tore >= zielTore) {
+        stopLoop();
+        abschliessenSpiel("kap20_3", 200, "Slalom-Champion! ⛷️🥇", "Alle 10 Slalom-Tore auf den hohen Tasten fehlerfrei gewedelt!");
+        return;
+      }
+      if (fb) fb.textContent = `Sauber durchs Tor (${aktTon.name})! ⛷️✅`;
+      neuesTor();
+    } else {
+      spieleKap20Ton(midi, 0.2);
+      torY += 14;
+      if (fb) fb.textContent = "Schnee-Sturz! Schau auf den Anker c’’! ⚠️";
+    }
+  };
+}
+
+// 20.4 Die Dschungel-Brücke – 10 Planken (2 Schluchten à 5 Töne = 10 Töne)
+function starteKap20Bruecke() {
+  const levelListe = Array.of(
+    Array.of(KAP20_TOENE.at(3), KAP20_TOENE.at(5), KAP20_TOENE.at(7), KAP20_TOENE.at(6), KAP20_TOENE.at(5)),
+    Array.of(KAP20_TOENE.at(0), KAP20_TOENE.at(2), KAP20_TOENE.at(4), KAP20_TOENE.at(5), KAP20_TOENE.at(7))
+  );
+  let lvl = 0;
+  let planken = 0;
+
+  const render = (fb = "") => {
+    if (lvl >= levelListe.length) {
+      abschliessenSpiel("kap20_4", 230, "Dschungel-Entdecker:in! 🌴🏆", "Alle 10 Brücken-Planken über beide Schluchten gebaut!");
+      return;
+    }
+    const mel = levelListe.at(lvl);
+    const gesamt = lvl * 5 + planken;
+    const brueckeHtml = Array.of(0, 1, 2, 3, 4).map((i) => `<div style="flex:1; height:18px; border-radius:6px; background:${i < planken ? "#d97706" : "#334155"}; border:1px dashed #94a3b8;"></div>`).join("");
+    const tastenHtml = KAP20_TOENE.map((t) => `<button type="button" onclick="plankeKap20_4(${t.midi})" style="flex:1; height:112px; background:#fff; border:2px solid #334155; border-radius:0 0 12px 12px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:8px; font-weight:900; font-size:14px; color:#1e293b; cursor:pointer;">${t.name}</button>`).join("");
+
+    document.getElementById("main-content").innerHTML = `
+      <div class="card" style="text-align:center;">
+        <div class="quiz-meta"><span>20.4 Dschungel-Brücke</span><span>Planke ${gesamt + 1} / 10</span></div>
+        <div style="background:#0f172a; padding:12px; border-radius:12px; margin:6px 0;">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="font-size:26px;">🧭</span>
+            <div style="flex:1; display:flex; gap:6px;">${brueckeHtml}</div>
+            <span style="font-size:26px;">💎</span>
+          </div>
+        </div>
+        <div id="kap20-noten-4" style="margin:6px 0;"></div>
+        <p class="quiz-hint" style="font-weight:800; min-height:22px;">${fb || "Spiele die leuchtende Note, um die nächste Planke zu legen!"}</p>
+        <div style="display:flex; gap:5px; max-width:460px; margin:8px auto;">${tastenHtml}</div>
+      </div>`;
+    zeichneKap20Noten("kap20-noten-4", mel.map((t) => t.stufe), planken, "#d97706");
+  };
+
+  window.plankeKap20_4 = (midi) => {
+    const mel = levelListe.at(lvl);
+    const ziel = mel.at(planken);
+    if (midi === ziel.midi) {
+      spieleKap20Ton(ziel.midi);
+      planken++;
+      if (planken >= mel.length) {
+        lvl++;
+        planken = 0;
+        render("Brücke komplett – weiter zur zweiten Schlucht! 💎✅");
+      } else {
+        render("Planke liegt! Weiter zur nächsten! 🪵✅");
+      }
+    } else {
+      spieleKap20Ton(midi, 0.2);
+      render("Falsche Note – die Planke wackelt! ⚠️");
+    }
+  };
+  render();
+}
+
+// 20.5 Boss-Battle: Der Gipfel-Drache – 10 Treffer
+function starteKap20Boss() {
+  let dracheHp = 10;
+  let spielerHp = 3;
+  let aktTon = KAP20_TOENE.at(7);
+  let modus = "taste";
+
+  const naechsterAngriff = () => {
+    aktTon = KAP20_TOENE.at(Math.floor(Math.random() * KAP20_TOENE.length));
+    modus = Math.random() > 0.5 ? "taste" : "name";
+  };
+
+  const render = (fb = "") => {
+    if (spielerHp <= 0) {
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:26px;"><div style="font-size:52px;">🔥</div><h2>Der Drache war diesmal schneller!</h2><p class="quiz-hint">Starte sofort deine Revanche auf dem Gipfel!</p><button type="button" class="btn-primary" onclick="starteKap20Boss()">Revanche starten ⚔️</button></div>`;
+      return;
+    }
+    if (dracheHp <= 0) {
+      abschliessenSpiel("kap20_5", 250, "Drachen-Bezwinger:in! 🐉🏆", "Alle 10 Drachen-Feuerbälle gekontert – die Schatztruhe gehört dir!");
+      return;
+    }
+
+    const steuerung = modus === "name"
+      ? `<div class="answer-grid" style="grid-template-columns:repeat(4, 1fr); margin-top:10px;">${KAP20_TOENE.map((t) => `<button type="button" class="answer-btn" style="font-size:17px; font-weight:900; text-align:center;" onclick="angriffKap20_5('${t.name}')">🛡️ ${t.name}</button>`).join("")}</div>`
+      : `<div style="display:flex; gap:5px; max-width:460px; margin:10px auto;">${KAP20_TOENE.map((t) => `<button type="button" onclick="angriffKap20_5(${t.midi})" style="flex:1; height:112px; background:#fff; border:2px solid #334155; border-radius:0 0 12px 12px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:8px; font-weight:900; font-size:14px; color:#1e293b; cursor:pointer;">${t.name === "c’’" ? "c’’" : ""}</button>`).join("")}</div>`;
+
+    document.getElementById("main-content").innerHTML = `
+      <div class="card" style="text-align:center;">
+        <div class="quiz-meta"><span>🐉 Drache: ${dracheHp} / 10 🔥</span><span>Du: ${"❤️".repeat(spielerHp)}</span></div>
+        <div style="font-size:48px; margin:4px 0;">🐉🔥💎</div>
+        <div id="kap20-noten-5" style="margin:4px 0;"></div>
+        <p class="quiz-hint" style="font-weight:800; min-height:22px;">${fb || (modus === "name" ? "Blocke den Feuerball mit dem richtigen Tonnamen!" : "Kontere den Feuerball auf der Klaviatur!")}</p>
+        ${steuerung}
+      </div>`;
+    zeichneKap20Noten("kap20-noten-5", Array.of(aktTon.stufe), 0, "#dc2626");
+  };
+
+  window.angriffKap20_5 = (eingabe) => {
+    const ok = modus === "name" ? eingabe === aktTon.name : eingabe === aktTon.midi;
+    if (ok) {
+      spieleKap20Ton(aktTon.midi);
+      dracheHp--;
+      naechsterAngriff();
+      render("Volltreffer gegen den Drachen! ⚔️✅");
+    } else {
+      spielerHp--;
+      if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
+      naechsterAngriff();
+      render("Feuerball gestreift! (-1 Herz) 🔥");
     }
   };
 
+  naechsterAngriff();
   render();
 }
