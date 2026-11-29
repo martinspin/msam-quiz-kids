@@ -505,8 +505,120 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap31_5", titel: "31.5 Tiefsee- & Groove-Check 🚀", punkte: 180, startFn: "starteKap31TiefseeGroove()" },
       { id: "kap31_6", titel: "31.6 Adler-Meisterprüfung 🏆", punkte: 250, startFn: "starteKap31Finale()" }
     )
+  },
+  // --- STUFE 6 (Kapitel 32–38) ---
+  {
+    id: 32,
+    stufe: 6,
+    icon: "📏",
+    farbe: "#ea580c",
+    titel: "Kapitel 32: Grosse Sprünge im Fuchs-Wald (Sexte, Septime & Oktave)",
+    beschreibung: "Meistere auch die grossen Intervalle (6, 7, 8) mit dem Linien-Lücken-Trick und auf dem Klavier!",
+    spiele: Array.of(
+      { id: "kap32_1", titel: "32.1 Sprung-Radar: Sexte, Septime & Oktave zählen 📏", punkte: 130, startFn: "starteKap32Zaehlen()" },
+      { id: "kap32_2", titel: "32.2 Der Fuchs-Trick: Gleich oder Ungleich? 🦊", punkte: 140, startFn: "starteKap32Trick()" },
+      { id: "kap32_3", titel: "32.3 Gehör-Sprung: Sexte, Septime & Oktave hören 👂", punkte: 150, startFn: "starteKap32Hoeren()" },
+      { id: "kap32_4", titel: "32.4 Grosse Sprünge auf der Klaviatur spielen 🎹", punkte: 160, startFn: "starteKap32Klavier()" },
+      { id: "kap32_5", titel: "32.5 Alle 8 Intervalle (Prime bis Oktave) im Mix 🎯", punkte: 180, startFn: "starteKap32Alle8()" },
+      { id: "kap32_6", titel: "32.6 Sprung-Meisterprüfung 🏆", punkte: 210, startFn: "starteKap32Finale()" }
+    )
+  },
+  {
+    id: 33,
+    stufe: 6,
+    icon: "♯",
+    farbe: "#d97706",
+    titel: "Kapitel 33: Die Kreuz-Fährte (♯) – D-Dur & A-Dur",
+    beschreibung: "Entdecke den Kreuz-Merkspruch (Fritz Cäsar Geht…) und knacke D-Dur (2 ♯) & A-Dur (3 ♯)!",
+    spiele: Array.of(
+      { id: "kap33_1", titel: "33.1 Merkspruch-Karte: Fritz Cäsar Geht… (♯-Reihenfolge) 📜", punkte: 130, startFn: "starteKap33Merkspruch()" },
+      { id: "kap33_2", titel: "33.2 D-Dur Spur (2 Kreuze: fis & cis) 🦊", punkte: 140, startFn: "starteKap33DDur()" },
+      { id: "kap33_3", titel: "33.3 A-Dur Gipfel (3 Kreuze: fis, cis & gis) 🏔️", punkte: 150, startFn: "starteKap33ADur()" },
+      { id: "kap33_4", titel: "33.4 Kreuz-Vorzeichen-Scanner 🔍", punkte: 160, startFn: "starteKap33Scanner()" },
+      { id: "kap33_5", titel: "33.5 D-Dur & A-Dur auf dem Klavier spielen 🎹", punkte: 180, startFn: "starteKap33Klavier()" },
+      { id: "kap33_6", titel: "33.6 Kreuz-Fährten-Finale 🏆", punkte: 210, startFn: "starteKap33Finale()" }
+    )
+  },
+  {
+    id: 34,
+    stufe: 6,
+    icon: "♭",
+    farbe: "#0d9488",
+    titel: "Kapitel 34: Die Be-Fährte (♭) – B-Dur & Es-Dur",
+    beschreibung: "Lerne den Be-Merkspruch (Berta Erntet Alle…) und meistere B-Dur (2 ♭) & Es-Dur (3 ♭)!",
+    spiele: Array.of(
+      { id: "kap34_1", titel: "34.1 Merkspruch-Karte: Berta Erntet Alle… (♭-Reihenfolge) 📜", punkte: 130, startFn: "starteKap34Merkspruch()" },
+      { id: "kap34_2", titel: "34.2 B-Dur Pfad (2 Bes: b & es) 🌲", punkte: 140, startFn: "starteKap34BDur()" },
+      { id: "kap34_3", titel: "34.3 Es-Dur Höhle (3 Bes: b, es & as) 💎", punkte: 150, startFn: "starteKap34EsDur()" },
+      { id: "kap34_4", titel: "34.4 Be-Vorzeichen-Scanner 🔍", punkte: 160, startFn: "starteKap34Scanner()" },
+      { id: "kap34_5", titel: "34.5 B-Dur & Es-Dur auf dem Klavier spielen 🎹", punkte: 180, startFn: "starteKap34Klavier()" },
+      { id: "kap34_6", titel: "34.6 Be-Fährten-Finale 🏆", punkte: 210, startFn: "starteKap34Finale()" }
+    )
+  },
+  {
+    id: 35,
+    stufe: 6,
+    icon: "🧭",
+    farbe: "#2563eb",
+    titel: "Kapitel 35: Der magische Quintenzirkel-Kompass",
+    beschreibung: "Rechts die Kreuze, links die Bes – finde jede Tonart von 0 bis 3 Vorzeichen blitzschnell!",
+    spiele: Array.of(
+      { id: "kap35_1", titel: "35.1 Quinten-Uhr bauen (C, G, D, A & F, B, Es) 🧭", punkte: 140, startFn: "starteKap35Uhr()" },
+      { id: "kap35_2", titel: "35.2 Vorzeichen-Zähler: Wie viele ♯ oder ♭? 🔢", punkte: 150, startFn: "starteKap35Zaehler()" },
+      { id: "kap35_3", titel: "35.3 Geheim-Trick: Letztes ♯ hoch / Vorletztes ♭! 🪄", punkte: 160, startFn: "starteKap35Trick()" },
+      { id: "kap35_4", titel: "35.4 Notenbild-Kompass: Welche Tonart steht hier? 🎼", punkte: 170, startFn: "starteKap35Notenbild()" },
+      { id: "kap35_5", titel: "35.5 Blitz-Sortierer: Kreuz-Welt oder Be-Welt? ⚡", punkte: 180, startFn: "starteKap35Sortierer()" },
+      { id: "kap35_6", titel: "35.6 Quintenzirkel-Meisterprüfung 🏆", punkte: 220, startFn: "starteKap35Finale()" }
+    )
+  },
+  {
+    id: 36,
+    stufe: 6,
+    icon: "🎭",
+    farbe: "#7c3aed",
+    titel: "Kapitel 36: Fröhlich oder traurig? Dur & Moll-Parallelen",
+    beschreibung: "Höre den Unterschied zwischen Dur und Moll und finde mit dem 3-Halbtöne-Trick jede Paralleltonart!",
+    spiele: Array.of(
+      { id: "kap36_1", titel: "36.1 Gehör-Labor: Strahlendes Dur oder sanftes Moll? 👂", punkte: 140, startFn: "starteKap36Hoeren()" },
+      { id: "kap36_2", titel: "36.2 Der 3-Halbtöne-Abwärts-Trick (C-Dur ↔ a-Moll) 🪜", punkte: 150, startFn: "starteKap36Trick()" },
+      { id: "kap36_3", titel: "36.3 Moll-Parallelen-Memory (G/e, F/d, D/h, B/g) 🃏", punkte: 160, startFn: "starteKap36Memory()" },
+      { id: "kap36_4", titel: "36.4 Die natürliche Moll-Tonleiter auf dem Klavier 🎹", punkte: 170, startFn: "starteKap36Klavier()" },
+      { id: "kap36_5", titel: "36.5 Dur- oder Moll-Detektiv im Notenbild 🔍", punkte: 180, startFn: "starteKap36Detektiv()" },
+      { id: "kap36_6", titel: "36.6 Dur- & Moll-Finale 🏆", punkte: 220, startFn: "starteKap36Finale()" }
+    )
+  },
+  {
+    id: 37,
+    stufe: 6,
+    icon: "🥁",
+    farbe: "#db2777",
+    titel: "Kapitel 37: Fuchs-Groove-Werkstatt (Echte Achtel-Off-Beats & Synkopen)",
+    beschreibung: "Klatsche und höre echte Achtel-Off-Beats (Achtel – Viertel – Achtel) und Synkopen-Rhythmen!",
+    spiele: Array.of(
+      { id: "kap37_1", titel: "37.1 Der vorgezogene Schlag: Achtel – Viertel – Achtel ⚡", punkte: 140, startFn: "starteKap37Synkope1()" },
+      { id: "kap37_2", titel: "37.2 Zähl-Lupe: Wo sitzt der Off-Beat im Takt? 🔢", punkte: 150, startFn: "starteKap37ZaehlLupe()" },
+      { id: "kap37_3", titel: "37.3 Live-Tap-Groove: Off-Beat-Achtel mit Space-Taste 🚀", punkte: 160, startFn: "starteKap37LiveTap()" },
+      { id: "kap37_4", titel: "37.4 Rhythmus-Gehör: Welchen Off-Beat-Takt hörst du? 👂", punkte: 170, startFn: "starteKap37Hoeren()" },
+      { id: "kap37_5", titel: "37.5 Groove-Baukasten: Synkopen-Takte selbst bauen 🧱", punkte: 180, startFn: "starteKap37Baukasten()" },
+      { id: "kap37_6", titel: "37.6 Fuchs-Groove-Finale 🏆", punkte: 220, startFn: "starteKap37Finale()" }
+    )
+  },
+  {
+    id: 38,
+    stufe: 6,
+    icon: "🦊",
+    farbe: "#c2410c",
+    titel: "Kapitel 38: Die grosse Fuchs-Fährtenjagd (Stufe-6-Abenteuer)",
+    beschreibung: "Alle Abenteuer der Stufe 6 im grossen Fährten-Mix – meistere die Prüfung für dein Fuchs-Diplom!",
+    spiele: Array.of(
+      { id: "kap38_1", titel: "38.1 Sprung-Pfad: Sexte, Septime & Oktave 📏", punkte: 150, startFn: "starteKap38Sprung()" },
+      { id: "kap38_2", titel: "38.2 Kreuz- & Be-Spuren lesen (bis 3 ♯ / 3 ♭) ♯♭", punkte: 160, startFn: "starteKap38Vorzeichen()" },
+      { id: "kap38_3", titel: "38.3 Quintenzirkel-Kompass-Sprint 🧭", punkte: 160, startFn: "starteKap38Kompass()" },
+      { id: "kap38_4", titel: "38.4 Dur- & Moll-Parallelen-Check 🎭", punkte: 170, startFn: "starteKap38Moll()" },
+      { id: "kap38_5", titel: "38.5 Achtel-Off-Beat-Challenge 🥁", punkte: 180, startFn: "starteKap38Groove()" },
+      { id: "kap38_6", titel: "38.6 Fuchs-Meisterprüfung 🏆", punkte: 250, startFn: "starteKap38Finale()" }
+    )
   }
-
 
 );
 // =========================================================
@@ -751,7 +863,7 @@ const MSAM_DIPLOM_STUFEN = {
   },
   6: {
     titel: "Stufe 6 (Vorzeichen-Füchse)",
-    fach: "dem Quintenzirkel mit Kreuzen (♯) & Bes (♭) und Moll-Parallelen",
+    fach: "grossen Intervallen (Sexte bis Oktave), dem Quintenzirkel mit bis zu 3 Kreuzen (♯) & 3 Bes (♭), Dur- & Moll-Parallelen sowie Achtel-Off-Beats & Synkopen",
     farbe: "#ea580c",
     bgKarte: "linear-gradient(180deg, #fff7ed 0%, #ffffff 100%)",
     bgUrkunde: "linear-gradient(180deg, #fff7ed 0%, #ffffff 50%, #ffedd5 100%)",
