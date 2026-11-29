@@ -73,9 +73,8 @@ function renderNotenSystem(containerId, config) {
     const fy = yFuerStufe(schluessel === "bass" ? 2 : 4);
     svg += `<image href="flat.svg" x="102" y="${fy - 34}" width="24" height="52" preserveAspectRatio="xMidYMid meet" />`;
   }
-
   // Spiel-Noten zeichnen
-  const linksOffset = zeigeSpickzettel ? 226 : (tonart ? 156 : 138);
+  const linksOffset = zeigeSpickzettel ? 226 : (tonart ? 185 : 148);
   const verfuegbar = breite - linksOffset - 60;
 
   noten.forEach((note, idx) => {
