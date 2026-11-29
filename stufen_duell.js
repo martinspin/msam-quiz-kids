@@ -100,7 +100,25 @@ function starteRundenDuell(stufeNr) {
     { minStufe: 4, typ: "wissen", frage: "Woran erkennst du 4 Sechzehntelnoten («Scho-ko-la-de») sofort im Notenbild?", antworten: Array.of("An zwei Querbalken oben", "An einem Querbalken oben"), richtig: 0 },
     { minStufe: 4, typ: "wissen", frage: "Welches Süßigkeiten-Wort steht für «kurz – kurz – lang» (2 Sechzehntel + 1 Achtel)?", antworten: Array.of("Mar-zi-pan", "Nuss-gip-fel"), richtig: 0 },
     { minStufe: 4, typ: "wissen", frage: "Was ergeben der Auftakt am Anfang und der Schlusstakt am Ende immer zusammen?", antworten: Array.of("Genau einen vollständigen Takt", "Zwei vollständige Takte"), richtig: 0 },
-    { minStufe: 4, typ: "wissen", frage: "Ein 4/4-Lied startet mit einem Auftakt von 1 Schlag. Wie viele Schläge hat der Schlusstakt?", antworten: Array.of("3 Schläge (1 + 3 = 4)", "4 Schläge"), richtig: 0 }
+    { minStufe: 4, typ: "wissen", frage: "Ein 4/4-Lied startet mit einem Auftakt von 1 Schlag. Wie viele Schläge hat der Schlusstakt?", antworten: Array.of("3 Schläge (1 + 3 = 4)", "4 Schläge"), richtig: 0 },
+
+    // --- STUFE 5 (Kapitel 25–31) ---
+    { minStufe: 5, typ: "wissen", frage: "Was bedeutet ein Akzent-Zeichen (>) über oder unter einer Note?", antworten: Array.of("Den Ton ganz leise flüstern", "Diesen einen Ton kräftig betonen"), richtig: 1 },
+    { minStufe: 5, typ: "wissen", frage: "Welcher weisse Tarn-Partner steckt hinter dem Geheimagenten «eis»?", antworten: Array.of("Der Ton F", "Der Ton E"), richtig: 0 },
+    { minStufe: 5, typ: "wissen", frage: "Welcher weisse Tarn-Partner steckt hinter dem Geheimagenten «his»?", antworten: Array.of("Der Ton H", "Der Ton C"), richtig: 1 },
+    { minStufe: 5, typ: "wissen", frage: "Welcher weisse Tarn-Partner steckt hinter dem Geheimagenten «ces»?", antworten: Array.of("Der Ton H", "Der Ton C"), richtig: 0 },
+    { minStufe: 5, typ: "wissen", frage: "Welcher weisse Tarn-Partner steckt hinter dem Geheimagenten «fes»?", antworten: Array.of("Der Ton F", "Der Ton E"), richtig: 1 },
+    { minStufe: 5, typ: "wissen", frage: "Welches Generalvorzeichen steht am Anfang der F-Dur-Tonleiter?", antworten: Array.of("1 Be (♭) für b", "1 Kreuz (♯) für fis"), richtig: 0 },
+    { minStufe: 5, typ: "wissen", frage: "Welches Generalvorzeichen steht am Anfang der G-Dur-Tonleiter?", antworten: Array.of("1 Be (♭) für b", "1 Kreuz (♯) für fis"), richtig: 1 },
+    { minStufe: 5, typ: "wissen", frage: "Wie heisst der Merkspruch für die 5 Linien im Bassschlüssel (von unten nach oben)?", antworten: Array.of("Gustav Hat Den Frack An", "Alle Clowns Essen Gemüse"), richtig: 0 },
+    { minStufe: 5, typ: "wissen", frage: "Wie heisst der Merkspruch für die 4 Zwischenräume im Bassschlüssel (von unten nach oben)?", antworten: Array.of("Gustav Hat Den Frack An", "Alle Clowns Essen Gemüse"), richtig: 1 },
+    { minStufe: 5, typ: "wissen", frage: "Welche tiefe Bass-Note hängt ganz unter der untersten Linie?", antworten: Array.of("Das grosse G", "Das grosse F"), richtig: 1 },
+    { minStufe: 5, typ: "wissen", frage: "Welche hohe Bass-Note sitzt oben auf der Hilfslinie (Schloss-C)?", antworten: Array.of("Das eingestrichene c’", "Das kleine c"), richtig: 0 },
+    { minStufe: 5, typ: "wissen", frage: "Wie zählt man 8 Achtel im 4/4-Takt richtig?", antworten: Array.of("1 2 3 4 5 6 7 8", "1 + 2 + 3 + 4 +"), richtig: 1 },
+    { minStufe: 5, typ: "wissen", frage: "Auf welchen Zählzeiten klatscht man den Pop- & Rock-Back-Beat?", antworten: Array.of("Auf 2 und 4", "Auf 1 und 3"), richtig: 0 },
+    { minStufe: 5, typ: "wissen", frage: "Wo liegt der typische Reggae-Off-Beat im 4/4-Takt?", antworten: Array.of("Immer auf der 1", "Immer auf dem «+» dazwischen"), richtig: 1 },
+    { minStufe: 5, typ: "ton", frage: "Hör genau hin: Welcher Ton hat den lauten Donner-Akzent (>)?", midi1: 64, midi2: 72, antworten: Array.of("1. Ton", "2. Ton"), richtig: 1 },
+    { minStufe: 5, typ: "ton", frage: "Hör genau hin: Welches Intervall erklingt hier vom Schloss-C aus?", midi1: 60, midi2: 67, antworten: Array.of("Quinte (c’–g’)", "Sekunde (c’–d’)"), richtig: 0 }
   );
   const passendeFragen = fragenBasis.filter((f) => f.minStufe === stufeNr);
   const anzahlFragen = 10;
@@ -195,6 +213,7 @@ function starteRundenDuell(stufeNr) {
           <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
             ${stufeNr === 3 ? `<button class="btn-primary" style="background:#0d9488;" onclick="zeigeStufe3Diplom()">📜 Diplom Stufe 3 öffnen!</button>` : ""}
             ${stufeNr === 4 ? `<button class="btn-primary" style="background:#2563eb;" onclick="zeigeStufe4Diplom()">📜 Diplom Stufe 4 öffnen!</button>` : ""}
+            ${stufeNr === 5 ? `<button class="btn-primary" style="background:#7c3aed;" onclick="zeigeStufe5Diplom()">📜 Diplom Stufe 5 öffnen!</button>` : ""}
             <button class="btn-primary" onclick="starteRundenDuell(${stufeNr})">Nochmal spielen ${cfg.spielerIcon}</button>
             <button class="btn-ghost" onclick="zeigeStartseite()">Zur Startseite</button>
           </div>
@@ -216,8 +235,10 @@ function starteRundenDuell(stufeNr) {
 }
 
 function zeigeStufe3Diplom() {
-  const daten = ladeFortschritt();
-  const vorname = localStorage.getItem("klavier_spieler_name") || "";
+  const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
+  const vorname = profil
+    ? `${profil.vorname} ${profil.nachname || ""}`.trim()
+    : (localStorage.getItem("klavier_spieler_name") || "");
 
   document.getElementById("main-content").innerHTML = `
     <div id="msam-diplom-karte" class="card" style="text-align:center; padding:32px 20px; border:4px solid #0d9488; background:linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);">
@@ -249,8 +270,10 @@ function zeigeStufe3Diplom() {
 }
 
 function zeigeStufe4Diplom() {
-  const daten = ladeFortschritt();
-  const vorname = localStorage.getItem("klavier_spieler_name") || "";
+   const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
+  const vorname = profil
+    ? `${profil.vorname} ${profil.nachname || ""}`.trim()
+    : (localStorage.getItem("klavier_spieler_name") || "");
 
   document.getElementById("main-content").innerHTML = `
     <div id="msam-diplom-karte" class="card" style="text-align:center; padding:32px 20px; border:4px solid #2563eb; background:linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);">
@@ -276,6 +299,40 @@ function zeigeStufe4Diplom() {
       <div class="reward-badge" style="font-size:20px;">Gesamtstand: ${daten.sterne} ⭐</div>
       <div style="margin-top:24px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
         <button class="btn-primary" style="background:#2563eb; border-color:#1d4ed8;" onclick="if (typeof druckeMsamDiplom === 'function') { druckeMsamDiplom(document.getElementById('diplom-name-anzeige').textContent, ${daten.sterne}, 4); } else { window.print(); }">🖨️ Diplom drucken</button>
+        <button class="btn-primary" onclick="zeigeStartseite()">Zurück zur Übersicht</button>
+      </div>
+    </div>`;
+}
+function zeigeStufe5Diplom() {
+   const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
+  const vorname = profil
+    ? `${profil.vorname} ${profil.nachname || ""}`.trim()
+    : (localStorage.getItem("klavier_spieler_name") || "");
+
+  document.getElementById("main-content").innerHTML = `
+    <div id="msam-diplom-karte" class="card" style="text-align:center; padding:32px 20px; border:4px solid #7c3aed; background:linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%);">
+      <div style="font-size:62px; margin-bottom:6px;">🎓🦅🏆</div>
+      <div style="font-size:14px; font-weight:900; letter-spacing:2px; color:#7c3aed; text-transform:uppercase;">Offizielles Musikschul-Zertifikat</div>
+      <h1 style="margin:8px 0; color:#1e1b4b;">MSAM Musik-Kids Diplom · Stufe 5</h1>
+      <div style="font-size:16px; font-weight:800; color:#6d28d9;">Adler-Gipfelflug · Meister:in der Stufe 5</div>
+
+      <div style="margin:14px auto; max-width:340px;">
+        <input id="diplom-name-input" type="text" value="${vorname}" placeholder="Dein Vorname hier eintippen..."
+               oninput="document.getElementById('diplom-name-anzeige').textContent = this.value.trim() || 'Super-Musiker/in'"
+               style="width:100%; padding:10px 14px; font-size:18px; font-weight:700; text-align:center; border:2px solid #7c3aed; border-radius:12px; background:#ffffff; color:#1e1b4b;" />
+      </div>
+
+      <div style="font-size:15px; color:#64748b; margin-top:6px;">Verliehen an</div>
+      <div id="diplom-name-anzeige" style="font-size:30px; font-weight:900; color:#7c3aed; margin:4px 0 14px; font-family:Georgia, serif;">
+        ${vorname || "Super-Musiker/in"}
+      </div>
+
+      <p style="font-size:17px; color:#334155; max-width:480px; margin:0 auto 16px;">
+        Herzlichen Glückwunsch! Du hast alle Kapitel der Stufe 5 gemeistert: Akzente (&gt;), alle Geheimagenten (eis, his, ces, fes), C-/F-/G-Dur, erweiterter Bassschlüssel (F–d’) sowie Back-Beats &amp; Off-Beats!
+      </p>
+      <div class="reward-badge" style="font-size:20px;">Gesamtstand: ${daten.sterne} ⭐</div>
+      <div style="margin-top:24px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <button class="btn-primary" style="background:#7c3aed; border-color:#6d28d9;" onclick="if (typeof druckeMsamDiplom === 'function') { druckeMsamDiplom(document.getElementById('diplom-name-anzeige').textContent, ${daten.sterne}, 5); } else { window.print(); }">🖨️ Diplom drucken</button>
         <button class="btn-primary" onclick="zeigeStartseite()">Zurück zur Übersicht</button>
       </div>
     </div>`;

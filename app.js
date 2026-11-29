@@ -393,6 +393,120 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap24_6", titel: "24.6 Finale: Stufe-4-Meisterprüfung", punkte: 180, startFn: "starteKap24Finale()" }
     )
   },
+    // --- STUFE 5 (Kapitel 25–31) ---
+  {
+    id: 25,
+    stufe: 5,
+    icon: "⚡",
+    farbe: "#ea580c",
+    titel: "Kapitel 25: Donner-Echo in der Adler-Schlucht (Akzente >)",
+    beschreibung: "Das Donner-Labor, Blitz-Ortung, Gipfel-Geschichten, Aquilas Echo-Radar, Gewitter-Dirigent:in & Schlucht-Finale!",
+    spiele: Array.of(
+      { id: "kap25_1", titel: "25.1 Das Donner-Labor ⚡", punkte: 120, startFn: "starteKap25Labor()" },
+      { id: "kap25_2", titel: "25.2 Wo schlägt der Blitz ein? 🌩️", punkte: 140, startFn: "starteKap25BlitzOrtung()" },
+      { id: "kap25_3", titel: "25.3 Gipfel-Geschichten 🐐", punkte: 140, startFn: "starteKap25ZeichenStory()" },
+      { id: "kap25_4", titel: "25.4 Aquilas Echo-Radar 📡", punkte: 150, startFn: "starteKap25EchoRadar()" },
+      { id: "kap25_5", titel: "25.5 Gewitter-Dirigent:in 🪄", punkte: 170, startFn: "starteKap25Dirigent()" },
+      { id: "kap25_6", titel: "25.6 Adler-Schlucht-Finale 🏆", punkte: 200, startFn: "starteKap25Finale()" }
+    )
+  },
+  {
+    id: 26,
+    stufe: 5,
+    icon: "🎭",
+    farbe: "#4f46e5",
+    titel: "Kapitel 26: Geheimagenten im Tarnanzug (eis, his, ces & fes)",
+    beschreibung: "Enttarne die 4 Doppelagenten mit Geheimnamen und finde ihre weissen Tarn-Partner!",
+    spiele: Array.of(
+      { id: "kap26_1", titel: "26.1 Agenten-Hauptquartier 🕵️", punkte: 120, startFn: "starteKap26Hauptquartier()" },
+      { id: "kap26_2", titel: "26.2 Tarnanzug-Scanner 🔍", punkte: 130, startFn: "starteKap26Scanner()" },
+      { id: "kap26_3", titel: "26.3 Doppelagenten-Memory 🃏", punkte: 140, startFn: "starteKap26Memory()" },
+      { id: "kap26_4", titel: "26.4 Geheimcode-Funkspruch 📻", punkte: 150, startFn: "starteKap26Funkspruch()" },
+      { id: "kap26_5", titel: "26.5 Agenten-Verhör 💬", punkte: 160, startFn: "starteKap26Verhoer()" },
+      { id: "kap26_6", titel: "26.6 Geheimdienst-Finale 🏆", punkte: 200, startFn: "starteKap26Finale()" }
+    )
+  },
+  {
+    id: 27,
+    stufe: 5,
+    icon: "🎹",
+    farbe: "#7c3aed",
+    titel: "Kapitel 27: Das verzauberte Tasten-Labyrinth",
+    beschreibung: "Öffne die 4 Geheimtüren (eis, his, ces, fes) und meistere alle versetzten & weissen Tasten auf der Klaviatur!",
+    spiele: Array.of(
+      { id: "kap27_1", titel: "27.1 Die 4 Geheimtüren 🚪", punkte: 120, startFn: "starteKap27Geheimtueren()" },
+      { id: "kap27_2", titel: "27.2 Tasten-Fährtenleser 👣", punkte: 140, startFn: "starteKap27Faehrtenleser()" },
+      { id: "kap27_3", titel: "27.3 Berggeist-Schalter 👻", punkte: 150, startFn: "starteKap27Berggeist()" },
+      { id: "kap27_4", titel: "27.4 Doppelgänger-Jagd 🎯", punkte: 160, startFn: "starteKap27Doppelgaenger()" },
+      { id: "kap27_5", titel: "27.5 Gipfel-Tasten-Sprint ⚡", punkte: 180, startFn: "starteKap27Sprint()" },
+      { id: "kap27_6", titel: "27.6 Labyrinth-Meisterprüfung 🏆", punkte: 210, startFn: "starteKap27Finale()" }
+    )
+  },
+  {
+    id: 28,
+    stufe: 5,
+    icon: "🗺️",
+    farbe: "#0d9488",
+    titel: "Kapitel 28: Die drei Schatzkarten (C-, F- & G-Dur)",
+    beschreibung: "Knacke die Noten-Codes und getarnten Vorzeichen auf den Schatzkarten von C-, F- und G-Dur!",
+    spiele: Array.of(
+      { id: "kap28_1", titel: "28.1 Schatzkarte C-Insel 🏝️", punkte: 130, startFn: "starteKap28CInsel()" },
+      { id: "kap28_2", titel: "28.2 Schatzkarte F-Wald 🌲", punkte: 140, startFn: "starteKap28FWald()" },
+      { id: "kap28_3", titel: "28.3 Schatzkarte G-Gipfel 🏔️", punkte: 140, startFn: "starteKap28GGipfel()" },
+      { id: "kap28_4", titel: "28.4 Vorzeichen-Kompass 🧭", punkte: 160, startFn: "starteKap28Kompass()" },
+      { id: "kap28_5", titel: "28.5 Tresor-Code knacken 🔐", punkte: 170, startFn: "starteKap28Tresor()" },
+      { id: "kap28_6", titel: "28.6 Das grosse Schatz-Finale 🏆", punkte: 210, startFn: "starteKap28Finale()" }
+    )
+  },
+  {
+    id: 29,
+    stufe: 5,
+    icon: "🌋",
+    farbe: "#0284c7",
+    titel: "Kapitel 29: Abstieg in die Tiefsee-Höhle (Bassschlüssel F bis d’)",
+    beschreibung: "Tauche mit dem U-Boot hinab bis zum grossen F und erkunde alle Bass-Noten von F bis d’!",
+    spiele: Array.of(
+          { id: "kap29_1", titel: "29.1 Merkspruch 1: Gustav Hat Den Frack An 🎩", punkte: 130, startFn: "starteKap29Tauchgang()" },
+      { id: "kap29_2", titel: "29.2 Merkspruch 2: Alle Clowns Essen Gemüse 🤡", punkte: 140, startFn: "starteKap29Sonar()" },
+      { id: "kap29_3", titel: "29.3 Perlen-Klaviatur (F bis d’) 🎹", punkte: 150, startFn: "starteKap29PerlenKlavier()" },
+      { id: "kap29_4", titel: "29.4 Kraken-Versetzungszeichen 🐙", punkte: 160, startFn: "starteKap29Krake()" },
+      { id: "kap29_5", titel: "29.5 Schlüssel-Wechsel-Alarm 🚨", punkte: 170, startFn: "starteKap29Wechsel()" },
+      { id: "kap29_6", titel: "29.6 Tiefsee-Tempel-Finale 🏆", punkte: 210, startFn: "starteKap29Finale()" }
+    )
+  },
+  {
+    id: 30,
+    stufe: 5,
+    icon: "🥁",
+    farbe: "#db2777",
+    titel: "Kapitel 30: Gipfel-Party & Reggae-Rakete (Off- & Back-Beats)",
+    beschreibung: "Zähle wie ein Profi (1 + 2 + 3 + 4 +), klatsche Back-Beats auf 2 & 4 und zünde die Off-Beat-Rakete auf +!",
+    spiele: Array.of(
+      { id: "kap30_1", titel: "30.1 Zähl-Akademie (1 + 2 + 3 + 4 +) 🔢", punkte: 130, startFn: "starteKap30ZaehlAkademie()" },
+      { id: "kap30_2", titel: "30.2 Back-Beat-Klatsch (2 & 4) 👏", punkte: 150, startFn: "starteKap30BackBeat()" },
+      { id: "kap30_3", titel: "30.3 Off-Beat-Reggae-Rakete (+) 🚀", punkte: 160, startFn: "starteKap30OffBeat()" },
+      { id: "kap30_4", titel: "30.4 Groove-Detektiv 🎧", punkte: 170, startFn: "starteKap30Detektiv()" },
+      { id: "kap30_5", titel: "30.5 Live-Band-Schlagzeuger:in 🥁", punkte: 180, startFn: "starteKap30Band()" },
+      { id: "kap30_6", titel: "30.6 Gipfel-Party-Finale 🏆", punkte: 220, startFn: "starteKap30Finale()" }
+    )
+  },
+  {
+    id: 31,
+    stufe: 5,
+    icon: "🦅",
+    farbe: "#6d28d9",
+    titel: "Kapitel 31: Der grosse Adler-Gipfelflug (Stufe-5-Abenteuer)",
+    beschreibung: "Alle Abenteuer der Stufe 5 im rasanten Gipfelflug-Mix – meistere die Prüfung für dein Adler-Diplom!",
+    spiele: Array.of(
+      { id: "kap31_1", titel: "31.1 Donner-Radar ⚡", punkte: 150, startFn: "starteKap31Donner()" },
+      { id: "kap31_2", titel: "31.2 Agenten-Scanner 🕵️", punkte: 150, startFn: "starteKap31Agenten()" },
+      { id: "kap31_3", titel: "31.3 Tasten-Labyrinth 🎹", punkte: 160, startFn: "starteKap31Tasten()" },
+      { id: "kap31_4", titel: "31.4 Schatzkarten-Code 🗺️", punkte: 160, startFn: "starteKap31Schatz()" },
+      { id: "kap31_5", titel: "31.5 Tiefsee- & Groove-Check 🚀", punkte: 180, startFn: "starteKap31TiefseeGroove()" },
+      { id: "kap31_6", titel: "31.6 Adler-Meisterprüfung 🏆", punkte: 250, startFn: "starteKap31Finale()" }
+    )
+  }
+
 
 );
 // =========================================================
@@ -465,21 +579,6 @@ function speichereFortschritt(daten) {
   }
 }
 
-function speichereFortschritt(daten) {
-  const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
-  const schluessel = Array.of(
-    "klavierEntdeckerFortschritt",
-    profil && profil.id ? `msam_quizkids_stand_${profil.id}` : null
-  ).filter(Boolean);
-
-  schluessel.forEach((key) => {
-    try {
-      localStorage.setItem(key, JSON.stringify(daten));
-    } catch (e) {}
-  });
-  aktualisiereSterneAnzeige();
-}
-
 function aktualisiereSterneAnzeige() {
   const el = document.getElementById("star-count");
   if (el) el.textContent = ladeFortschritt().sterne;
@@ -514,7 +613,7 @@ function zeigeStartseite() {
     { nr: 2, titel: "Stufe 2 · Entdecker-Kids", untertitel: "Halbton & Ganzton, Kreuz (♯), Taktstrich-Mauer & Achtel (lo-li)", farbe: "#7c3aed", duellTitel: "🐸 Frosch-Hüpfen gegen Quak-Bot" },
     { nr: 3, titel: "Stufe 3 · Bass-, Dynamik- & Vorzeichen-Entdecker", untertitel: "Bassschlüssel, Dynamik, ♯ & ♭, punktierte Noten & 6/8-Takt", farbe: "#0d9488", duellTitel: "🐢 Schildkröten-Sprint gegen Turbo-Panzer" },
     { nr: 4, titel: "Stufe 4 · Tonleiter- & Intervall-Surfer", untertitel: "Artikulation, hoher Violinschlüssel (g’–g’’), Dur-Tonleitern, Intervalle & Sechzehntel", farbe: "#2563eb", duellTitel: "🐬 Delfin-Wellenreiten gegen Sonar-Bot" },
-    { nr: 5, titel: "Stufe 5 · Intervall-Flieger", untertitel: "Prime bis Oktave hören & bestimmen, Dynamik & Tempozeichen", farbe: "#6d28d9", duellTitel: "🦅 Adler-Gipfelflug gegen Sturm-Schwinge" },
+    { nr: 5, titel: "Stufe 5 · Adler-Gipfelflug", untertitel: "Akzente (>), Geheimagenten eis/his/ces/fes, Bassschlüssel (F–d’) & Off-Beats", farbe: "#6d28d9", duellTitel: "🦅 Adler-Gipfelflug gegen Sturm-Schwinge" },
     { nr: 6, titel: "Stufe 6 · Vorzeichen-Füchse", untertitel: "Quintenzirkel mit Kreuzen (♯) & Bes (♭), Moll-Parallelen", farbe: "#ea580c", duellTitel: "🦊 Fuchs-Fährtenjagd gegen Schlau-Bot" },
     { nr: 7, titel: "Stufe 7 · Akkord-Bändiger", untertitel: "Dur- & Moll-Dreiklänge, Umkehrungen & Begleitmuster", farbe: "#dc2626", duellTitel: "🐉 Drachen-Wolkenritt gegen Funken-Flug" },
     { nr: 8, titel: "Stufe 8 · Musik-Meister:innen", untertitel: "Kadenzen, Formenlehre, Gehör-Mix & grosses Abschluss-Finale", farbe: "#d97706", duellTitel: "🦁 Meister-Löwen-Finale gegen Maestro-Bot" }
@@ -642,8 +741,8 @@ const MSAM_DIPLOM_STUFEN = {
     emoji: "🎓🏆🐬"
   },
   5: {
-    titel: "Stufe 5 (Intervall-Flieger)",
-    fach: "Intervallen von Prime bis Oktave, Dynamik und Tempozeichen",
+    titel: "Stufe 5 (Adler-Gipfelflug)",
+    fach: "Akzenten (>), allen versetzten Tönen (inkl. eis, his, ces, fes), C-/F-/G-Dur, erweitertem Bassschlüssel (F–d’) sowie Back-Beats & Off-Beats",
     farbe: "#6d28d9",
     bgKarte: "linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%)",
     bgUrkunde: "linear-gradient(180deg, #f5f3ff 0%, #ffffff 50%, #ede9fe 100%)",
