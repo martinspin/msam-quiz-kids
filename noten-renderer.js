@@ -5,7 +5,7 @@ function renderNotenSystem(containerId, config) {
 
   const {
     schluessel = "violin", // "violin", "bass" oder "ohne"
-    tonart = "",           // "G" (1#) oder "F" (1b) für Generalvorzeichen
+    tonart = "",           // "G", "D", "A" (1-3#) oder "F", "B", "Es" (1-3b) für Generalvorzeichen
     noten = [],            // [{ stufe: 2, farbe: "#4f46e5", label: "g'", kreuz: true, mitHals: true }]
     zeigeSpickzettel = false,
     taktstrichNach = null  // Index der Note, nach der ein Taktstrich gezeichnet wird
@@ -65,16 +65,25 @@ function renderNotenSystem(containerId, config) {
     svg += `<image href="bass.svg" x="26" y="64" height="72" />`;
   }
 
-  // Generalvorzeichen direkt hinter dem Notenschlüssel (G-Dur = 1#, F-Dur = 1b)
-  if (tonart === "G") {
-    const gy = yFuerStufe(schluessel === "bass" ? 6 : 8);
-    svg += `<image href="sharp.svg" x="103" y="${gy - 28.5}" width="18" height="57" preserveAspectRatio="xMidYMid meet" />`;
-  } else if (tonart === "F") {
-    const fy = yFuerStufe(schluessel === "bass" ? 2 : 4);
-    svg += `<image href="flat.svg" x="102" y="${fy - 34}" width="24" height="52" preserveAspectRatio="xMidYMid meet" />`;
+  // Generalvorzeichen direkt hinter dem Notenschlüssel (G, D, A mit sharp.svg & F, B, Es mit flat.svg)
+  const kreuzStufen = schluessel === "bass" ? Array.of(6, 3, 7) : Array.of(8, 5, 9); // fis, cis, gis
+  const beStufen = schluessel === "bass" ? Array.of(2, 5, 1) : Array.of(4, 7, 3);    // b, es, as
+
+  const kreuzAnzahl = { G: 1, D: 2, A: 3 }[tonart] || 0;
+  const beAnzahl = { F: 1, B: 2, Es: 3 }[tonart] || 0;
+
+  for (let i = 0; i < kreuzAnzahl; i++) {
+    const gy = yFuerStufe(kreuzStufen[i]);
+    svg += `<image href="sharp.svg" x="${103 + i * 22}" y="${gy - 28.5}" width="18" height="57" preserveAspectRatio="xMidYMid meet" />`;
   }
+  for (let i = 0; i < beAnzahl; i++) {
+    const fy = yFuerStufe(beStufen[i]);
+    svg += `<image href="flat.svg" x="${102 + i * 22}" y="${fy - 34}" width="24" height="52" preserveAspectRatio="xMidYMid meet" />`;
+  }
+
   // Spiel-Noten zeichnen
-  const linksOffset = zeigeSpickzettel ? 226 : (tonart ? 185 : 148);
+  const vzAnzahl = Math.max(kreuzAnzahl, beAnzahl);
+  const linksOffset = zeigeSpickzettel ? 226 : (vzAnzahl > 0 ? 156 + vzAnzahl * 22 : 148);
   const verfuegbar = breite - linksOffset - 60;
 
   noten.forEach((note, idx) => {
@@ -141,7 +150,7 @@ function renderNotenSystem(containerId, config) {
     }
   });
 
-    // Artikulations-Zeichen (immer am Notenkopf gegenüber vom Hals!)
+  // Artikulations-Zeichen (immer am Notenkopf gegenüber vom Hals!)
   if (noten.length > 0 && config.artikulation) {
     const pos = noten.map((n, i) => ({
       x: noten.length <= 1 ? (breite + linksOffset) / 2 : linksOffset + (verfuegbar / (noten.length - 1)) * i,
@@ -175,5 +184,4 @@ function renderNotenSystem(containerId, config) {
 
   svg += `</svg>`;
   container.innerHTML = svg;
-
 }

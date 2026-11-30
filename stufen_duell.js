@@ -118,7 +118,26 @@ function starteRundenDuell(stufeNr) {
     { minStufe: 5, typ: "wissen", frage: "Auf welchen Zählzeiten klatscht man den Pop- & Rock-Back-Beat?", antworten: Array.of("Auf 2 und 4", "Auf 1 und 3"), richtig: 0 },
     { minStufe: 5, typ: "wissen", frage: "Wo liegt der typische Reggae-Off-Beat im 4/4-Takt?", antworten: Array.of("Immer auf der 1", "Immer auf dem «+» dazwischen"), richtig: 1 },
     { minStufe: 5, typ: "ton", frage: "Hör genau hin: Welcher Ton hat den lauten Donner-Akzent (>)?", midi1: 64, midi2: 72, antworten: Array.of("1. Ton", "2. Ton"), richtig: 1 },
-    { minStufe: 5, typ: "ton", frage: "Hör genau hin: Welches Intervall erklingt hier vom Schloss-C aus?", midi1: 60, midi2: 67, antworten: Array.of("Quinte (c’–g’)", "Sekunde (c’–d’)"), richtig: 0 }
+    { minStufe: 5, typ: "ton", frage: "Hör genau hin: Welches Intervall erklingt hier vom Schloss-C aus?", midi1: 60, midi2: 67, antworten: Array.of("Quinte (c’–g’)", "Sekunde (c’–d’)"), richtig: 0 },
+    // --- STUFE 6 (Kapitel 32–38) ---
+    { minStufe: 6, typ: "wissen", frage: "Wie lautet der Merkspruch für die Kreuz-Tonarten (1 ♯ bis 6 ♯)?", antworten: Array.of("Geh Du Alter Esel Hole Fische", "Frida, Berta, Esther assen Dessert gestern"), richtig: 0 },
+    { minStufe: 6, typ: "wissen", frage: "Wie lautet der Merkspruch für die Be-Tonarten (1 ♭ bis 6 ♭)?", antworten: Array.of("Geh Du Alter Esel Hole Fische", "Frida, Berta, Esther assen Dessert gestern"), richtig: 1 },
+    { minStufe: 6, typ: "wissen", frage: "Wo stehen die Tonart-Vorzeichen am Anfang eines Musikstücks?", antworten: Array.of("Direkt nach dem Violinschlüssel", "Ganz am Schluss des Stücks"), richtig: 0 },
+    { minStufe: 6, typ: "wissen", frage: "Welche 2 Vorzeichen stehen bei D-Dur («Geh Du» = 2 ♯) nach dem Violinschlüssel?", antworten: Array.of("fis und cis", "b und es"), richtig: 0 },
+    { minStufe: 6, typ: "wissen", frage: "Welche 3 Vorzeichen stehen bei A-Dur («Geh Du Alter» = 3 ♯) nach dem Violinschlüssel?", antworten: Array.of("cis, gis, dis", "fis, cis, gis"), richtig: 1 },
+    { minStufe: 6, typ: "wissen", frage: "Welche 2 Vorzeichen stehen bei B-Dur («Frida, Berta» = 2 ♭) nach dem Violinschlüssel?", antworten: Array.of("b und es", "es und as"), richtig: 0 },
+    { minStufe: 6, typ: "wissen", frage: "Welche Tonart hat genau 3 Vorzeichen («Frida, Berta, Esther» = b, es, as)?", antworten: Array.of("B-Dur", "Es-Dur"), richtig: 1 },
+    { minStufe: 6, typ: "wissen", frage: "Leitton-Regel bei Kreuzen: Welcher Ton (7. Ton) kommt bei D-Dur als neues Kreuz dazu?", antworten: Array.of("cis (1 Halbton unter d)", "gis"), richtig: 0 },
+    { minStufe: 6, typ: "wissen", frage: "Gleitton-Regel bei Bes: Welcher Ton (4. Ton) kommt bei Es-Dur als neues Be dazu?", antworten: Array.of("des", "as (4. Ton von Es)"), richtig: 1 },
+    { minStufe: 6, typ: "wissen", frage: "Welche Tonart steht ganz oben auf 12 Uhr im Quintenzirkel (0 Vorzeichen)?", antworten: Array.of("C-Dur", "G-Dur"), richtig: 0 },
+    { minStufe: 6, typ: "wissen", frage: "Auf welcher Seite des Quintenzirkels liegen die Kreuz-Tonarten (♯: G, D, A...)?", antworten: Array.of("Links (gegen den Uhrzeigersinn)", "Rechts (im Uhrzeigersinn)"), richtig: 1 },
+    { minStufe: 6, typ: "wissen", frage: "Wie viele Halbtonschritte gehst du vom Dur-Grundton abwärts zur parallelen Moll-Tonart?", antworten: Array.of("3 Halbtonschritte (gleiche Vorzeichen!)", "2 Halbtonschritte"), richtig: 0 },
+    { minStufe: 6, typ: "wissen", frage: "Wie heisst die parallele Moll-Tonart von C-Dur (beide haben 0 Vorzeichen)?", antworten: Array.of("e-Moll", "a-Moll"), richtig: 1 },
+    { minStufe: 6, typ: "wissen", frage: "Welche Moll-Tonart hat wie G-Dur genau 1 Kreuz (fis)?", antworten: Array.of("e-Moll", "d-Moll"), richtig: 0 },
+    { minStufe: 6, typ: "wissen", frage: "Welche Moll-Tonart hat wie F-Dur genau 1 Be (b)?", antworten: Array.of("g-Moll", "d-Moll"), richtig: 1 },
+    { minStufe: 6, typ: "wissen", frage: "Welche Achtel-Aufteilung ergibt genau einen vollen 4/4-Takt (8 Achtel)?", antworten: Array.of("3 + 3 + 2 (= 8)", "3 + 2 + 2 (= 7)"), richtig: 0 },
+    { minStufe: 6, typ: "wissen", frage: "Welche Zahl fehlt im 4/4-Achtel-Groove «1 + 2 + 2 + ? = 8»?", antworten: Array.of("2", "3"), richtig: 1 }
+
   );
   const passendeFragen = fragenBasis.filter((f) => f.minStufe === stufeNr);
   const anzahlFragen = 10;
@@ -214,6 +233,8 @@ function starteRundenDuell(stufeNr) {
             ${stufeNr === 3 ? `<button class="btn-primary" style="background:#0d9488;" onclick="zeigeStufe3Diplom()">📜 Diplom Stufe 3 öffnen!</button>` : ""}
             ${stufeNr === 4 ? `<button class="btn-primary" style="background:#2563eb;" onclick="zeigeStufe4Diplom()">📜 Diplom Stufe 4 öffnen!</button>` : ""}
             ${stufeNr === 5 ? `<button class="btn-primary" style="background:#7c3aed;" onclick="zeigeStufe5Diplom()">📜 Diplom Stufe 5 öffnen!</button>` : ""}
+            ${stufeNr === 6 ? `<button class="btn-primary" style="background:#ea580c;" onclick="zeigeStufe6Diplom()">📜 Diplom Stufe 6 öffnen!</button>` : ""}
+
             <button class="btn-primary" onclick="starteRundenDuell(${stufeNr})">Nochmal spielen ${cfg.spielerIcon}</button>
             <button class="btn-ghost" onclick="zeigeStartseite()">Zur Startseite</button>
           </div>
@@ -333,6 +354,41 @@ function zeigeStufe5Diplom() {
       <div class="reward-badge" style="font-size:20px;">Gesamtstand: ${daten.sterne} ⭐</div>
       <div style="margin-top:24px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
         <button class="btn-primary" style="background:#7c3aed; border-color:#6d28d9;" onclick="if (typeof druckeMsamDiplom === 'function') { druckeMsamDiplom(document.getElementById('diplom-name-anzeige').textContent, ${daten.sterne}, 5); } else { window.print(); }">🖨️ Diplom drucken</button>
+        <button class="btn-primary" onclick="zeigeStartseite()">Zurück zur Übersicht</button>
+      </div>
+    </div>`;
+}
+function zeigeStufe6Diplom() {
+  const daten = typeof ladeFortschritt === "function" ? ladeFortschritt() : { sterne: 0 };
+  const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
+  const vorname = profil
+    ? `${profil.vorname} ${profil.nachname || ""}`.trim()
+    : (localStorage.getItem("klavier_spieler_name") || "");
+
+  document.getElementById("main-content").innerHTML = `
+    <div id="msam-diplom-karte" class="card" style="text-align:center; padding:32px 20px; border:4px solid #ea580c; background:linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);">
+      <div style="font-size:62px; margin-bottom:6px;">🎓🦊🏆</div>
+      <div style="font-size:14px; font-weight:900; letter-spacing:2px; color:#ea580c; text-transform:uppercase;">Offizielles Musikschul-Zertifikat</div>
+      <h1 style="margin:8px 0; color:#1e1b4b;">MSAM Musik-Kids Diplom · Stufe 6</h1>
+      <div style="font-size:16px; font-weight:800; color:#c2410c;">Fuchs-Fährtenjagd · Kompass- &amp; Harmonie-Meister:in</div>
+
+      <div style="margin:14px auto; max-width:340px;">
+        <input id="diplom-name-input" type="text" value="${vorname}" placeholder="Dein Vorname hier eintippen..."
+               oninput="document.getElementById('diplom-name-anzeige').textContent = this.value.trim() || 'Super-Musiker/in'"
+               style="width:100%; padding:10px 14px; font-size:18px; font-weight:700; text-align:center; border:2px solid #ea580c; border-radius:12px; background:#ffffff; color:#1e1b4b;" />
+      </div>
+
+      <div style="font-size:15px; color:#64748b; margin-top:6px;">Verliehen an</div>
+      <div id="diplom-name-anzeige" style="font-size:30px; font-weight:900; color:#ea580c; margin:4px 0 14px; font-family:Georgia, serif;">
+        ${vorname || "Super-Musiker/in"}
+      </div>
+
+      <p style="font-size:17px; color:#334155; max-width:480px; margin:0 auto 16px;">
+        Herzlichen Glückwunsch! Du hast alle Kapitel der Stufe 6 gemeistert: Dur- &amp; Moll-Dreiklänge, D-Dur &amp; A-Dur (♯), B-Dur &amp; Es-Dur (♭), Quintenzirkel-Kompass, Moll-Parallelen sowie Off-Beats &amp; Synkopen!
+      </p>
+      <div class="reward-badge" style="font-size:20px;">Gesamtstand: ${daten.sterne} ⭐</div>
+      <div style="margin-top:24px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <button class="btn-primary" style="background:#ea580c; border-color:#c2410c;" onclick="if (typeof druckeMsamDiplom === 'function') { druckeMsamDiplom(document.getElementById('diplom-name-anzeige').textContent, ${daten.sterne}, 6); } else { window.print(); }">🖨️ Diplom drucken</button>
         <button class="btn-primary" onclick="zeigeStartseite()">Zurück zur Übersicht</button>
       </div>
     </div>`;

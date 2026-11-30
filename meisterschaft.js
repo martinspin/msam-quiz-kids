@@ -155,7 +155,7 @@ async function msamSafeFirestorePatch(profil, body) {
 
 async function synchronisiereFortschrittMitCloud(direktStand = null) {
   const profil = ladeMsamProfil();
-  if (!profil) return;
+  if (!profil || profil.istLehrperson) return;
 
   let lokaleSterne = Math.max(Number(direktStand?.sterne) || 0, Number(window._msamMemoryStand?.sterne) || 0);
   let lokaleErledigt = Array.from(new Set([...(direktStand?.erledigt || []), ...(window._msamMemoryStand?.erledigt || [])]));
@@ -337,12 +337,23 @@ window.speichereNeueLp = async () => {
       const err = await res.json();
       throw new Error(err.error ? err.error.message : "HTTP " + res.status);
     }
-    zeigeMsamAnmeldung(false);
+
+    speichereMsamProfil({
+      id: "lp_gast_" + lpId,
+      vorname: name,
+      nachname: "(Lehrperson)",
+      schule: schule,
+      lehrpersonId: lpId,
+      lehrpersonName: name,
+      istLehrperson: true
+    });
+    zeigeStartseite();
   } catch (e) {
     fehlerEl.style.color = "#dc2626";
     fehlerEl.textContent = "Fehler beim Speichern: " + e.message;
   }
 };
+
 // === TEIL 4/4: COCKPIT, RANGLISTE & AUTO-SYNC ===
 
 async function zeigeMsamLehrpersonenLogin() {

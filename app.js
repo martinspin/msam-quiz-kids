@@ -523,15 +523,15 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap32_6", titel: "32.6 Sprung-Meisterprüfung 🏆", punkte: 210, startFn: "starteKap32Finale()" }
     )
   },
-  {
+    {
     id: 33,
     stufe: 6,
     icon: "♯",
     farbe: "#d97706",
     titel: "Kapitel 33: Die Kreuz-Fährte (♯) – D-Dur & A-Dur",
-    beschreibung: "Entdecke den Kreuz-Merkspruch (Fritz Cäsar Geht…) und knacke D-Dur (2 ♯) & A-Dur (3 ♯)!",
+    beschreibung: "Entdecke den Kreuz-Merkspruch (Geh Du Alter Esel Hole Fische) & die Leitton-Regel für D-Dur (2 ♯) & A-Dur (3 ♯)!",
     spiele: Array.of(
-      { id: "kap33_1", titel: "33.1 Merkspruch-Karte: Fritz Cäsar Geht… (♯-Reihenfolge) 📜", punkte: 130, startFn: "starteKap33Merkspruch()" },
+      { id: "kap33_1", titel: "33.1 Merkspruch-Karte: Geh Du Alter Esel Hole Fische 📜", punkte: 130, startFn: "starteKap33Merkspruch()" },
       { id: "kap33_2", titel: "33.2 D-Dur Spur (2 Kreuze: fis & cis) 🦊", punkte: 140, startFn: "starteKap33DDur()" },
       { id: "kap33_3", titel: "33.3 A-Dur Gipfel (3 Kreuze: fis, cis & gis) 🏔️", punkte: 150, startFn: "starteKap33ADur()" },
       { id: "kap33_4", titel: "33.4 Kreuz-Vorzeichen-Scanner 🔍", punkte: 160, startFn: "starteKap33Scanner()" },
@@ -545,9 +545,9 @@ const KAPITEL_DATEN = Array.of(
     icon: "♭",
     farbe: "#0d9488",
     titel: "Kapitel 34: Die Be-Fährte (♭) – B-Dur & Es-Dur",
-    beschreibung: "Lerne den Be-Merkspruch (Berta Erntet Alle…) und meistere B-Dur (2 ♭) & Es-Dur (3 ♭)!",
+    beschreibung: "Lerne den Be-Merkspruch (Frida, Berta, Esther assen Dessert gestern) & die Gleitton-Regel für B-Dur (2 ♭) & Es-Dur (3 ♭)!",
     spiele: Array.of(
-      { id: "kap34_1", titel: "34.1 Merkspruch-Karte: Berta Erntet Alle… (♭-Reihenfolge) 📜", punkte: 130, startFn: "starteKap34Merkspruch()" },
+      { id: "kap34_1", titel: "34.1 Merkspruch-Karte: Frida, Berta, Esther assen Dessert gestern 📜", punkte: 130, startFn: "starteKap34Merkspruch()" },
       { id: "kap34_2", titel: "34.2 B-Dur Pfad (2 Bes: b & es) 🌲", punkte: 140, startFn: "starteKap34BDur()" },
       { id: "kap34_3", titel: "34.3 Es-Dur Höhle (3 Bes: b, es & as) 💎", punkte: 150, startFn: "starteKap34EsDur()" },
       { id: "kap34_4", titel: "34.4 Be-Vorzeichen-Scanner 🔍", punkte: 160, startFn: "starteKap34Scanner()" },
@@ -561,16 +561,15 @@ const KAPITEL_DATEN = Array.of(
     icon: "🧭",
     farbe: "#2563eb",
     titel: "Kapitel 35: Der magische Quintenzirkel-Kompass",
-    beschreibung: "Rechts die Kreuze, links die Bes – finde jede Tonart von 0 bis 3 Vorzeichen blitzschnell!",
+    beschreibung: "Rechts die Kreuze (Leitton), links die Bes (Gleitton) – finde jede Tonart bis 3 Vorzeichen blitzschnell!",
     spiele: Array.of(
-      { id: "kap35_1", titel: "35.1 Quinten-Uhr bauen (C, G, D, A & F, B, Es) 🧭", punkte: 140, startFn: "starteKap35Uhr()" },
-      { id: "kap35_2", titel: "35.2 Vorzeichen-Zähler: Wie viele ♯ oder ♭? 🔢", punkte: 150, startFn: "starteKap35Zaehler()" },
-      { id: "kap35_3", titel: "35.3 Geheim-Trick: Letztes ♯ hoch / Vorletztes ♭! 🪄", punkte: 160, startFn: "starteKap35Trick()" },
-      { id: "kap35_4", titel: "35.4 Notenbild-Kompass: Welche Tonart steht hier? 🎼", punkte: 170, startFn: "starteKap35Notenbild()" },
-      { id: "kap35_5", titel: "35.5 Blitz-Sortierer: Kreuz-Welt oder Be-Welt? ⚡", punkte: 180, startFn: "starteKap35Sortierer()" },
-      { id: "kap35_6", titel: "35.6 Quintenzirkel-Meisterprüfung 🏆", punkte: 220, startFn: "starteKap35Finale()" }
+      { id: "kap35_1", titel: "35.1 Kompass-Uhr (12 Uhr C · Rechts ♯ · Links ♭) 🧭", punkte: 140, startFn: "starteKap35Uhr()" },
+      { id: "kap35_2", titel: "35.2 Vorzeichen-Rechner (Merksprüche anwenden) 🧮", punkte: 150, startFn: "starteKap35Rechner()" },
+      { id: "kap35_3", titel: "35.3 Vorzeichen-Detektiv (Notenbild erkennen) 🔍", punkte: 160, startFn: "starteKap35Detektiv()" },
+      { id: "kap35_4", titel: "35.4 Quintenzirkel-Finale 🏆", punkte: 200, startFn: "starteKap35Finale()" }
     )
   },
+
   {
     id: 36,
     stufe: 6,
@@ -587,22 +586,24 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap36_6", titel: "36.6 Dur- & Moll-Finale 🏆", punkte: 220, startFn: "starteKap36Finale()" }
     )
   },
-  {
+    {
     id: 37,
     stufe: 6,
     icon: "🥁",
     farbe: "#db2777",
-    titel: "Kapitel 37: Fuchs-Groove-Werkstatt (Echte Achtel-Off-Beats & Synkopen)",
-    beschreibung: "Klatsche und höre echte Achtel-Off-Beats (Achtel – Viertel – Achtel) und Synkopen-Rhythmen!",
+    titel: "Kapitel 37: Fuchs-Groove-Werkstatt (Achtel-Gruppen 3+3+2, 1+2+2+3 & 3+2+1+2)",
+    beschreibung: "Teile 8 Achtel im 4/4-Takt neu auf (3+3+2, 1+2+2+3, 3+2+1+2), höre die Schwerpunkte heraus und klatsche live im Takt mit!",
     spiele: Array.of(
-      { id: "kap37_1", titel: "37.1 Der vorgezogene Schlag: Achtel – Viertel – Achtel ⚡", punkte: 140, startFn: "starteKap37Synkope1()" },
-      { id: "kap37_2", titel: "37.2 Zähl-Lupe: Wo sitzt der Off-Beat im Takt? 🔢", punkte: 150, startFn: "starteKap37ZaehlLupe()" },
-      { id: "kap37_3", titel: "37.3 Live-Tap-Groove: Off-Beat-Achtel mit Space-Taste 🚀", punkte: 160, startFn: "starteKap37LiveTap()" },
-      { id: "kap37_4", titel: "37.4 Rhythmus-Gehör: Welchen Off-Beat-Takt hörst du? 👂", punkte: 170, startFn: "starteKap37Hoeren()" },
-      { id: "kap37_5", titel: "37.5 Groove-Baukasten: Synkopen-Takte selbst bauen 🧱", punkte: 180, startFn: "starteKap37Baukasten()" },
-      { id: "kap37_6", titel: "37.6 Fuchs-Groove-Finale 🏆", punkte: 220, startFn: "starteKap37Finale()" }
+      { id: "kap37_1", titel: "37.1 Achtel-Bausteine (8 Achtel neu aufteilen) 🧱", punkte: 140, startFn: "starteKap37Zaehlen()" },
+      { id: "kap37_2", titel: "37.2 Achtel-Hör-Detektiv: Welches Muster erklingt? 👂", punkte: 150, startFn: "starteKap37Offbeat()" },
+      { id: "kap37_3", titel: "37.3 Live-Tap: Der 3 + 3 + 2 Achtel-Groove 🔥", punkte: 160, startFn: "starteKap37Synkope()" },
+      { id: "kap37_4", titel: "37.4 Live-Tap: Der 1 + 2 + 2 + 3 Achtel-Groove ⚡", punkte: 170, startFn: "starteKap37Hoeren()" },
+      { id: "kap37_5", titel: "37.5 Live-Tap: Der 3 + 2 + 1 + 2 Fuchs-Band-Groove 🦊", punkte: 180, startFn: "starteKap37Baukasten()" },
+      { id: "kap37_6", titel: "37.6 Achtel-Groove-Meisterprüfung 🏆", punkte: 220, startFn: "starteKap37Finale()" }
     )
   },
+
+
   {
     id: 38,
     stufe: 6,
@@ -726,7 +727,7 @@ function zeigeStartseite() {
     { nr: 3, titel: "Stufe 3 · Bass-, Dynamik- & Vorzeichen-Entdecker", untertitel: "Bassschlüssel, Dynamik, ♯ & ♭, punktierte Noten & 6/8-Takt", farbe: "#0d9488", duellTitel: "🐢 Schildkröten-Sprint gegen Turbo-Panzer" },
     { nr: 4, titel: "Stufe 4 · Tonleiter- & Intervall-Surfer", untertitel: "Artikulation, hoher Violinschlüssel (g’–g’’), Dur-Tonleitern, Intervalle & Sechzehntel", farbe: "#2563eb", duellTitel: "🐬 Delfin-Wellenreiten gegen Sonar-Bot" },
     { nr: 5, titel: "Stufe 5 · Adler-Gipfelflug", untertitel: "Akzente (>), Geheimagenten eis/his/ces/fes, Bassschlüssel (F–d’) & Off-Beats", farbe: "#6d28d9", duellTitel: "🦅 Adler-Gipfelflug gegen Sturm-Schwinge" },
-    { nr: 6, titel: "Stufe 6 · Vorzeichen-Füchse", untertitel: "Quintenzirkel mit Kreuzen (♯) & Bes (♭), Moll-Parallelen", farbe: "#ea580c", duellTitel: "🦊 Fuchs-Fährtenjagd gegen Schlau-Bot" },
+    { nr: 6, titel: "Stufe 6 · Vorzeichen-Füchse", untertitel: "Grosse Intervalle (6–8), Quintenzirkel mit Kreuzen (♯) & Bes (♭), Moll-Parallelen & Synkopen", farbe: "#ea580c", duellTitel: "🦊 Fuchs-Fährtenjagd gegen Schlau-Bot" },
     { nr: 7, titel: "Stufe 7 · Akkord-Bändiger", untertitel: "Dur- & Moll-Dreiklänge, Umkehrungen & Begleitmuster", farbe: "#dc2626", duellTitel: "🐉 Drachen-Wolkenritt gegen Funken-Flug" },
     { nr: 8, titel: "Stufe 8 · Musik-Meister:innen", untertitel: "Kadenzen, Formenlehre, Gehör-Mix & grosses Abschluss-Finale", farbe: "#d97706", duellTitel: "🦁 Meister-Löwen-Finale gegen Maestro-Bot" }
   );
@@ -892,7 +893,7 @@ const MSAM_DIPLOM_STUFEN = {
 
 function druckeMsamDiplom(name, sterne, stufeNr = 1) {
   const nr = Number(stufeNr) || 1;
-  const info = MSAM_DIPLOM_STUFEN[nr] || MSAM_DIPLOM_STUFEN;
+  const info = MSAM_DIPLOM_STUFEN[nr] || MSAM_DIPLOM_STUFEN[1];
   const datum = new Date().toLocaleDateString("de-CH", {
     day: "2-digit",
     month: "2-digit",
