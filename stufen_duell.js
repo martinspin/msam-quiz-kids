@@ -136,7 +136,41 @@ function starteRundenDuell(stufeNr) {
     { minStufe: 6, typ: "wissen", frage: "Welche Moll-Tonart hat wie G-Dur genau 1 Kreuz (fis)?", antworten: Array.of("e-Moll", "d-Moll"), richtig: 0 },
     { minStufe: 6, typ: "wissen", frage: "Welche Moll-Tonart hat wie F-Dur genau 1 Be (b)?", antworten: Array.of("g-Moll", "d-Moll"), richtig: 1 },
     { minStufe: 6, typ: "wissen", frage: "Welche Achtel-Aufteilung ergibt genau einen vollen 4/4-Takt (8 Achtel)?", antworten: Array.of("3 + 3 + 2 (= 8)", "3 + 2 + 2 (= 7)"), richtig: 0 },
-    { minStufe: 6, typ: "wissen", frage: "Welche Zahl fehlt im 4/4-Achtel-Groove «1 + 2 + 2 + ? = 8»?", antworten: Array.of("2", "3"), richtig: 1 }
+    { minStufe: 6, typ: "wissen", frage: "Welche Zahl fehlt im 4/4-Achtel-Groove «1 + 2 + 2 + ? = 8»?", antworten: Array.of("2", "3"), richtig: 1 },
+    // --- STUFE 7 (Kapitel 39–45) ---
+    { minStufe: 7, typ: "wissen", frage: "Wie viele Halbtonschritte hat eine kleine Terz (z. B. C – Es)?", antworten: Array.of("3 Halbtonschritte", "4 Halbtonschritte"), richtig: 0 },
+    { minStufe: 7, typ: "wissen", frage: "Wie viele Halbtonschritte hat eine grosse Terz (z. B. C – E)?", antworten: Array.of("3 Halbtonschritte", "4 Halbtonschritte"), richtig: 1 },
+    { minStufe: 7, typ: "wissen", frage: "Wie viele Halbtonschritte hat eine reine Quarte (z. B. C – F)?", antworten: Array.of("5 Halbtonschritte", "7 Halbtonschritte"), richtig: 0 },
+    { minStufe: 7, typ: "wissen", frage: "Wie viele Halbtonschritte hat eine reine Quinte (z. B. C – G)?", antworten: Array.of("6 Halbtonschritte", "7 Halbtonschritte"), richtig: 1 },
+    { minStufe: 7, typ: "ton", frage: "Hör genau hin: Klingt hier eine strahlende grosse Terz (4 HT) oder eine sanfte kleine Terz (3 HT)?", midi1: 60, midi2: 63, antworten: Array.of("Kleine Terz (3 HT)", "Grosse Terz (4 HT)"), richtig: 0 },
+    { minStufe: 7, typ: "wissen", frage: "Aus welchen Terzen besteht ein Dur-Dreiklang von unten nach oben?", antworten: Array.of("Grosse Terz + kleine Terz (4 + 3 HT)", "Kleine Terz + grosse Terz (3 + 4 HT)"), richtig: 0 },
+    { minStufe: 7, typ: "wissen", frage: "Aus welchen Terzen besteht ein Moll-Dreiklang von unten nach oben?", antworten: Array.of("Grosse Terz + kleine Terz (4 + 3 HT)", "Kleine Terz + grosse Terz (3 + 4 HT)"), richtig: 1 },
+    { minStufe: 7, typ: "wissen", frage: "Welcher Akkordton liegt bei der 1. Umkehrung (Sextakkord) ganz unten im Bass?", antworten: Array.of("Die Terz", "Die Quinte"), richtig: 0 },
+    { minStufe: 7, typ: "wissen", frage: "Welcher Akkordton liegt bei der 2. Umkehrung (Quartsextakkord) ganz unten im Bass?", antworten: Array.of("Die Terz", "Die Quinte"), richtig: 1 },
+    { minStufe: 7, typ: "wissen", frage: "Welche Dur-Tonart hat genau 4 Kreuze (fis, cis, gis, dis)?", antworten: Array.of("E-Dur", "H-Dur"), richtig: 0 },
+    { minStufe: 7, typ: "wissen", frage: "Welche Dur-Tonart hat genau 4 Bes (b, es, as, des)?", antworten: Array.of("Des-Dur", "As-Dur"), richtig: 1 },
+    { minStufe: 7, typ: "wissen", frage: "Welche zwei enharmonisch gleichen Tonarten treffen sich unten auf 6 Uhr (6 ♯ = 6 ♭)?", antworten: Array.of("Fis-Dur und Ges-Dur", "E-Dur und As-Dur"), richtig: 0 },
+    { minStufe: 7, typ: "wissen", frage: "Welche Moll-Tonart ist die Parallele zu E-Dur (ebenfalls 4 Kreuze)?", antworten: Array.of("fis-Moll", "cis-Moll"), richtig: 1 },
+    { minStufe: 7, typ: "wissen", frage: "Wie viele Achtel stecken insgesamt in der Gruppe «3 + 3 + 2»?", antworten: Array.of("8 Achtel (1 voller 4/4-Takt)", "6 Achtel"), richtig: 0 },
+    { minStufe: 7, typ: "wissen", frage: "Wie viele gleichmässige Töne passen bei einer Achtel-Triole (Tri-o-le) auf EINEN Schlag?", antworten: Array.of("2 Töne (lo-li)", "3 Töne (Tri-o-le)"), richtig: 1 },
+    { minStufe: 7, typ: "wissen", frage: "Welche kleine Zahl steht bei einer Triole immer über oder unter der 3er-Gruppe?", antworten: Array.of("Eine 3", "Eine 4"), richtig: 0 },
+    // --- STUFE 8 (Kapitel 46–51) ---
+    { minStufe: 8, typ: "wissen", frage: "Welche Stufen bilden die klassische Hauptkadenz?", antworten: Array.of("I – IV – V – I (Tonika, Subdominante, Dominante, Tonika)", "I – II – III – I"), richtig: 0 },
+    { minStufe: 8, typ: "wissen", frage: "Wie heisst die IV. Stufe in der Kadenz?", antworten: Array.of("Dominante", "Subdominante"), richtig: 1 },
+    { minStufe: 8, typ: "wissen", frage: "Wie heisst die V. Stufe in der Kadenz?", antworten: Array.of("Dominante", "Subdominante"), richtig: 0 },
+    { minStufe: 8, typ: "wissen", frage: "Aus wie vielen Tönen besteht der Dominantseptakkord (V7)?", antworten: Array.of("3 Töne", "4 Töne"), richtig: 1 },
+    { minStufe: 8, typ: "wissen", frage: "Wohin löst sich der Leitton im Dominantseptakkord (V7) auf?", antworten: Array.of("Einen Halbton aufwärts zum Grundton der Tonika", "Einen Ganzton abwärts"), richtig: 0 },
+    { minStufe: 8, typ: "wissen", frage: "Wohin löst sich die Septime im Dominantseptakkord (V7) auf?", antworten: Array.of("Eine Quinte aufwärts", "Einen Halbton abwärts zur Terz der Tonika"), richtig: 1 },
+    { minStufe: 8, typ: "ton", frage: "Hör genau hin: Klingt hier ein reiner Dur-Dreiklang oder ein spannender V7-Akkord?", midi1: 60, midi2: 67, antworten: Array.of("Reiner Klang ohne Septime", "Dominantseptakkord"), richtig: 0 },
+    { minStufe: 8, typ: "wissen", frage: "Was ist der kleinste sinnvolle musikalische Baustein?", antworten: Array.of("Ein Motiv", "Ein Rondo"), richtig: 0 },
+    { minStufe: 8, typ: "wissen", frage: "Welches Schema beschreibt die Rondo-Form?", antworten: Array.of("A – B – C – D", "A – B – A – C – A"), richtig: 1 },
+    { minStufe: 8, typ: "wissen", frage: "Welches Tempo ist am schnellsten?", antworten: Array.of("Presto", "Adagio"), richtig: 0 },
+    { minStufe: 8, typ: "wissen", frage: "Was bedeutet «Da Capo al Fine» (D.C. al Fine)?", antworten: Array.of("Sofort aufhören", "Zurück zum Anfang und bis «Fine» spielen"), richtig: 1 },
+    { minStufe: 8, typ: "wissen", frage: "Was verlangt eine Fermate (𝄐) über einer Note?", antworten: Array.of("Die Note nach Gefühl länger aushalten", "Die Note ganz kurz staccato spielen"), richtig: 0 },
+    { minStufe: 8, typ: "wissen", frage: "Wo liegen beim Off-Beat die betonten Schläge?", antworten: Array.of("Auf 1 und 3", "Auf den unbetonten «und»-Zeiten"), richtig: 1 },
+    { minStufe: 8, typ: "wissen", frage: "Wodurch entsteht eine Synkope?", antworten: Array.of("Durch einen vorgezogenen Schwerpunkt auf unbetonter Zeit, der über den nächsten Schlag hält", "Durch ein langsames Tempo"), richtig: 0 },
+    { minStufe: 8, typ: "wissen", frage: "Wie viele gleichmässige Schläge passen bei einer Triole (3) auf eine Viertelzeit?", antworten: Array.of("2 Schläge", "3 Schläge («Tri-o-le»)"), richtig: 1 },
+    { minStufe: 8, typ: "wissen", frage: "Was bedeutet «cantabile»?", antworten: Array.of("Gesanglich und melodiös", "Abgehackt und trocken"), richtig: 0 }
 
   );
   const passendeFragen = fragenBasis.filter((f) => f.minStufe === stufeNr);
@@ -234,6 +268,8 @@ function starteRundenDuell(stufeNr) {
             ${stufeNr === 4 ? `<button class="btn-primary" style="background:#2563eb;" onclick="zeigeStufe4Diplom()">📜 Diplom Stufe 4 öffnen!</button>` : ""}
             ${stufeNr === 5 ? `<button class="btn-primary" style="background:#7c3aed;" onclick="zeigeStufe5Diplom()">📜 Diplom Stufe 5 öffnen!</button>` : ""}
             ${stufeNr === 6 ? `<button class="btn-primary" style="background:#ea580c;" onclick="zeigeStufe6Diplom()">📜 Diplom Stufe 6 öffnen!</button>` : ""}
+            ${stufeNr === 7 ? `<button class="btn-primary" style="background:#dc2626;" onclick="zeigeStufe7Diplom()">📜 Diplom Stufe 7 öffnen!</button>` : ""}
+            ${stufeNr === 8 ? `<button class="btn-primary" style="background:#d97706;" onclick="zeigeStufe8Diplom()">📜 Diplom Stufe 8 öffnen!</button>` : ""}
 
             <button class="btn-primary" onclick="starteRundenDuell(${stufeNr})">Nochmal spielen ${cfg.spielerIcon}</button>
             <button class="btn-ghost" onclick="zeigeStartseite()">Zur Startseite</button>
@@ -389,6 +425,76 @@ function zeigeStufe6Diplom() {
       <div class="reward-badge" style="font-size:20px;">Gesamtstand: ${daten.sterne} ⭐</div>
       <div style="margin-top:24px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
         <button class="btn-primary" style="background:#ea580c; border-color:#c2410c;" onclick="if (typeof druckeMsamDiplom === 'function') { druckeMsamDiplom(document.getElementById('diplom-name-anzeige').textContent, ${daten.sterne}, 6); } else { window.print(); }">🖨️ Diplom drucken</button>
+        <button class="btn-primary" onclick="zeigeStartseite()">Zurück zur Übersicht</button>
+      </div>
+    </div>`;
+}
+function zeigeStufe7Diplom() {
+  const daten = typeof ladeFortschritt === "function" ? ladeFortschritt() : { sterne: 0 };
+  const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
+  const vorname = profil
+    ? `${profil.vorname} ${profil.nachname || ""}`.trim()
+    : (localStorage.getItem("klavier_spieler_name") || "");
+
+  document.getElementById("main-content").innerHTML = `
+    <div id="msam-diplom-karte" class="card" style="text-align:center; padding:32px 20px; border:4px solid #dc2626; background:linear-gradient(180deg, #fef2f2 0%, #ffffff 100%);">
+      <div style="font-size:62px; margin-bottom:6px;">🎓🐉🏆</div>
+      <div style="font-size:14px; font-weight:900; letter-spacing:2px; color:#dc2626; text-transform:uppercase;">Offizielles Musikschul-Zertifikat</div>
+      <h1 style="margin:8px 0; color:#1e1b4b;">MSAM Musik-Kids Diplom · Stufe 7</h1>
+      <div style="font-size:16px; font-weight:800; color:#b91c1c;">Drachen-Wolkenritt · Akkord- &amp; Rhythmus-Meister:in</div>
+
+      <div style="margin:14px auto; max-width:340px;">
+        <input id="diplom-name-input" type="text" value="${vorname}" placeholder="Dein Vorname hier eintippen..."
+               oninput="document.getElementById('diplom-name-anzeige').textContent = this.value.trim() || 'Super-Musiker/in'"
+               style="width:100%; padding:10px 14px; font-size:18px; font-weight:700; text-align:center; border:2px solid #dc2626; border-radius:12px; background:#ffffff; color:#1e1b4b;" />
+      </div>
+
+      <div style="font-size:15px; color:#64748b; margin-top:6px;">Verliehen an</div>
+      <div id="diplom-name-anzeige" style="font-size:30px; font-weight:900; color:#dc2626; margin:4px 0 14px; font-family:Georgia, serif;">
+        ${vorname || "Super-Musiker/in"}
+      </div>
+
+      <p style="font-size:17px; color:#334155; max-width:480px; margin:0 auto 16px;">
+        Herzlichen Glückwunsch! Du hast alle Kapitel der Stufe 7 gemeistert: Intervall-Feinbestimmung, Dur- &amp; Moll-Dreiklänge samt Umkehrungen, den ganzen Quintenzirkel (bis 6 ♯ &amp; 6 ♭), Achtel-Gruppen in Notation &amp; Triolen!
+      </p>
+      <div class="reward-badge" style="font-size:20px;">Gesamtstand: ${daten.sterne} ⭐</div>
+      <div style="margin-top:24px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <button class="btn-primary" style="background:#dc2626; border-color:#b91c1c;" onclick="if (typeof druckeMsamDiplom === 'function') { druckeMsamDiplom(document.getElementById('diplom-name-anzeige').textContent, ${daten.sterne}, 7); } else { window.print(); }">🖨️ Diplom drucken</button>
+        <button class="btn-primary" onclick="zeigeStartseite()">Zurück zur Übersicht</button>
+      </div>
+    </div>`;
+}
+function zeigeStufe8Diplom() {
+  const daten = typeof ladeFortschritt === "function" ? ladeFortschritt() : { sterne: 0 };
+  const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
+  const vorname = profil
+    ? `${profil.vorname} ${profil.nachname || ""}`.trim()
+    : (localStorage.getItem("klavier_spieler_name") || "");
+
+  document.getElementById("main-content").innerHTML = `
+    <div id="msam-diplom-karte" class="card" style="text-align:center; padding:32px 20px; border:4px solid #d97706; background:linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);">
+      <div style="font-size:62px; margin-bottom:6px;">🎓🦁👑</div>
+      <div style="font-size:14px; font-weight:900; letter-spacing:2px; color:#d97706; text-transform:uppercase;">Offizielles Musikschul-Zertifikat</div>
+      <h1 style="margin:8px 0; color:#1e1b4b;">MSAM Musik-Kids Diplom · Stufe 8</h1>
+      <div style="font-size:16px; font-weight:800; color:#b45309;">Meister-Löwen-Thron · Musik-Meister:in aller 8 Stufen</div>
+
+      <div style="margin:14px auto; max-width:340px;">
+        <input id="diplom-name-input" type="text" value="${vorname}" placeholder="Dein Vorname hier eintippen..."
+               oninput="document.getElementById('diplom-name-anzeige').textContent = this.value.trim() || 'Super-Musiker/in'"
+               style="width:100%; padding:10px 14px; font-size:18px; font-weight:700; text-align:center; border:2px solid #d97706; border-radius:12px; background:#ffffff; color:#1e1b4b;" />
+      </div>
+
+      <div style="font-size:15px; color:#64748b; margin-top:6px;">Verliehen an</div>
+      <div id="diplom-name-anzeige" style="font-size:30px; font-weight:900; color:#d97706; margin:4px 0 14px; font-family:Georgia, serif;">
+        ${vorname || "Super-Musiker/in"}
+      </div>
+
+      <p style="font-size:17px; color:#334155; max-width:480px; margin:0 auto 16px;">
+        Herzlichen Glückwunsch! Du hast alle 8 Stufen und damit die gesamte MSAM-Musiklehre gemeistert: Kadenzen (I–IV–V7–I), Formenlehre, Vortrags- &amp; Tempozeichen, Off-Beats, Synkopen &amp; Triolen!
+      </p>
+      <div class="reward-badge" style="font-size:20px;">Gesamtstand: ${daten.sterne} ⭐</div>
+      <div style="margin-top:24px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <button class="btn-primary" style="background:#d97706; border-color:#b45309;" onclick="if (typeof druckeMsamDiplom === 'function') { druckeMsamDiplom(document.getElementById('diplom-name-anzeige').textContent, ${daten.sterne}, 8); } else { window.print(); }">🖨️ Diplom drucken</button>
         <button class="btn-primary" onclick="zeigeStartseite()">Zurück zur Übersicht</button>
       </div>
     </div>`;

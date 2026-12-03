@@ -1,4 +1,96 @@
-// KAPITEL 2: Klaviertasten (10-12 zufällige Runden pro Spiel, Fanfare & Konfetti, Pfeil ⬅️ / ➡️ & Buchstabenkärtchen)
+// KAPITEL 2: Klaviertasten (inkl. Erklär-Kärtchen vor jedem Unterkapitel)
+
+const KAP2_INTROS = {
+  1: {
+    titel: "3.1 Zwillinge & Drillinge",
+    icon: "🎹",
+    farbe: "#d97706",
+    text: "Auf der Klaviatur wechseln sich die schwarzen Tasten immer im gleichen Muster ab: Mal stehen <b>2 schwarze Tasten</b> zusammen (die <b>Zwillinge</b>), mal stehen <b>3 schwarze Tasten</b> zusammen (die <b>Drillinge</b>).",
+    merksatz: "💡 <b>Profi-Tipp:</b> Ohne dieses Muster wären alle weissen Tasten gleich. Die 2er- und 3er-Gruppen sind dein Kompass auf dem Klavier!",
+    highlight: Array.of(49, 51, 54, 56, 58),
+    zeigeNamen: false
+  },
+  2: {
+    titel: "3.2 C – D – E an den Zwillingen",
+    icon: "👯",
+    farbe: "#0284c7",
+    text: "Schau auf eine <b>2er-Gruppe schwarzer Tasten (Zwillinge)</b>: Direkt <b>links aussen</b> wohnt immer das <b>C</b>, genau <b>in der Lücke</b> sitzt das <b>D</b> und direkt <b>rechts aussen</b> liegt das <b>E</b>.",
+    merksatz: "💡 <b>Eselsbrücke:</b> <b>C</b>–<b>D</b>–<b>E</b> umrahmt die <b>2</b> schwarzen Tasten von links nach rechts.",
+    highlight: Array.of(61, 63),
+    zeigeNamen: true
+  },
+  3: {
+    titel: "3.3 F – G – A – H an den Drillingen",
+    icon: "☘️",
+    farbe: "#16a34a",
+    text: "Bei den <b>3 schwarzen Tasten (Drillingen)</b> wohnen 4 weisse Tasten: Ganz <b>links aussen</b> liegt <b>F</b>, in der <b>ersten Lücke</b> sitzt <b>G</b>, in der <b>zweiten Lücke</b> sitzt <b>A</b> und ganz <b>rechts aussen</b> liegt <b>H</b>.",
+    merksatz: "💡 <b>Profi-Tipp:</b> Merk dir zuerst die Aussenposten: Links vor dem Drilling wohnt <b>F</b>, rechts dahinter wohnt <b>H</b>!",
+    highlight: Array.of(66, 68, 70),
+    zeigeNamen: true
+  },
+  4: {
+    titel: "3.4 Welche Taste leuchtet?",
+    icon: "✨",
+    farbe: "#eab308",
+    text: "Jetzt verbindest du beide Gruppen zu allen 7 Stammtönen: <b>C – D – E</b> an den Zwillingen und direkt danach <b>F – G – A – H</b> an den Drillingen.",
+    merksatz: "💡 <b>Profi-Tipp:</b> Schau bei der gelben Taste immer zuerst nach oben zu den schwarzen Tasten – liegt sie am Zwilling oder am Drilling?",
+    highlight: Array.of(60),
+    zeigeNamen: true
+  },
+  5: {
+    titel: "3.5 Nachbarn auf der Klaviatur",
+    icon: "🧭",
+    farbe: "#7c3aed",
+    text: "Auf der Klaviatur geht es nach <b>rechts (➡️)</b> immer im Alphabet vorwärts und höher (C → D → E → F → G → A → H → C). Nach <b>links (⬅️)</b> geht es rückwärts und tiefer.",
+    merksatz: "💡 <b>Achtung Übergang:</b> Nach <b>H</b> beginnt rechts direkt wieder das nächste <b>C</b> – und links neben <b>C</b> liegt immer ein <b>H</b>!",
+    highlight: Array.of(60),
+    zeigeNamen: true
+  },
+  6: {
+    titel: "3.6 Boss-Challenge: Klaviertasten-Meister",
+    icon: "👑",
+    farbe: "#e11d48",
+    text: "Im Finale treten <b>alle 7 weissen Tasten</b> und <b>Nachbar-Pfeile (⬅️ / ➡️)</b> gemischt an. Du hast <b>3 Herzen</b> – nutze die Zwillinge und Drillinge zur Orientierung!",
+    merksatz: "💡 <b>Boss-Tipp:</b> Nicht raten! Checke kurz: Zwilling (C-D-E) oder Drilling (F-G-A-H)? Dann sitzt jeder Treffer.",
+    highlight: Array.of(),
+    zeigeNamen: true
+  }
+};
+
+function zeigeKap2Intro(nr, startFn) {
+  const info = KAP2_INTROS[nr];
+  if (!info) {
+    startFn();
+    return;
+  }
+  document.getElementById("main-content").innerHTML = `
+    <div style="margin-bottom:14px;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(2)">← Zurück zum Kapitel</button>
+    </div>
+    <div class="card" style="border-top:6px solid ${info.farbe}; text-align:center; padding:26px 22px;">
+      <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+      <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+      <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+      <div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:14px; padding:12px 16px; font-size:14px; color:#1e293b; max-width:560px; margin:0 auto 16px;">
+        ${info.merksatz}
+      </div>
+      <div style="font-size:12px; font-weight:700; color:#64748b; margin-bottom:6px;">🎹 Zum Ausprobieren & Anhören auf die Tasten tippen:</div>
+      <div id="kb-kap2-intro" style="margin:0 auto 20px;"></div>
+      <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap2-intro-start">
+        Alles klar, Quiz starten! ▶
+      </button>
+    </div>`;
+
+  baueKlaviatur("kb-kap2-intro", {
+    startMidi: 48,
+    endMidi: 72,
+    highlightMidis: info.highlight,
+    zeigeNotennamen: info.zeigeNamen,
+    onKeyClick: (midi) => klavierAudio.spieleMidi(midi)
+  });
+
+  document.getElementById("btn-kap2-intro-start").onclick = () => startFn();
+}
 
 function mischeZufallKap2(liste) {
   const kopie = liste.slice();
@@ -13,15 +105,15 @@ function mischeZufallKap2(liste) {
 
 function starteKap2Spiel(nummer) {
   if (typeof appMusik !== "undefined") appMusik.stop();
-  if (nummer === 1) starteKap2ZwillingeDrillinge();
-  if (nummer === 2) starteKap2CDE();
-  if (nummer === 3) starteKap2FGAH();
-  if (nummer === 4) starteKap2LeuchtTaste();
-  if (nummer === 5) starteKap2Nachbarn();
-  if (nummer === 6) starteKap2Boss();
+  if (nummer === 1) zeigeKap2Intro(1, starteKap2ZwillingeDrillinge);
+  if (nummer === 2) zeigeKap2Intro(2, starteKap2CDE);
+  if (nummer === 3) zeigeKap2Intro(3, starteKap2FGAH);
+  if (nummer === 4) zeigeKap2Intro(4, starteKap2LeuchtTaste);
+  if (nummer === 5) zeigeKap2Intro(5, starteKap2Nachbarn);
+  if (nummer === 6) zeigeKap2Intro(6, starteKap2Boss);
 }
 
-// 2.1 Zwillinge (2 schwarze Tasten) und Drillinge (3 schwarze Tasten) – 10 zufällige Runden
+// 3.1 Zwillinge (2 schwarze Tasten) und Drillinge (3 schwarze Tasten) – 10 zufällige Runden
 function starteKap2ZwillingeDrillinge() {
   const runden = mischeZufallKap2(Array.of(
     { highlight: Array.of(49, 51), typ: "zwilling", frage: "Schau auf die markierten schwarzen Tasten: Zwillinge oder Drillinge?" },
@@ -46,7 +138,7 @@ function starteKap2ZwillingeDrillinge() {
     const akt = runden.at(idx);
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>2.1 Zwillinge & Drillinge</span><span>${idx + 1} / ${runden.length}</span></div>
+        <div class="quiz-meta"><span>3.1 Zwillinge & Drillinge</span><span>${idx + 1} / ${runden.length}</span></div>
         <h2>${akt.frage}</h2>
         <p class="quiz-hint">${hinweis}</p>
         <div id="kb-kap2-1" style="margin:14px 0;"></div>
@@ -79,7 +171,7 @@ function starteKap2ZwillingeDrillinge() {
   render();
 }
 
-// 2.2 C – D – E an den Zwillingen – 12 zufällige Runden
+// 3.2 C – D – E an den Zwillingen – 12 zufällige Runden
 function starteKap2CDE() {
   const zwillingsTasten = Array.of(49, 51, 61, 63);
   const aufgaben = mischeZufallKap2(Array.of(
@@ -107,7 +199,7 @@ function starteKap2CDE() {
     const akt = aufgaben.at(idx);
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>2.2 C – D – E an den Zwillingen</span><span>${idx + 1} / ${aufgaben.length}</span></div>
+        <div class="quiz-meta"><span>3.2 C – D – E an den Zwillingen</span><span>${idx + 1} / ${aufgaben.length}</span></div>
         <div style="display:flex; justify-content:center; align-items:center; gap:14px; margin:10px 0;">
           ${baueKaertchenHTML(akt.ton)}
           <div style="text-align:left;">
@@ -138,7 +230,7 @@ function starteKap2CDE() {
   };
   render();
 }
-// 2.3 F – G – A – H an den Drillingen – 12 zufällige Runden
+// 3.3 F – G – A – H an den Drillingen – 12 zufällige Runden
 function starteKap2FGAH() {
   const drillingsTasten = Array.of(54, 56, 58, 66, 68, 70);
   const aufgaben = mischeZufallKap2(Array.of(
@@ -166,7 +258,7 @@ function starteKap2FGAH() {
     const akt = aufgaben.at(idx);
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>2.3 F – G – A – H an den Drillingen</span><span>${idx + 1} / ${aufgaben.length}</span></div>
+        <div class="quiz-meta"><span>3.3 F – G – A – H an den Drillingen</span><span>${idx + 1} / ${aufgaben.length}</span></div>
         <div style="display:flex; justify-content:center; align-items:center; gap:14px; margin:10px 0;">
           ${baueKaertchenHTML(akt.ton)}
           <div style="text-align:left;">
@@ -198,7 +290,7 @@ function starteKap2FGAH() {
   render();
 }
 
-// 2.4 Welche Taste leuchtet? – 12 zufällige Runden (mit C – D – E – F – G – A – H – C Auswahl)
+// 3.4 Welche Taste leuchtet? – 12 zufällige Runden (mit C – D – E – F – G – A – H – C Auswahl)
 function starteKap2LeuchtTaste() {
   const aufgaben = mischeZufallKap2(Array.of(
     { midi: 60, ziel: "C", tipp: "Aussen links neben den Zwillingen liegt C!" },
@@ -225,7 +317,7 @@ function starteKap2LeuchtTaste() {
     const akt = aufgaben.at(idx);
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>2.4 Welche Taste leuchtet?</span><span>${idx + 1} / ${aufgaben.length}</span></div>
+        <div class="quiz-meta"><span>3.4 Welche Taste leuchtet?</span><span>${idx + 1} / ${aufgaben.length}</span></div>
         <h2>Wie heisst die leuchtende Taste?</h2>
         <p class="quiz-hint">${hinweis}</p>
         <div id="kb-kap2-4" style="margin:14px 0;"></div>
@@ -254,7 +346,7 @@ function starteKap2LeuchtTaste() {
   };
   render();
 }
-// 2.5 Nachbarn auf der Klaviatur – 12 zufällige Runden mit Pfeil (⬅️ links / ➡️ rechts)
+// 3.5 Nachbarn auf der Klaviatur – 12 zufällige Runden mit Pfeil (⬅️ links / ➡️ rechts)
 function starteKap2Nachbarn() {
   const aufgaben = mischeZufallKap2(Array.of(
     { startMidi: 60, richtung: "rechts", zielMidi: 62, zielName: "D", tipp: "Die leuchtende Taste ist C – rechts daneben (➡️) liegt D!" },
@@ -285,7 +377,7 @@ function starteKap2Nachbarn() {
 
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>2.5 Nachbarn auf der Klaviatur</span><span>${idx + 1} / ${aufgaben.length}</span></div>
+        <div class="quiz-meta"><span>3.5 Nachbarn auf der Klaviatur</span><span>${idx + 1} / ${aufgaben.length}</span></div>
         <div style="margin:6px 0 8px;">${pfeilBox}</div>
         <p class="quiz-hint">${hinweis}</p>
         <div id="kb-kap2-5" style="margin:12px 0;"></div>
@@ -315,7 +407,7 @@ function starteKap2Nachbarn() {
   render();
 }
 
-// 2.6 Boss-Challenge: Klaviertasten – 12 zufällige Runden (mit buntem Kärtchen & Nachbar-Pfeil)
+// 3.6 Boss-Challenge: Klaviertasten – 12 zufällige Runden (mit buntem Kärtchen & Nachbar-Pfeil)
 function starteKap2Boss() {
   const fragen = mischeZufallKap2(Array.of(
     { modus: "taste",   ton: "D", highlight: Array.of(),   zielMidis: Array.of(50, 62) },

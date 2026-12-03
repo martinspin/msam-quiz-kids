@@ -75,19 +75,8 @@ function baueViolinSystemSVG(notenListe, optionen = {}) {
       </svg>
     </div>`;
 }
-function baueKap6SchneemannSVG() {
-  // Nutzt exakt das Koordinatensystem aus kapitel6.js:
-  // stufe 0 = c' (Y=160), stufe 2 = e' (Y=140), stufe 4 = g' (Y=120, lila G-Linie)
-  const basisSvg = baueViolinSystemSVG(
-    Array.of(
-      { stufe: 0, schlaege: 4, farbe: "#7c3aed" },
-      { stufe: 2, schlaege: 4, farbe: "#7c3aed" },
-      { stufe: 4, schlaege: 4, farbe: "#7c3aed" }
-    ),
-    { markiereGLinie: true }
-  );
 
-  // Wir bauen eine Kombi-Grafik: links die lila G-Linie im Violinschlüssel, rechts die 3 Ganzen Noten übereinander als Schneemann!
+function baueKap6SchneemannSVG() {
   const yC = 160, yE = 140, yG = 120, sx = 240;
   const linien = [140, 120, 100, 80, 60].map((y, idx) =>
     `<line x1="22" y1="${y}" x2="348" y2="${y}" stroke="${idx === 1 ? "#7c3aed" : "#334155"}" stroke-width="${idx === 1 ? "3.4" : "2.3"}" stroke-linecap="round" />`
@@ -99,29 +88,91 @@ function baueKap6SchneemannSVG() {
       <image href="violin.svg" x="22" y="19" width="74" height="164" preserveAspectRatio="xMidYMid meet" />
       <circle cx="59" cy="${yG}" r="5.5" fill="#7c3aed" />
       <text x="102" y="${yG - 6}" font-size="13" font-weight="900" fill="#7c3aed">g'-Linie (Bauch)</text>
-
-      <!-- Hilfslinie für c' -->
       <line x1="${sx - 24}" y1="${yC}" x2="${sx + 24}" y2="${yC}" stroke="#0f172a" stroke-width="2.5" />
-
-      <!-- Schneemann aus 3 Ganzen Noten (c' - e' - g') -->
       <ellipse cx="${sx}" cy="${yC}" rx="15" ry="9.5" fill="#ffffff" stroke="#7c3aed" stroke-width="3.2" />
       <ellipse cx="${sx}" cy="${yE}" rx="13.5" ry="9" fill="#ffffff" stroke="#7c3aed" stroke-width="3.2" />
       <ellipse cx="${sx}" cy="${yG}" rx="12" ry="8.5" fill="#ffffff" stroke="#7c3aed" stroke-width="3.2" />
-
-      <!-- Zylinder auf g' -->
       <line x1="${sx - 14}" y1="${yG - 11}" x2="${sx + 14}" y2="${yG - 11}" stroke="#0f172a" stroke-width="2.5" />
       <rect x="${sx - 8}" y="${yG - 22}" width="16" height="11" rx="2" fill="#0f172a" />
-
-      <!-- Beschriftung rechts daneben -->
       <text x="${sx + 26}" y="${yC + 4}" font-size="14" font-weight="900" fill="#5b21b6">c' (Hilfslinie)</text>
       <text x="${sx + 26}" y="${yE + 4}" font-size="14" font-weight="900" fill="#5b21b6">e' (1. Linie)</text>
       <text x="${sx + 26}" y="${yG + 4}" font-size="14" font-weight="900" fill="#5b21b6">g' (2. Linie)</text>
     </svg>`;
 }
+const KAP6_INTROS = {
+  2: {
+    titel: "6.2 Notennamen lesen (C bis A)",
+    icon: "🎼",
+    farbe: "#7c3aed",
+    text: "Zwischen den drei Schneemann-Tönen <b>C – E – G</b> sitzen die Lücken-Töne: Direkt unter der 1. Linie hängt das <b>D</b>, im 1. Zwischenraum wohnt das <b>F</b> und über der G-Linie (im 2. Zwischenraum) sitzt das <b>A</b>.",
+    merksatz: "💡 <b>Profi-Tipp:</b> Nutze immer deinen Schneemann (<b>C – E – G</b>) als Orientierung und gehe von dort einen Schritt hoch oder runter!",
+    noten: Array.of(
+      { stufe: 0, label: "C", farbe: "#7c3aed" },
+      { stufe: 1, label: "D", farbe: "#0284c7" },
+      { stufe: 2, label: "E", farbe: "#7c3aed" },
+      { stufe: 3, label: "F", farbe: "#0284c7" },
+      { stufe: 4, label: "G", farbe: "#7c3aed" },
+      { stufe: 5, label: "A", farbe: "#0284c7" }
+    )
+  },
+  3: {
+    titel: "6.3 Note auf dem Klavier finden",
+    icon: "🎹",
+    farbe: "#0284c7",
+    text: "Jetzt verbindest du Notenlesen und Klaviatur: Lies zuerst den <b>Notennamen (C bis A)</b> im Violinschlüssel und suche dann die passende <b>weisse Taste</b> an den Zwillingen oder Drillingen.",
+    merksatz: "💡 <b>Profi-Tipp:</b> Starte beim Suchen immer beim <b>C</b> (links vor den 2 schwarzen Tasten) und zähle notfalls hoch!",
+    noten: Array.of(
+      { stufe: 0, label: "C", farbe: "#0284c7" },
+      { stufe: 2, label: "E", farbe: "#0284c7" },
+      { stufe: 4, label: "G", farbe: "#0284c7" }
+    )
+  },
+  4: {
+    titel: "6.4 Kinderlieder nach Noten spielen",
+    icon: "🎶",
+    farbe: "#16a34a",
+    text: "Du spielst jetzt <b>6 echte Kinderlieder</b> direkt nach Noten! Die <b>lila leuchtende Note</b> zeigt dir immer an, welcher Ton gerade als Nächstes dran ist.",
+    merksatz: "💡 <b>Profi-Tipp:</b> Achte auf die Richtung: Geht die nächste Note nur einen Schritt weiter oder macht sie einen Sprung (z. B. von G nach E)?",
+    noten: Array.of(
+      { stufe: 0, label: "C", schlaege: 1, farbe: "#16a34a" },
+      { stufe: 1, label: "D", schlaege: 1, farbe: "#16a34a" },
+      { stufe: 2, label: "E", schlaege: 1, farbe: "#16a34a" },
+      { stufe: 3, label: "F", schlaege: 1, farbe: "#16a34a" },
+      { stufe: 4, label: "G", schlaege: 2, farbe: "#7c3aed", aktiv: true }
+    )
+  },
+  5: {
+    titel: "6.5 Ton & Rhythmus-Kombi",
+    icon: "🥁",
+    farbe: "#d97706",
+    text: "In echten Noten stehen <b>Tonhöhe</b> und <b>Rhythmus</b> immer zusammen in einer Note: Ein <b>ausgefüllter schwarzer Kopf</b> dauert 1 Schlag (<b>Da</b>), ein <b>weisser Kopf mit Hals</b> dauert 2 Schläge (<b>Bon-bon</b>).",
+    merksatz: "💡 <b>Profi-Tipp:</b> Checke zwei Dinge nacheinander: 1. Wo liegt der Kopf (Tonname)? 2. Ist er schwarz (Da) oder weiss (Bon-bon)?",
+    noten: Array.of(
+      { stufe: 0, label: "C (Da)", schlaege: 1, farbe: "#0f172a" },
+      { stufe: 4, label: "G (Bon-bon)", schlaege: 2, farbe: "#7c3aed" }
+    )
+  },
+  6: {
+    titel: "6.6 Violinschlüssel-Meister (Diplom-Prüfung)",
+    icon: "🎓",
+    farbe: "#e11d48",
+    text: "Das grosse Stufe-1-Finale! Es erwarten dich <b>Notennamen</b>, <b>Klaviertasten</b> und <b>Rhythmus-Wörter</b> im Mix. Mit <b>3 Herzen</b> holst du dir dein offizielles <b>Musik-Diplom</b>!",
+    merksatz: "💡 <b>Boss-Tipp:</b> Nutze deinen Schneemann (C–E–G) und zähle bei den Rhythmus-Wörtern die Silben mit!",
+    noten: Array.of(
+      { stufe: 0, label: "C", farbe: "#7c3aed" },
+      { stufe: 2, label: "E", farbe: "#7c3aed" },
+      { stufe: 4, label: "G", farbe: "#7c3aed" },
+      { stufe: 5, label: "A", farbe: "#e11d48" }
+    )
+  }
+};
 
 function zeigeKap6Erklaerung(onWeiter) {
   document.getElementById("main-content").innerHTML = `
-    <div class="card" style="text-align:center;">
+    <div style="margin-bottom:14px;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(6)">← Zurück zum Kapitel</button>
+    </div>
+    <div class="card" style="text-align:center; border-top:6px solid #7c3aed;">
       <div class="quiz-meta"><span>Geheimnis des Violinschlüssels</span><span>Merkkarte 🎼</span></div>
       <h2 style="color:#5b21b6; margin:4px 0;">Der G-Schlüssel &amp; der Schneemann</h2>
       ${baueKap6SchneemannSVG()}
@@ -138,6 +189,40 @@ function zeigeKap6Erklaerung(onWeiter) {
   document.getElementById("kap6-erklaerung-ok").onclick = onWeiter;
 }
 
+function zeigeKap6Intro(nr, startFn) {
+  const info = KAP6_INTROS[nr];
+  if (!info) {
+    startFn();
+    return;
+  }
+  document.getElementById("main-content").innerHTML = `
+    <div style="margin-bottom:14px;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(6)">← Zurück zum Kapitel</button>
+    </div>
+    <div class="card" style="border-top:6px solid ${info.farbe}; text-align:center; padding:26px 22px;">
+      <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+      <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+      <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+      <div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:14px; padding:12px 16px; font-size:14px; color:#1e293b; max-width:560px; margin:0 auto 14px;">
+        ${info.merksatz}
+      </div>
+      ${baueViolinSystemSVG(info.noten, { markiereGLinie: true })}
+      <div style="margin:10px 0 18px;">
+        <button type="button" class="btn-ghost" id="btn-kap6-intro-hoeren">🔊 Beispiel anhören</button>
+      </div>
+      <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap6-intro-start">
+        Alles klar, Quiz starten! ▶
+      </button>
+    </div>`;
+
+  document.getElementById("btn-kap6-intro-hoeren").onclick = () => {
+    info.noten.forEach((n, i) => {
+      const midi = VIOLIN_NOTEN[n.stufe] ? VIOLIN_NOTEN[n.stufe].midi : 60;
+      setTimeout(() => klavierAudio.spieleMidi(midi, 0.55), i * 320);
+    });
+  };
+  document.getElementById("btn-kap6-intro-start").onclick = () => startFn();
+}
 
 function starteKap6Spiel(nummer) {
   if (typeof appMusik !== "undefined") {
@@ -148,14 +233,12 @@ function starteKap6Spiel(nummer) {
   if (bgAudio) bgAudio.pause();
 
   if (nummer === 1) zeigeKap6Erklaerung(() => starteKap6AnkerToene());
-  if (nummer === 2) starteKap6NotennamenLesen();
-  if (nummer === 3) starteKap6NoteAufKlavier();
-  if (nummer === 4) starteKap6KinderliederNoten();
-  if (nummer === 5) starteKap6TonUndRhythmus();
-  if (nummer === 6) starteKap6FinaleDiplom();
+  if (nummer === 2) zeigeKap6Intro(2, starteKap6NotennamenLesen);
+  if (nummer === 3) zeigeKap6Intro(3, starteKap6NoteAufKlavier);
+  if (nummer === 4) zeigeKap6Intro(4, starteKap6KinderliederNoten);
+  if (nummer === 5) zeigeKap6Intro(5, starteKap6TonUndRhythmus);
+  if (nummer === 6) zeigeKap6Intro(6, starteKap6FinaleDiplom);
 }
-
-
 // 6.1 Die 3 Anker-Töne im Violinschlüssel (C – E – G) (10 Runden)
 function starteKap6AnkerToene() {
   const anker = VIOLIN_NOTEN.filter((n) => Array.of("C", "E", "G").includes(n.ton));
@@ -457,6 +540,7 @@ function starteKap6TonUndRhythmus() {
   };
   render();
 }
+
 // 6.6 Finale Abschluss-Prüfung: Piano-Kids Meister-Diplom! (10 Runden)
 function starteKap6FinaleDiplom() {
   const fragen = mischeZufallKap6(Array.of(
@@ -486,18 +570,15 @@ function starteKap6FinaleDiplom() {
         <div style="font-size:62px; margin-bottom:6px;">🎓🎶🏆</div>
         <div style="font-size:14px; font-weight:900; letter-spacing:2px; color:#b45309; text-transform:uppercase;">Offizielles Musikschul-Zertifikat</div>
         <h1 style="margin:8px 0; color:#1e1b4b;">MSAM Musik-Kids Meister-Diplom</h1>
-
         <div style="margin:14px auto; max-width:340px;">
           <input id="diplom-name-input" type="text" placeholder="Dein Vorname hier eintippen..."
                  oninput="document.getElementById('diplom-name-anzeige').textContent = this.value.trim() || 'Super-Musiker/in'"
                  style="width:100%; padding:10px 14px; font-size:18px; font-weight:700; text-align:center; border:2px solid #f59e0b; border-radius:12px; background:#ffffff; color:#1e1b4b;" />
         </div>
-
         <div style="font-size:15px; color:#64748b; margin-top:6px;">Verliehen an</div>
         <div id="diplom-name-anzeige" style="font-size:30px; font-weight:900; color:#b45309; margin:4px 0 14px; font-family:Georgia, serif;">
           Super-Musiker/in
         </div>
-
         <p style="font-size:17px; color:#334155; max-width:480px; margin:0 auto 16px;">
           Herzlichen Glückwunsch! Du hast alle Kapitel gemeistert: Stammtöne, Tasten, Notenlesen, Rhythmus & Violinschlüssel!
         </p>
@@ -508,7 +589,6 @@ function starteKap6FinaleDiplom() {
         </div>
       </div>`;
   };
-
   const render = (hinweis = "") => {
     if (leben <= 0) {
       document.getElementById("main-content").innerHTML = `
@@ -589,7 +669,6 @@ function starteKap6FinaleDiplom() {
   render();
 }
 
-// Kompatible Klaviatur für Kapitel 6 (funktioniert mit jeder keyboard.js-Version)
 function baueKap6Klaviatur(callbackName) {
   const weisseToene = Array.of(
     { ton: "C", midi: 60 }, { ton: "D", midi: 62 }, { ton: "E", midi: 64 },

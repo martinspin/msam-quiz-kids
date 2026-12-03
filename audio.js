@@ -5,7 +5,7 @@ const AUDIO_PEGEL = {
   songMp3: 0.32,       // Suno-Song-Tracks in Rhythmus-Spielen (angenehm im Hintergrund)
   sprachMp3: 0.42,     // Sprachausgabe-MP3s (nicht zu laut)
   hintergrund: 0.25,   // Menü-Hintergrundmusik
-  fanfare: 0.50        // Abschluss-Fanfare
+  fanfare: 0.06        // Abschluss-Fanfare
 };
 
 // Passt auch Browser-Vorlesestimme (speechSynthesis) automatisch auf angenehme Lautstärke an
@@ -240,22 +240,33 @@ function starteFanfareUndKonfetti(erzwingen = false) {
   if (!erzwingen && !window._istBossChallenge) return;
 
   setTimeout(() => {
-    try {
-      const fanfareAudio = new Audio("sounds/fanfare.mp3");
-      fanfareAudio.volume = AUDIO_PEGEL.fanfare;
-      const p = fanfareAudio.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(() => {
-          const fallback = Array.of(
-            { midi: 60, zeit: 0, dauer: 0.6 },
-            { midi: 64, zeit: 150, dauer: 0.6 },
-            { midi: 67, zeit: 300, dauer: 0.6 },
-            { midi: 72, zeit: 460, dauer: 1.3 }
-          );
-          fallback.forEach((n) => setTimeout(() => spieleMidi(n.midi, n.dauer, 0.9), n.zeit));
-        });
+    (async () => {
+      try {
+        const ctx = holeAudioContext();
+        const antwort = await fetch("sounds/fanfare.mp3");
+        if (!antwort.ok) throw new Error("MP3 nicht gefunden");
+        const arrayBuffer = await antwort.arrayBuffer();
+        const audioBuffer = await ctx.decodeAudioData(arrayBuffer);
+
+        const quelle = ctx.createBufferSource();
+        quelle.buffer = audioBuffer;
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(AUDIO_PEGEL.fanfare, ctx.currentTime);
+
+        quelle.connect(gain);
+        gain.connect(ctx.destination);
+        quelle.start(ctx.currentTime);
+      } catch (e) {
+        const fallback = Array.of(
+          { midi: 60, zeit: 0, dauer: 0.6 },
+          { midi: 64, zeit: 150, dauer: 0.6 },
+          { midi: 67, zeit: 300, dauer: 0.6 },
+          { midi: 72, zeit: 460, dauer: 1.3 }
+        );
+        fallback.forEach((n) => setTimeout(() => spieleMidi(n.midi, n.dauer, 0.22), n.zeit));
       }
-    } catch (e) {}
+    })();
 
     const farben = Array.of("#ef4444", "#f59e0b", "#10b981", "#3b82f6", "#a855f7", "#ec4899");
     for (let i = 0; i < 75; i++) {

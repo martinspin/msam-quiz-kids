@@ -9,7 +9,7 @@ const KAPITEL_DATEN = Array.of(
     titel: "1. Gehör & Klang-Entdecker",
     icon: "👂",
     farbe: "#f59e0b",
-    beschreibung: "Hoch oder tief, gleich oder verschieden, Melodie-Richtung & Staccato/Legato!",
+    beschreibung: "Hoch oder tief, gleich oder verschieden, Melodie-Richtungen & Staccato und Legato!",
     spiele: Array.of(
       { id: "kap0_2", titel: "1.1 Hoch oder tief?", punkte: 100, startFn: "starteKap0Spiel(1)" },
       { id: "kap0_3", titel: "1.2 Gleich oder verschieden?", punkte: 100, startFn: "starteKap0Spiel(2)" },
@@ -619,7 +619,209 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap38_5", titel: "38.5 Achtel-Off-Beat-Challenge 🥁", punkte: 180, startFn: "starteKap38Groove()" },
       { id: "kap38_6", titel: "38.6 Fuchs-Meisterprüfung 🏆", punkte: 250, startFn: "starteKap38Finale()" }
     )
-  }
+  },
+  // =========================================================
+  // STUFE 7: Drachen-Wolkenritt (Kapitel 39–45)
+  // =========================================================
+  {
+    id: 39,
+    stufe: 7,
+    icon: "📏",
+    farbe: "#dc2626",
+    titel: "Kapitel 39: Intervall-Feinbestimmung 1 – Kleine & Grosse Sekunden & Terzen",
+    beschreibung: "Zähle Halbtonschritte wie ein Drachen-Scout: kleine Sekunde (1 HT), grosse Sekunde (2 HT), kleine Terz (3 HT) und grosse Terz (4 HT)!",
+    spiele: Array.of(
+      { id: "kap39_1", titel: "39.1 Halbton-Labor: Sekunden & Terzen zählen 🔢", punkte: 140, startFn: "starteKap39Labor()" },
+      { id: "kap39_2", titel: "39.2 Noten-Radar: Feinbestimmung im Notenbild 🔍", punkte: 150, startFn: "starteKap39Noten()" },
+      { id: "kap39_3", titel: "39.3 Gehör-Duell: Kleine Terz (Moll) vs. Grosse Terz (Dur) 👂", punkte: 160, startFn: "starteKap39Hoeren()" },
+      { id: "kap39_4", titel: "39.4 Klaviatur-Sprung: Tasten-Abstände bauen 🎹", punkte: 170, startFn: "starteKap39Tasten()" },
+      { id: "kap39_5", titel: "39.5 Drachen-Terzen-Finale 🏆", punkte: 210, startFn: "starteKap39Finale()" }
+    )
+  },
+  {
+    id: 40,
+    stufe: 7,
+    icon: "🎯",
+    farbe: "#e11d48",
+    titel: "Kapitel 40: Intervall-Feinbestimmung 2 – Reine Intervalle, Sexten & Septimen",
+    beschreibung: "Reine Quarte (5 HT), reine Quinte (7 HT), reine Oktave (12 HT) sowie kleine & grosse Sexten (8/9 HT) und Septimen (10/11 HT) sicher erkennen!",
+    spiele: Array.of(
+      { id: "kap40_1", titel: "40.1 Reine Intervalle: Quarte (5 HT), Quinte (7 HT) & Oktave (12 HT) 🏛️", punkte: 140, startFn: "starteKap40Rein()" },
+      { id: "kap40_2", titel: "40.2 Grosse & kleine Sexte (8 vs. 9 HT) und Septime (10 vs. 11 HT) 📐", punkte: 150, startFn: "starteKap40SextSept()" },
+      { id: "kap40_3", titel: "40.3 Noten-Detektiv: Alle Intervalle mit Vorzeichen lesen 🎼", punkte: 160, startFn: "starteKap40Noten()" },
+      { id: "kap40_4", titel: "40.4 Gehör-Check: Rein, Gross oder Klein? 🎧", punkte: 170, startFn: "starteKap40Hoeren()" },
+      { id: "kap40_5", titel: "40.5 Drachen-Intervall-Meisterprüfung 🏆", punkte: 220, startFn: "starteKap40Finale()" }
+    )
+  },
+  {
+    id: 41,
+    stufe: 7,
+    icon: "🎹",
+    farbe: "#9333ea",
+    titel: "Kapitel 41: Dur- & Moll-Dreiklänge & ihre Umkehrungen",
+    beschreibung: "Baue Dur- (4 + 3 HT) und Moll-Dreiklänge (3 + 4 HT) aus Terzen und erkenne Grundstellung, 1. Umkehrung (Sextakkord) & 2. Umkehrung (Quartsextakkord)!",
+    spiele: Array.of(
+      { id: "kap41_1", titel: "41.1 Terz-Schicht-Baukasten: Dur (4+3) vs. Moll (3+4) 🧱", punkte: 140, startFn: "starteKap41TerzBau()" },
+      { id: "kap41_2", titel: "41.2 Akkord-Dreher: Grundstellung, 1. & 2. Umkehrung 🔄", punkte: 150, startFn: "starteKap41Umkehrung()" },
+      { id: "kap41_3", titel: "41.3 Notenbild-Check: Umkehrungen im Violinschlüssel erkennen 🎼", punkte: 160, startFn: "starteKap41Noten()" },
+      { id: "kap41_4", titel: "41.4 Gehör-Check: Strahlendes Dur oder sanftes Moll? 👂", punkte: 170, startFn: "starteKap41Hoeren()" },
+      { id: "kap41_5", titel: "41.5 Dreiklangs- & Umkehrungs-Finale 🏆", punkte: 220, startFn: "starteKap41Finale()" }
+    )
+  },
+    {
+    id: 42,
+    stufe: 7,
+    icon: "🧭",
+    farbe: "#ea580c",
+    titel: "Kapitel 42: Der ganze Quintenzirkel – bis 6 ♯ (E, H, Fis) & 6 ♭ (As, Des, Ges)",
+    beschreibung: "Schliesse den Kreis bis ganz unten auf 6 Uhr: E-Dur (4 ♯), H-Dur (5 ♯), Fis-Dur (6 ♯) & As-Dur (4 ♭), Des-Dur (5 ♭), Ges-Dur (6 ♭) samt Moll-Parallelen!",
+    spiele: Array.of(
+      { id: "kap42_1", titel: "42.1 Kreis schliessen: E, H, Fis (4–6 ♯) & As, Des, Ges (4–6 ♭) 🧭", punkte: 140, startFn: "starteKap42Kompass()" },
+      { id: "kap42_2", titel: "42.2 Vorzeichen-Setzer: Alle 4, 5 & 6 Kreuze und Bes lesen ♯♭", punkte: 150, startFn: "starteKap42Vorzeichen()" },
+      { id: "kap42_3", titel: "42.3 Moll-Partner-Check: cis-, gis-, dis-Moll & f-, b-, es-Moll 🎭", punkte: 160, startFn: "starteKap42Moll()" },
+      { id: "kap42_4", titel: "42.4 Enharmonisches Geheimnis auf 6 Uhr: Fis-Dur = Ges-Dur 🔍", punkte: 170, startFn: "starteKap42Mix()" },
+      { id: "kap42_5", titel: "42.5 Drachen-Kompass-Finale (Alle 12 Tonarten!) 🏆", punkte: 220, startFn: "starteKap42Finale()" }
+    )
+  },
+
+  {
+    id: 43,
+    stufe: 7,
+    icon: "🎶",
+    farbe: "#db2777",
+    titel: "Kapitel 43: Achtel-Gruppen in echter Notation (3+3+2 & 1+2+2+3)",
+    beschreibung: "Lies unregelmässige Achtel-Gruppen (3+3+2, 1+2+2+3, 3+2+1+2) jetzt als echte gebalkte Noten und klatsche live im Takt mit!",
+    spiele: Array.of(
+      { id: "kap43_1", titel: "43.1 Balken-Detektiv: Achtel-Gruppen im Notenbild erkennen 🎼", punkte: 140, startFn: "starteKap43Balken()" },
+      { id: "kap43_2", titel: "43.2 Noten-Zuordnung: Welches Notenbild gehört zum Groove? 👂", punkte: 150, startFn: "starteKap43Zuordnung()" },
+      { id: "kap43_3", titel: "43.3 Live-Tap: 3 + 3 + 2 in echter Notation mitklatschen 🔥", punkte: 160, startFn: "starteKap43Tap1()" },
+      { id: "kap43_4", titel: "43.4 Live-Tap: 1 + 2 + 2 + 3 in echter Notation mitklatschen ⚡", punkte: 170, startFn: "starteKap43Tap2()" },
+      { id: "kap43_5", titel: "43.5 Live-Tap: 3 + 2 + 1 + 2 Drachen-Groove im Takt 🐉", punkte: 180, startFn: "starteKap43Tap3()" },
+      { id: "kap43_6", titel: "43.6 Achtel-Notation-Meisterprüfung 🏆", punkte: 220, startFn: "starteKap43Finale()" }
+    )
+  },
+    {
+    id: 44,
+    stufe: 7,
+    icon: "3️⃣",
+    farbe: "#0d9488",
+    titel: "Kapitel 44: Triolen – Drei auf einen Streich!",
+    beschreibung: "Verstehe die Triole (Tri-o-le), unterscheide sie im Notenbild & Gehör von normalen Achteln (lo-li) und klatsche 3 Live-Tap-Grooves im Takt!",
+    spiele: Array.of(
+      { id: "kap44_1", titel: "44.1 Triolen-Uhr: Drei auf einen Streich (Tri-o-le) verstehen ⏱️", punkte: 140, startFn: "starteKap44Uhr()" },
+      { id: "kap44_2", titel: "44.2 Notenbild & Gehör: Tri-o-le vs. lo-li 🎼", punkte: 150, startFn: "starteKap44Noten()" },
+      { id: "kap44_3", titel: "44.3 Live-Tap 1: Tri-o-le & da im Takt mitklatschen 🥁", punkte: 160, startFn: "starteKap44Tap1()" },
+      { id: "kap44_4", titel: "44.4 Live-Tap 2: Tri-o-le & lo-li im direkten Wechsel ⚡", punkte: 170, startFn: "starteKap44Tap2()" },
+      { id: "kap44_5", titel: "44.5 Live-Tap 3: Drachen-Groove (da, lo-li & Tri-o-le) 🐉", punkte: 180, startFn: "starteKap44Tap3()" },
+      { id: "kap44_6", titel: "44.6 Triolen-Meisterprüfung 🏆", punkte: 220, startFn: "starteKap44Finale()" }
+    )
+  },
+
+  {
+    id: 45,
+    stufe: 7,
+    icon: "🐉",
+    farbe: "#b91c1c",
+    titel: "Kapitel 45: Der grosse Drachen-Wolkenritt (Stufe-7-Finale)",
+    beschreibung: "Das grosse Finale von Stufe 7: Intervall-Feinbestimmung, Dreiklänge & Umkehrungen, E- & As-Dur, Achtel-Notation und Triolen!",
+    spiele: Array.of(
+      { id: "kap45_1", titel: "45.1 Intervall-Radar: Halbtonschritte & Feinbestimmung 📏", punkte: 150, startFn: "starteKap45Intervalle()" },
+      { id: "kap45_2", titel: "45.2 Akkord-Turm: Dur, Moll & Umkehrungen 🎹", punkte: 160, startFn: "starteKap45Akkorde()" },
+      { id: "kap45_3", titel: "45.3 Vier-Vorzeichen-Kompass: E-Dur & As-Dur 🧭", punkte: 160, startFn: "starteKap45Kompass()" },
+      { id: "kap45_4", titel: "45.4 Rhythmus-Feuer: Achtel-Gruppen & Triolen 🎶", punkte: 170, startFn: "starteKap45Rhythmus()" },
+      { id: "kap45_5", titel: "45.5 Drachen-Meisterprüfung (3 Herzen) 🏆🐉", punkte: 250, startFn: "starteKap45Finale()" }
+    )
+  },
+  // =========================================================
+  // STUFE 8: Musik-Meister:innen (Kapitel 46–51)
+  // =========================================================
+  {
+    id: 46,
+    stufe: 8,
+    icon: "🏛️",
+    farbe: "#d97706",
+    titel: "Kapitel 46: Die Hauptstufen & Kadenz (I – IV – V – I)",
+    beschreibung: "Entdecke Tonika (I), Subdominante (IV) und Dominante (V) – die drei Säulen jeder Melodie!",
+    spiele: Array.of(
+      { id: "kap46_1", titel: "46.1 Die drei Säulen: Tonika (I), Subdominante (IV) & Dominante (V) 🏛️", punkte: 160, startFn: "starteKap46Saeulen()" },
+      { id: "kap46_2", titel: "46.2 Kadenz-Baukasten: Akkorde in C-, G- & F-Dur bestimmen 🧱", punkte: 170, startFn: "starteKap46Baukasten()" },
+      { id: "kap46_3", titel: "46.3 Gehör-Labor: Zuhause (I), Aufbruch (IV) oder Spannung (V)? 👂", punkte: 180, startFn: "starteKap46Hoeren()" },
+      { id: "kap46_4", titel: "46.4 Klaviatur-Kadenz: Hauptstufen auf den Tasten finden 🎹", punkte: 190, startFn: "starteKap46Klavier()" },
+      { id: "kap46_5", titel: "46.5 Kadenz-Meisterprüfung 🏆", punkte: 230, startFn: "starteKap46Finale()" }
+    )
+  },
+  {
+    id: 47,
+    stufe: 8,
+    icon: "⚡",
+    farbe: "#b45309",
+    titel: "Kapitel 47: Dominantseptakkord (V7) & Auflösung",
+    beschreibung: "Warum drängt der Dominantseptakkord (V7) mit seinem 4. Ton so stark zurück nach Hause zur Tonika?",
+    spiele: Array.of(
+      { id: "kap47_1", titel: "47.1 Der 4. Ton: Vom Dreiklang (V) zum Septakkord (V7) 🔢", punkte: 160, startFn: "starteKap47Aufbau()" },
+      { id: "kap47_2", titel: "47.2 Leitton & Septime: Wohin lösen sich die Spannungstöne auf? 🧲", punkte: 170, startFn: "starteKap47Aufloesung()" },
+      { id: "kap47_3", titel: "47.3 Gehör-Duell: Dreiklang oder spannender V7-Akkord? 👂", punkte: 180, startFn: "starteKap47Hoeren()" },
+      { id: "kap47_4", titel: "47.4 V7-Meisterprüfung 🏆", punkte: 230, startFn: "starteKap47Finale()" }
+    )
+  },
+  {
+    id: 48,
+    stufe: 8,
+    icon: "🏰",
+    farbe: "#ca8a04",
+    titel: "Kapitel 48: Musikalische Formenlehre (Motiv, A–B–A & Rondo)",
+    beschreibung: "Baue Musik wie ein Architekt: Motiv, Phrase, Liedform (A–B–A), Rondo (A–B–A–C–A) & Kanon!",
+    spiele: Array.of(
+      { id: "kap48_1", titel: "48.1 Bauplan der Musik: Motiv, Phrase & Periode 🧱", punkte: 160, startFn: "starteKap48Bausteine()" },
+      { id: "kap48_2", titel: "48.2 Liedform (A–B–A) & Rondo (A–B–A–C–A) erkennen 🏛️", punkte: 170, startFn: "starteKap48Formen()" },
+      { id: "kap48_3", titel: "48.3 Gehör-Architekt: Welcher Formteil erklingt gerade? 👂", punkte: 180, startFn: "starteKap48Hoeren()" },
+      { id: "kap48_4", titel: "48.4 Formenlehre-Meisterprüfung 🏆", punkte: 230, startFn: "starteKap48Finale()" }
+    )
+  },
+  {
+    id: 49,
+    stufe: 8,
+    icon: "🎼",
+    farbe: "#92400e",
+    titel: "Kapitel 49: Tempo-, Vortrags- & Spielanweisungen",
+    beschreibung: "Von Largo bis Presto, Fermate, Da Capo al Fine & Dal Segno – alle Zeichen in echten Noten verstehen!",
+    spiele: Array.of(
+      { id: "kap49_1", titel: "49.1 Tempo-Tacho: Adagio, Andante, Moderato, Allegro & Presto 🏎️", punkte: 160, startFn: "starteKap49Tempo()" },
+      { id: "kap49_2", titel: "49.2 Wegweiser im Notenblatt: Wiederholung, Klammer 1/2, D.C. & Fine 🧭", punkte: 170, startFn: "starteKap49Wegweiser()" },
+      { id: "kap49_3", titel: "49.3 Ausdrucks-Lexikon: dolce, cantabile, espressivo & Fermate 🎭", punkte: 180, startFn: "starteKap49Ausdruck()" },
+      { id: "kap49_4", titel: "49.4 Vortragszeichen-Meisterprüfung 🏆", punkte: 230, startFn: "starteKap49Finale()" }
+    )
+  },
+  {
+    id: 50,
+    stufe: 8,
+    icon: "🥁",
+    farbe: "#b91c1c",
+    titel: "Kapitel 50: Rhythmus-Meisterklasse (Off-Beats, Synkopen & Triolen)",
+    beschreibung: "Meistere Off-Beats, Synkopen (vorgezogene Schwerpunkte) & Triolen im Notenbild, Gehör und Live-Tap!",
+    spiele: Array.of(
+      { id: "kap50_1", titel: "50.1 Synkopen & Off-Beats im Notenbild verstehen 🧭", punkte: 170, startFn: "starteKap50Theorie()" },
+      { id: "kap50_2", titel: "50.2 Gehör-Radar: Gerader Takt, Off-Beat oder Synkope? 👂", punkte: 180, startFn: "starteKap50Hoeren()" },
+      { id: "kap50_3", titel: "50.3 Live-Tap 1: Off-Beat- & Synkopen-Groove im Takt tappen 🔥", punkte: 190, startFn: "starteKap50Tap1()" },
+      { id: "kap50_4", titel: "50.4 Live-Tap 2: Königs-Mix (Synkopen, lo-li & Tri-o-le) 🦁", punkte: 200, startFn: "starteKap50Tap2()" },
+      { id: "kap50_5", titel: "50.5 Rhythmus-Meisterprüfung 🏆", punkte: 240, startFn: "starteKap50Finale()" }
+    )
+  },
+  {
+    id: 51,
+    stufe: 8,
+    icon: "🦁",
+    farbe: "#d97706",
+    titel: "Kapitel 51: Der grosse Meister-Löwen-Thron (Abschluss-Finale)",
+    beschreibung: "Das krönende Finale aller 8 Stufen: Kadenzen, Formenlehre, Gehör-Mix, Off-Beat/Synkopen-Tap & das grosse Musik-Meister-Diplom!",
+    spiele: Array.of(
+      { id: "kap51_1", titel: "51.1 Harmonie- & Kadenz-Prüfung (I – IV – V7 – I) 🏛️", punkte: 180, startFn: "starteKap51Harmonie()" },
+      { id: "kap51_2", titel: "51.2 Formen- & Tempo-Expedition 🏰", punkte: 180, startFn: "starteKap51Formen()" },
+      { id: "kap51_3", titel: "51.3 Grosses Meister-Gehör-Duell 👂", punkte: 190, startFn: "starteKap51Hoeren()" },
+      { id: "kap51_4", titel: "51.4 Rhythmus-Krönung (Live-Tap: Off-Beats, Synkopen & Tri-o-le) 🥁", punkte: 200, startFn: "starteKap51Tap()" },
+      { id: "kap51_5", titel: "51.5 Meister-Löwen-Abschlussprüfung (3 Herzen) 🏆🦁", punkte: 300, startFn: "starteKap51Finale()" }
+    )
+  },
 
 );
 // =========================================================
@@ -728,7 +930,7 @@ function zeigeStartseite() {
     { nr: 4, titel: "Stufe 4 · Tonleiter- & Intervall-Surfer", untertitel: "Artikulation, hoher Violinschlüssel (g’–g’’), Dur-Tonleitern, Intervalle & Sechzehntel", farbe: "#2563eb", duellTitel: "🐬 Delfin-Wellenreiten gegen Sonar-Bot" },
     { nr: 5, titel: "Stufe 5 · Adler-Gipfelflug", untertitel: "Akzente (>), Geheimagenten eis/his/ces/fes, Bassschlüssel (F–d’) & Off-Beats", farbe: "#6d28d9", duellTitel: "🦅 Adler-Gipfelflug gegen Sturm-Schwinge" },
     { nr: 6, titel: "Stufe 6 · Vorzeichen-Füchse", untertitel: "Grosse Intervalle (6–8), Quintenzirkel mit Kreuzen (♯) & Bes (♭), Moll-Parallelen & Synkopen", farbe: "#ea580c", duellTitel: "🦊 Fuchs-Fährtenjagd gegen Schlau-Bot" },
-    { nr: 7, titel: "Stufe 7 · Akkord-Bändiger", untertitel: "Dur- & Moll-Dreiklänge, Umkehrungen & Begleitmuster", farbe: "#dc2626", duellTitel: "🐉 Drachen-Wolkenritt gegen Funken-Flug" },
+    { nr: 7, titel: "Stufe 7 · Drachen-Wolkenritt", untertitel: "Intervall-Feinbestimmung, Dreiklänge & Umkehrungen, E-/As-Dur, Achtel-Notation & Triolen", farbe: "#dc2626", duellTitel: "🐉 Drachen-Wolkenritt gegen Funken-Flug" },
     { nr: 8, titel: "Stufe 8 · Musik-Meister:innen", untertitel: "Kadenzen, Formenlehre, Gehör-Mix & grosses Abschluss-Finale", farbe: "#d97706", duellTitel: "🦁 Meister-Löwen-Finale gegen Maestro-Bot" }
   );
   // =========================================================
@@ -756,17 +958,21 @@ function zeigeStartseite() {
       ? `<span style="background:#dcfce7; border:2px solid #16a34a; border-radius:999px; padding:4px 12px; font-size:13px; font-weight:800; color:#15803d;">✅ Geschafft</span>`
       : `<span style="background:#ffffff; border:2px solid #cbd5e1; border-radius:999px; padding:4px 12px; font-size:13px; font-weight:800; color:#334155;">${erledigtSpiele} / ${gesamtSpiele} ⭐</span>`;
 
-    const kartenHTML = stufenKapitel.map((kap) => {
+      const kartenHTML = stufenKapitel.map((kap) => {
       const erledigtAnzahl = kap.spiele.filter((s) => daten.erledigt.includes(s.id)).length;
+      const kapBg = `linear-gradient(90deg, rgba(255,255,255,0.96) 46%, rgba(255,255,255,0.45) 68%, rgba(255,255,255,0.08) 100%), url('img/kapitel${kap.id}.jpg')`;
       return `
-        <div class="chapter-card" style="border-top: 6px solid ${kap.farbe}; cursor:pointer;"
+        <div class="chapter-card" style="border-top: 6px solid ${kap.farbe}; cursor:pointer; text-align:left; background-color:#ffffff; background-image:${kapBg}; background-size:cover; background-position:right center;"
              onclick="zeigeKapitel(${kap.id})">
-          <div class="chapter-icon">${kap.icon}</div>
-          <h3>${kap.titel}</h3>
-          <p>${kap.beschreibung}</p>
-          <div class="chapter-progress">${erledigtAnzahl} / ${kap.spiele.length} Spiele gemeistert</div>
+          <div style="width:50%; max-width:50%;">
+            <h3 style="margin-top:4px;">${kap.titel}</h3>
+            <p>${kap.beschreibung}</p>
+            <div class="chapter-progress" style="display:inline-block;">${erledigtAnzahl} / ${kap.spiele.length} Spiele gemeistert</div>
+          </div>
         </div>`;
     }).join("");
+
+
 
     const duellLeisteHTML = istFertig
       ? `<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 20px; background:linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); border-top:2px solid #c4b5fd; flex-wrap:wrap;">
@@ -873,7 +1079,7 @@ const MSAM_DIPLOM_STUFEN = {
   },
   7: {
     titel: "Stufe 7 (Akkord-Bändiger)",
-    fach: "Dur- & Moll-Dreiklängen, Umkehrungen und Begleitmustern",
+    fach: "Intervall-Feinbestimmung (reine, grosse & kleine Intervalle), Dur- & Moll-Dreiklängen samt Umkehrungen, E-Dur (4 ♯) & As-Dur (4 ♭) sowie Achtel-Gruppen & Triolen in Notation",
     farbe: "#dc2626",
     bgKarte: "linear-gradient(180deg, #fef2f2 0%, #ffffff 100%)",
     bgUrkunde: "linear-gradient(180deg, #fef2f2 0%, #ffffff 50%, #fee2e2 100%)",
@@ -1160,14 +1366,14 @@ function abschliessenSpiel(spielId, punkte, titel, text) {
     }
   });
 
-  if (kapitelKomplett) {
-    try {
-      const fanfareAudio = new Audio("sounds/fanfare.mp3");
-      fanfareAudio.volume = 0.85;
-      fanfareAudio.play().catch(() => {});
-    } catch (e) {}
-    starteKapitelKonfetti();
+    if (kapitelKomplett) {
+    if (typeof starteFanfareUndKonfetti === "function") {
+      starteFanfareUndKonfetti(true);
+    } else if (typeof starteKapitelKonfetti === "function") {
+      starteKapitelKonfetti();
+    }
   }
+
 
   document.getElementById("main-content").innerHTML = `
     <div class="card" style="text-align:center; padding:34px;">
@@ -1208,3 +1414,9 @@ function vergroessereVorzeichen() {
 }
 new MutationObserver(vergroessereVorzeichen).observe(document.body, { childList: true, subtree: true });
 vergroessereVorzeichen();
+// Verknüpfung zu den Funktionsnamen in app.js
+const starteKap50Theorie = starteKap50Notenbild;
+const starteKap50Hoeren = starteKap50Gehoer;
+const starteKap50Tap1 = starteKap50LiveTap1;
+const starteKap50Tap2 = starteKap50LiveTap2;
+const starteKap50Finale = starteKap50Pruefung;

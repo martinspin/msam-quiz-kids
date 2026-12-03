@@ -18,15 +18,108 @@ function spieleTonFolgeLangsam(toene, abstandMs = 620, dauerSek = 0.7) {
   });
 }
 
-function starteKap0Spiel(nummer) {
-  if (typeof appMusik !== "undefined") appMusik.stop();
-  if (nummer === 1) starteKap0HochTief();
-  if (nummer === 2) starteKap0GleichVerschieden();
-  if (nummer === 3) starteKap0MelodieRichtung();
-  if (nummer === 4) starteKap0StaccatoLegato();
-  if (nummer === 5 || nummer === 6) starteKap0Boss();
+function zeigeKap0Intro(nr, startFn) {
+  const karten = {
+    1: {
+      titel: "1.1 Hoch oder tief?",
+      badge: "👂 Einführung • Tonhöhe",
+      toene: Array.of(52, 72),
+      abstand: 650,
+      dauer: 0.75,
+      hoerText: "🔊 Beispiel hören: Erst tief (🐻), dann hoch (🐦)",
+      text: "Töne können ganz weit unten brummen wie ein <strong>großer Bär</strong> oder hoch oben zwitschern wie ein <strong>kleiner Vogel</strong>:",
+      punkte: Array.of(
+        "<strong>HÖHER:</strong> Der 2. Ton klettert nach oben – er klingt heller und feiner.",
+        "<strong>TIEFER:</strong> Der 2. Ton taucht nach unten ab – er klingt dunkler und brummiger.",
+        "<strong>Tipp:</strong> Stell dir beim Hören eine Treppe vor: Geht es rauf oder runter?"
+      )
+    },
+    2: {
+      titel: "1.2 Gleich oder verschieden?",
+      badge: "👂 Einführung • Ton-Zwillinge",
+      toene: Array.of(60, 60),
+      abstand: 650,
+      dauer: 0.75,
+      hoerText: "🔊 Beispiel hören: Zwei genau gleiche Ton-Zwillinge",
+      text: "Manchmal spielt das Klavier zweimal exakt dieselbe Taste – und manchmal springt es auf einen anderen Ton:",
+      punkte: Array.of(
+        "<strong>👯 Genau gleich:</strong> Beide Töne bleiben auf derselben Stufe stehen (wie Zwillinge).",
+        "<strong>🔀 Verschieden:</strong> Der 2. Ton hüpft höher oder tiefer als der 1. Ton.",
+        "<strong>Tipp:</strong> Summe den 1. Ton leise mit – bleibt deine Stimme gleich, sind die Töne gleich!"
+      )
+    },
+    3: {
+      titel: "1.3 Steigt oder fällt die Melodie?",
+      badge: "👂 Einführung • Melodie-Richtung",
+      toene: Array.of(60, 64, 67),
+      abstand: 580,
+      dauer: 0.65,
+      hoerText: "🔊 Beispiel hören: Eine steigende 3-Ton-Melodie",
+      text: "Wenn mehrere Töne nacheinander klingen, entsteht eine <strong>Melodie</strong> – wie ein Weg durch die Musik:",
+      punkte: Array.of(
+        "<strong>📈 Steigt:</strong> Jeder Ton geht ein Stück weiter nach oben (wie eine Treppe rauf).",
+        "<strong>📉 Fällt:</strong> Jeder Ton rutscht ein Stück weiter nach unten (wie eine Rutschbahn).",
+        "<strong>Tipp:</strong> Achte besonders auf den letzten Ton – ist er der höchste oder der tiefste?"
+      )
+    },
+    4: {
+      titel: "1.4 Staccato oder Legato?",
+      badge: "👂 Einführung • Spielart",
+      toene: Array.of(60, 62, 64, 65),
+      abstand: 540,
+      dauer: 0.14,
+      hoerText: "🔊 Beispiel hören: Kurzes, hüpfendes Staccato",
+      text: "Musiker können dieselben Töne ganz unterschiedlich spielen – kurz hüpfend oder weich verbunden:",
+      punkte: Array.of(
+        "<strong>🐸 Staccato (gestoßen):</strong> Die Töne sind ganz kurz und hüpfen wie ein Frosch – dazwischen hörst du kleine Pausen.",
+        "<strong>🦢 Legato (gebunden):</strong> Die Töne fließen weich und ohne Lücke ineinander wie ein Schwan auf dem Wasser.",
+        "<strong>Tipp:</strong> Hör auf die Lücken zwischen den Tönen!"
+      )
+    },
+    5: {
+      titel: "1.5 Boss-Challenge: Gehör-Entdecker",
+      badge: "🏆 Einführung • Abschluss-Check",
+      toene: Array.of(60, 64, 67),
+      abstand: 580,
+      dauer: 0.65,
+      hoerText: "🔊 Beispiel-Melodie anhören",
+      text: "Jetzt kommt dein großer Gehör-Check! In <strong>10 gemischten Runden</strong> testest du alles aus Kapitel 1:",
+      punkte: Array.of(
+        "<strong>Hoch oder tief:</strong> Klettert der 2. Ton rauf oder taucht er ab?",
+        "<strong>Gleich oder verschieden:</strong> Sind es Ton-Zwillinge oder zwei verschiedene Töne?",
+        "<strong>Steigen/Fallen & Staccato/Legato:</strong> Erkenne die Richtung und ob die Töne hüpfen oder fließen!"
+      )
+    }
+  };
+  const k = karten[nr];
+  window._kap0IntroPlay = () => spieleTonFolgeLangsam(k.toene, k.abstand, k.dauer);
+  window._kap0IntroGo = () => startFn();
+  const listeHtml = k.punkte.map((p) => `<li style="margin:6px 0;line-height:1.45;">${p}</li>`).join("");
+  document.getElementById("main-content").innerHTML = `
+    <div class="card" style="text-align:left;border-top:6px solid #f59e0b;">
+      <div class="quiz-meta"><span>${k.badge}</span><span>Kapitel 1</span></div>
+      <h2 style="text-align:center;margin:8px 0 10px;">${k.titel}</h2>
+      <p style="font-size:15px;color:#1e293b;margin:0 0 10px;">${k.text}</p>
+      <div style="text-align:center;margin:8px 0 12px;">
+        <button type="button" class="answer-btn" style="background:#fef3c7;border-color:#f59e0b;color:#78350f;max-width:340px;" onclick="_kap0IntroPlay()">${k.hoerText}</button>
+      </div>
+      <ul style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:14px;padding:12px 16px 12px 32px;margin:0 0 14px;color:#0f172a;font-size:14.5px;">
+        ${listeHtml}
+      </ul>
+      <div style="text-align:center;">
+        <button type="button" class="btn-primary" style="background:#d97706;font-size:17px;padding:12px 24px;" onclick="_kap0IntroGo()">Jetzt starten ▶</button>
+      </div>
+    </div>`;
 }
 
+function starteKap0Spiel(nummer) {
+  if (typeof appMusik !== "undefined") appMusik.stop();
+  if (nummer === 1) zeigeKap0Intro(1, starteKap0HochTief);
+  if (nummer === 2) zeigeKap0Intro(2, starteKap0GleichVerschieden);
+  if (nummer === 3) zeigeKap0Intro(3, starteKap0MelodieRichtung);
+  if (nummer === 4) zeigeKap0Intro(4, starteKap0StaccatoLegato);
+  if (nummer === 5 || nummer === 6) zeigeKap0Intro(5, starteKap0Boss);
+}
 // 1.1 Hoch oder tief? (10 Runden)
 function starteKap0HochTief() {
   const runden = mischeZufallKap0(Array.of(
@@ -78,6 +171,7 @@ function starteKap0HochTief() {
   };
   render();
 }
+
 // 1.2 Gleich oder verschieden? (10 Runden)
 function starteKap0GleichVerschieden() {
   const runden = mischeZufallKap0(Array.of(
@@ -129,7 +223,6 @@ function starteKap0GleichVerschieden() {
   };
   render();
 }
-
 // 1.3 Steigt oder fällt die Melodie? (10 Runden)
 function starteKap0MelodieRichtung() {
   const runden = mischeZufallKap0(Array.of(
@@ -145,7 +238,6 @@ function starteKap0MelodieRichtung() {
     { toene: Array.of(65, 62, 59), antwort: "faellt" }
   ));
   let idx = 0;
-
   const render = (hinweis = "Klettert die kleine 3-Ton-Melodie nach oben oder rutscht sie nach unten?", autoPlay = true) => {
     if (idx >= runden.length) {
       abschliessenSpiel("kap0_4", 120, "Melodie-Kompass!", "Du hörst sofort, in welche Richtung eine Melodie wandert!");
@@ -153,13 +245,11 @@ function starteKap0MelodieRichtung() {
     }
     const akt = runden.at(idx);
     if (autoPlay) spieleTonFolgeLangsam(akt.toene, 580, 0.65);
-
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
         <div class="quiz-meta"><span>1.3 Steigt oder fällt die Melodie?</span><span>${idx + 1} / ${runden.length}</span></div>
         <div style="margin:18px 0;">
-          <button class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f; max-width:260px;"
-                  onclick="replayKap0_3()">🔊 Nochmals hören</button>
+          <button class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f; max-width:260px;" onclick="replayKap0_3()">🔊 Nochmals hören</button>
         </div>
         <p class="quiz-hint">${hinweis}</p>
         <div class="answer-grid" style="grid-template-columns:1fr 1fr; margin-top:16px;">
@@ -168,19 +258,14 @@ function starteKap0MelodieRichtung() {
         </div>
       </div>`;
   };
-
   window.replayKap0_3 = () => spieleTonFolgeLangsam(runden.at(idx).toene, 580, 0.65);
   window.checkKap0_3 = (wahl) => {
-    if (wahl === runden.at(idx).antwort) {
-      idx++;
-      render("Perfekt gehört! ✅", true);
-    } else {
-      klavierAudio.spieleQuietsch();
-      render("Hör auf den letzten Ton: Wird er immer höher oder immer tiefer?", true);
-    }
+    if (wahl === runden.at(idx).antwort) { idx++; render("Perfekt gehört! ✅", true); }
+    else { klavierAudio.spieleQuietsch(); render("Hör auf den letzten Ton: Wird er immer höher oder immer tiefer?", true); }
   };
   render();
 }
+
 // 1.4 Staccato (hüpfend) oder Legato (gebunden)? (10 Runden)
 function starteKap0StaccatoLegato() {
   const runden = mischeZufallKap0(Array.of(
@@ -196,15 +281,7 @@ function starteKap0StaccatoLegato() {
     { toene: Array.of(62, 64, 65, 67), art: "legato" }
   ));
   let idx = 0;
-
-  const spieleArt = (akt) => {
-    if (akt.art === "staccato") {
-      spieleTonFolgeLangsam(akt.toene, 540, 0.14);
-    } else {
-      spieleTonFolgeLangsam(akt.toene, 580, 0.85);
-    }
-  };
-
+  const spieleArt = (akt) => spieleTonFolgeLangsam(akt.toene, akt.art === "staccato" ? 540 : 580, akt.art === "staccato" ? 0.14 : 0.85);
   const render = (hinweis = "Hüpfen die Töne kurz wie ein Frosch (Staccato) oder fliessen sie weich zusammen (Legato)?", autoPlay = true) => {
     if (idx >= runden.length) {
       abschliessenSpiel("kap0_5", 140, "Klang-Experte!", "Staccato und Legato unterscheidest du jetzt im Schlaf!");
@@ -212,13 +289,11 @@ function starteKap0StaccatoLegato() {
     }
     const akt = runden.at(idx);
     if (autoPlay) spieleArt(akt);
-
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
         <div class="quiz-meta"><span>1.4 Staccato oder Legato?</span><span>${idx + 1} / ${runden.length}</span></div>
         <div style="margin:18px 0;">
-          <button class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f; max-width:260px;"
-                  onclick="replayKap0_4()">🔊 Nochmals hören</button>
+          <button class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f; max-width:260px;" onclick="replayKap0_4()">🔊 Nochmals hören</button>
         </div>
         <p class="quiz-hint">${hinweis}</p>
         <div class="answer-grid" style="grid-template-columns:1fr 1fr; margin-top:16px;">
@@ -227,16 +302,10 @@ function starteKap0StaccatoLegato() {
         </div>
       </div>`;
   };
-
   window.replayKap0_4 = () => spieleArt(runden.at(idx));
   window.checkKap0_4 = (wahl) => {
-    if (wahl === runden.at(idx).art) {
-      idx++;
-      render("Super erkannt! ✅", true);
-    } else {
-      klavierAudio.spieleQuietsch();
-      render("Tipp: Bei Staccato sind Pausen zwischen den kurzen Tönen, bei Legato klingen sie lang!", true);
-    }
+    if (wahl === runden.at(idx).art) { idx++; render("Super erkannt! ✅", true); }
+    else { klavierAudio.spieleQuietsch(); render("Tipp: Bei Staccato sind Pausen zwischen den kurzen Tönen, bei Legato klingen sie lang!", true); }
   };
   render();
 }
@@ -256,7 +325,6 @@ function starteKap0Boss() {
     { frage: "Steigt oder fällt diese Melodie?", toene: Array.of(72, 67, 60), dauer: 0.65, antwort: "faellt", opt: Array.of("steigt|📈 Steigt", "faellt|📉 Fällt") }
   ));
   let idx = 0;
-
   const render = (hinweis = "", autoPlay = true) => {
     if (idx >= aufgaben.length) {
       abschliessenSpiel("kap0_boss", 220, "Gehör-Entdecker Boss! 🏆", "Du hast alle 10 Gehör-Prüfungen souverän gemeistert!");
@@ -264,36 +332,24 @@ function starteKap0Boss() {
     }
     const akt = aufgaben.at(idx);
     if (autoPlay) spieleTonFolgeLangsam(akt.toene, 580, akt.dauer);
-
     const btns = akt.opt.map((entry) => {
       const [val, label] = entry.split("|");
       return `<button class="answer-btn" style="background:#fef3c7; border-color:#f59e0b; color:#78350f;" onclick="checkKap0Boss('${val}')">${label}</button>`;
     }).join("");
-
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
         <div class="quiz-meta"><span>1.5 Boss-Challenge: Gehör</span><span>${idx + 1} / ${aufgaben.length}</span></div>
         <div style="margin:18px 0;">
-          <button class="answer-btn" style="background:#fef9c3; border-color:#eab308; color:#713f12; max-width:260px;"
-                  onclick="replayKap0Boss()">🔊 Nochmals hören</button>
+          <button class="answer-btn" style="background:#fef9c3; border-color:#eab308; color:#713f12; max-width:260px;" onclick="replayKap0Boss()">🔊 Nochmals hören</button>
         </div>
         <p class="quiz-hint">${hinweis || akt.frage}</p>
         <div class="answer-grid" style="grid-template-columns:1fr 1fr; margin-top:16px;">${btns}</div>
       </div>`;
   };
-
-  window.replayKap0Boss = () => {
-    const akt = aufgaben.at(idx);
-    spieleTonFolgeLangsam(akt.toene, 580, akt.dauer);
-  };
+  window.replayKap0Boss = () => { const akt = aufgaben.at(idx); spieleTonFolgeLangsam(akt.toene, 580, akt.dauer); };
   window.checkKap0Boss = (wahl) => {
-    if (wahl === aufgaben.at(idx).antwort) {
-      idx++;
-      render("Boss-Punkt geholt! ✅", true);
-    } else {
-      klavierAudio.spieleQuietsch();
-      render("Hör dir die Töne nochmals in Ruhe an!", true);
-    }
+    if (wahl === aufgaben.at(idx).antwort) { idx++; render("Boss-Punkt geholt! ✅", true); }
+    else { klavierAudio.spieleQuietsch(); render("Hör dir die Töne nochmals in Ruhe an!", true); }
   };
   render();
 }
