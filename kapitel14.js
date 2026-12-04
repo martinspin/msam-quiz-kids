@@ -116,15 +116,94 @@ function zeigeKap14Erklaerung(onWeiter) {
   document.getElementById("kap14-erklaerung-ok").onclick = onWeiter;
 }
 
+const KAP14_INTROS = {
+  1: {
+    titel: "14.1 Der Bass-Schneemann (f – a – c')",
+    icon: "⛄",
+    farbe: "#0284c7",
+    text: "Der Bassschlüssel (𝄢) war früher ein grosses <b>F</b> – die blaue 4. Linie zwischen den zwei Punkten ist deshalb immer das <b>f</b>. Drei Ganze Noten übereinander ergeben unseren <b>Schneemann: f – a – c'</b>!",
+    merksatz: "💡 <b>Schneemann-Anker:</b> Unten der Fuss <b>f</b> (4. Linie) • in der Mitte der Bauch <b>a</b> (5. Linie) • oben der Kopf <b>c'</b> (1. Hilfslinie)!",
+    mitSchneemann: true
+  },
+  2: {
+    titel: "14.2 Die Schneemann-Lücken (g &amp; h)",
+    icon: "🔍",
+    farbe: "#0369a1",
+    text: "Zwischen den drei Schneemann-Kugeln (<b>f – a – c'</b>) verstecken sich in den Zwischenräumen zwei weitere Töne: das <b>g</b> und das <b>h</b>!",
+    merksatz: "💡 <b>Lücken-Regel:</b> Zwischen <b>f</b> und <b>a</b> wohnt das <b>g</b> • zwischen <b>a</b> und <b>c'</b> sitzt das <b>h</b>!",
+    mitSchneemann: true
+  },
+  3: {
+    titel: "14.3 Der Schneemann-Hut (d') &amp; alle 6 Töne",
+    icon: "🎩",
+    farbe: "#2563eb",
+    text: "Ganz oben auf dem Schneemann-Kopf (<b>c'</b>) sitzt noch ein schicker Zylinder-Hut: das <b>d'</b> direkt über der 1. Hilfslinie!",
+    merksatz: "💡 <b>Alle 6 Töne von unten nach oben:</b> <b>f – g – a – h – c' – d'</b> (Linie, Lücke, Linie, Lücke, Hilfslinie, oben drauf)!",
+    mitSchneemann: true
+  },
+  4: {
+    titel: "14.4 Bass-Note auf dem Klavier finden",
+    icon: "🎹",
+    farbe: "#0284c7",
+    text: "Jetzt überträgst du die Noten aus dem Bassschlüssel direkt auf die Klaviatur! Orientiere dich am blauen Anker <b>c'</b> (Schloss-C) und gehe von dort nach links zu <b>h, a, g, f</b> oder nach rechts zu <b>d'</b>.",
+    merksatz: "💡 <b>Tasten-Trick:</b> Das <b>f</b> liegt immer direkt links vor der Drilling-Gruppe der schwarzen Tasten!",
+    mitSchneemann: false
+  },
+  5: {
+    titel: "14.5 Linke-Hand-Melodien spielen",
+    icon: "🎶",
+    farbe: "#0d9488",
+    text: "Spiele <b>8 bekannte Melodien</b> im Bassschlüssel! Die Note, die gerade dran ist, leuchtet immer <b>blau</b> auf – bereits gespielte Noten werden <b>grün</b>.",
+    merksatz: "💡 <b>Spiel-Tipp:</b> Lies nicht jeden Ton einzeln, sondern schau, ob die nächste Note einen <b>Schritt</b> weitergeht oder einen <b>Schneemann-Sprung</b> macht!",
+    mitSchneemann: false
+  },
+  6: {
+    titel: "14.6 Boss-Challenge: Bassschlüssel-Meister",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Im grossen Bassschlüssel-Finale werden alle <b>6 Töne (f, g, a, h, c', d')</b> bunt gemischt abgefragt – ohne Spickzettel!",
+    merksatz: "💡 <b>Finale-Trick:</b> Suche mit den Augen zuerst die <b>f-Linie</b> (zwischen den zwei Punkten) oder die <b>Hilfslinie c'</b>!",
+    mitSchneemann: true
+  }
+};
+
+function zeigeKap14Intro(nr, startFn) {
+  const info = KAP14_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  const bildHTML = info.mitSchneemann ? baueKap14SchneemannSVG() : "";
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(14)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        ${bildHTML}
+        <div style="background:#f0f9ff; border:2px solid #bae6fd; border-radius:14px; padding:12px 16px; font-size:14px; color:#0c4a6e; max-width:560px; margin:12px auto 14px;">${info.merksatz}</div>
+        <div style="margin:10px 0 16px;">
+          <button type="button" class="btn-ghost" onclick="klavierAudio.spieleMidi(53,0.7); setTimeout(()=>klavierAudio.spieleMidi(57,0.7),220); setTimeout(()=>klavierAudio.spieleMidi(60,0.8),440);">🔊 Schneemann f–a–c' anhören</button>
+        </div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap14-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap14-intro-start").onclick = () => startFn();
+}
+
 function starteKap14Spiel(nummer) {
   if (typeof appMusik !== "undefined") appMusik.stop();
-  if (nummer === 1) zeigeKap14Erklaerung(() => starteKap14Schneemann());
-  if (nummer === 2) starteKap14Luecken();
-  if (nummer === 3) starteKap14AlleSechs();
-  if (nummer === 4) starteKap14NoteAufKlavier();
-  if (nummer === 5) starteKap14BassMelodien();
-  if (nummer === 6) starteKap14Boss();
+  if (nummer === 1) zeigeKap14Intro(1, starteKap14Schneemann);
+  if (nummer === 2) zeigeKap14Intro(2, starteKap14Luecken);
+  if (nummer === 3) zeigeKap14Intro(3, starteKap14AlleSechs);
+  if (nummer === 4) zeigeKap14Intro(4, starteKap14NoteAufKlavier);
+  if (nummer === 5) zeigeKap14Intro(5, starteKap14BassMelodien);
+  if (nummer === 6) zeigeKap14Intro(6, starteKap14Boss);
 }
+
 
 // 14.1 Der Bass-Schneemann (f - a - c') (10 Runden)
 function starteKap14Schneemann() {

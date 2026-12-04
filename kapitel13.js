@@ -86,14 +86,111 @@ function mischeZufallKap13(arr) {
   return kopie;
 }
 
+const KAP13_INTROS = {
+  1: {
+    titel: "10.1 Orchester-Lexikon: p, mf, f",
+    icon: "🎭",
+    farbe: "#7c3aed",
+    text: "Im Orchester zeigen italienische Abkürzungen, wie laut gespielt wird: <b>p (piano)</b> = sanft &amp; leise, <b>mf (mezzoforte)</b> = mittellaut und <b>f (forte)</b> = stark &amp; laut.",
+    merksatz: "💡 <b>Eselsbrücke:</b> <b>p</b> wie eine leise Maus 🐭 • <b>mf</b> wie ein entspannter Spaziergang 🦊 • <b>f</b> wie ein brüllender Löwe 🦁!",
+    typ: "pf"
+  },
+  2: {
+    titel: "10.2 Streicher & Bläser: piano oder forte?",
+    icon: "🎻",
+    farbe: "#0284c7",
+    text: "Höre genau auf den Unterschied im Orchester: Sowohl warme <b>Streicher</b> (Geige/Cello) als auch strahlende <b>Bläser</b> (Trompete/Horn) können ganz zart (<b>p</b>) oder kraftvoll (<b>f</b>) spielen.",
+    merksatz: "💡 <b>Hör-Tipp:</b> Teste unten kurz den Unterschied zwischen einer leisen Geige (<b>p</b>) und einer lauten Trompete (<b>f</b>)!",
+    typ: "pf"
+  },
+  3: {
+    titel: "10.3 Crescendo (&lt;) &amp; Decrescendo (&gt;)",
+    icon: "📐",
+    farbe: "#f59e0b",
+    text: "Mit Dynamik-Gabeln verändert sich die Lautstärke fliessend: <b>crescendo (&lt;)</b> bedeutet <i>immer lauter</i>, <b>decrescendo (&gt;)</b> bedeutet <i>immer leiser</i>.",
+    merksatz: "💡 <b>Gabel-Trick:</b> Wo die Gabel <b>spitz/eng</b> ist, ist der Ton klein &amp; leise – wo sie sich <b>weit öffnet</b>, wird er gross &amp; laut!",
+    typ: "welle"
+  },
+  4: {
+    titel: "10.4 Orchester-Welle hören",
+    icon: "🌊",
+    farbe: "#0d9488",
+    text: "Jetzt wird dein Dirigenten-Ohr getestet: Schwillt der gehaltene Ton oder die Melodie wie eine Welle an (<b>&lt; crescendo</b>) oder verklingt sie in der Ferne (<b>&gt; decrescendo</b>)?",
+    merksatz: "💡 <b>Hör-Tipp:</b> Vergleiche immer den allerersten Moment des Klangs mit dem letzten Moment!",
+    typ: "welle"
+  },
+  5: {
+    titel: "10.5 Live-Dirigenten-Konzert (Boss)",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Im grossen Orchester-Finale übernimmst du das Dirigentenpult! Dich erwartet ein <b>8-Runden-Mix</b> aus Dynamik-Zeichen (<b>p, mf, f</b>), Gabeln (<b>&lt;, &gt;</b>) und Hör-Aufgaben für Streicher &amp; Bläser.",
+    merksatz: "💡 <b>Dirigenten-Tipp:</b> Du kannst dir jedes Orchester-Beispiel beliebig oft vorspielen lassen, bevor du entscheidest!",
+    typ: "beide"
+  },
+  6: {
+    titel: "10.5 Live-Dirigenten-Konzert (Boss)",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Im grossen Orchester-Finale übernimmst du das Dirigentenpult! Dich erwartet ein <b>8-Runden-Mix</b> aus Dynamik-Zeichen (<b>p, mf, f</b>), Gabeln (<b>&lt;, &gt;</b>) und Hör-Aufgaben für Streicher &amp; Bläser.",
+    merksatz: "💡 <b>Dirigenten-Tipp:</b> Du kannst dir jedes Orchester-Beispiel beliebig oft vorspielen lassen, bevor du entscheidest!",
+    typ: "beide"
+  }
+};
+
+function zeigeKap13Intro(nr, startFn) {
+  const info = KAP13_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  let vorschauHTML = "";
+  if (info.typ === "pf") {
+    vorschauHTML = `
+      <div style="margin:10px 0 16px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-ghost" onclick="orchesterAudio.spieleTon(64, 0.9, 0.16, null, 'streicher')">🎻 piano (p) hören</button>
+        <button type="button" class="btn-ghost" onclick="orchesterAudio.spieleTon(64, 0.9, 0.52, null, 'streicher')">🎻 mezzoforte (mf) hören</button>
+        <button type="button" class="btn-ghost" onclick="orchesterAudio.spieleTon(64, 0.9, 1.0, null, 'blaeser')">🎺 forte (f) hören</button>
+      </div>`;
+  } else if (info.typ === "welle") {
+    vorschauHTML = `
+      <div style="margin:10px 0 16px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-ghost" onclick="orchesterAudio.spieleTon(62, 1.7, 0.08, 1.0, 'streicher')">📈 &lt; crescendo hören</button>
+        <button type="button" class="btn-ghost" onclick="orchesterAudio.spieleTon(67, 1.7, 1.0, 0.08, 'blaeser')">📉 &gt; decrescendo hören</button>
+      </div>`;
+  } else {
+    vorschauHTML = `
+      <div style="margin:10px 0 16px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-ghost" onclick="orchesterAudio.spieleTon(64, 0.8, 0.16, null, 'streicher')">🐭 piano (p)</button>
+        <button type="button" class="btn-ghost" onclick="orchesterAudio.spieleTon(64, 0.8, 1.0, null, 'blaeser')">🦁 forte (f)</button>
+        <button type="button" class="btn-ghost" onclick="orchesterAudio.spieleTon(62, 1.5, 0.08, 1.0, 'streicher')">📈 crescendo (&lt;)</button>
+      </div>`;
+  }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(13)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:14px; padding:12px 16px; font-size:14px; color:#1e293b; max-width:560px; margin:0 auto 14px;">${info.merksatz}</div>
+        ${vorschauHTML}
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap13-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap13-intro-start").onclick = () => startFn();
+}
+
 function starteKap13Spiel(nummer) {
   if (typeof appMusik !== "undefined") appMusik.stop();
-  if (nummer === 1) starteKap13Zeichen();
-  if (nummer === 2) starteKap13HoerenPF();
-  if (nummer === 3) starteKap13CrescendoWissen();
-  if (nummer === 4) starteKap13HoerenCrescendo();
-  if (nummer === 5 || nummer === 6) starteKap13Boss();
+  if (nummer === 1) zeigeKap13Intro(1, starteKap13Zeichen);
+  if (nummer === 2) zeigeKap13Intro(2, starteKap13HoerenPF);
+  if (nummer === 3) zeigeKap13Intro(3, starteKap13CrescendoWissen);
+  if (nummer === 4) zeigeKap13Intro(4, starteKap13HoerenCrescendo);
+  if (nummer === 5 || nummer === 6) zeigeKap13Intro(nummer, starteKap13Boss);
 }
+
 // 10.1 Orchester-Lexikon & Dynamik-Schilder ziehen (p, mf, f)
 function starteKap13Zeichen() {
   const runden = mischeZufallKap13(Array.of(

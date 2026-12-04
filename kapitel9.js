@@ -18,15 +18,90 @@ function mischeZufallKap9(arr) {
   }
   return kopie;
 }
+const KAP9_INTROS = {
+  1: {
+    titel: "9.1 Das Zauber-Kreuz (♯) & Halbton-Fahrstuhl",
+    icon: "🛗",
+    farbe: "#f59e0b",
+    text: "Ein <b>Kreuz (♯)</b> schiebt einen Ton um einen <b>halben Ton nach rechts</b> auf die direkt benachbarte schwarze Taste – aus <b>C</b> wird <b>cis</b>, aus <b>F</b> wird <b>fis</b>! Ohne Kreuz fährt der Fahrstuhl wieder einen halben Ton zurück nach unten.",
+    merksatz: "💡 <b>Profi-Tipp:</b> Tippe auf die Tasten der Klaviatur unten und vergleiche weisse und schwarze Tasten direkt miteinander!",
+    markierte: Array.of("cis", "fis"),
+    labels: { cis: "cis", fis: "fis" }
+  },
+  2: {
+    titel: "9.2 Zauber-Kreuz (+ ♯) & Edelstein-Schatzsuche",
+    icon: "💎",
+    farbe: "#10b981",
+    text: "Auf der Klaviatur bilden die schwarzen Tasten immer abwechselnd eine <b>2er-Gruppe (Zwillinge: cis, dis)</b> und eine <b>3er-Gruppe (Drillinge: fis, gis, ais)</b>. Jede schwarze Taste liegt genau rechts oberhalb ihres Stammtons!",
+    merksatz: "💡 <b>Merkhilfe:</b> Links bei den <b>Zwillingen</b> wohnt <b>cis</b> (rechts neben C) – links bei den <b>Drillingen</b> wohnt <b>fis</b> (rechts neben F)!",
+    markierte: Array.of("cis", "dis", "fis", "gis", "ais"),
+    labels: { cis: "cis", dis: "dis", fis: "fis", gis: "gis", ais: "ais" }
+  },
+  3: {
+    titel: "9.3 Kärtchen auf schwarze Tasten ziehen",
+    icon: "🏷️",
+    farbe: "#0284c7",
+    text: "Jetzt beschriftest du die Klaviatur selbst! Schnapp dir ein Namenskärtchen und ziehe es auf die passende schwarze Taste (oder tippe zuerst das Kärtchen und dann die Taste an).",
+    merksatz: "💡 <b>Profi-Tipp:</b> Schau zuerst auf den weissen Stammton links unter der schwarzen Taste: <b>D → dis</b>, <b>G → gis</b>, <b>A → ais</b>!",
+    markierte: Array.of("dis", "gis", "ais"),
+    labels: { cis: "cis", dis: "?", fis: "fis", gis: "?", ais: "?" }
+  },
+  4: {
+    titel: "9.4 Ohrwurm-Melodien mit schwarzen Tasten",
+    icon: "🎶",
+    farbe: "#8b5cf6",
+    text: "Mit den schwarzen Tasten klingen bekannte Melodien erst richtig spannend – zum Beispiel der berühmte Halbton-Wechsel <b>E – dis – E</b> aus <i>«Für Elise»</i> oder geheimnisvolle Agenten-Melodien!",
+    merksatz: "💡 <b>Profi-Tipp:</b> Die gesuchte Taste leuchtet jeweils farbig auf – du kannst dir die Melodie jederzeit vorspielen lassen!",
+    markierte: Array.of("dis", "fis", "gis"),
+    labels: { dis: "dis", fis: "fis", gis: "gis" }
+  },
+  5: {
+    titel: "9.5 Boss-Challenge: Schwarze-Tasten-Detektiv",
+    icon: "👑",
+    farbe: "#e11d48",
+    text: "Im grossen Kapitel-Finale wartet ein <b>10-Runden-Mix</b> auf dich: Finde fehlende Namen («?») in der Tasten-Reihe und tippe gesuchte schwarze Tasten blitzschnell an!",
+    merksatz: "💡 <b>Boss-Tipp:</b> Zwillinge = <b>cis, dis</b> • Drillinge = <b>fis, gis, ais</b>!",
+    markierte: Array.of("cis", "dis", "fis", "gis", "ais"),
+    labels: { cis: "cis", dis: "dis", fis: "fis", gis: "gis", ais: "ais" }
+  }
+};
+
+function zeigeKap9Intro(nr, startFn) {
+  const info = KAP9_INTROS[nr];
+  if (!info) {
+    startFn();
+    return;
+  }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="margin-bottom:14px;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(9)">← Zurück zum Kapitel</button>
+    </div>
+    <div class="card" style="border-top:6px solid ${info.farbe}; text-align:center; padding:26px 22px;">
+      <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+      <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+      <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+      <div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:14px; padding:12px 16px; font-size:14px; color:#1e293b; max-width:560px; margin:0 auto 14px;">
+        ${info.merksatz}
+      </div>
+      ${baueKap9KlangKlaviatur({ markierteSchwarze: info.markierte, labelsAufSchwarz: info.labels })}
+      <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px; margin-top:12px;" id="btn-kap9-intro-start">
+        Alles klar, los geht’s! ▶
+      </button>
+    </div>`;
+
+  document.getElementById("btn-kap9-intro-start").onclick = () => startFn();
+}
 
 function starteKap9Spiel(nummer) {
   if (typeof appMusik !== "undefined") appMusik.stop();
-  if (nummer === 1) starteKap9KreuzRegel();
-  if (nummer === 2) starteKap9ZauberUndSchatz();
-  if (nummer === 3) starteKap9KaertchenZiehen();
-  if (nummer === 4) starteKap9OhrwurmMelodien();
-  if (nummer === 5 || nummer === 6) starteKap9Boss();
+  if (nummer === 1) zeigeKap9Intro(1, starteKap9KreuzRegel);
+  if (nummer === 2) zeigeKap9Intro(2, starteKap9ZauberUndSchatz);
+  if (nummer === 3) zeigeKap9Intro(3, starteKap9KaertchenZiehen);
+  if (nummer === 4) zeigeKap9Intro(4, starteKap9OhrwurmMelodien);
+  if (nummer === 5 || nummer === 6) zeigeKap9Intro(5, starteKap9Boss);
 }
+
 
 function baueKap9KlangKlaviatur(opts = {}) {
   const {

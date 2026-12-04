@@ -153,6 +153,64 @@
     });
     return svg + '</svg>';
   }
+  const KAP12_INTROS = {
+    1: {
+      titel: "12.1 Klang-Memory (Stufe-2-Klänge)",
+      icon: "🎧",
+      farbe: "#ec4899",
+      text: "In diesem Memory hörst du genau hin: Decke immer zwei Karten auf und finde die <b>6 gleichen Klangpaare</b> – von einzelnen Tönen (wie <b>fis¹</b>) bis zum <b>C-Dur-Dreiklang</b> und <b>lo-li da</b>!",
+      merksatz: "💡 <b>Profi-Tipp:</b> Höre dir die Test-Klänge unten kurz an, damit du <b>fis¹</b> und <b>lo-li da</b> sofort wiedererkennst!",
+      typ: "klang"
+    },
+    2: {
+      titel: "12.2 Noten- & Tasten-Memory",
+      icon: "🎹",
+      farbe: "#db2777",
+      text: "Hier gehören immer eine <b>Note im Violinschlüssel</b> (c¹ bis ais¹) und die <b>passende rosa markierte Klaviertaste</b> zusammen!",
+      merksatz: "💡 <b>Beispiel unten:</b> Die Note <b>fis¹</b> (erste Lücke mit ♯) gehört zur ersten schwarzen Taste der Drillinge!",
+      typ: "note",
+      note: { stufe: 1, kreuz: true },
+      midi: 66
+    },
+    3: {
+      titel: "12.3 Der Kreuz-Schatz (♯)",
+      icon: "💎",
+      farbe: "#8b5cf6",
+      text: "Ein <b>Kreuz (♯)</b> schiebt einen Stammton um einen <b>Halbton nach rechts (höher)</b> auf die schwarze Taste – und hängt ein <b>«-is»</b> an den Namen (z. B. <b>c¹ → cis¹</b>, <b>d¹ → dis¹</b>, <b>g¹ → gis¹</b>).",
+      merksatz: "💡 <b>Schatz-Regel:</b> Zwillinge = <b>cis¹, dis¹</b> • Drillinge = <b>fis¹, gis¹, ais¹</b>!",
+      typ: "note",
+      note: { stufe: 2, kreuz: true },
+      midi: 68
+    },
+    4: {
+      titel: "12.4 Rhythmus-Domino",
+      icon: "🀄",
+      farbe: "#f97316",
+      text: "Lege zu jedem Rhythmus-Bild den passenden Süssigkeiten-Namen an! Achte genau auf <b>lo-li</b> (zwei schnelle Achtel = 1 Schlag), <b>bon-bon</b> (2 Schläge), <b>kau-gum-mi</b> (3 Schläge) und <b>sch</b> (Pause).",
+      merksatz: "💡 <b>Beispiel unten:</b> Zwei Achtel mit Balken + eine Viertelnote ergeben <b>lo-li da</b>!",
+      typ: "rhythmus",
+      muster: Array.of("loli", "da")
+    },
+    5: {
+      titel: "12.5 Blitz-Sortierer",
+      icon: "⚡",
+      farbe: "#0284c7",
+      text: "Sortiere alle Begriffe aus Stufe 2 blitzschnell in die drei richtigen Kisten: <b>Weisse Taste</b> (Stammtöne), <b>Schwarze Taste (♯)</b> (Namen auf «-is») oder <b>Rhythmus &amp; Pause</b>!",
+      merksatz: "💡 <b>Merkhilfe:</b> Endet ein Tonname auf <b>«-is»</b> (wie <i>ais¹</i>), gehört er immer zu den schwarzen Tasten!",
+      typ: "note",
+      note: { stufe: 3, kreuz: true },
+      midi: 70
+    },
+    6: {
+      titel: "12.6 Großes Stufe-2-Finale",
+      icon: "🏆",
+      farbe: "#e11d48",
+      text: "Im grossen Abschluss-Finale von Stufe 2 wartet ein <b>10-Fragen-Mix</b> aus allem, was du gelernt hast: <b>Noten lesen</b>, <b>Kreuz-Vorzeichen (♯)</b>, <b>schwarze Tasten</b> und <b>lo-li-Rhythmen</b>!",
+      merksatz: "💡 <b>Finale-Tipp:</b> Nimm dir bei jeder Frage kurz Zeit für Note, Taste und Schläge – dann holst du dir die Stufe-2-Trophäe!",
+      typ: "rhythmus",
+      muster: Array.of("da", "loli", "bonbon")
+    }
+  };
 
   function holeStyles12() {
     return "<style>.k12-wrap{max-width:780px;margin:0 auto;padding:14px;text-align:center}.k12-head{display:flex;justify-content:space-between;align-items:center;background:#fdf2f8;border:2px solid #ec4899;border-radius:16px;padding:10px 16px;margin-bottom:12px}.k12-badge{background:#ec4899;color:#fff;font-weight:800;padding:5px 12px;border-radius:999px}.k12-card{background:#fff;border:3px solid #fbcfe8;border-radius:22px;padding:20px;box-shadow:0 8px 22px rgba(0,0,0,0.07)}.k12-btn{background:#ec4899;color:#fff;border:none;border-radius:14px;padding:11px 18px;font-size:1.02rem;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #be185d}.k12-btn-sec{background:#fce7f3;color:#9d174d;box-shadow:0 4px 0 #f9a8d4}.k12-btn:disabled{opacity:0.45;cursor:not-allowed}.k12-memgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:650px;margin:14px auto}.k12-mcard{min-height:112px;border-radius:16px;border:2.5px solid #f9a8d4;background:#fdf2f8;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:6px;font-weight:800;font-size:1.05rem;color:#9d174d;transition:transform 0.15s}.k12-mcard.open{background:#fff;border-color:#ec4899}.k12-mcard.done{background:#dcfce7;border-color:#22c55e;color:#166534;cursor:default}.k12-fb{min-height:28px;font-weight:700;font-size:1.08rem;margin-top:10px}.k12-ok{color:#059669}.k12-err{color:#dc2626}</style>";
@@ -502,13 +560,49 @@
     render();
   }
 
+  function zeigeKap12Intro(nr, startFn) {
+    var info = KAP12_INTROS[nr];
+    if (!info) { startFn(); return; }
+
+    var vorschauHTML = "";
+    if (info.typ === "note") {
+      vorschauHTML = '<div style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 16px;">' +
+        baueNotenSvg12(info.note, 175) + baueKlaviaturSvg12(info.midi, 215) + '</div>';
+    } else if (info.typ === "rhythmus") {
+      vorschauHTML = '<div style="margin:10px 0 16px;">' + baueMiniRhythmusSvg12(info.muster, 280) + '</div>';
+    } else {
+      vorschauHTML = '<div style="margin:10px 0 16px;">' +
+        '<button type="button" class="btn-ghost" style="margin:4px;" onclick="klavierAudio && klavierAudio.spieleMidi(66, 0.55, 0.9)">🔊 Ton fis¹ anhören</button>' +
+        '<button type="button" class="btn-ghost" style="margin:4px;" onclick="klavierAudio && [60,64,67].forEach(function(m){klavierAudio.spieleMidi(m, 0.65, 0.7);})">🔊 C-Dur-Klang anhören</button>' +
+      '</div>';
+    }
+
+    document.getElementById("main-content").innerHTML = holeStyles12() +
+      '<div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">' +
+        '<button type="button" class="btn-ghost" onclick="zeigeKapitel(12)">← Zurück zum Kapitel</button>' +
+      '</div>' +
+      '<div class="k12-wrap">' +
+        '<div class="k12-card" style="border-top:6px solid ' + info.farbe + '; border-color:#e2e8f0; padding:26px 22px;">' +
+          '<div style="font-size:46px; margin-bottom:6px;">' + info.icon + '</div>' +
+          '<h2 style="margin-bottom:10px; color:#0f172a;">' + info.titel + '</h2>' +
+          '<p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">' + info.text + '</p>' +
+          '<div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:14px; padding:12px 16px; font-size:14px; color:#1e293b; max-width:560px; margin:0 auto 14px;">' + info.merksatz + '</div>' +
+          vorschauHTML +
+          '<button type="button" class="btn-primary" style="background:' + info.farbe + '; font-size:17px; padding:12px 28px;" id="btn-kap12-intro-start">Alles klar, los geht’s! ▶</button>' +
+        '</div>' +
+      '</div>';
+
+    document.getElementById("btn-kap12-intro-start").onclick = function () { startFn(); };
+  }
+
   window.starteKap12Spiel = function (nr) {
     if (typeof appMusik !== "undefined" && appMusik.stop) appMusik.stop();
-    if (nr === 1) starteKap12Spiel1();
-    else if (nr === 2) starteKap12Spiel2();
-    else if (nr === 3) starteKap12Spiel3();
-    else if (nr === 4) starteKap12Spiel4();
-    else if (nr === 5) starteKap12Spiel5();
-    else if (nr === 6) starteKap12Spiel6();
+    if (nr === 1) zeigeKap12Intro(1, starteKap12Spiel1);
+    else if (nr === 2) zeigeKap12Intro(2, starteKap12Spiel2);
+    else if (nr === 3) zeigeKap12Intro(3, starteKap12Spiel3);
+    else if (nr === 4) zeigeKap12Intro(4, starteKap12Spiel4);
+    else if (nr === 5) zeigeKap12Intro(5, starteKap12Spiel5);
+    else if (nr === 6) zeigeKap12Intro(6, starteKap12Spiel6);
   };
+
 })();

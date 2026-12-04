@@ -80,15 +80,93 @@ function zeigeKap16Erklaerung(onWeiter) {
   document.getElementById("kap16-ok").onclick = onWeiter;
 }
 
+const KAP16_INTROS = {
+  1: {
+    titel: "16.1 Das Auflösungszeichen (♮) verstehen",
+    icon: "🧽",
+    farbe: "#4f46e5",
+    text: "Das <b>Auflösungszeichen (♮)</b> ist der Radiergummi in den Noten: Es hebt ein <b>♯</b> oder <b>♭</b> sofort wieder auf – der Ton wird wieder zu seiner normalen <b>weissen Stammtaste</b>!",
+    merksatz: "💡 <b>Beispiele:</b> Aus <b>fis + ♮</b> wird wieder <b>f</b> • aus <b>b + ♮</b> wird wieder <b>h</b> • aus <b>es + ♮</b> wird wieder <b>e</b>!",
+    mitIcon: true
+  },
+  2: {
+    titel: "16.2 Relativ wandern ohne Notenschlüssel",
+    icon: "🧭",
+    farbe: "#4338ca",
+    text: "Hier fehlt der Notenschlüssel absichtlich! Stattdessen zeigt dir die <b>gelbe Startnote</b> ihren Tonnamen – von dort zählst du einfach jede Linie und jeden Zwischenraum <b>Schritt für Schritt</b> hoch oder runter.",
+    merksatz: "💡 <b>Zähl-Trick:</b> Jede Stufe nach oben geht einen Tonnamen weiter (<b>c – d – e – f – g – a – h – c'</b>), jede Stufe nach unten einen zurück!",
+    mitIcon: false
+  },
+  3: {
+    titel: "16.3 Relativ lesen mit ♯ und ♭",
+    icon: "🎼",
+    farbe: "#0d9488",
+    text: "Jetzt kombinierst du beides in zwei Schritten: Bestimme zuerst ab der <b>gelben Startnote</b> den Stammton der zweiten Note – und wende danach das <b>♯ (-is)</b> oder <b>♭ (-es / b)</b> an!",
+    merksatz: "💡 <b>2-Schritt-Formel:</b> 1. Stufen zählen → Stammton finden • 2. Vorzeichen anschauen → <b>♯</b> (höher) oder <b>♭</b> (tiefer)!",
+    mitIcon: false
+  },
+  4: {
+    titel: "16.4 Takt-Detektiv (♯, ♭, ♮ &amp; Taktstrich)",
+    icon: "🕵️",
+    farbe: "#7c3aed",
+    text: "Ein <b>♯</b> oder <b>♭</b> gilt im selben Takt auf derselben Linie oder Lücke für alle folgenden Noten weiter – <b>ausser</b> ein <b>Auflösungszeichen (♮)</b> oder ein <b>Taktstrich</b> stoppt es!",
+    merksatz: "💡 <b>Detektiv-Check:</b> Steht vor Note 3 ein <b>♮</b> oder ein <b>roter Taktstrich</b>? Dann gilt wieder der normale Stammton!",
+    mitIcon: true
+  },
+  5: {
+    titel: "16.5 Relativ lesen &amp; auf dem Klavier spielen",
+    icon: "🎹",
+    farbe: "#0284c7",
+    text: "Spiele <b>6 kurze Notenfolgen</b> der Reihe nach auf der Klaviatur! Die <b>gelbe Taste</b> markiert immer deine Startnote – danach liest du die Schritte, Vorzeichen und Auflösungszeichen selbst ab.",
+    merksatz: "💡 <b>Spiel-Tipp:</b> Achte genau auf <b>♮</b> (grün) und <b>Taktstriche</b> – sie verraten dir sofort, ob du zurück auf die weisse Taste musst!",
+    mitIcon: false
+  },
+  6: {
+    titel: "16.6 Boss-Challenge: Vorzeichen- &amp; Relativ-Meister",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Im grossen Kapitel-Finale wartet ein <b>10-Runden-Mix</b> aus Benennen und Klavierspielen – mit <b>♯, ♭, ♮</b>, Taktstrichen und relativem Lesen ohne Schlüssel!",
+    merksatz: "💡 <b>Meister-Regel:</b> Immer ruhig in drei Schritten prüfen: <b>Startnote → Stufen zählen → Vorzeichen &amp; Taktstrich checken</b>!",
+    mitIcon: true
+  }
+};
+
+function zeigeKap16Intro(nr, startFn) {
+  const info = KAP16_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  const iconHTML = info.mitIcon
+    ? `<img src="natural.svg" alt="Auflösungszeichen" style="height:46px; margin:4px auto 10px; display:block;" />`
+    : "";
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(16)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        ${iconHTML}
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#eef2ff; border:2px solid #c7d2fe; border-radius:14px; padding:12px 16px; font-size:14px; color:#1e1b4b; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap16-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap16-intro-start").onclick = () => startFn();
+}
+
 function starteKap16Spiel(nummer) {
   if (typeof appMusik !== "undefined") appMusik.stop();
-  if (nummer === 1) zeigeKap16Erklaerung(() => starteKap16AufloesungQuiz());
-  if (nummer === 2) starteKap16RelativStamm();
-  if (nummer === 3) starteKap16RelativVorzeichen();
-  if (nummer === 4) starteKap16TaktDetektiv();
-  if (nummer === 5) starteKap16RelativKlavier();
-  if (nummer === 6) starteKap16Boss();
+  if (nummer === 1) zeigeKap16Intro(1, starteKap16AufloesungQuiz);
+  if (nummer === 2) zeigeKap16Intro(2, starteKap16RelativStamm);
+  if (nummer === 3) zeigeKap16Intro(3, starteKap16RelativVorzeichen);
+  if (nummer === 4) zeigeKap16Intro(4, starteKap16TaktDetektiv);
+  if (nummer === 5) zeigeKap16Intro(5, starteKap16RelativKlavier);
+  if (nummer === 6) zeigeKap16Intro(6, starteKap16Boss);
 }
+
 
 // 16.1 Das Auflösungszeichen (♮) verstehen (8 Runden)
 function starteKap16AufloesungQuiz() {

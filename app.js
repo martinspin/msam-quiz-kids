@@ -1,8 +1,7 @@
-// =========================================================
-// APP.JS (TEIL 1 VON 6): KAPITEL_DATEN (Stufe 1)
-// =========================================================
-
-const KAPITEL_DATEN = Array.of(
+  // =========================================================
+  // STUFE 1: Einsteiger-Kids (Kapitel 1–6)
+  // =========================================================
+  const KAPITEL_DATEN = Array.of(
   {
     id: 0,
     stufe: 1,
@@ -10,6 +9,14 @@ const KAPITEL_DATEN = Array.of(
     icon: "👂",
     farbe: "#f59e0b",
     beschreibung: "Hoch oder tief, gleich oder verschieden, Melodie-Richtungen & Staccato und Legato!",
+    intro: {
+      text: "In diesem Kapitel spitzt du deine Ohren wie ein echter Klang-Detektiv:",
+      punkte: Array.of(
+        "<strong>🐦 Hoch oder tief 🐻:</strong> Hohe Töne zwitschern fein wie ein Vogel, tiefe Töne brummen dunkel wie ein Bär.",
+        "<strong>👯 Gleich oder verschieden:</strong> Summe den 1. Ton leise mit – bleibt deine Stimme gleich, sind es Ton-Zwillinge.",
+        "<strong>🐸 Staccato & Legato 🦢:</strong> Staccato hüpft kurz mit kleinen Pausen, Legato fliesst weich und verbunden."
+      )
+    },
     spiele: Array.of(
       { id: "kap0_2", titel: "1.1 Hoch oder tief?", punkte: 100, startFn: "starteKap0Spiel(1)" },
       { id: "kap0_3", titel: "1.2 Gleich oder verschieden?", punkte: 100, startFn: "starteKap0Spiel(2)" },
@@ -25,6 +32,14 @@ const KAPITEL_DATEN = Array.of(
     icon: "🔤",
     farbe: "#e11d48",
     beschreibung: "C, D, E, F, G, A, H – lerne das musikalische Alphabet vorwärts und rückwärts!",
+    intro: {
+      text: "Die Musik hat ihr eigenes Alphabet – es besteht aus genau <strong>7 Stammtönen</strong>:",
+      punkte: Array.of(
+        "<strong>🔤 Die Ton-Reihe:</strong> C – D – E – F – G – A – H (danach startet alles wieder von vorne beim C!).",
+        "<strong>⚠️ Achtung bei B:</strong> In unserer Musiksprache heisst der 7. Ton <strong>H</strong> (nicht B).",
+        "<strong>💡 Tipp:</strong> Übe die 7 Buchstaben wie ein Gedicht vorwärts (C–D–E–F–G–A–H) und rückwärts (H–A–G–F–E–D–C)."
+      )
+    },
     spiele: Array.of(
       { id: "kap1_1", titel: "2.1 Ordne die Töne", punkte: 120, startFn: "starteKap1Spiel(1)" },
       { id: "kap1_2", titel: "2.2 Stammton oder nicht?", punkte: 120, startFn: "starteKap1Spiel(2)" },
@@ -40,6 +55,14 @@ const KAPITEL_DATEN = Array.of(
     icon: "🎹",
     farbe: "#d97706",
     beschreibung: "Zwillinge, Drillinge und alle weissen Tasten – werde zum echten Tasten-Profi!",
+    intro: {
+      text: "Die schwarzen Tasten helfen dir, auf dem Klavier sofort jede weisse Taste zu finden:",
+      punkte: Array.of(
+        "<strong>👯 Zwillinge (2 schwarze Tasten):</strong> Links davon liegt immer das <strong>C</strong>, in der Mitte das <strong>D</strong>, rechts das <strong>E</strong>.",
+        "<strong>☘️ Drillinge (3 schwarze Tasten):</strong> Links davon liegt immer das <strong>F</strong>, dann folgen <strong>G – A – H</strong>.",
+        "<strong>💡 Tipp:</strong> Suche immer zuerst die schwarzen Zweier- oder Dreier-Gruppen – so verläufst du dich nie!"
+      )
+    },
     spiele: Array.of(
       { id: "kap2_1", titel: "3.1 Zwillinge & Drillinge", punkte: 120, startFn: "starteKap2Spiel(1)" },
       { id: "kap2_2", titel: "3.2 C – D – E an den Zwillingen", punkte: 140, startFn: "starteKap2Spiel(2)" },
@@ -55,6 +78,14 @@ const KAPITEL_DATEN = Array.of(
     icon: "🎼",
     farbe: "#4f46e5",
     beschreibung: "Linien, Zwischenräume, Schritte & Sprünge im Notensystem!",
+    intro: {
+      text: "Noten wohnen in einem Haus mit <strong>5 Linien</strong> und <strong>4 Zwischenräumen</strong>:",
+      punkte: Array.of(
+        "<strong>🏠 Linie oder Zwischenraum:</strong> Eine Note sitzt entweder genau auf einer Linie oder dazwischen im Zwischenraum.",
+        "<strong>🪜 Schritt & Sprung:</strong> Von Linie zu Zwischenraum ist ein <strong>Schritt</strong>. Von Linie zu Linie (oder Raum zu Raum) ist ein <strong>Sprung</strong>.",
+        "<strong>💡 Tipp:</strong> Schau immer auf den runden Notenkopf – er zeigt dir, wie hoch oder tief der Ton ist."
+      )
+    },
     spiele: Array.of(
       { id: "kap4_1", titel: "4.1 Linie oder Zwischenraum?", punkte: 120, startFn: "starteKap4Spiel(1)" },
       { id: "kap4_2", titel: "4.2 Höher, tiefer oder gleich?", punkte: 140, startFn: "starteKap4Spiel(2)" },
@@ -70,6 +101,14 @@ const KAPITEL_DATEN = Array.of(
     icon: "🥁",
     farbe: "#16a34a",
     beschreibung: "da, bon-bon, kau-gum-mi, gum-mi-bärch-en und der Live-Tap-Groove!",
+    intro: {
+      text: "Mit unseren <strong>Süssigkeiten-Wörtern</strong> spürst du jeden Rhythmus sofort im Körper:",
+      punkte: Array.of(
+        "<strong>🍬 Die Notenwerte:</strong> <em>da</em> = 1 Schlag (Viertel), <em>bon-bon</em> = 2 Schläge (Halbe), <em>kau-gum-mi</em> = 3 Schläge, <em>gum-mi-bärch-en</em> = 4 Schläge (Ganze).",
+        "<strong>🤫 Pausen:</strong> Bei <em>sch</em> machst du 1 Schlag Pause – dort wird nicht geklatscht!",
+        "<strong>💡 Tipp:</strong> Sprich die Silben beim Klatschen oder Tappen laut mit, dann bleibst du automatisch im Takt."
+      )
+    },
     spiele: Array.of(
       { id: "kap5_1", titel: "5.1 Süssigkeiten-Notenwerte", punkte: 100, startFn: "starteKap5Spiel(1)" },
       { id: "kap5_2", titel: "5.2 Schläge zusammenzählen", punkte: 120, startFn: "starteKap5Spiel(2)" },
@@ -85,6 +124,14 @@ const KAPITEL_DATEN = Array.of(
     icon: "🎼",
     farbe: "#7c3aed",
     beschreibung: "Die 3 Anker-Töne C–E–G, Noten von C bis A lesen und erste Lieder spielen!",
+    intro: {
+      text: "Der <strong>Violinschlüssel</strong> zeigt dir, wie die Noten auf den Linien und Zwischenräumen heissen:",
+      punkte: Array.of(
+        "<strong>⚓ Die 3 Anker-Töne:</strong> Das <strong>C</strong> hat seinen eigenen kleinen Strich unter dem System, das <strong>E</strong> liegt auf der 1. Linie, das <strong>G</strong> auf der 2. Linie.",
+        "<strong>🪜 Nachbarn finden:</strong> Zwischen C und E wohnt das <strong>D</strong>, zwischen E und G das <strong>F</strong>, und über dem G liegt das <strong>A</strong>.",
+        "<strong>💡 Tipp:</strong> Merke dir die 3 Anker-Töne <strong>C – E – G</strong> gut – von dort aus findest du alle anderen blitzschnell!"
+      )
+    },
     spiele: Array.of(
       { id: "kap6_1", titel: "6.1 Die 3 Anker-Töne (C – E – G)", punkte: 150, startFn: "starteKap6Spiel(1)" },
       { id: "kap6_2", titel: "6.2 Notennamen lesen (C bis A)", punkte: 170, startFn: "starteKap6Spiel(2)" },
@@ -93,8 +140,9 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap6_5", titel: "6.5 Violinschlüssel-Meister", punkte: 280, startFn: "starteKap6Spiel(5)" }
     )
   },
+
   // =========================================================
-  // APP.JS (TEIL 2 VON 6): KAPITEL_DATEN (Stufe 2)
+  // STUFE 2: Entdecker-Kids (Kapitel 7–12)
   // =========================================================
   {
     id: 7,
@@ -103,6 +151,14 @@ const KAPITEL_DATEN = Array.of(
     icon: "👂",
     farbe: "#06b6d4",
     beschreibung: "Kleine und große Tonschritte genau heraushören",
+    intro: {
+      text: "Auf dem Klavier gibt es kleine und grosse Tonschritte – sie klingen ganz unterschiedlich:",
+      punkte: Array.of(
+        "<strong>🪜 Halbtonschritt:</strong> Der kleinste Schritt auf dem Klavier – du gehst direkt zur nächsten Nachbartaste (keine Taste dazwischen).",
+        "<strong>🦘 Ganztonschritt:</strong> Besteht aus <strong>2 Halbtonschritten</strong> – zwischen den beiden Tönen liegt genau eine Taste.",
+        "<strong>💡 Tipp:</strong> Summe den 1. Ton leise mit: Klebt der 2. Ton ganz eng daran (Halbton) oder macht er einen kleinen Sprung (Ganzton)?"
+      )
+    },
     spiele: Array.of(
       { id: "kap7_1", titel: "7.1 Die Klang-Lupe", punkte: 100, startFn: "starteKap7Spiel(1)" },
       { id: "kap7_2", titel: "7.2 Halbton oder Ganzton?", punkte: 120, startFn: "starteKap7Spiel(2)" },
@@ -119,6 +175,14 @@ const KAPITEL_DATEN = Array.of(
     icon: "♯",
     farbe: "#f59e0b",
     beschreibung: "Theorie: Aus F wird Fis – wie das Kreuz die Namen verändert",
+    intro: {
+      text: "Das <strong>Kreuz (♯)</strong> ist wie eine kleine Leiter: Es erhöht einen Ton um einen Halbtonschritt nach oben:",
+      punkte: Array.of(
+        "<strong>✨ Die Zauber-Endung „-is“:</strong> Steht ein Kreuz vor einem Ton, hängen wir einfach <strong>-is</strong> an den Namen an.",
+        "<strong>🔤 Beispiele:</strong> Aus <strong>C</strong> wird <strong>Cis</strong>, aus <strong>D</strong> wird <strong>Dis</strong>, aus <strong>F</strong> wird <strong>Fis</strong>, aus <strong>G</strong> wird <strong>Gis</strong>, aus <strong>A</strong> wird <strong>Ais</strong>.",
+        "<strong>💡 Tipp:</strong> Denk an eine Leiter (♯) – es geht immer einen Schritt hinauf!"
+      )
+    },
     spiele: Array.of(
       { id: "kap8_1", titel: "8.1 Die Zauber-Endung „-is“", punkte: 100, startFn: "starteKap8Spiel(1)" },
       { id: "kap8_2", titel: "8.2 Die „-is“ Wort-Fabrik", punkte: 120, startFn: "starteKap8Spiel(2)" },
@@ -135,6 +199,14 @@ const KAPITEL_DATEN = Array.of(
     icon: "🎹",
     farbe: "#3b82f6",
     beschreibung: "Tastatur: Cis, Dis, Fis, Gis und Ais auf dem Klavier finden",
+    intro: {
+      text: "Jetzt findest du die <strong>5 Kreuz-Töne</strong> direkt auf den schwarzen Tasten des Klaviers:",
+      punkte: Array.of(
+        "<strong>👯 Bei den Zwillingen:</strong> Links liegt <strong>Cis</strong> (rechts über C), rechts liegt <strong>Dis</strong> (rechts über D).",
+        "<strong>☘️ Bei den Drillingen:</strong> Links liegt <strong>Fis</strong> (über F), in der Mitte <strong>Gis</strong> (über G), rechts <strong>Ais</strong> (über A).",
+        "<strong>💡 Tipp:</strong> Geh von der weissen Taste einfach einen Halbtonschritt nach <strong>rechts oben</strong> zur schwarzen Taste!"
+      )
+    },
     spiele: Array.of(
       { id: "kap9_1", titel: "9.1 Zwillinge & Drillinge", punkte: 100, startFn: "starteKap9Spiel(1)" },
       { id: "kap9_2", titel: "9.2 Schwarze Tasten finden", punkte: 120, startFn: "starteKap9Spiel(2)" },
@@ -151,6 +223,14 @@ const KAPITEL_DATEN = Array.of(
     icon: "𝄞",
     farbe: "#8b5cf6",
     beschreibung: "Notation: Versetzungszeichen ♯ vor der Note (gilt 1 Takt lang)",
+    intro: {
+      text: "In den Noten steht das <strong>Kreuz (♯) immer direkt VOR der Note</strong>, die es verzaubert:",
+      punkte: Array.of(
+        "<strong>🎯 Gleiche Höhe:</strong> Das Kreuz sitzt auf genau derselben Linie oder im selben Zwischenraum wie der Notenkopf.",
+        "<strong>🧱 Die Taktstrich-Mauer:</strong> Ein Versetzungszeichen gilt für alle gleichen Töne <strong>bis zum nächsten Taktstrich</strong> – danach ist der Zauber vorbei!",
+        "<strong>💡 Tipp:</strong> Auch wenn wir „Fis“ sagen, wird das ♯ im Notenbild immer <strong>links vor</strong> die Note geschrieben."
+      )
+    },
     spiele: Array.of(
       { id: "kap10_1", titel: "10.1 Das ♯ vor der Note", punkte: 100, startFn: "starteKap10Spiel(1)" },
       { id: "kap10_2", titel: "10.2 Kreuz-Platzierer", punkte: 120, startFn: "starteKap10Spiel(2)" },
@@ -167,6 +247,14 @@ const KAPITEL_DATEN = Array.of(
     icon: "🥁",
     farbe: "#ec4899",
     beschreibung: "Süssigkeiten-Rhythmen mit lo-li, da, bon-bon & Pop-Band spielen",
+    intro: {
+      text: "Jetzt wird es flink! Zwei <strong>Achtelnoten</strong> teilen sich zusammen einen Schlag:",
+      punkte: Array.of(
+        "<strong>🍭 Unser neues Wort – lo-li:</strong> Zwei verbundene Achtelnoten sprechen wir als <strong>lo-li</strong> (zusammen 1 Schlag = 2 × ½ Schlag).",
+        "<strong>🍬 Alle Werte im Überblick:</strong> <em>lo-li</em> = 1 Schlag (2 Achtel), <em>da</em> = 1 Schlag (Viertel), <em>bon-bon</em> = 2 Schläge (Halbe).",
+        "<strong>💡 Tipp:</strong> Klopfe den gleichmässigen Grundschlag mit dem Fuss mit – auf jeden Fusstritt kommen zwei schnelle Silben: <em>lo-li</em>!"
+      )
+    },
     spiele: Array.of(
       { id: "kap11_1", titel: "11.1 Süssigkeiten-Notenwerte: lo-li", punkte: 100, startFn: "starteKap11Spiel(1)" },
       { id: "kap11_2", titel: "11.2 Schläge zusammenzählen", punkte: 120, startFn: "starteKap11Spiel(2)" },
@@ -183,6 +271,14 @@ const KAPITEL_DATEN = Array.of(
     icon: "🎲",
     farbe: "#10b981",
     beschreibung: "Spiel: Memory, Schatzsuche & Rätselspaß zu allem aus Stufe 2",
+    intro: {
+      text: "Willkommen in der grossen <strong>Stufe-2-Spielewelt</strong>! Hier wartet dein Abschluss-Abenteuer:",
+      punkte: Array.of(
+        "<strong>👂 Gehör & Tasten:</strong> Erkenne Halb- und Ganztonschritte und finde alle schwarzen Tasten (Cis bis Ais).",
+        "<strong>♯ Noten & Taktstrich:</strong> Denke daran, dass das Kreuz (♯) vor der Note steht und nur bis zum Taktstrich gilt.",
+        "<strong>🥁 Achtel-Groove:</strong> Kombiniere <em>lo-li</em>, <em>da</em> und <em>bon-bon</em> sicher im Takt!"
+      )
+    },
     spiele: Array.of(
       { id: "kap12_1", titel: "12.1 Klang-Memory", punkte: 100, startFn: "starteKap12Spiel(1)" },
       { id: "kap12_2", titel: "12.2 Noten- & Tasten-Memory", punkte: 120, startFn: "starteKap12Spiel(2)" },
@@ -195,6 +291,10 @@ const KAPITEL_DATEN = Array.of(
 
 
 
+
+  // =========================================================
+  // STUFE 3 · TEIL 1 (Kapitel 13–15)
+  // =========================================================
   {
     id: 13,
     stufe: 3,
@@ -202,6 +302,14 @@ const KAPITEL_DATEN = Array.of(
     icon: "🔊",
     farbe: "#f59e0b",
     beschreibung: "Laut und leise heraushören: p, mf, f, crescendo & decrescendo",
+    intro: {
+      text: "Musik lebt von Lautstärke-Unterschieden – in der Fachsprache nennen wir das <strong>Dynamik</strong>:",
+      punkte: Array.of(
+        "<strong>🤫 Die Lautstärken:</strong> <strong>p</strong> (<em>piano</em>) = leise, <strong>mf</strong> (<em>mezzoforte</em>) = mittellaut, <strong>f</strong> (<em>forte</em>) = laut.",
+        "<strong>📈 Crescendo & Decrescendo 📉:</strong> <em>Crescendo</em> (<) wird allmählich lauter, <em>Decrescendo</em> (>) wird allmählich leiser.",
+        "<strong>💡 Tipp:</strong> Schliess beim Hören kurz die Augen – so merkst du sofort, ob die Musik anschwillt oder leiser wird!"
+      )
+    },
     spiele: Array.of(
       { id: "kap13_1", titel: "13.1 Piano (p) oder Forte (f)?", punkte: 100, startFn: "starteKap13Spiel(1)" },
       { id: "kap13_2", titel: "13.2 Leise, mittel, laut (p – mf – f)", punkte: 120, startFn: "starteKap13Spiel(2)" },
@@ -217,6 +325,14 @@ const KAPITEL_DATEN = Array.of(
     icon: "𝄢",
     farbe: "#0284c7",
     beschreibung: "Der F-Schlüssel & der Bass-Schneemann (f – a – c') bis zum Hut d'!",
+    intro: {
+      text: "Für die tiefen Töne der linken Hand brauchen wir den <strong>Bassschlüssel (F-Schlüssel)</strong>:",
+      punkte: Array.of(
+        "<strong>⛄ Der Bass-Schneemann:</strong> Auf der 4. Linie (zwischen den zwei Punkten) liegt das <strong>f</strong>, im 4. Zwischenraum das <strong>a</strong> und darüber das <strong>c'</strong> – zusammen bauen sie unseren Schneemann (<strong>f – a – c'</strong>)!",
+        "<strong>🎩 Lücken & Hut:</strong> Zwischen den Kugeln wohnen <strong>g</strong> (4. Raum) und <strong>h</strong> (5. Linie). Ganz oben sitzt der Schneemann-Hut <strong>d'</strong>.",
+        "<strong>💡 Tipp:</strong> Die zwei Punkte des Bassschlüssels rahmen immer die <strong>f-Linie</strong> ein – das ist dein sicherer Anker!"
+      )
+    },
     spiele: Array.of(
       { id: "kap14_1", titel: "14.1 Der Bass-Schneemann (f – a – c')", punkte: 100, startFn: "starteKap14Spiel(1)" },
       { id: "kap14_2", titel: "14.2 Die Schneemann-Lücken (g & h)", punkte: 120, startFn: "starteKap14Spiel(2)" },
@@ -226,7 +342,6 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap14_6", titel: "14.6 Boss-Challenge: Bassschlüssel-Meister", punkte: 220, startFn: "starteKap14Spiel(6)" }
     )
   },
-  
   {
     id: 15,
     stufe: 3,
@@ -234,6 +349,14 @@ const KAPITEL_DATEN = Array.of(
     icon: "♭",
     farbe: "#0d9488",
     beschreibung: "Aus D wird Des, aus H wird B – und wo liegen die ♭-Töne auf dem Klavier?",
+    intro: {
+      text: "Das <strong>Be (♭)</strong> ist das Gegenteil vom Kreuz: Es senkt einen Ton um einen Halbtonschritt nach unten:",
+      punkte: Array.of(
+        "<strong>✨ Die Zauber-Endung „-es“:</strong> Wir hängen <strong>-es</strong> (oder <strong>-s</strong>) an: D → <strong>Des</strong>, E → <strong>Es</strong>, G → <strong>Ges</strong>, A → <strong>As</strong>.",
+        "<strong>⚠️ Wichtige Ausnahme:</strong> Aus <strong>H</strong> wird mit einem ♭ nicht „Hes“, sondern <strong>B</strong>!",
+        "<strong>💡 Tipp:</strong> Auf dem Klavier gehst du für ein ♭ einfach einen Halbtonschritt nach <strong>links oben</strong> auf die schwarze Taste!"
+      )
+    },
     spiele: Array.of(
       { id: "kap15_1", titel: "15.1 Die Zauber-Endung „-es“ & H → B", punkte: 100, startFn: "starteKap15Spiel(1)" },
       { id: "kap15_2", titel: "15.2 Die ♭-Wort-Fabrik", punkte: 120, startFn: "starteKap15Spiel(2)" },
@@ -243,13 +366,24 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap15_6", titel: "15.6 Boss-Challenge: ♭-Tasten-Meister", punkte: 220, startFn: "starteKap15Spiel(6)" }
     )
   },
-   {
+  // =========================================================
+  // STUFE 3 · TEIL 2 (Kapitel 16–18)
+  // =========================================================
+  {
     id: 16,
     stufe: 3,
     titel: "Kapitel 16: Relatives Lesen & Vorzeichen (♯, ♭, ♮)",
     icon: "♮",
     farbe: "#4f46e5",
     beschreibung: "Ohne Notenschlüssel von einer Startnote aus weiterlesen – mit Kreuz, Be und Auflösungszeichen!",
+    intro: {
+      text: "Profis lesen Noten oft <strong>relativ</strong> – sie schauen nur, ob es von der Startnote aus schrittweise oder sprungweise weitergeht:",
+      punkte: Array.of(
+        "<strong>🧭 Relativ wandern:</strong> Geht die nächste Note auf die Nachbarlinie/den Nachbarraum, gehst du im Alphabet 1 Ton weiter (Schritt).",
+        "<strong>🛡️ Das Auflösungszeichen (♮):</strong> Es hebt ein vorheriges <strong>♯</strong> oder <strong>♭</strong> sofort wieder auf – der Ton wird wieder ganz normal!",
+        "<strong>💡 Tipp:</strong> Denke an die Taktstrich-Mauer: Ohne ♮ gilt ein Versetzungszeichen bis zum Taktstrich, mit ♮ ist sofort Schluss."
+      )
+    },
     spiele: Array.of(
       { id: "kap16_1", titel: "16.1 Das Auflösungszeichen (♮) verstehen", punkte: 100, startFn: "starteKap16Spiel(1)" },
       { id: "kap16_2", titel: "16.2 Relativ wandern ohne Notenschlüssel", punkte: 120, startFn: "starteKap16Spiel(2)" },
@@ -266,6 +400,14 @@ const KAPITEL_DATEN = Array.of(
     icon: "🥁",
     farbe: "#d97706",
     beschreibung: "Hüpf-Rhythmus (da-a-li), punktierte Viertelpause, 3/8 (scho-ko-la), 6/8 (scho-ko-la ko-ko-na) & Funk-Band!",
+    intro: {
+      text: "Ein <strong>Punkt hinter einer Note</strong> verlängert sie um die Hälfte ihres eigenen Wertes:",
+      punkte: Array.of(
+        "<strong>🦘 Der Hüpf-Rhythmus:</strong> Eine punktierte Viertelnote + Achtel sprechen wir als <strong>da-a-li</strong> (1½ + ½ = 2 Schläge).",
+        "<strong>🍫 3/8- & 6/8-Takt:</strong> Hier zählen wir in schnellen Achtel-Dreiergruppen: <strong>scho-ko-la</strong> (3 Achtel) und <strong>scho-ko-la ko-ko-na</strong> (6 Achtel).",
+        "<strong>💡 Tipp:</strong> Spüre beim 6/8-Takt das Schaukeln wie auf einer Schiffschaukel: <em><strong>scho</strong>-ko-la <strong>ko</strong>-ko-na</em>!"
+      )
+    },
     spiele: Array.of(
       { id: "kap17_1", titel: "17.1 Süssigkeiten-Notenwerte: da-a-li & scho-ko-la", punkte: 110, startFn: "starteKap17Spiel(1)" },
       { id: "kap17_2", titel: "17.2 Schläge & Achtel zusammenzählen", punkte: 130, startFn: "starteKap17Spiel(2)" },
@@ -282,6 +424,14 @@ const KAPITEL_DATEN = Array.of(
     icon: "🏆",
     farbe: "#7c3aed",
     beschreibung: "Piraten-Schatzsuche, Flappy-Notenflug, Super-Mario-Parcours, Dynamik-Rakete, Vorzeichen-Ritter & Drachen-Boss!",
+    intro: {
+      text: "Alle Stationen von <strong>Stufe 3</strong> vereint im grossen Action-Finale:",
+      punkte: Array.of(
+        "<strong>⛄ Bass & Dynamik:</strong> Denke an den Bass-Schneemann (f–a–c') und unterscheide p, mf und f.",
+        "<strong>♭ Vorzeichen-Check:</strong> Bei ♭ geht es einen Halbton nach links (H wird B!), und das ♮ löst alles wieder auf.",
+        "<strong>🍫 Schaukel-Groove:</strong> Halte bei <em>da-a-li</em> und <em>scho-ko-la ko-ko-na</em> den Takt – dann besiegst du auch den Drachen-Boss!"
+      )
+    },
     spiele: Array.of(
       { id: "kap18_1", titel: "18.1 Piraten-Schatzsuche (Stufe-3-Inselkarte)", punkte: 140, startFn: "starteKap18Spiel(1)" },
       { id: "kap18_2", titel: "18.2 Noten-Flieger (Flappy-Schlucht)", punkte: 160, startFn: "starteKap18Spiel(2)" },
@@ -291,14 +441,24 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap18_6", titel: "18.6 Boss-Challenge: Drachen-Finale & Stufe-3-Diplom", punkte: 260, startFn: "starteKap18Spiel(6)" }
     )
   },
-  // --- STUFE 4 (Kapitel 19–24) ---
-    {
+
+    // =========================================================
+  // STUFE 4 · TEIL 1 (Kapitel 19–21)
+  // =========================================================
+  {
     id: 19,
     stufe: 4,
     icon: "🎭",
     farbe: "#2563eb",
     titel: "Kapitel 19: Artikulation & Spielweise (legato, staccato & tenuto)",
     beschreibung: "Das Klang-Labor, Tier-Orchester, Echo-Papagei Koko, Blitz-Detektiv, Live-Dirigent:in & Konzert-Finale!",
+    intro: {
+      text: "Zeichen an den Noten zeigen dir, wie du einen Ton anspielst:",
+      punkte: Array.of(
+        "<strong>🦢 Legato & 🐸 Staccato:</strong> Bogen = weich gebunden; Punkt = kurz und hüpfend.",
+        "<strong>➖ Tenuto:</strong> Kleiner Strich = den Ton ganz ruhig und voll ausspielen."
+      )
+    },
     spiele: Array.of(
       { id: "kap19_1", titel: "19.1 Das Klang-Labor ✨", punkte: 120, startFn: "starteKap19HoerBasis()" },
       { id: "kap19_2", titel: "19.2 Tier-Orchester 🐾", punkte: 130, startFn: "starteKap19Zeichen()" },
@@ -308,7 +468,6 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap19_6", titel: "19.6 Konzert-Finale 🏆", punkte: 200, startFn: "starteKap19Mix()" }
     )
   },
-
   {
     id: 20,
     stufe: 4,
@@ -316,6 +475,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#db2777",
     titel: "Kapitel 20: Erweiterter Violinschlüssel (g’ bis g’’)",
     beschreibung: "Gipfel-Seilbahn, UFO-Laser-Abwehr, Klavier-Slalom, Dschungel-Brücke & Gipfel-Drache!",
+    intro: {
+      text: "Jetzt klettern wir im Violinschlüssel ganz nach oben bis zum hohen <strong>g’’</strong>:",
+      punkte: Array.of(
+        "<strong>⚓ Deine Anker:</strong> 2. Linie = <strong>g’</strong>, 3. Raum = <strong>c’’</strong>, 4. Raum = <strong>e’’</strong>, über der 5. Linie = <strong>g’’</strong>.",
+        "<strong>💡 Tipp:</strong> Orientier dich am hohen <strong>c’’</strong> (3. Zwischenraum) – von dort zählst du rauf oder runter."
+      )
+    },
     spiele: Array.of(
       { id: "kap20_1", titel: "20.1 Gipfel-Seilbahn (Anker g’ – c’’ – e’’ – g’’)", punkte: 160, startFn: "starteKap20Spiel(1)" },
       { id: "kap20_2", titel: "20.2 UFO-Laser-Abwehr (Alle Noten h’ bis g’’)", punkte: 180, startFn: "starteKap20Spiel(2)" },
@@ -324,7 +490,6 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap20_5", titel: "20.5 Boss-Battle: Gipfel-Drache & Schatztruhe", punkte: 250, startFn: "starteKap20Spiel(5)" }
     )
   },
-
   {
     id: 21,
     stufe: 4,
@@ -332,6 +497,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#4f46e5",
     titel: "Kapitel 21: Die Dur-Tonleiter (C-Dur, G-Dur & F-Dur)",
     beschreibung: "Entdecke den geheimen 4er-Baustein G-G-H, höre Gleitton & Leitton und finde heraus, warum G-Dur ein Fis (#) und F-Dur ein B (♭) braucht!",
+    intro: {
+      text: "Jede Dur-Tonleiter folgt dem geheimen Bauplan <strong>Ganzton – Ganzton – Halbton (G-G-H)</strong>:",
+      punkte: Array.of(
+        "<strong>🧱 Der Bauplan:</strong> <strong>G-G-H</strong> + Ganzton-Brücke + <strong>G-G-H</strong>.",
+        "<strong>♯ & ♭ Tricks:</strong> Damit es passt, braucht <strong>G-Dur</strong> ein <strong>Fis (♯)</strong> und <strong>F-Dur</strong> ein <strong>B (♭)</strong>."
+      )
+    },
     spiele: Array.of(
       { id: "kap21_1", titel: "21.1 Gehör-Check: Der 4er-Baustein (G-G-H)", punkte: 100, startFn: "starteKap21Hoeren()" },
       { id: "kap21_2", titel: "21.2 Die Tonleiter-Treppe (G-G-H + Brücke + G-G-H)", punkte: 100, startFn: "starteKap21Bauplan()" },
@@ -341,8 +513,9 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap21_6", titel: "21.6 Tonleiter-Champion (C-Dur, G-Dur & F-Dur)", punkte: 150, startFn: "starteKap21Mix()" }
     )
   },
-
-  
+  // =========================================================
+  // STUFE 4 · TEIL 2 (Kapitel 22–24)
+  // =========================================================
   {
     id: 22,
     stufe: 4,
@@ -350,6 +523,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#0d9488",
     titel: "Kapitel 22: Intervalle (Prime bis Quinte)",
     beschreibung: "Miss den Abstand zwischen zwei Tönen: Prime, Sekunde, Terz, Quarte und Quinte hören und im Notenbild zählen!",
+    intro: {
+      text: "Ein <strong>Intervall</strong> misst den Abstand zwischen zwei Tönen (den Startton zählst du immer als 1 mit!):",
+      punkte: Array.of(
+        "<strong>📏 Die Namen:</strong> 1 = Prime, 2 = Sekunde, 3 = Terz, 4 = Quarte, 5 = Quinte.",
+        "<strong>👀 Linien-Trick:</strong> Bei Terz (3) und Quinte (5) liegen beide Noten auf Linien ODER beide in Zwischenräumen!"
+      )
+    },
     spiele: Array.of(
       { id: "kap22_1", titel: "22.1 Gehör-Check: Schritt oder Sprung?", punkte: 100, startFn: "starteKap22Hoeren()" },
       { id: "kap22_2", titel: "22.2 Intervalle zählen (1 bis 5: Prime bis Quinte)", punkte: 100, startFn: "starteKap22Zaehlen()" },
@@ -359,7 +539,6 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap22_6", titel: "22.6 Intervall-Meister (Prime bis Quinte)", punkte: 150, startFn: "starteKap22Mix()" }
     )
   },
-
   {
     id: 23,
     stufe: 4,
@@ -367,6 +546,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#0891b2",
     titel: "Kapitel 23: Sechzehntelnoten & Auftakt",
     beschreibung: "Schnelle Süssigkeiten-Rhythmen mit Scho-ko-la-de, Nuss-gip-fel, Mar-zi-pan & Pra-li-ne plus der unvollständige Auftakt!",
+    intro: {
+      text: "Jetzt wird es super flink mit <strong>4 Sechzehntelnoten</strong> auf einen Schlag:",
+      punkte: Array.of(
+        "<strong>🍫 Süssigkeiten-Wort:</strong> 4 Sechzehntel = <em>Scho-ko-la-de</em> (zusammen 1 Schlag).",
+        "<strong>🚀 Der Auftakt:</strong> Ein unvollständiger Starttakt – die fehlenden Schläge findest du ganz am Schluss im Schlusstakt!"
+      )
+    },
     spiele: Array.of(
       { id: "kap23_1", titel: "23.1 Süssigkeiten-Rhythmus: Scho-ko-la-de (4 Sechzehntel)", punkte: 100, startFn: "starteKap23Schokolade()" },
       { id: "kap23_2", titel: "23.2 Nuss-gip-fel, Mar-zi-pan & Pra-li-ne", punkte: 100, startFn: "starteKap23Kombis()" },
@@ -376,7 +562,6 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap23_6", titel: "23.6 Süssigkeiten- & Auftakt-Profi", punkte: 150, startFn: "starteKap23Mix()" }
     )
   },
-
   {
     id: 24,
     stufe: 4,
@@ -384,6 +569,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#1d4ed8",
     titel: "Kapitel 24: Stufe-4-Abschluss-Abenteuer",
     beschreibung: "Das grosse Finale von Stufe 4: Artikulation, hoher Violinschlüssel, Dur-Tonleitern, Intervalle & Sechzehntel im Mix!",
+    intro: {
+      text: "Alle Themen von <strong>Stufe 4</strong> vereint im grossen Wellen-Finale:",
+      punkte: Array.of(
+        "<strong>⚓ Hohe Noten & Artikulation:</strong> Denke an c’’–e’’–g’’ und unterscheide legato, staccato & tenuto.",
+        "<strong>🪜 Tonleitern, Intervalle & 16tel:</strong> G-Dur hat Fis (♯), F-Dur hat B (♭), und Auftakt + Schlusstakt ergeben einen vollen Takt!"
+      )
+    },
     spiele: Array.of(
       { id: "kap24_1", titel: "24.1 Wellen-Sprint: Artikulation & hoher Violinschlüssel", punkte: 120, startFn: "starteKap24Runde1()" },
       { id: "kap24_2", titel: "24.2 Tonleiter-Riff: C-Dur & G-Dur im Turbo", punkte: 120, startFn: "starteKap24Runde2()" },
@@ -393,7 +585,10 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap24_6", titel: "24.6 Finale: Stufe-4-Meisterprüfung", punkte: 180, startFn: "starteKap24Finale()" }
     )
   },
-    // --- STUFE 5 (Kapitel 25–31) ---
+
+    // =========================================================
+  // STUFE 5 · TEIL 1 (Kapitel 25–27)
+  // =========================================================
   {
     id: 25,
     stufe: 5,
@@ -401,6 +596,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#ea580c",
     titel: "Kapitel 25: Donner-Echo in der Adler-Schlucht (Akzente >)",
     beschreibung: "Das Donner-Labor, Blitz-Ortung, Gipfel-Geschichten, Aquilas Echo-Radar, Gewitter-Dirigent:in & Schlucht-Finale!",
+    intro: {
+      text: "Ein <strong>Akzent (>)</strong> über oder unter einer Note sorgt für einen kräftigen Donner-Knall:",
+      punkte: Array.of(
+        "<strong>⚡ Betonung:</strong> Spiele den Ton mit <strong>></strong> deutlich kräftiger und markanter als seine Nachbarn.",
+        "<strong>👂 Gehör-Tipp:</strong> Achte auf den einen Ton, der plötzlich aus der Melodie hervorsticht!"
+      )
+    },
     spiele: Array.of(
       { id: "kap25_1", titel: "25.1 Das Donner-Labor ⚡", punkte: 120, startFn: "starteKap25Labor()" },
       { id: "kap25_2", titel: "25.2 Wo schlägt der Blitz ein? 🌩️", punkte: 140, startFn: "starteKap25BlitzOrtung()" },
@@ -417,6 +619,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#4f46e5",
     titel: "Kapitel 26: Geheimagenten im Tarnanzug (eis, his, ces & fes)",
     beschreibung: "Enttarne die 4 Doppelagenten mit Geheimnamen und finde ihre weissen Tarn-Partner!",
+    intro: {
+      text: "Vier besondere Kreuz- und Be-Töne verstecken sich im <strong>Tarnanzug auf weissen Tasten</strong>:",
+      punkte: Array.of(
+        "<strong>🕵️ Die 4 Doppelagenten:</strong> <strong>eis</strong> = f, <strong>his</strong> = c, <strong>ces</strong> = h und <strong>fes</strong> = e!",
+        "<strong>💡 Tipp:</strong> Auch wenn sie wie eine weisse Taste klingen, stehen im Notenbild trotzdem ♯ oder ♭ davor."
+      )
+    },
     spiele: Array.of(
       { id: "kap26_1", titel: "26.1 Agenten-Hauptquartier 🕵️", punkte: 120, startFn: "starteKap26Hauptquartier()" },
       { id: "kap26_2", titel: "26.2 Tarnanzug-Scanner 🔍", punkte: 130, startFn: "starteKap26Scanner()" },
@@ -433,6 +642,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#7c3aed",
     titel: "Kapitel 27: Das verzauberte Tasten-Labyrinth",
     beschreibung: "Öffne die 4 Geheimtüren (eis, his, ces, fes) und meistere alle versetzten & weissen Tasten auf der Klaviatur!",
+    intro: {
+      text: "Auf der Klaviatur gehören jetzt <strong>weisse, schwarze und getarnte Tasten</strong> zusammen:",
+      punkte: Array.of(
+        "<strong>🚪 Die 4 Geheimtüren:</strong> Zwischen E–F und H–C liegt keine schwarze Taste – darum landen <em>eis, his, ces, fes</em> direkt auf der weissen Nachbartaste.",
+        "<strong>🎯 Merke:</strong> ♯ geht immer 1 Halbton nach rechts, ♭ immer 1 Halbton nach links."
+      )
+    },
     spiele: Array.of(
       { id: "kap27_1", titel: "27.1 Die 4 Geheimtüren 🚪", punkte: 120, startFn: "starteKap27Geheimtueren()" },
       { id: "kap27_2", titel: "27.2 Tasten-Fährtenleser 👣", punkte: 140, startFn: "starteKap27Faehrtenleser()" },
@@ -442,6 +658,9 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap27_6", titel: "27.6 Labyrinth-Meisterprüfung 🏆", punkte: 210, startFn: "starteKap27Finale()" }
     )
   },
+  // =========================================================
+  // STUFE 5 · TEIL 2 (Kapitel 28–31)
+  // =========================================================
   {
     id: 28,
     stufe: 5,
@@ -449,6 +668,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#0d9488",
     titel: "Kapitel 28: Die drei Schatzkarten (C-, F- & G-Dur)",
     beschreibung: "Knacke die Noten-Codes und getarnten Vorzeichen auf den Schatzkarten von C-, F- und G-Dur!",
+    intro: {
+      text: "Generalvorzeichen stehen ganz links am Zeilenanfang und gelten für das <strong>ganze Musikstück</strong>:",
+      punkte: Array.of(
+        "<strong>🗺️ Die 3 Schatzkarten:</strong> <strong>C-Dur</strong> = 0 Vorzeichen, <strong>G-Dur</strong> = 1 ♯ (<em>fis</em>), <strong>F-Dur</strong> = 1 ♭ (<em>b</em>).",
+        "<strong>⚠️ Achtung:</strong> Jedes F (in G-Dur) bzw. jedes H (in F-Dur) wird automatisch verzaubert – egal in welcher Höhe!"
+      )
+    },
     spiele: Array.of(
       { id: "kap28_1", titel: "28.1 Schatzkarte C-Insel 🏝️", punkte: 130, startFn: "starteKap28CInsel()" },
       { id: "kap28_2", titel: "28.2 Schatzkarte F-Wald 🌲", punkte: 140, startFn: "starteKap28FWald()" },
@@ -465,8 +691,15 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#0284c7",
     titel: "Kapitel 29: Abstieg in die Tiefsee-Höhle (Bassschlüssel F bis d’)",
     beschreibung: "Tauche mit dem U-Boot hinab bis zum grossen F und erkunde alle Bass-Noten von F bis d’!",
+    intro: {
+      text: "Jetzt tauchen wir im <strong>Bassschlüssel</strong> noch tiefer hinab bis zum grossen <strong>F</strong>:",
+      punkte: Array.of(
+        "<strong>🎩 Linien (unten → oben):</strong> <strong>G – H – D – F – A</strong> (<em>Gustav Hat Den Frack An</em>).",
+        "<strong>🤡 Zwischenräume (unten → oben):</strong> <strong>A – C – E – G</strong> (<em>Alle Clowns Essen Gemüse</em>)."
+      )
+    },
     spiele: Array.of(
-          { id: "kap29_1", titel: "29.1 Merkspruch 1: Gustav Hat Den Frack An 🎩", punkte: 130, startFn: "starteKap29Tauchgang()" },
+      { id: "kap29_1", titel: "29.1 Merkspruch 1: Gustav Hat Den Frack An 🎩", punkte: 130, startFn: "starteKap29Tauchgang()" },
       { id: "kap29_2", titel: "29.2 Merkspruch 2: Alle Clowns Essen Gemüse 🤡", punkte: 140, startFn: "starteKap29Sonar()" },
       { id: "kap29_3", titel: "29.3 Perlen-Klaviatur (F bis d’) 🎹", punkte: 150, startFn: "starteKap29PerlenKlavier()" },
       { id: "kap29_4", titel: "29.4 Kraken-Versetzungszeichen 🐙", punkte: 160, startFn: "starteKap29Krake()" },
@@ -481,6 +714,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#db2777",
     titel: "Kapitel 30: Gipfel-Party & Reggae-Rakete (Off- & Back-Beats)",
     beschreibung: "Zähle wie ein Profi (1 + 2 + 3 + 4 +), klatsche Back-Beats auf 2 & 4 und zünde die Off-Beat-Rakete auf +!",
+    intro: {
+      text: "Jetzt bringen wir die Band zum Grooven mit <strong>Back-Beats</strong> und <strong>Off-Beats</strong>:",
+      punkte: Array.of(
+        "<strong>👏 Back-Beat (2 & 4):</strong> Die Betonung liegt auf den Schlägen <strong>2</strong> und <strong>4</strong> (typisch für Pop & Rock).",
+        "<strong>🚀 Off-Beat (+):</strong> Wir zählen <em>1 <strong>+</strong> 2 <strong>+</strong> 3 <strong>+</strong> 4 <strong>+</strong></em> und klatschen genau auf das leichte <strong>„+“</strong> dazwischen!"
+      )
+    },
     spiele: Array.of(
       { id: "kap30_1", titel: "30.1 Zähl-Akademie (1 + 2 + 3 + 4 +) 🔢", punkte: 130, startFn: "starteKap30ZaehlAkademie()" },
       { id: "kap30_2", titel: "30.2 Back-Beat-Klatsch (2 & 4) 👏", punkte: 150, startFn: "starteKap30BackBeat()" },
@@ -497,6 +737,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#6d28d9",
     titel: "Kapitel 31: Der grosse Adler-Gipfelflug (Stufe-5-Abenteuer)",
     beschreibung: "Alle Abenteuer der Stufe 5 im rasanten Gipfelflug-Mix – meistere die Prüfung für dein Adler-Diplom!",
+    intro: {
+      text: "Alle Themen von <strong>Stufe 5</strong> vereint im grossen Adler-Gipfelflug:",
+      punkte: Array.of(
+        "<strong>⚡ & 🕵️ Akzente & Agenten:</strong> Betone <strong>></strong> kräftig und enttarne <em>eis, his, ces & fes</em>.",
+        "<strong>🗺️ & 🚀 Schatzkarten, Bass & Groove:</strong> Denke an G-Dur (1 ♯), F-Dur (1 ♭), die Bass-Merksprüche und den Off-Beat auf <strong>„+“</strong>!"
+      )
+    },
     spiele: Array.of(
       { id: "kap31_1", titel: "31.1 Donner-Radar ⚡", punkte: 150, startFn: "starteKap31Donner()" },
       { id: "kap31_2", titel: "31.2 Agenten-Scanner 🕵️", punkte: 150, startFn: "starteKap31Agenten()" },
@@ -506,7 +753,10 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap31_6", titel: "31.6 Adler-Meisterprüfung 🏆", punkte: 250, startFn: "starteKap31Finale()" }
     )
   },
-  // --- STUFE 6 (Kapitel 32–38) ---
+
+    // =========================================================
+  // STUFE 6 · TEIL 1 (Kapitel 32–35)
+  // =========================================================
   {
     id: 32,
     stufe: 6,
@@ -514,6 +764,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#ea580c",
     titel: "Kapitel 32: Grosse Sprünge im Fuchs-Wald (Sexte, Septime & Oktave)",
     beschreibung: "Meistere auch die grossen Intervalle (6, 7, 8) mit dem Linien-Lücken-Trick und auf dem Klavier!",
+    intro: {
+      text: "Jetzt erobern wir auch die grossen Intervalle (Startton immer als 1 mitzählen!):",
+      punkte: Array.of(
+        "<strong>📏 Die grossen Sprünge:</strong> 6 = <strong>Sexte</strong>, 7 = <strong>Septime</strong>, 8 = <strong>Oktave</strong> (gleicher Tonname eine Etage höher!).",
+        "<strong>🦊 Der Fuchs-Trick:</strong> Bei der <strong>Septime (7)</strong> liegen beide Noten gleich (Linie/Linie oder Raum/Raum) – bei <strong>Sexte (6)</strong> und <strong>Oktave (8)</strong> ungleich!"
+      )
+    },
     spiele: Array.of(
       { id: "kap32_1", titel: "32.1 Sprung-Radar: Sexte, Septime & Oktave zählen 📏", punkte: 130, startFn: "starteKap32Zaehlen()" },
       { id: "kap32_2", titel: "32.2 Der Fuchs-Trick: Gleich oder Ungleich? 🦊", punkte: 140, startFn: "starteKap32Trick()" },
@@ -523,13 +780,20 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap32_6", titel: "32.6 Sprung-Meisterprüfung 🏆", punkte: 210, startFn: "starteKap32Finale()" }
     )
   },
-    {
+  {
     id: 33,
     stufe: 6,
     icon: "♯",
     farbe: "#d97706",
     titel: "Kapitel 33: Die Kreuz-Fährte (♯) – D-Dur & A-Dur",
     beschreibung: "Entdecke den Kreuz-Merkspruch (Geh Du Alter Esel Hole Fische) & die Leitton-Regel für D-Dur (2 ♯) & A-Dur (3 ♯)!",
+    intro: {
+      text: "Mit dem Kreuz-Merkspruch findest du die Reihenfolge aller Kreuze sofort:",
+      punkte: Array.of(
+        "<strong>📜 Kreuz-Reihenfolge:</strong> <em>Geh Du Alter Esel Hole Fische</em> → die Kreuze kommen in der Reihenfolge <strong>fis – cis – gis – dis – ais – eis</strong>.",
+        "<strong>🧭 Leitton-Regel:</strong> Das letzte Kreuz liegt immer <strong>1 Halbton unter</strong> dem Grundton der Dur-Tonart (<strong>D-Dur</strong> = 2 ♯: fis, cis · <strong>A-Dur</strong> = 3 ♯: fis, cis, gis)."
+      )
+    },
     spiele: Array.of(
       { id: "kap33_1", titel: "33.1 Merkspruch-Karte: Geh Du Alter Esel Hole Fische 📜", punkte: 130, startFn: "starteKap33Merkspruch()" },
       { id: "kap33_2", titel: "33.2 D-Dur Spur (2 Kreuze: fis & cis) 🦊", punkte: 140, startFn: "starteKap33DDur()" },
@@ -546,6 +810,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#0d9488",
     titel: "Kapitel 34: Die Be-Fährte (♭) – B-Dur & Es-Dur",
     beschreibung: "Lerne den Be-Merkspruch (Frida, Berta, Esther assen Dessert gestern) & die Gleitton-Regel für B-Dur (2 ♭) & Es-Dur (3 ♭)!",
+    intro: {
+      text: "Auch für die <strong>Be-Tonarten (♭)</strong> gibt es einen genialen Merkspruch:",
+      punkte: Array.of(
+        "<strong>📜 Be-Reihenfolge:</strong> <em>Frida, Berta, Esther assen Dessert gestern</em> → die Bes kommen in der Reihenfolge <strong>b – es – as – des – ges – ces</strong>.",
+        "<strong>🧭 Tonart-Trick:</strong> Das <strong>vorletzte ♭</strong> verrät dir direkt den Namen der Dur-Tonart (<strong>B-Dur</strong> = 2 ♭: b, es · <strong>Es-Dur</strong> = 3 ♭: b, es, as)!"
+      )
+    },
     spiele: Array.of(
       { id: "kap34_1", titel: "34.1 Merkspruch-Karte: Frida, Berta, Esther assen Dessert gestern 📜", punkte: 130, startFn: "starteKap34Merkspruch()" },
       { id: "kap34_2", titel: "34.2 B-Dur Pfad (2 Bes: b & es) 🌲", punkte: 140, startFn: "starteKap34BDur()" },
@@ -562,6 +833,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#2563eb",
     titel: "Kapitel 35: Der magische Quintenzirkel-Kompass",
     beschreibung: "Rechts die Kreuze (Leitton), links die Bes (Gleitton) – finde jede Tonart bis 3 Vorzeichen blitzschnell!",
+    intro: {
+      text: "Der <strong>Quintenzirkel</strong> ordnet alle Tonarten wie auf einer Uhr im Abstand von 5 Tönen (Quinten):",
+      punkte: Array.of(
+        "<strong>🕛 12 Uhr (C-Dur):</strong> 0 Vorzeichen – oben in der Mitte.",
+        "<strong>➡️ Rechts (♯) & ⬅️ Links (♭):</strong> Nach rechts (G, D, A) kommt je 1 ♯ dazu; nach links (F, B, Es) kommt je 1 ♭ dazu!"
+      )
+    },
     spiele: Array.of(
       { id: "kap35_1", titel: "35.1 Kompass-Uhr (12 Uhr C · Rechts ♯ · Links ♭) 🧭", punkte: 140, startFn: "starteKap35Uhr()" },
       { id: "kap35_2", titel: "35.2 Vorzeichen-Rechner (Merksprüche anwenden) 🧮", punkte: 150, startFn: "starteKap35Rechner()" },
@@ -569,7 +847,9 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap35_4", titel: "35.4 Quintenzirkel-Finale 🏆", punkte: 200, startFn: "starteKap35Finale()" }
     )
   },
-
+  // =========================================================
+  // STUFE 6 · TEIL 2 (Kapitel 36–38)
+  // =========================================================
   {
     id: 36,
     stufe: 6,
@@ -577,6 +857,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#7c3aed",
     titel: "Kapitel 36: Fröhlich oder traurig? Dur & Moll-Parallelen",
     beschreibung: "Höre den Unterschied zwischen Dur und Moll und finde mit dem 3-Halbtöne-Trick jede Paralleltonart!",
+    intro: {
+      text: "Jede Dur-Tonart hat eine <strong>Moll-Paralleltonart</strong> mit exakt denselben Vorzeichen:",
+      punkte: Array.of(
+        "<strong>☀️ Dur vs. 🌙 Moll:</strong> Dur klingt hell und strahlend, Moll klingt sanft und nachdenklich.",
+        "<strong>🪜 3-Halbtöne-Trick:</strong> Gehe vom Dur-Grundton <strong>3 Halbtonschritte abwärts</strong> – schon landest du auf dem Moll-Partner (z. B. C-Dur → <strong>a-Moll</strong>)!"
+      )
+    },
     spiele: Array.of(
       { id: "kap36_1", titel: "36.1 Gehör-Labor: Strahlendes Dur oder sanftes Moll? 👂", punkte: 140, startFn: "starteKap36Hoeren()" },
       { id: "kap36_2", titel: "36.2 Der 3-Halbtöne-Abwärts-Trick (C-Dur ↔ a-Moll) 🪜", punkte: 150, startFn: "starteKap36Trick()" },
@@ -586,13 +873,20 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap36_6", titel: "36.6 Dur- & Moll-Finale 🏆", punkte: 220, startFn: "starteKap36Finale()" }
     )
   },
-    {
+  {
     id: 37,
     stufe: 6,
     icon: "🥁",
     farbe: "#db2777",
     titel: "Kapitel 37: Fuchs-Groove-Werkstatt (Achtel-Gruppen 3+3+2, 1+2+2+3 & 3+2+1+2)",
     beschreibung: "Teile 8 Achtel im 4/4-Takt neu auf (3+3+2, 1+2+2+3, 3+2+1+2), höre die Schwerpunkte heraus und klatsche live im Takt mit!",
+    intro: {
+      text: "Im 4/4-Takt passen <strong>8 Achtel</strong> – wenn wir sie ungleich gruppieren, entsteht ein cooler Groove:",
+      punkte: Array.of(
+        "<strong>🧱 Ungerade Gruppen:</strong> Statt 2+2+2+2 teilen wir in <strong>3+3+2</strong>, <strong>1+2+2+3</strong> oder <strong>3+2+1+2</strong>.",
+        "<strong>🔥 Schwerpunkt-Tipp:</strong> Betone immer die <strong>erste Achtel</strong> jeder neuen Gruppe kräftig!"
+      )
+    },
     spiele: Array.of(
       { id: "kap37_1", titel: "37.1 Achtel-Bausteine (8 Achtel neu aufteilen) 🧱", punkte: 140, startFn: "starteKap37Zaehlen()" },
       { id: "kap37_2", titel: "37.2 Achtel-Hör-Detektiv: Welches Muster erklingt? 👂", punkte: 150, startFn: "starteKap37Offbeat()" },
@@ -602,8 +896,6 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap37_6", titel: "37.6 Achtel-Groove-Meisterprüfung 🏆", punkte: 220, startFn: "starteKap37Finale()" }
     )
   },
-
-
   {
     id: 38,
     stufe: 6,
@@ -611,6 +903,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#c2410c",
     titel: "Kapitel 38: Die grosse Fuchs-Fährtenjagd (Stufe-6-Abenteuer)",
     beschreibung: "Alle Abenteuer der Stufe 6 im grossen Fährten-Mix – meistere die Prüfung für dein Fuchs-Diplom!",
+    intro: {
+      text: "Alle Themen von <strong>Stufe 6</strong> vereint in der grossen Fuchs-Fährtenjagd:",
+      punkte: Array.of(
+        "<strong>📏 & 🧭 Grosse Sprünge & Kompass:</strong> Sexte, Septime, Oktave und alle Tonarten bis 3 ♯ (A-Dur) & 3 ♭ (Es-Dur).",
+        "<strong>🎭 & 🥁 Moll & Groove:</strong> Finde den Moll-Partner (3 Halbtöne abwärts) und halte bei 3+3+2 den Takt!"
+      )
+    },
     spiele: Array.of(
       { id: "kap38_1", titel: "38.1 Sprung-Pfad: Sexte, Septime & Oktave 📏", punkte: 150, startFn: "starteKap38Sprung()" },
       { id: "kap38_2", titel: "38.2 Kreuz- & Be-Spuren lesen (bis 3 ♯ / 3 ♭) ♯♭", punkte: 160, startFn: "starteKap38Vorzeichen()" },
@@ -620,8 +919,9 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap38_6", titel: "38.6 Fuchs-Meisterprüfung 🏆", punkte: 250, startFn: "starteKap38Finale()" }
     )
   },
-  // =========================================================
-  // STUFE 7: Drachen-Wolkenritt (Kapitel 39–45)
+
+    // =========================================================
+  // STUFE 7 · TEIL 1 (Kapitel 39–42)
   // =========================================================
   {
     id: 39,
@@ -630,6 +930,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#dc2626",
     titel: "Kapitel 39: Intervall-Feinbestimmung 1 – Kleine & Grosse Sekunden & Terzen",
     beschreibung: "Zähle Halbtonschritte wie ein Drachen-Scout: kleine Sekunde (1 HT), grosse Sekunde (2 HT), kleine Terz (3 HT) und grosse Terz (4 HT)!",
+    intro: {
+      text: "Jetzt bestimmen wir Intervalle auf den <strong>Halbtonschritt (HT)</strong> genau:",
+      punkte: Array.of(
+        "<strong>📏 Sekunden:</strong> <strong>kleine Sekunde</strong> = 1 HT · <strong>grosse Sekunde</strong> = 2 HT.",
+        "<strong>🎭 Terzen:</strong> <strong>kleine Terz</strong> = 3 HT (klingt nach Moll) · <strong>grosse Terz</strong> = 4 HT (klingt nach Dur)."
+      )
+    },
     spiele: Array.of(
       { id: "kap39_1", titel: "39.1 Halbton-Labor: Sekunden & Terzen zählen 🔢", punkte: 140, startFn: "starteKap39Labor()" },
       { id: "kap39_2", titel: "39.2 Noten-Radar: Feinbestimmung im Notenbild 🔍", punkte: 150, startFn: "starteKap39Noten()" },
@@ -645,6 +952,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#e11d48",
     titel: "Kapitel 40: Intervall-Feinbestimmung 2 – Reine Intervalle, Sexten & Septimen",
     beschreibung: "Reine Quarte (5 HT), reine Quinte (7 HT), reine Oktave (12 HT) sowie kleine & grosse Sexten (8/9 HT) und Septimen (10/11 HT) sicher erkennen!",
+    intro: {
+      text: "Alle weiteren Intervalle haben ihre eigene feste Zahl an <strong>Halbtonschritten (HT)</strong>:",
+      punkte: Array.of(
+        "<strong>🏛️ Reine Intervalle:</strong> <strong>Quarte</strong> = 5 HT · <strong>Quinte</strong> = 7 HT · <strong>Oktave</strong> = 12 HT.",
+        "<strong>📐 Sexten & Septimen:</strong> <strong>Sexte</strong> = 8 HT (klein) / 9 HT (gross) · <strong>Septime</strong> = 10 HT (klein) / 11 HT (gross)."
+      )
+    },
     spiele: Array.of(
       { id: "kap40_1", titel: "40.1 Reine Intervalle: Quarte (5 HT), Quinte (7 HT) & Oktave (12 HT) 🏛️", punkte: 140, startFn: "starteKap40Rein()" },
       { id: "kap40_2", titel: "40.2 Grosse & kleine Sexte (8 vs. 9 HT) und Septime (10 vs. 11 HT) 📐", punkte: 150, startFn: "starteKap40SextSept()" },
@@ -660,6 +974,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#9333ea",
     titel: "Kapitel 41: Dur- & Moll-Dreiklänge & ihre Umkehrungen",
     beschreibung: "Baue Dur- (4 + 3 HT) und Moll-Dreiklänge (3 + 4 HT) aus Terzen und erkenne Grundstellung, 1. Umkehrung (Sextakkord) & 2. Umkehrung (Quartsextakkord)!",
+    intro: {
+      text: "Ein <strong>Dreiklang</strong> besteht aus zwei übereinander gestapelten Terzen:",
+      punkte: Array.of(
+        "<strong>🧱 Dur vs. Moll:</strong> <strong>Dur-Dreiklang</strong> = grosse Terz + kleine Terz (4 + 3 HT) · <strong>Moll-Dreiklang</strong> = kleine Terz + grosse Terz (3 + 4 HT).",
+        "<strong>🔄 Umkehrungen:</strong> Liegt der Grundton unten = <em>Grundstellung</em>; wandert er nach oben = <em>1. Umkehrung</em> (Sextakkord) und <em>2. Umkehrung</em> (Quartsextakkord)."
+      )
+    },
     spiele: Array.of(
       { id: "kap41_1", titel: "41.1 Terz-Schicht-Baukasten: Dur (4+3) vs. Moll (3+4) 🧱", punkte: 140, startFn: "starteKap41TerzBau()" },
       { id: "kap41_2", titel: "41.2 Akkord-Dreher: Grundstellung, 1. & 2. Umkehrung 🔄", punkte: 150, startFn: "starteKap41Umkehrung()" },
@@ -668,13 +989,20 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap41_5", titel: "41.5 Dreiklangs- & Umkehrungs-Finale 🏆", punkte: 220, startFn: "starteKap41Finale()" }
     )
   },
-    {
+  {
     id: 42,
     stufe: 7,
     icon: "🧭",
     farbe: "#ea580c",
     titel: "Kapitel 42: Der ganze Quintenzirkel – bis 6 ♯ (E, H, Fis) & 6 ♭ (As, Des, Ges)",
     beschreibung: "Schliesse den Kreis bis ganz unten auf 6 Uhr: E-Dur (4 ♯), H-Dur (5 ♯), Fis-Dur (6 ♯) & As-Dur (4 ♭), Des-Dur (5 ♭), Ges-Dur (6 ♭) samt Moll-Parallelen!",
+    intro: {
+      text: "Jetzt schliessen wir den <strong>Quintenzirkel</strong> bis ganz unten auf 6 Uhr:",
+      punkte: Array.of(
+        "<strong>♯ & ♭ bis 6 Vorzeichen:</strong> Rechts folgen <strong>E-Dur (4 ♯)</strong>, <strong>H-Dur (5 ♯)</strong>, <strong>Fis-Dur (6 ♯)</strong> · links folgen <strong>As-Dur (4 ♭)</strong>, <strong>Des-Dur (5 ♭)</strong>, <strong>Ges-Dur (6 ♭)</strong>.",
+        "<strong>🕛 6-Uhr-Geheimnis:</strong> Ganz unten treffen sich <strong>Fis-Dur</strong> und <strong>Ges-Dur</strong> auf genau denselben Tasten!"
+      )
+    },
     spiele: Array.of(
       { id: "kap42_1", titel: "42.1 Kreis schliessen: E, H, Fis (4–6 ♯) & As, Des, Ges (4–6 ♭) 🧭", punkte: 140, startFn: "starteKap42Kompass()" },
       { id: "kap42_2", titel: "42.2 Vorzeichen-Setzer: Alle 4, 5 & 6 Kreuze und Bes lesen ♯♭", punkte: 150, startFn: "starteKap42Vorzeichen()" },
@@ -683,7 +1011,9 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap42_5", titel: "42.5 Drachen-Kompass-Finale (Alle 12 Tonarten!) 🏆", punkte: 220, startFn: "starteKap42Finale()" }
     )
   },
-
+  // =========================================================
+  // STUFE 7 · TEIL 2 (Kapitel 43–45)
+  // =========================================================
   {
     id: 43,
     stufe: 7,
@@ -691,6 +1021,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#db2777",
     titel: "Kapitel 43: Achtel-Gruppen in echter Notation (3+3+2 & 1+2+2+3)",
     beschreibung: "Lies unregelmässige Achtel-Gruppen (3+3+2, 1+2+2+3, 3+2+1+2) jetzt als echte gebalkte Noten und klatsche live im Takt mit!",
+    intro: {
+      text: "Die Balken über den Achtelnoten verraten dir sofort, wie der Groove aufgeteilt ist:",
+      punkte: Array.of(
+        "<strong>🎼 Balken-Blick:</strong> Zähle die zusammengebundenen Notenköpfe pro Balken – so erkennst du sofort <strong>3+3+2</strong> oder <strong>1+2+2+3</strong>!",
+        "<strong>🔥 Schwerpunkt-Tipp:</strong> Klatsche immer die erste Note jedes neuen Balkens besonders knackig."
+      )
+    },
     spiele: Array.of(
       { id: "kap43_1", titel: "43.1 Balken-Detektiv: Achtel-Gruppen im Notenbild erkennen 🎼", punkte: 140, startFn: "starteKap43Balken()" },
       { id: "kap43_2", titel: "43.2 Noten-Zuordnung: Welches Notenbild gehört zum Groove? 👂", punkte: 150, startFn: "starteKap43Zuordnung()" },
@@ -700,13 +1037,20 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap43_6", titel: "43.6 Achtel-Notation-Meisterprüfung 🏆", punkte: 220, startFn: "starteKap43Finale()" }
     )
   },
-    {
+  {
     id: 44,
     stufe: 7,
     icon: "3️⃣",
     farbe: "#0d9488",
     titel: "Kapitel 44: Triolen – Drei auf einen Streich!",
     beschreibung: "Verstehe die Triole (Tri-o-le), unterscheide sie im Notenbild & Gehör von normalen Achteln (lo-li) und klatsche 3 Live-Tap-Grooves im Takt!",
+    intro: {
+      text: "Eine <strong>Triole</strong> erkennst du an der kleinen <strong>„3“</strong> über oder unter drei verbundenen Achteln:",
+      punkte: Array.of(
+        "<strong>⏱️ Drei auf einen Streich:</strong> Statt 2 Achteln (<em>lo-li</em>) passen jetzt <strong>3 gleichmässige Noten (<em>Tri-o-le</em>)</strong> auf einen einzigen Schlag!",
+        "<strong>💡 Tipp:</strong> Sprich <em><strong>Tri</strong>-o-le</em> ganz gleichmässig auf jeden Fusstritt!"
+      )
+    },
     spiele: Array.of(
       { id: "kap44_1", titel: "44.1 Triolen-Uhr: Drei auf einen Streich (Tri-o-le) verstehen ⏱️", punkte: 140, startFn: "starteKap44Uhr()" },
       { id: "kap44_2", titel: "44.2 Notenbild & Gehör: Tri-o-le vs. lo-li 🎼", punkte: 150, startFn: "starteKap44Noten()" },
@@ -716,7 +1060,6 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap44_6", titel: "44.6 Triolen-Meisterprüfung 🏆", punkte: 220, startFn: "starteKap44Finale()" }
     )
   },
-
   {
     id: 45,
     stufe: 7,
@@ -724,6 +1067,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#b91c1c",
     titel: "Kapitel 45: Der grosse Drachen-Wolkenritt (Stufe-7-Finale)",
     beschreibung: "Das grosse Finale von Stufe 7: Intervall-Feinbestimmung, Dreiklänge & Umkehrungen, E- & As-Dur, Achtel-Notation und Triolen!",
+    intro: {
+      text: "Alle Themen von <strong>Stufe 7</strong> vereint im grossen Drachen-Wolkenritt:",
+      punkte: Array.of(
+        "<strong>📏 & 🎹 Intervalle & Dreiklänge:</strong> Zähle Halbtonschritte genau und unterscheide Dur (4+3), Moll (3+4) & Umkehrungen.",
+        "<strong>🧭 & 🎶 Kompass & Triolen:</strong> Denke an E-Dur (4 ♯), As-Dur (4 ♭), gebalkte Achtel und die <em>Tri-o-le</em>!"
+      )
+    },
     spiele: Array.of(
       { id: "kap45_1", titel: "45.1 Intervall-Radar: Halbtonschritte & Feinbestimmung 📏", punkte: 150, startFn: "starteKap45Intervalle()" },
       { id: "kap45_2", titel: "45.2 Akkord-Turm: Dur, Moll & Umkehrungen 🎹", punkte: 160, startFn: "starteKap45Akkorde()" },
@@ -732,8 +1082,9 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap45_5", titel: "45.5 Drachen-Meisterprüfung (3 Herzen) 🏆🐉", punkte: 250, startFn: "starteKap45Finale()" }
     )
   },
-  // =========================================================
-  // STUFE 8: Musik-Meister:innen (Kapitel 46–51)
+
+    // =========================================================
+  // STUFE 8 · TEIL 1 (Kapitel 46–48)
   // =========================================================
   {
     id: 46,
@@ -742,6 +1093,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#d97706",
     titel: "Kapitel 46: Die Hauptstufen & Kadenz (I – IV – V – I)",
     beschreibung: "Entdecke Tonika (I), Subdominante (IV) und Dominante (V) – die drei Säulen jeder Melodie!",
+    intro: {
+      text: "Fast jedes Lied baut auf den <strong>3 Hauptstufen</strong> einer Tonart auf:",
+      punkte: Array.of(
+        "<strong>🏛️ Die 3 Säulen:</strong> <strong>I = Tonika</strong> (Zuhause), <strong>IV = Subdominante</strong> (Aufbruch), <strong>V = Dominante</strong> (Spannung).",
+        "<strong>🔄 Die Kadenz (I – IV – V – I):</strong> Sie führt von Zuhause weg, baut Spannung auf und kehrt sicher wieder heim."
+      )
+    },
     spiele: Array.of(
       { id: "kap46_1", titel: "46.1 Die drei Säulen: Tonika (I), Subdominante (IV) & Dominante (V) 🏛️", punkte: 160, startFn: "starteKap46Saeulen()" },
       { id: "kap46_2", titel: "46.2 Kadenz-Baukasten: Akkorde in C-, G- & F-Dur bestimmen 🧱", punkte: 170, startFn: "starteKap46Baukasten()" },
@@ -757,6 +1115,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#b45309",
     titel: "Kapitel 47: Dominantseptakkord (V7) & Auflösung",
     beschreibung: "Warum drängt der Dominantseptakkord (V7) mit seinem 4. Ton so stark zurück nach Hause zur Tonika?",
+    intro: {
+      text: "Setzen wir auf den Dominante-Dreiklang (V) noch eine Terz oben drauf, entsteht der <strong>Dominantseptakkord (V7)</strong>:",
+      punkte: Array.of(
+        "<strong>⚡ Volle Spannung:</strong> Der 4. Ton (die Septime) reibt sich mit dem Leitton – der Akkord will unbedingt zur Tonika (I)!",
+        "<strong>🧲 Die Auflösung:</strong> Der <strong>Leitton</strong> steigt 1 Halbton hinauf zum Grundton, die <strong>Septime</strong> sinkt 1 Schritt abwärts."
+      )
+    },
     spiele: Array.of(
       { id: "kap47_1", titel: "47.1 Der 4. Ton: Vom Dreiklang (V) zum Septakkord (V7) 🔢", punkte: 160, startFn: "starteKap47Aufbau()" },
       { id: "kap47_2", titel: "47.2 Leitton & Septime: Wohin lösen sich die Spannungstöne auf? 🧲", punkte: 170, startFn: "starteKap47Aufloesung()" },
@@ -771,6 +1136,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#ca8a04",
     titel: "Kapitel 48: Musikalische Formenlehre (Motiv, A–B–A & Rondo)",
     beschreibung: "Baue Musik wie ein Architekt: Motiv, Phrase, Liedform (A–B–A), Rondo (A–B–A–C–A) & Kanon!",
+    intro: {
+      text: "Musikstücke sind wie Bauwerke aus kleineren und grösseren Teilen aufgebaut:",
+      punkte: Array.of(
+        "<strong>🧱 Bausteine:</strong> Ein kurzes <strong>Motiv</strong> wächst zur <strong>Phrase</strong> und zur <strong>Periode</strong> (Frage & Antwort).",
+        "<strong>🏰 Grosse Formen:</strong> <strong>Dreiteilige Liedform</strong> = A – B – A · <strong>Rondo</strong> = A – B – A – C – A (Hauptteil A kehrt immer wieder zurück!)."
+      )
+    },
     spiele: Array.of(
       { id: "kap48_1", titel: "48.1 Bauplan der Musik: Motiv, Phrase & Periode 🧱", punkte: 160, startFn: "starteKap48Bausteine()" },
       { id: "kap48_2", titel: "48.2 Liedform (A–B–A) & Rondo (A–B–A–C–A) erkennen 🏛️", punkte: 170, startFn: "starteKap48Formen()" },
@@ -778,6 +1150,9 @@ const KAPITEL_DATEN = Array.of(
       { id: "kap48_4", titel: "48.4 Formenlehre-Meisterprüfung 🏆", punkte: 230, startFn: "starteKap48Finale()" }
     )
   },
+  // =========================================================
+  // STUFE 8 · TEIL 2 (Kapitel 49–51)
+  // =========================================================
   {
     id: 49,
     stufe: 8,
@@ -785,6 +1160,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#92400e",
     titel: "Kapitel 49: Tempo-, Vortrags- & Spielanweisungen",
     beschreibung: "Von Largo bis Presto, Fermate, Da Capo al Fine & Dal Segno – alle Zeichen in echten Noten verstehen!",
+    intro: {
+      text: "Italienische Begriffe und Zeichen zeigen dir Tempo, Ausdruck und den Weg durch das Notenblatt:",
+      punkte: Array.of(
+        "<strong>🏎️ Tempo (langsam → schnell):</strong> <em>Adagio</em> (ruhig) → <em>Andante</em> (gehend) → <em>Moderato</em> (mässig) → <em>Allegro</em> (schnell) → <em>Presto</em> (sehr schnell).",
+        "<strong>🧭 Wegweiser & Ausdruck:</strong> <strong>D.C. al Fine</strong> = zurück zum Anfang bis <em>Fine</em> · <strong>Fermate</strong> = Ton genüsslich länger halten."
+      )
+    },
     spiele: Array.of(
       { id: "kap49_1", titel: "49.1 Tempo-Tacho: Adagio, Andante, Moderato, Allegro & Presto 🏎️", punkte: 160, startFn: "starteKap49Tempo()" },
       { id: "kap49_2", titel: "49.2 Wegweiser im Notenblatt: Wiederholung, Klammer 1/2, D.C. & Fine 🧭", punkte: 170, startFn: "starteKap49Wegweiser()" },
@@ -799,6 +1181,13 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#b91c1c",
     titel: "Kapitel 50: Rhythmus-Meisterklasse (Off-Beats, Synkopen & Triolen)",
     beschreibung: "Meistere Off-Beats, Synkopen (vorgezogene Schwerpunkte) & Triolen im Notenbild, Gehör und Live-Tap!",
+    intro: {
+      text: "Eine <strong>Synkope</strong> verschiebt die Betonung auf einen leichten Taktteil – das macht Musik super spannend:",
+      punkte: Array.of(
+        "<strong>🔥 Synkope erkennen:</strong> Ein Ton startet auf einer leichten Stelle (z. B. auf „+“) und wird über den nächsten schweren Schlag hinweg gehalten oder gebunden.",
+        "<strong>🦁 Königs-Tipp:</strong> Halte innerlich den gleichmässigen Puls (1 – 2 – 3 – 4) fest, während deine Hände auf die vorgezogenen Akzente tappen!"
+      )
+    },
     spiele: Array.of(
       { id: "kap50_1", titel: "50.1 Synkopen & Off-Beats im Notenbild verstehen 🧭", punkte: 170, startFn: "starteKap50Theorie()" },
       { id: "kap50_2", titel: "50.2 Gehör-Radar: Gerader Takt, Off-Beat oder Synkope? 👂", punkte: 180, startFn: "starteKap50Hoeren()" },
@@ -814,16 +1203,23 @@ const KAPITEL_DATEN = Array.of(
     farbe: "#d97706",
     titel: "Kapitel 51: Der grosse Meister-Löwen-Thron (Abschluss-Finale)",
     beschreibung: "Das krönende Finale aller 8 Stufen: Kadenzen, Formenlehre, Gehör-Mix, Off-Beat/Synkopen-Tap & das grosse Musik-Meister-Diplom!",
+    intro: {
+      text: "Willkommen zur <strong>krönenden Abschlussprüfung</strong> aller 8 Stufen auf dem Meister-Löwen-Thron:",
+      punkte: Array.of(
+        "<strong>🏛️ Harmonie & Formen:</strong> Beherrsche die Kadenz (I – IV – V7 – I), Liedform (A–B–A), Rondo und alle Tempo-Zeichen.",
+        "<strong>🥁 Rhythmus & Gehör:</strong> Zeige dein ganzes Können bei Synkopen, Triolen und im grossen Gehör-Duell für dein Musik-Meister-Diplom!"
+      )
+    },
     spiele: Array.of(
       { id: "kap51_1", titel: "51.1 Harmonie- & Kadenz-Prüfung (I – IV – V7 – I) 🏛️", punkte: 180, startFn: "starteKap51Harmonie()" },
       { id: "kap51_2", titel: "51.2 Formen- & Tempo-Expedition 🏰", punkte: 180, startFn: "starteKap51Formen()" },
       { id: "kap51_3", titel: "51.3 Grosses Meister-Gehör-Duell 👂", punkte: 190, startFn: "starteKap51Hoeren()" },
       { id: "kap51_4", titel: "51.4 Rhythmus-Krönung (Live-Tap: Off-Beats, Synkopen & Tri-o-le) 🥁", punkte: 200, startFn: "starteKap51Tap()" },
-      { id: "kap51_5", titel: "51.5 Meister-Löwen-Abschlussprüfung (3 Herzen) 🏆🦁", punkte: 300, startFn: "starteKap51Finale()" }
+       { id: "kap51_5", titel: "51.5 Meister-Löwen-Abschlussprüfung (3 Herzen) 🏆🦁", punkte: 300, startFn: "starteKap51Finale()" }
     )
-  },
-
+  }
 );
+
 // =========================================================
 // APP.JS (TEIL 3 VON 6): Fortschritts-Speicher & Startseite-Kopf
 // =========================================================
@@ -989,16 +1385,17 @@ function zeigeStartseite() {
     return `
       <div style="margin-bottom: 18px; border-radius: 18px; overflow: hidden; border: 2px solid #e2e8f0; background: #ffffff; box-shadow: 0 4px 14px rgba(0,0,0,0.04);">
         <button type="button" onclick="toggleMsamStufe(${st.nr})"
-                style="width:100%; display:flex; justify-content:space-between; align-items:center; padding:16px 20px; background:${istFertig ? "#f0fdf4" : "#f8fafc"}; border:none; border-left:8px solid ${istFertig ? "#16a34a" : st.farbe}; cursor:pointer; text-align:left; gap:12px;">
-          <div>
-            <div style="font-size:19px; font-weight:900; color:#0f172a;">${st.titel}</div>
-            <div style="font-size:13px; color:#475569; margin-top:2px;">${st.untertitel}</div>
+                style="width:100%; min-height:150px; display:flex; justify-content:space-between; align-items:center; padding:28px 24px; background-color:${istFertig ? "#f0fdf4" : "#f8fafc"}; background-image:linear-gradient(90deg, rgba(255,255,255,0.96) 50%, rgba(255,255,255,0.5) 70%, rgba(255,255,255,0.05) 100%), url('img/stufe${st.nr}.jpg'); background-size:cover; background-position:right center; border:none; border-left:8px solid ${istFertig ? "#16a34a" : st.farbe}; cursor:pointer; text-align:left; gap:12px;">
+          <div style="max-width:60%;">
+            <div style="font-size:21px; font-weight:900; color:#0f172a;">${st.titel}</div>
+            <div style="font-size:14px; color:#475569; margin-top:4px;">${st.untertitel}</div>
           </div>
-          <div style="display:flex; align-items:center; gap:12px; flex-shrink:0;">
+          <div style="display:flex; align-items:center; gap:12px; flex-shrink:0; background:rgba(255,255,255,0.88); padding:6px 12px; border-radius:999px; box-shadow:0 2px 8px rgba(0,0,0,0.06);">
             ${statusBadge}
             <span id="stufe-pfeil-${st.nr}" style="font-size:16px; font-weight:900; color:#475569;">${istOffen ? "▼" : "▶"}</span>
           </div>
         </button>
+
         <div id="stufe-inhalt-${st.nr}" style="display:${istOffen ? "block" : "none"}; padding:16px;">
           <div class="chapters-grid">${kartenHTML}</div>
         </div>
@@ -1287,6 +1684,22 @@ function zeigeKapitel(kapitelId) {
     return;
   }
   const daten = ladeFortschritt();
+
+  let infoBoxHTML = "";
+  if (kap.intro) {
+    const punkteHTML = (kap.intro.punkte || [])
+      .map((p) => `<li style="margin:6px 0; line-height:1.45;">${p}</li>`)
+      .join("");
+    infoBoxHTML = `
+      <div class="card" style="text-align:left; border-top:6px solid ${kap.farbe}; margin-bottom:18px;">
+        <div class="quiz-meta"><span>💡 Thema & Profi-Tipps</span><span>${kap.titel}</span></div>
+        <p style="font-size:15px; color:#1e293b; margin:8px 0 12px;">${kap.intro.text}</p>
+        <ul style="background:#f8fafc; border:1.5px solid ${kap.farbe}; border-radius:14px; padding:12px 16px 12px 32px; margin:0; color:#0f172a; font-size:14.5px;">
+          ${punkteHTML}
+        </ul>
+      </div>`;
+  }
+
   const spieleHTML = kap.spiele.map((sp) => {
     const istFertig = daten.erledigt.includes(sp.id);
     return `
@@ -1314,6 +1727,7 @@ function zeigeKapitel(kapitelId) {
       <h1>${kap.titel}</h1>
       <p>${kap.beschreibung}</p>
     </div>
+    ${infoBoxHTML}
     ${spieleHTML}`;
 }
 
@@ -1415,8 +1829,22 @@ function vergroessereVorzeichen() {
 new MutationObserver(vergroessereVorzeichen).observe(document.body, { childList: true, subtree: true });
 vergroessereVorzeichen();
 // Verknüpfung zu den Funktionsnamen in app.js
-const starteKap50Theorie = starteKap50Notenbild;
-const starteKap50Hoeren = starteKap50Gehoer;
-const starteKap50Tap1 = starteKap50LiveTap1;
-const starteKap50Tap2 = starteKap50LiveTap2;
-const starteKap50Finale = starteKap50Pruefung;
+const starteKap50Theorie = () => starteKap50Notenbild();
+const starteKap50Hoeren = () => starteKap50Gehoer();
+const starteKap50Tap1 = () => starteKap50LiveTap1();
+const starteKap50Tap2 = () => starteKap50LiveTap2();
+const starteKap50Finale = () => starteKap50Pruefung();
+
+const bildPosStyle = document.createElement("style");
+bildPosStyle.textContent = `
+  .chapter-card,
+  button[onclick^="toggleMsamStufe"] {
+    background-position: right 47% !important;
+  }
+  button[onclick^="toggleMsamStufe"] {
+    min-height: 200px !important;
+    padding-top: 38px !important;
+    padding-bottom: 38px !important;
+  }
+`;
+document.head.appendChild(bildPosStyle);

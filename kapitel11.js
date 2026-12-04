@@ -281,9 +281,26 @@
         svg += '<path d="M' + (nx - 4) + ' 34 L' + (nx + 5) + ' 46 L' + (nx - 5) + ' 58 L' + (nx + 5) + ' 70 L' + (nx - 2) + ' 84" fill="none" stroke="' + col + '" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>';
       }
       if (mitSilben) {
-        var textX = dauer > 1 ? (padX + (pos + dauer * 0.5) * schritt) : (typ === "loli" ? (nx + schritt * 0.25) : nx);
-        svg += '<text x="' + textX + '" y="118" text-anchor="middle" font-size="14" font-weight="800" fill="' + col + '">' + wort + '</text>';
+        if (typ === "loli") {
+          svg += '<text x="' + (nx - 10) + '" y="118" text-anchor="start" font-size="14" font-weight="800" fill="' + col + '">lo-</text>';
+          svg += '<text x="' + (nx + schritt * 0.5 - 6) + '" y="118" text-anchor="start" font-size="14" font-weight="800" fill="' + col + '">li</text>';
+        } else {
+          var silbenMap = {
+            da: Array.of("da"),
+            sch: Array.of("sch"),
+            bonbon: Array.of("bon-", "bon"),
+            kaugummi: Array.of("kau-", "gum-", "mi"),
+            gummibaerchen: Array.of("gum-", "mi-", "bär-", "chen")
+          };
+          var silben = silbenMap[typ] || Array.of(wort);
+          silben.forEach(function (silbe, sIdx) {
+            var sx = padX + (pos + sIdx) * schritt + onsetOffset - 10;
+            svg += '<text x="' + sx + '" y="118" text-anchor="start" font-size="14" font-weight="800" fill="' + col + '">' + silbe + '</text>';
+          });
+        }
       }
+
+
       pos += dauer;
     });
     svg += '<line id="k11-playhead" x1="' + (padX + onsetOffset) + '" y1="12" x2="' + (padX + onsetOffset) + '" y2="' + (h - 12) + '" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" style="display:none;"/>';
@@ -309,6 +326,57 @@
     });
     setTimeout(function () { if (onStep) onStep(-1); if (onDone) onDone(); }, zeit + 80);
   }
+    const KAP11_INTROS = {
+    1: {
+      titel: "11.1 Süssigkeiten-Notenwerte: lo-li & da",
+      icon: "🍭",
+      farbe: "#f97316",
+      text: "Zwei <b>Achtelnoten</b> sind oben mit einem Querbalken verbunden und heissen <b>«lo-li»</b>. Sie teilen sich gemeinsam <b>genau 1 Schlag</b> – sind also doppelt so schnell wie ein <b>«da»</b>!",
+      merksatz: "💡 <b>Profi-Tipp:</b> Hör dir das Beispiel unten an – auf jeden Schlag der Pop-Band passen zwei schnelle Silben: <b>lo-li</b>!",
+      muster: Array.of("da", "loli", "da", "loli")
+    },
+    2: {
+      titel: "11.2 Schläge zusammenzählen",
+      icon: "🧮",
+      farbe: "#ea580c",
+      text: "Beim Zusammenzählen gilt: Ein Paar Achtel (<b>lo-li</b>) zählt zusammen <b>1 Schlag</b> – genau wie <b>da</b> (1) oder <b>sch</b> (1). <b>bon-bon</b> zählt 2 und <b>kau-gum-mi</b> 3 Schläge.",
+      merksatz: "💡 <b>Beispiel unten:</b> <b>lo-li</b> (1) + <b>bon-bon</b> (2) + <b>da</b> (1) = <b>4 Schläge</b>!",
+      muster: Array.of("loli", "bonbon", "da")
+    },
+    3: {
+      titel: "11.3 Live-Tap-Groove: da & lo-li",
+      icon: "🥁",
+      farbe: "#d97706",
+      text: "Jetzt spielst du selbst zur Pop-Band! Bei <b>da</b> drückst du einmal pro Schlag – bei <b>lo-li</b> tippst du zweimal schnell hintereinander (<b>lo</b> auf den Schlag, <b>li</b> genau dazwischen).",
+      merksatz: "💡 <b>Profi-Tipp:</b> Lass dir jeden Groove vorher einmal mit dem Button <i>«Klavier &amp; Pop-Band anhören»</i> vorspielen!",
+      muster: Array.of("da", "da", "loli", "da")
+    },
+    4: {
+      titel: "11.4 Live-Tap-Groove: Lange Noten & sch",
+      icon: "🎸",
+      farbe: "#0284c7",
+      text: "Hier kommen ausgehaltene Noten und Pausen dazu: Halte <b>bon-bon</b> (2) und <b>kau-gum-mi</b> (3) gedrückt, bis der grüne Balken voll ist – und lass bei der Pause <b>sch</b> den Finger oben!",
+      merksatz: "💡 <b>Achtung:</b> Nicht zu früh loslassen! Erst wenn der grüne Balken ganz am Ende ankommt, den Finger heben.",
+      muster: Array.of("loli", "bonbon", "sch")
+    },
+    5: {
+      titel: "11.5 Rhythmus-Entdecker (Hör-Quiz)",
+      icon: "👂",
+      farbe: "#8b5cf6",
+      text: "Das Klavier spielt dir einen Rhythmus vor – und du erkennst ihn im Notenbild wieder! Achte darauf, wo zwei schnelle Achtel (<b>lo-li</b>) stehen und wo ein Ton lange ausgehalten wird.",
+      merksatz: "💡 <b>Profi-Tipp:</b> Sprich die Silben beim Zuhören leise mit (z. B. <i>lo-li – kau-gum-mi</i>)!",
+      muster: Array.of("loli", "kaugummi")
+    },
+    6: {
+      titel: "11.6 Boss-Challenge: Trommel-Meister",
+      icon: "👑",
+      farbe: "#e11d48",
+      text: "Im grossen Kapitel-Finale wartet ein <b>10-Grooves-Mix</b> zur Pop-Band auf dich: schnelle <b>lo-li</b>-Achtel, ausgehaltene <b>bon-bon</b>-, <b>kau-gum-mi</b>- und <b>gum-mi-bär-chen</b>-Noten sowie <b>sch</b>-Pausen!",
+      merksatz: "💡 <b>Boss-Tipp:</b> Zähle die 4 Vorzähl-Klicks ruhig mit – dann startest du exakt auf die 1!",
+      muster: Array.of("da", "loli", "sch", "loli")
+    }
+  };
+
 
   function holeStyles11() {
     return "<style>.k11-wrap{max-width:760px;margin:0 auto;padding:14px;text-align:center}.k11-head{display:flex;justify-content:space-between;align-items:center;background:#fff7ed;border:2px solid #f97316;border-radius:16px;padding:10px 16px;margin-bottom:12px}.k11-badge{background:#f97316;color:#fff;font-weight:800;padding:5px 12px;border-radius:999px}.k11-card{background:#fff;border:3px solid #fed7aa;border-radius:22px;padding:20px;box-shadow:0 8px 22px rgba(0,0,0,0.07)}.k11-btn{background:#f97316;color:#fff;border:none;border-radius:14px;padding:11px 20px;font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #c2410c}.k11-btn-sec{background:#ffedd5;color:#9a3412;box-shadow:0 4px 0 #fdba74}.k11-btn:disabled{opacity:0.45;cursor:not-allowed}.k11-tap{background:#ea580c;color:#fff;border:none;border-radius:999px;padding:18px 40px;font-size:1.25rem;font-weight:800;cursor:pointer;box-shadow:0 6px 0 #9a3412;user-select:none}.k11-tap.held{background:#16a34a;transform:translateY(3px);box-shadow:0 3px 0 #15803d}.k11-fb{min-height:28px;font-weight:700;font-size:1.1rem;margin-top:10px}.k11-ok{color:#059669}.k11-err{color:#dc2626}</style>";
@@ -660,15 +728,42 @@
     });
   }
 
+  function zeigeKap11Intro(nr, startFn) {
+    var info = KAP11_INTROS[nr];
+    if (!info) { startFn(); return; }
+
+    document.getElementById("main-content").innerHTML = holeStyles11() +
+      '<div style="max-width:760px; margin:0 auto; padding:14px 14px 0;">' +
+        '<button type="button" class="btn-ghost" onclick="zeigeKapitel(11)">← Zurück zum Kapitel</button>' +
+      '</div>' +
+      '<div class="k11-wrap">' +
+        '<div class="k11-card" style="border-top:6px solid ' + info.farbe + '; border-color:#e2e8f0; padding:26px 22px;">' +
+          '<div style="font-size:46px; margin-bottom:6px;">' + info.icon + '</div>' +
+          '<h2 style="margin-bottom:10px; color:#0f172a;">' + info.titel + '</h2>' +
+          '<p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">' + info.text + '</p>' +
+          '<div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:14px; padding:12px 16px; font-size:14px; color:#1e293b; max-width:560px; margin:0 auto 14px;">' + info.merksatz + '</div>' +
+          '<div style="margin:10px auto 12px;">' + baueRhythmusSvg11(info.muster, -1, 520, true) + '</div>' +
+          '<div style="margin-bottom:16px;">' +
+            '<button type="button" class="btn-ghost" id="btn-kap11-intro-hear">🔊 Beispiel mit Pop-Band anhören</button>' +
+          '</div>' +
+          '<button type="button" class="btn-primary" style="background:' + info.farbe + '; font-size:17px; padding:12px 28px;" id="btn-kap11-intro-start">Alles klar, los geht’s! ▶</button>' +
+        '</div>' +
+      '</div>';
+
+    document.getElementById("btn-kap11-intro-hear").onclick = function () { spieleMuster11(info.muster, null, null, true); };
+    document.getElementById("btn-kap11-intro-start").onclick = function () { startFn(); };
+  }
+
   window.starteKap11Spiel = function (nr) {
     if (typeof appMusik !== "undefined" && appMusik.stop) appMusik.stop();
     window.onkeydown = null;
     window.onkeyup = null;
-    if (nr === 1) starteKap11Spiel1();
-    else if (nr === 2) starteKap11Spiel2();
-    else if (nr === 3) starteKap11Spiel3();
-    else if (nr === 4) starteKap11Spiel4();
-    else if (nr === 5) starteKap11Spiel5();
-    else if (nr === 6) starteKap11Spiel6();
+    if (nr === 1) zeigeKap11Intro(1, starteKap11Spiel1);
+    else if (nr === 2) zeigeKap11Intro(2, starteKap11Spiel2);
+    else if (nr === 3) zeigeKap11Intro(3, starteKap11Spiel3);
+    else if (nr === 4) zeigeKap11Intro(4, starteKap11Spiel4);
+    else if (nr === 5) zeigeKap11Intro(5, starteKap11Spiel5);
+    else if (nr === 6) zeigeKap11Intro(6, starteKap11Spiel6);
   };
+
 })();

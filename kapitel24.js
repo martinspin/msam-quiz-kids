@@ -91,6 +91,92 @@ function zeichneKap24RhythmusSVG(symbole, takt = "") {
 
   return `<svg viewBox="0 0 ${breite} 86" style="width:100%; max-height:92px; height:auto; display:block; margin:0 auto;">${inner}</svg>`;
 }
+const KAP24_INTROS = {
+  1: {
+    titel: "24.1 Wellen-Sprint: Artikulation &amp; hoher Violinschlüssel 🌊",
+    icon: "🌊",
+    farbe: "#0891b2",
+    text: "Erster Sprint im Stufe-4-Finale! Du prüfst die hohen Töne über dem Notensystem (<b>e’’, f’’, g’’</b>) und die drei Spielweisen <b>staccato</b> (Punkt), <b>legato</b> (Bindebogen) und <b>tenuto</b> (Querstrich).",
+    merksatz: "💡 <b>Spickzettel:</b> <b>g’’</b> sitzt direkt über der 5. Linie • <b>Punkt</b> = kurz hüpfen • <b>Bogen</b> = weich verbinden • <b>Strich</b> = breit aushalten!",
+    noten: Array.of({ stufe: 7, label: "e''" }, { stufe: 8, label: "f''" }, { stufe: 9, label: "g''" }),
+    artikulation: "legato",
+    midi: Array.of(76, 77, 79)
+  },
+  2: {
+    titel: "24.2 Tonleiter-Riff: C-Dur &amp; G-Dur im Turbo 🎸",
+    icon: "🎸",
+    farbe: "#16a34a",
+    text: "Jetzt wird es harmonisch: Wiederhole den Bauplan jeder Dur-Tonleiter (<b>Halbtonschritte bei 3–4 &amp; 7–8</b>), den Leitton <b>fis’’ (♯)</b> in G-Dur sowie die Dreiklänge <b>c’–e’–g’</b> und <b>g’–h’–d’’</b>!",
+    merksatz: "💡 <b>Dur-Formel:</b> Zwei gleiche <b>Tetrachorde (G–G–H)</b> + Ganzton-Brücke • G-Dur braucht <b>1 ♯ (fis)</b>!",
+    noten: Array.of({ stufe: -2, label: "c'" }, { stufe: 0, label: "e'" }, { stufe: 2, label: "g'" }, { stufe: 5, label: "c''" }),
+    midi: Array.of(60, 64, 67, 72)
+  },
+  3: {
+    titel: "24.3 Sonar-Radar: Intervalle hören 📡",
+    icon: "📡",
+    farbe: "#4f46e5",
+    text: "Spitze deine Ohren! Das Unterwasser-Sonar sendet <b>5 verschiedene Intervalle</b> von der engen <b>Sekunde (2)</b> über <b>Terz (3)</b>, <b>Quarte (4)</b> und <b>Quinte (5)</b> bis zur grossen <b>Oktave (8)</b>.",
+    merksatz: "💡 <b>Hör-Kompass:</b> <b>Terz</b> = Kuckuck • <b>Quarte</b> = Tatütata • <b>Quinte</b> = Star Wars / Funkel-Stern • <b>Oktave</b> = gleicher Tonname tief &amp; hoch!",
+    noten: Array.of({ stufe: -2, label: "c'" }, { stufe: 2, label: "g'" }),
+    midi: Array.of(60, 67)
+  },
+  4: {
+    titel: "24.4 Konditorei-Express: Sechzehntel &amp; Auftakt 🍫",
+    icon: "🍫",
+    farbe: "#0e7490",
+    text: "Rhythmus-Check im Konditorei-Express! Erkenne <b>Scho-ko-la-de</b>, <b>Nuss-gip-fel</b>, <b>Mar-zi-pan</b> und <b>Pra-li-ne</b> – und berechne den fehlenden Schlusstakt zur <b>Auftakt-Regel</b>!",
+    merksatz: "💡 <b>Goldene Auftakt-Regel:</b> <b>Auftakt + Schlusstakt = immer genau 1 vollständiger Takt!</b>",
+    symbole: Array.of("schoko", "nuss", "marzi", "praline"),
+    takt: "4/4"
+  },
+  5: {
+    titel: "24.5 Delfin-Slalom: Alles querbeet 🐬",
+    icon: "🐬",
+    farbe: "#0d9488",
+    text: "Im <b>Delfin-Slalom</b> wechseln die Disziplinen an jedem Tor: Artikulation, hoher Violinschlüssel, Dur-Vorzeichen, Intervalle, Sechzehntel und Auftakt!",
+    merksatz: "💡 <b>Slalom-Taktik:</b> Lies oben im Kopf zuerst die <b>Kategorie</b> – dann weisst du sofort, welche Regel gefragt ist!",
+    noten: Array.of({ stufe: 5, label: "c''" }, { stufe: 7, label: "e''" }, { stufe: 9, label: "g''" }),
+    midi: Array.of(72, 76, 79)
+  },
+  6: {
+    titel: "24.6 Finale: Die grosse Stufe-4-Meisterprüfung 🏆",
+    icon: "🏆",
+    farbe: "#ca8a04",
+    text: "Jetzt geht es um das grosse <b>Stufe-4-Diplom</b>! In <b>8 Prüfungsstationen</b> zeigst du alles, was du in den Kapiteln 19 bis 23 gelernt hast.",
+    merksatz: "💡 <b>Prüfungs-Tipp:</b> Lass dir alle Klangbeispiele ruhig vorspielen und lies jede Frage bis zum Schluss!",
+    noten: Array.of({ stufe: -2, label: "c'" }, { stufe: 0, label: "e'" }, { stufe: 2, label: "g'" }, { stufe: 5, label: "c''" }),
+    midi: Array.of(60, 64, 67, 72)
+  }
+};
+
+function zeigeKap24Intro(nr, startFn) {
+  const info = KAP24_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  const visuell = info.noten
+    ? `<div id="kap24-intro-noten" style="margin:6px 0;"></div>`
+    : `<div style="width:100%; margin:8px 0; padding:10px 14px; background:#ecfeff; border:3px solid #0891b2; border-radius:16px; box-sizing:border-box;">${zeichneKap24RhythmusSVG(info.symbole, info.takt || "")}</div>`;
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(24)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        ${visuell}
+        ${info.midi ? `<div style="margin:6px 0 12px;"><button type="button" class="btn-ghost" id="btn-kap24-intro-hoeren">🔊 Beispiel anhören</button></div>` : ""}
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#f8fafc; border:2px solid #cbd5e1; border-radius:14px; padding:12px 16px; font-size:14px; color:#1e293b; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap24-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  if (info.noten) zeichneKap24System("kap24-intro-noten", { noten: info.noten, artikulation: info.artikulation });
+  if (info.midi) document.getElementById("btn-kap24-intro-hoeren").onclick = () => spieleKap24Toene(info.midi, 420, 0.55);
+  document.getElementById("btn-kap24-intro-start").onclick = () => startFn();
+}
 
 function starteKap24Spiel(nummer) {
   if (typeof appMusik !== "undefined") appMusik.stop();
@@ -106,7 +192,9 @@ function starteKap24Spiel(nummer) {
 // =========================================================
 // 24.1 Wellen-Sprint: Artikulation & hoher Violinschlüssel (bis g'')
 // =========================================================
-function starteKap24WellenSprint() {
+function starteKap24WellenSprint(skipIntro = false) {
+  if (!skipIntro) { zeigeKap24Intro(1, () => starteKap24WellenSprint(true)); return; }
+
   const aufgaben = Array.of(
     {
       noten: Array.of({ stufe: 7, farbe: "#0284c7" }),
@@ -195,7 +283,9 @@ function starteKap24WellenSprint() {
 // =========================================================
 // 24.2 Tonleiter-Riff: C-Dur & G-Dur im Turbo
 // =========================================================
-function starteKap24TonleiterRiff() {
+function starteKap24TonleiterRiff(skipIntro = false) {
+  if (!skipIntro) { zeigeKap24Intro(2, () => starteKap24TonleiterRiff(true)); return; }
+
   const aufgaben = Array.of(
     {
       noten: Array.of(
@@ -280,7 +370,9 @@ function starteKap24TonleiterRiff() {
 // =========================================================
 // 24.3 Sonar-Radar: Intervalle hören & erkennen
 // =========================================================
-function starteKap24SonarRadar() {
+function starteKap24SonarRadar(skipIntro = false) {
+  if (!skipIntro) { zeigeKap24Intro(3, () => starteKap24SonarRadar(true)); return; }
+
   const aufgaben = Array.of(
     {
       midi: Array.of(60, 62),
@@ -365,7 +457,9 @@ function starteKap24SonarRadar() {
 // =========================================================
 // 24.4 Konditorei-Express: Sechzehntel & Auftakt
 // =========================================================
-function starteKap24KonditoreiExpress() {
+function starteKap24KonditoreiExpress(skipIntro = false) {
+  if (!skipIntro) { zeigeKap24Intro(4, () => starteKap24KonditoreiExpress(true)); return; }
+
   const aufgaben = Array.of(
     {
       symbole: Array.of("schoko", "nuss", "marzi", "praline"),
@@ -443,17 +537,15 @@ function starteKap24KonditoreiExpress() {
 // =========================================================
 // 24.5 Delfin-Slalom: Alles querbeet
 // =========================================================
-function starteKap24DelfinSlalom() {
+function starteKap24DelfinSlalom(skipIntro = false) {
+  if (!skipIntro) { zeigeKap24Intro(5, () => starteKap24DelfinSlalom(true)); return; }
+
   const aufgaben = Array.of(
-        {
+    {
       kategorie: "Artikulation",
       frage: "Welches Artikulationszeichen verlangt, dass du jeden Ton voll und breit aushältst?",
       ok: "tenuto",
-      opts: Array.of(
-        "tenuto|Tenuto-Strich (–)",
-        "staccato|Staccato-Punkt (.)",
-        "legato|Legato-Bogen"
-      )
+      opts: Array.of("tenuto|Tenuto-Strich (–)", "staccato|Staccato-Punkt (.)", "legato|Legato-Bogen")
     },
     {
       kategorie: "Hoher Violinschlüssel",
@@ -524,7 +616,9 @@ function starteKap24DelfinSlalom() {
 // =========================================================
 // 24.6 Finale: Stufe-4-Meisterprüfung (8 Fragen + Diplom)
 // =========================================================
-function starteKap24Meisterpruefung() {
+function starteKap24Meisterpruefung(skipIntro = false) {
+  if (!skipIntro) { zeigeKap24Intro(6, () => starteKap24Meisterpruefung(true)); return; }
+
   const pruefung = Array.of(
     {
       thema: "1. Artikulation",
@@ -594,8 +688,7 @@ function starteKap24Meisterpruefung() {
     }
   );
 
-  let idx = 0;
-  let fehler = 0;
+  let idx = 0, fehler = 0;
 
   const render = (fb = "") => {
     if (idx >= pruefung.length) {
@@ -609,9 +702,7 @@ function starteKap24Meisterpruefung() {
     }
 
     const q = pruefung.at(idx);
-    const visual = q.noten
-      ? `<div id="kap24-noten-box"></div>`
-      : zeichneKap24RhythmusSVG(q.symbole, q.takt || "");
+    const visual = q.noten ? `<div id="kap24-noten-box"></div>` : zeichneKap24RhythmusSVG(q.symbole, q.takt || "");
     const btns = mischeZufallKap24(q.opts).map((e) => {
       const [v, l] = e.split("|");
       return `<button type="button" class="answer-btn" style="background:#fefce8; border-color:#ca8a04; color:#713f12;" onclick="k24A6('${v}')">${l}</button>`;

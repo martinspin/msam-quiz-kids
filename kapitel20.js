@@ -32,16 +32,87 @@ function zeichneKap20Noten(containerId, stufenListe, aktivIdx = -1, farbe = "#db
   });
 }
 
+const KAP20_INTROS = {
+  1: {
+    titel: "20.1 Gipfel-Seilbahn: Die 4 Anker-Töne (g’, c’’, e’’, g’’)",
+    icon: "🚡",
+    farbe: "#0284c7",
+    text: "Ganz oben über dem Notensystem helfen dir <b>4 starke Anker-Töne</b> als Berg-Stationen: <b>g’</b> (2. Linie), <b>c’’</b> (3. Zwischenraum), <b>e’’</b> (4. Zwischenraum) und ganz oben auf dem Gipfel das <b>g’’</b> (direkt über der 5. Linie)!",
+    merksatz: "💡 <b>Anker-Merkhilfe:</b> <b>g’</b> (Linie 2) → <b>c’’</b> (Lücke 3) → <b>e’’</b> (Lücke 4) → <b>g’’</b> (oben auf der 5. Linie)!",
+    stufen: Array.of(2, 5, 7, 9)
+  },
+  2: {
+    titel: "20.2 UFO-Laser-Abwehr (h’ bis g’’)",
+    icon: "🛸",
+    farbe: "#dc2626",
+    text: "Alarm im Weltall! Jetzt kommen auch die Zwischen-Töne <b>h’</b> (3. Linie), <b>d’’</b> (4. Linie) und <b>f’’</b> (5. Linie) dazu. Erkenne die Höhe blitzschnell am Anker <b>c’’</b> und <b>g’’</b> und schiesse das UFO ab, bevor es landet!",
+    merksatz: "💡 <b>Linien-Trick oben:</b> 3. Linie = <b>h’</b> • 4. Linie = <b>d’’</b> • 5. Linie = <b>f’’</b> – und darüber sitzt das <b>g’’</b>!",
+    stufen: Array.of(4, 5, 6, 7, 8, 9)
+  },
+  3: {
+    titel: "20.3 Klavier-Slalom (g’ bis g’’)",
+    icon: "⛷️",
+    farbe: "#2563eb",
+    text: "Jetzt überträgst du die hohen Noten auf die Klaviatur! Auf den Tasten ist nur der Anker <b>c’’</b> beschriftet – von dort wedelst du nach links zu <b>g’, a’, h’</b> oder nach rechts bis zum hohen <b>g’’</b>!",
+    merksatz: "💡 <b>Tasten-Kompass:</b> Links neben <b>c’’</b> liegen <b>h’, a’, g’</b> – rechts daneben geht es hoch über <b>d’’, e’’, f’’</b> bis <b>g’’</b>!",
+    stufen: Array.of(2, 3, 4, 5, 6, 7, 8, 9)
+  },
+  4: {
+    titel: "20.4 Die Dschungel-Brücke (10 Planken)",
+    icon: "🌴",
+    farbe: "#d97706",
+    text: "Baue mit zwei 5er-Melodien eine sichere Brücke über beide Dschungel-Schluchten! Die Note, die gerade dran ist, leuchtet immer <b>orange</b> auf – spiele sie auf der Klaviatur, um die nächste Planke zu legen.",
+    merksatz: "💡 <b>Brücken-Tipp:</b> Lies die Schritte &amp; Sprünge zwischen den Noten – die Tasten sind hier zur Hilfe alle beschriftet!",
+    stufen: Array.of(5, 7, 9, 8, 7)
+  },
+  5: {
+    titel: "20.5 Boss-Battle: Der Gipfel-Drache! 🐉",
+    icon: "🐉",
+    farbe: "#e11d48",
+    text: "Ganz oben auf dem Gipfel wartet der Drache! Kontere alle <b>10 Feuerbälle</b> abwechselnd mit dem richtigen <b>Tonnamen</b> und der passenden <b>Klaviertaste</b> – du hast <b>3 Herzen ❤️❤️❤️</b>!",
+    merksatz: "💡 <b>Drachen-Taktik:</b> Orientiere dich bei jeder Note sofort am 3. Zwischenraum (<b>c’’</b>) oder an der 5. Linie (<b>f’’ / g’’</b>)!",
+    stufen: Array.of(2, 5, 7, 9)
+  }
+};
+
+function zeigeKap20Intro(nr, startFn) {
+  const info = KAP20_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(20)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div id="kap20-intro-noten" style="margin:6px 0;"></div>
+        <div style="margin:6px 0 12px;">
+          <button type="button" class="btn-ghost" onclick="spieleKap20Ton(67,0.4); setTimeout(()=>spieleKap20Ton(72,0.4),220); setTimeout(()=>spieleKap20Ton(76,0.4),440); setTimeout(()=>spieleKap20Ton(79,0.6),660);">🔊 Anker g’ – c’’ – e’’ – g’’ anhören</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#f0f9ff; border:2px solid #bae6fd; border-radius:14px; padding:12px 16px; font-size:14px; color:#0c4a6e; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap20-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  zeichneKap20Noten("kap20-intro-noten", info.stufen, -1, info.farbe);
+  document.getElementById("btn-kap20-intro-start").onclick = () => startFn();
+}
+
 function starteKap20Spiel(nr) {
+  if (typeof appMusik !== "undefined") appMusik.stop();
   if (nr === 1) starteKap20Seilbahn();
   else if (nr === 2) starteKap20UfoAbwehr();
   else if (nr === 3) starteKap20Slalom();
   else if (nr === 4) starteKap20Bruecke();
   else starteKap20Boss();
 }
-
 // 20.1 Seilbahn auf den Säntis – 10 Stationen (Anker-Töne g’, c’’, e’’, g’’)
-function starteKap20Seilbahn() {
+function starteKap20Seilbahn(skipIntro = false) {
+  if (!skipIntro) { zeigeKap20Intro(1, () => starteKap20Seilbahn(true)); return; }
+
   const anker = KAP20_TOENE.filter((t) => t.anker);
   const ziele = Array.of(
     anker.at(0), anker.at(1), anker.at(2), anker.at(3),
@@ -134,9 +205,10 @@ function starteKap20Seilbahn() {
   };
   render();
 }
-
 // 20.2 UFO-Laser-Abwehr – 10 UFOs (Alle Noten h’ bis g’’)
-function starteKap20UfoAbwehr() {
+function starteKap20UfoAbwehr(skipIntro = false) {
+  if (!skipIntro) { zeigeKap20Intro(2, () => starteKap20UfoAbwehr(true)); return; }
+
   const bereich = KAP20_TOENE.filter((t) => t.stufe >= 4);
   let abschuesse = 0;
   const zielAbschuesse = 10;
@@ -225,8 +297,11 @@ function starteKap20UfoAbwehr() {
     }
   };
 }
+
 // 20.3 Ski-Slalom auf dem Klavier – 10 Tore
-function starteKap20Slalom() {
+function starteKap20Slalom(skipIntro = false) {
+  if (!skipIntro) { zeigeKap20Intro(3, () => starteKap20Slalom(true)); return; }
+
   let tore = 0;
   const zielTore = 10;
   let torY = 10;
@@ -306,9 +381,10 @@ function starteKap20Slalom() {
     }
   };
 }
-
 // 20.4 Die Dschungel-Brücke – 10 Planken (2 Schluchten à 5 Töne = 10 Töne)
-function starteKap20Bruecke() {
+function starteKap20Bruecke(skipIntro = false) {
+  if (!skipIntro) { zeigeKap20Intro(4, () => starteKap20Bruecke(true)); return; }
+
   const levelListe = Array.of(
     Array.of(KAP20_TOENE.at(3), KAP20_TOENE.at(5), KAP20_TOENE.at(7), KAP20_TOENE.at(6), KAP20_TOENE.at(5)),
     Array.of(KAP20_TOENE.at(0), KAP20_TOENE.at(2), KAP20_TOENE.at(4), KAP20_TOENE.at(5), KAP20_TOENE.at(7))
@@ -365,7 +441,9 @@ function starteKap20Bruecke() {
 }
 
 // 20.5 Boss-Battle: Der Gipfel-Drache – 10 Treffer
-function starteKap20Boss() {
+function starteKap20Boss(skipIntro = false) {
+  if (!skipIntro) { zeigeKap20Intro(5, () => starteKap20Boss(true)); return; }
+
   let dracheHp = 10;
   let spielerHp = 3;
   let aktTon = KAP20_TOENE.at(7);
@@ -378,7 +456,7 @@ function starteKap20Boss() {
 
   const render = (fb = "") => {
     if (spielerHp <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:26px;"><div style="font-size:52px;">🔥</div><h2>Der Drache war diesmal schneller!</h2><p class="quiz-hint">Starte sofort deine Revanche auf dem Gipfel!</p><button type="button" class="btn-primary" onclick="starteKap20Boss()">Revanche starten ⚔️</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:26px;"><div style="font-size:52px;">🔥</div><h2>Der Drache war diesmal schneller!</h2><p class="quiz-hint">Starte sofort deine Revanche auf dem Gipfel!</p><button type="button" class="btn-primary" onclick="starteKap20Boss(true)">Revanche starten ⚔️</button></div>`;
       return;
     }
     if (dracheHp <= 0) {

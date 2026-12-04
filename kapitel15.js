@@ -95,6 +95,72 @@ function zeigeKap15Erklaerung(onWeiter) {
   document.getElementById("kap15-ok").onclick = onWeiter;
 }
 
+const KAP15_INTROS = {
+  1: {
+    titel: "15.1 Das Be (♭) entdecken",
+    icon: "♭",
+    farbe: "#0d9488",
+    text: "Ein <b>Be (♭)</b> vor einer Note funktioniert genau umgekehrt zum Kreuz: Es schiebt den Stammton um einen <b>Halbton nach links (tiefer)</b> auf die schwarze Taste!",
+    merksatz: "💡 <b>Richtungs-Merkhilfe:</b> <b>♭</b> sieht aus wie ein kleiner Bauch nach links → immer <b>einen Schritt nach links (tiefer)</b>!"
+  },
+  2: {
+    titel: "15.2 Die ♭-Wort-Fabrik",
+    icon: "🏭",
+    farbe: "#0f766e",
+    text: "Mit einem <b>♭</b> bekommen die Stammtöne die Endung <b>«-es»</b> (oder nur <b>«-s»</b> bei Vokalen): Aus D wird <b>Des</b>, aus G wird <b>Ges</b>, aus E wird <b>Es</b> und aus A wird <b>As</b>.",
+    merksatz: "💡 <b>Achtung Spezial-Ausnahme:</b> Aus <b>H + ♭</b> wird nicht «Hes», sondern einfach nur <b>B</b>!"
+  },
+  3: {
+    titel: "15.3 Halbton-Fahrstuhl &amp; ♭-Schatzsuche",
+    icon: "💎",
+    farbe: "#0284c7",
+    text: "Gehe auf der Klaviatur immer von der weissen Stamm-Taste einen halben Ton nach links: Links neben D liegt <b>des</b>, links neben E liegt <b>es</b>, und vor G, A, H liegen <b>ges, as, b</b>!",
+    merksatz: "💡 <b>Gruppen-Trick:</b> Zwillinge = <b>des, es</b> • Drillinge = <b>ges, as, b</b>!"
+  },
+  4: {
+    titel: "15.4 ♭-Kärtchen auf Tasten ziehen",
+    icon: "🏷️",
+    farbe: "#7c3aed",
+    text: "Ziehe jedes bunte <b>♭-Kärtchen</b> auf die genau passende schwarze Taste (oder tippe zuerst das Kärtchen und danach die Taste an).",
+    merksatz: "💡 <b>Schnell-Check:</b> Schau immer auf die weisse Taste <b>rechts</b> neben der schwarzen Taste – von ihr hat sie ihren Namen!"
+  },
+  5: {
+    titel: "15.5 Geheime Zwillinge (♯ = ♭)",
+    icon: "👯",
+    farbe: "#d97706",
+    text: "Jede schwarze Taste hat <b>zwei Geheimnamen</b>: Von links erhöht trägt sie ein <b>♯</b>, von rechts erniedrigt trägt sie ein <b>♭</b>!",
+    merksatz: "💡 <b>Alle 5 Zwillingspaare:</b> <b>cis = des</b> • <b>dis = es</b> • <b>fis = ges</b> • <b>gis = as</b> • <b>ais = b</b>!"
+  },
+  6: {
+    titel: "15.6 Boss-Challenge: ♭-Tasten-Meister",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Im grossen ♭-Finale löst du <b>10 gemischte Detektiv-Rätsel und Schnell-Checks</b> rund um <b>des, es, ges, as</b> und <b>b</b>!",
+    merksatz: "💡 <b>Meister-Regel:</b> Alle 5 ♭-Namen auswendig: <b>Des – Es – Ges – As – B</b>!"
+  }
+};
+
+function zeigeKap15Intro(nr, startFn) {
+  const info = KAP15_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(15)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#f0fdfa; border:2px solid #99f6e4; border-radius:14px; padding:12px 16px; font-size:14px; color:#134e4a; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap15-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap15-intro-start").onclick = () => startFn();
+}
+
 function starteKap15Spiel(nummer) {
   if (typeof appMusik !== "undefined") appMusik.stop();
   if (nummer === 1) zeigeKap15Erklaerung(() => starteKap15Regeln());

@@ -20,12 +20,10 @@ function spieleEinzeltonArtikuliert(midi, art, level = 0.32) {
   const t0 = ctx.currentTime + 0.01;
   const freq = 440 * Math.pow(2, (midi - 69) / 12);
 
-  // Warmer Filter (nimmt alle scharfen Synthi-Höhen weg)
   const filter = ctx.createBiquadFilter();
   filter.type = "lowpass";
   filter.frequency.setValueAtTime(art === "tenuto" ? 1350 : 1050, t0);
 
-  // Grundton (weicher Sinus)
   const osc1 = ctx.createOscillator();
   const gain1 = ctx.createGain();
   osc1.type = "sine";
@@ -35,7 +33,6 @@ function spieleEinzeltonArtikuliert(midi, art, level = 0.32) {
   gain1.gain.setValueAtTime(staerke * 0.88, t0 + Math.max(attack + 0.01, dauer - 0.04));
   gain1.gain.exponentialRampToValueAtTime(0.0001, t0 + dauer);
 
-  // Sanfter Oktav-Oberton (klingt schnell ab wie ein Filzhammer)
   const osc2 = ctx.createOscillator();
   const gain2 = ctx.createGain();
   osc2.type = "sine";
@@ -55,7 +52,6 @@ function spieleEinzeltonArtikuliert(midi, art, level = 0.32) {
   osc1.stop(t0 + dauer + 0.02);
   osc2.stop(t0 + dauer + 0.02);
 }
-
 
 function spieleArtikulationsMelodie(art, motivIdx = 0, onNote = null) {
   const motiv = KAP19_MOTIVE[motivIdx % KAP19_MOTIVE.length];
@@ -82,8 +78,98 @@ function zeichneKap19Noten(containerId, art, motivIdx = 0, aktivIdx = -1) {
   });
 }
 
+const KAP19_INTROS = {
+  1: {
+    titel: "19.1 Das Klang-Labor: legato, staccato &amp; non-legato",
+    icon: "🎹",
+    farbe: "#2563eb",
+    text: "In diesem Klang-Labor probierst du die drei wichtigsten Spielweisen selbst aus: erst <b>legato</b> (weich verbunden ohne Absetzen), dann <b>staccato</b> (kurz hüpfend) und zum Schluss <b>non-legato / tenuto</b> (breit &amp; einzeln abgesetzt)!",
+    merksatz: "💡 <b>Labor-Tipp:</b> Beim <b>legato</b> gleitest du mit dem Finger von Taste zu Taste – beim <b>staccato</b> tippst du die Tasten blitzschnell an!",
+    art: "legato"
+  },
+  2: {
+    titel: "19.2 Tier-Orchester: Zeichen &amp; Geschichten",
+    icon: "🐾",
+    farbe: "#0d9488",
+    text: "Jedes Tier im Orchester bewegt sich anders – und hat sein eigenes Notenzeichen: Der <b>grosse Bogen (legato)</b> gleitet weich wie ein Schwan, der <b>kleine Punkt (staccato)</b> hüpft wie ein Frosch und der <b>waagrechte Strich (tenuto)</b> schreitet breit wie ein Elefant!",
+    merksatz: "💡 <b>Zeichen-Merkhilfe:</b> <b>Bogen</b> = verbinden (legato) • <b>Punkt</b> = kurz abspringen (staccato) • <b>Strich</b> = voll aushalten (tenuto)!",
+    art: "staccato"
+  },
+  3: {
+    titel: "19.3 Der Echo-Papagei Koko",
+    icon: "🦜",
+    farbe: "#0284c7",
+    text: "Papagei Koko singt dir eine kurze Melodie vor – höre ganz genau auf die Pausen zwischen den Tönen: Kleben die Töne weich zusammen (<b>legato</b>), hüpfen sie kurz (<b>staccato</b>) oder klingen sie voll aus (<b>tenuto</b>)?",
+    merksatz: "💡 <b>Hör-Tipp:</b> Teste unten kurz alle drei Spielweisen im direkten Vergleich, bevor Koko loslegt!",
+    art: "legato"
+  },
+  4: {
+    titel: "19.4 Blitz-Detektiv mit Kombo-Feuer",
+    icon: "⚡",
+    farbe: "#d97706",
+    text: "Schau blitzschnell ins Notenbild und erkenne das Artikulationszeichen! Für jede richtige Antwort in Folge wächst dein <b>Kombo-Feuer</b>!",
+    merksatz: "💡 <b>Augen-Check:</b> <b>Bogen</b> über/unter den Noten = legato • <b>Punkte</b> am Notenkopf = staccato • <b>Striche</b> am Notenkopf = tenuto!",
+    art: "tenuto"
+  },
+  5: {
+    titel: "19.5 Live-Dirigent:in im Film-Orchester",
+    icon: "🪄",
+    farbe: "#7c3aed",
+    text: "Du stehst am Dirigentenpult und begleitest <b>5 Filmszenen</b>! Entscheide passend zur Stimmung auf der Leinwand, welchen Spiel-Einsatz das Orchester braucht.",
+    merksatz: "💡 <b>Regie-Tipp:</b> Wasser &amp; Schlaflied = <b>legato</b> • Regentropfen &amp; Eichhörnchen = <b>staccato</b> • Königsfest = <b>tenuto</b>!",
+    art: "legato"
+  },
+  6: {
+    titel: "19.6 Das grosse Konzert-Finale (mit 3 Herzen!)",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Im grossen Abschluss-Konzert wartet ein Mix aus <b>Hören, Notenlesen und Tier-Szenen</b>! Du startest mit <b>3 Herzen ❤️❤️❤️</b> – hol dir den Gold-Pokal!",
+    merksatz: "💡 <b>Konzert-Regel:</b> Lass dir Hör-Aufgaben ruhig zweimal vorspielen, bevor du dich festlegst!",
+    art: "staccato"
+  }
+};
+
+function zeigeKap19Intro(nr, startFn) {
+  const info = KAP19_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(19)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div id="kap19-intro-noten" style="margin:6px 0;"></div>
+        <div style="margin:8px 0 14px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-ghost" onclick="spieleArtikulationsMelodie('legato', 0)">🌊 legato hören</button>
+          <button type="button" class="btn-ghost" onclick="spieleArtikulationsMelodie('staccato', 0)">🦘 staccato hören</button>
+          <button type="button" class="btn-ghost" onclick="spieleArtikulationsMelodie('tenuto', 0)">🛤️ tenuto hören</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#eff6ff; border:2px solid #bfdbfe; border-radius:14px; padding:12px 16px; font-size:14px; color:#1e3a8a; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap19-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  zeichneKap19Noten("kap19-intro-noten", info.art, 0);
+  document.getElementById("btn-kap19-intro-start").onclick = () => startFn();
+}
+
+function starteKap19Spiel(nummer) {
+  if (typeof appMusik !== "undefined") appMusik.stop();
+  if (nummer === 1) starteKap19HoerBasis();
+  if (nummer === 2) starteKap19Zeichen();
+  if (nummer === 3) starteKap19HoerTrio();
+  if (nummer === 4) starteKap19Notenbild();
+  if (nummer === 5) starteKap19Dirigent();
+  if (nummer === 6) starteKap19Mix();
+}
 // 19.1 Das Klang-Labor: 3 Stufen mit je 4 Tönen (1. Legato -> 2. Staccato -> 3. Non-Legato)
-function starteKap19HoerBasis() {
+function starteKap19HoerBasis(skipIntro = false) {
+  if (!skipIntro) { zeigeKap19Intro(1, () => starteKap19HoerBasis(true)); return; }
+
   const stufen = Array.of(
     {
       art: "legato",
@@ -337,9 +423,10 @@ function starteKap19HoerBasis() {
   pad.addEventListener("pointercancel", beendeGeste);
   window.addEventListener("pointerup", beendeGeste);
 }
-
 // 19.2 Tier-Orchester: Welches Zeichen passt zur Geschichte?
-function starteKap19Zeichen() {
+function starteKap19Zeichen(skipIntro = false) {
+  if (!skipIntro) { zeigeKap19Intro(2, () => starteKap19Zeichen(true)); return; }
+
   const tiere = Array.of(
     { tier: "🐱", name: "Schleich-Katze Mimi", text: "Mimi tippelt blitzschnell auf Zehenspitzen über die Klaviertasten!", richtig: "staccato" },
     { tier: "🦢", name: "Schwan Aurelia", text: "Aurelia gleitet ohne eine einzige Welle über den Abendsee.", richtig: "legato" },
@@ -381,7 +468,9 @@ function starteKap19Zeichen() {
 }
 
 // 19.3 Der Echo-Papagei: Hören & Nachmachen!
-function starteKap19HoerTrio() {
+function starteKap19HoerTrio(skipIntro = false) {
+  if (!skipIntro) { zeigeKap19Intro(3, () => starteKap19HoerTrio(true)); return; }
+
   const runden = Array.of("legato", "staccato", "tenuto", "staccato", "legato", "tenuto");
   let idx = 0;
 
@@ -409,9 +498,10 @@ function starteKap19HoerTrio() {
   };
   render();
 }
-
 // 19.4 Blitz-Detektiv mit Kombo-Feuer
-function starteKap19Notenbild() {
+function starteKap19Notenbild(skipIntro = false) {
+  if (!skipIntro) { zeigeKap19Intro(4, () => starteKap19Notenbild(true)); return; }
+
   const karten = Array.of("staccato", "legato", "tenuto", "legato", "staccato", "tenuto", "staccato", "legato");
   let idx = 0; let kombo = 0;
 
@@ -447,7 +537,9 @@ function starteKap19Notenbild() {
 }
 
 // 19.5 Live-Dirigent: Steuere das Orchester durch 5 Szenen!
-function starteKap19Dirigent() {
+function starteKap19Dirigent(skipIntro = false) {
+  if (!skipIntro) { zeigeKap19Intro(5, () => starteKap19Dirigent(true)); return; }
+
   const szenen = Array.of(
     { film: "🌅 Szene 1: Sonnenaufgang über dem See", auftrag: "Lass das Orchester weich wie Wasserwellen spielen!", ziel: "legato" },
     { film: "⛈️ Szene 2: Regentropfen tanzen auf dem Dach", auftrag: "Wechsle sofort zu kurzen, hüpfenden Tropfen!", ziel: "staccato" },
@@ -483,7 +575,9 @@ function starteKap19Dirigent() {
 }
 
 // 19.6 Das grosse Konzert-Finale (mit 3 Herzen!)
-function starteKap19Mix() {
+function starteKap19Mix(skipIntro = false) {
+  if (!skipIntro) { zeigeKap19Intro(6, () => starteKap19Mix(true)); return; }
+
   const fragen = Array.of(
     { typ: "hoeren", art: "staccato", frage: "Konzert-Check 1: Wie spielt der Pianist diese Stelle?", richtig: "staccato" },
     { typ: "bild", art: "tenuto", frage: "Konzert-Check 2: Welcher Strich steht hier am Notenkopf?", richtig: "tenuto" },
@@ -495,84 +589,7 @@ function starteKap19Mix() {
   let idx = 0; let leben = 3;
 
   const render = (fb = "") => {
-    if (leben <= 0) { document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Knapp am Gold-Pokal vorbei!</h2><p class="quiz-hint">Alle 3 Herzen verbraucht – starte gleich die nächste Vorstellung!</p><button type="button" class="btn-primary" onclick="starteKap19Mix()">Konzert neu starten</button></div>`; return; }
-    if (idx >= fragen.length) { abschliessenSpiel("kap19_6", 200, "Artikulations-Superstar! 🏆🎭", "Standing Ovations! Du beherrschst legato, staccato und tenuto mit Ohren, Augen und Fingern!"); return; }
-    const akt = fragen[idx];
-    const herzen = "❤️".repeat(leben) + "🤍".repeat(3 - leben);
-    const visuell = akt.typ === "bild" ? `<div id="kap19-finale-noten" style="margin:8px 0;"></div>` : akt.typ === "hoeren" ? `<button type="button" class="btn-primary" style="background:#2563eb; margin:10px auto; font-size:18px;" onclick="spieleArtikulationsMelodie('${akt.art}', ${idx})">🔊 Stelle anhören</button>` : `<div style="font-size:58px; margin:8px 0;">${akt.bild}</div>`;
-
-    document.getElementById("main-content").innerHTML = `
-      <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>🏆 Finale ${idx + 1} / ${fragen.length}</span><span>${herzen}</span></div>
-        ${visuell}
-        <h2>${akt.frage}</h2>
-        <p class="quiz-hint" style="min-height:24px; font-weight:700;">${fb || "Zeig dem Publikum dein Können!"}</p>
-        <div class="answer-grid" style="grid-template-columns:repeat(3, 1fr); margin-top:12px;">
-          <button type="button" class="answer-btn" style="font-size:17px; text-align:center;" onclick="checkKap19_6('legato')">🌊 legato</button>
-          <button type="button" class="answer-btn" style="font-size:17px; text-align:center;" onclick="checkKap19_6('staccato')">🦘 staccato</button>
-          <button type="button" class="answer-btn" style="font-size:17px; text-align:center;" onclick="checkKap19_6('tenuto')">🛤️ tenuto</button>
-        </div>
-      </div>`;
-    if (akt.typ === "bild") zeichneKap19Noten("kap19-finale-noten", akt.art, idx);
-    if (akt.typ === "hoeren") setTimeout(() => spieleArtikulationsMelodie(akt.art, idx), 250);
-  };
-  window.checkKap19_6 = (wahl) => {
-    if (wahl === fragen[idx].richtig) { idx++; render("Applaus! 👏✅"); }
-    else { leben--; if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch(); render("Daneben! (-1 Herz) ❌"); }
-  };
-  render();
-}
-
-// 19.5 Live-Dirigent: Steuere das Orchester durch 5 Szenen!
-function starteKap19Dirigent() {
-  const szenen = Array.of(
-    { film: "🌅 Szene 1: Sonnenaufgang über dem See", auftrag: "Lass das Orchester weich wie Wasserwellen spielen!", ziel: "legato" },
-    { film: "⛈️ Szene 2: Regentropfen tanzen auf dem Dach", auftrag: "Wechsle sofort zu kurzen, hüpfenden Tropfen!", ziel: "staccato" },
-    { film: "🏰 Szene 3: Grosses Königsfest", auftrag: "Jetzt feierlich, breit und majestätisch!", ziel: "tenuto" },
-    { film: "🐿️ Szene 4: Ein Eichhörnchen flitzt durch die Äste", auftrag: "Ganz flink und hüpfend!", ziel: "staccato" },
-    { film: "🌙 Szene 5: Schlaflied unterm Sternenhimmel", auftrag: "Sanft verbunden bis zum Schluss!", ziel: "legato" }
-  );
-  let idx = 0;
-
-  const render = (fb = "") => {
-    if (idx >= szenen.length) { abschliessenSpiel("kap19_5", 170, "Chef-Dirigent:in! 🪄👏", "Das Publikum tobt! Du hast das Orchester meisterhaft durch alle Szenen geführt!"); return; }
-    const akt = szenen[idx];
-    document.getElementById("main-content").innerHTML = `
-      <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>19.5 Live-Dirigent:in</span><span>Akt ${idx + 1} / ${szenen.length}</span></div>
-        <div style="background:#0f172a; color:#f8fafc; border-radius:16px; padding:16px; margin:8px 0;">
-          <div style="font-size:20px; font-weight:900; margin-bottom:6px;">${akt.film}</div>
-          <div style="font-size:15px; color:#cbd5e1;">${akt.auftrag}</div>
-        </div>
-        <p class="quiz-hint" style="min-height:24px; font-weight:700;">${fb || "Schwing deinen Taktstock und gib dem Orchester den Einsatz:"}</p>
-        <div class="answer-grid" style="grid-template-columns:1fr; margin-top:10px;">
-          <button type="button" class="answer-btn" style="font-size:17px;" onclick="checkKap19_5('legato')">🪄 Einsatz: legato (weich fliessend)</button>
-          <button type="button" class="answer-btn" style="font-size:17px;" onclick="checkKap19_5('staccato')">🪄 Einsatz: staccato (kurz hüpfend)</button>
-          <button type="button" class="answer-btn" style="font-size:17px;" onclick="checkKap19_5('tenuto')">🪄 Einsatz: tenuto (breit &amp; feierlich)</button>
-        </div>
-      </div>`;
-  };
-  window.checkKap19_5 = (wahl) => {
-    if (wahl === szenen[idx].ziel) { spieleArtikulationsMelodie(wahl, idx); idx++; render("Das Orchester spielt genau nach deinem Wunsch! 👏✅"); }
-    else { if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch(); render("Das passt noch nicht ganz zur Szene – versuch einen anderen Einsatz! ❌"); }
-  };
-  render();
-}
-
-// 19.6 Das grosse Konzert-Finale (mit 3 Herzen!)
-function starteKap19Mix() {
-  const fragen = Array.of(
-    { typ: "hoeren", art: "staccato", frage: "Konzert-Check 1: Wie spielt der Pianist diese Stelle?", richtig: "staccato" },
-    { typ: "bild", art: "tenuto", frage: "Konzert-Check 2: Welcher Strich steht hier am Notenkopf?", richtig: "tenuto" },
-    { typ: "tier", bild: "🦢", frage: "Konzert-Check 3: Welches Zeichen braucht der gleitende Schwan?", richtig: "legato" },
-    { typ: "hoeren", art: "legato", frage: "Konzert-Check 4: Hör genau hin – welche Spielweise ist das?", richtig: "legato" },
-    { typ: "bild", art: "staccato", frage: "Konzert-Check 5: Was bedeuten diese Punkte unter den Noten?", richtig: "staccato" },
-    { typ: "hoeren", art: "tenuto", frage: "Zugabe! Welche Spielweise beendet das Konzert?", richtig: "tenuto" }
-  );
-  let idx = 0; let leben = 3;
-
-  const render = (fb = "") => {
-    if (leben <= 0) { document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Knapp am Gold-Pokal vorbei!</h2><p class="quiz-hint">Alle 3 Herzen verbraucht – starte gleich die nächste Vorstellung!</p><button type="button" class="btn-primary" onclick="starteKap19Mix()">Konzert neu starten</button></div>`; return; }
+    if (leben <= 0) { document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Knapp am Gold-Pokal vorbei!</h2><p class="quiz-hint">Alle 3 Herzen verbraucht – starte gleich die nächste Vorstellung!</p><button type="button" class="btn-primary" onclick="starteKap19Mix(true)">Konzert neu starten</button></div>`; return; }
     if (idx >= fragen.length) { abschliessenSpiel("kap19_6", 200, "Artikulations-Superstar! 🏆🎭", "Standing Ovations! Du beherrschst legato, staccato und tenuto mit Ohren, Augen und Fingern!"); return; }
     const akt = fragen[idx];
     const herzen = "❤️".repeat(leben) + "🤍".repeat(3 - leben);

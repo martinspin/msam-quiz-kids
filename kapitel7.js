@@ -29,6 +29,74 @@
   function fanfare7() {
     spieleKlang7(Array.of(60, 64, 67, 72), false, 120);
   }
+  const KAP7_INTROS = {
+    1: {
+      titel: "7.1 Die Klang-Lupe: Halbton vs. Ganzton",
+      icon: "🔍",
+      farbe: "#06b6d4",
+      text: "Auf der Klaviertastatur ist der Schritt zur <b>direkt benachbarten Taste</b> (egal ob schwarz oder weiss) ein winziger <b>Halbton</b> 🐭. Liegt genau eine Taste dazwischen, ist es ein grösserer <b>Ganzton</b> 🐘.",
+      merksatz: "💡 <b>Profi-Tipp:</b> Tippe auf die beiden Beispiele unten und vergleiche, wie eng der Halbton klingt!",
+      beispiele: Array.of(
+        { label: "🐭 Halbton (C → Cis)", toene: Array.of(60, 61) },
+        { label: "🐘 Ganzton (C → D)", toene: Array.of(60, 62) }
+      )
+    },
+    2: {
+      titel: "7.2 Halbton oder Ganzton hören",
+      icon: "👂",
+      farbe: "#0284c7",
+      text: "Jetzt erkennst du den Unterschied nur mit den Ohren: Ein <b>Halbton</b> klingt ganz eng und reibend – fast so, als würden sich zwei Töne berühren. Ein <b>Ganzton</b> macht einen deutlich weiteren Schritt.",
+      merksatz: "💡 <b>Merkhilfe:</b> Denk an den Anfang der <i>«Weisser Hai»</i>-Melodie – das ist ein enger Halbton!",
+      beispiele: Array.of(
+        { label: "🐭 Beispiel Halbton", toene: Array.of(64, 65) },
+        { label: "🐘 Beispiel Ganzton", toene: Array.of(65, 67) }
+      )
+    },
+    3: {
+      titel: "7.3 Nach oben oder nach unten?",
+      icon: "↕️",
+      farbe: "#0ea5e9",
+      text: "Ein kleiner Halbton-Schritt kann aufwärts (<b>höher</b> ⬆) oder abwärts (<b>tiefer</b> ⬇) gehen. Achte genau darauf, ob der zweite Ton heller steigt oder dunkler sinkt.",
+      merksatz: "💡 <b>Profi-Tipp:</b> Summe die beiden Töne leise nach – geht deine Stimme hoch oder runter?",
+      beispiele: Array.of(
+        { label: "⬆ Nach oben (C → Cis)", toene: Array.of(60, 61) },
+        { label: "⬇ Nach unten (Cis → C)", toene: Array.of(61, 60) }
+      )
+    },
+    4: {
+      titel: "7.4 Melodie-Treppe (3 Töne)",
+      icon: "🪜",
+      farbe: "#10b981",
+      text: "Drei Töne hintereinander bilden eine kleine musikalische Bewegung: Sie können wie eine Treppe <b>nach oben steigen</b> 📈, <b>nach unten fallen</b> 📉 oder wie ein Berg <b>hoch und wieder zurück</b> gehen ⛰️.",
+      merksatz: "💡 <b>Profi-Tipp:</b> Vergleiche immer den <b>ersten</b> und den <b>letzten</b> Ton miteinander!",
+      beispiele: Array.of(
+        { label: "📈 Treppe rauf", toene: Array.of(60, 62, 64) },
+        { label: "📉 Treppe runter", toene: Array.of(67, 65, 64) },
+        { label: "⛰️ Hoch & zurück", toene: Array.of(60, 64, 60) }
+      )
+    },
+    5: {
+      titel: "7.5 Halbton-Versteck",
+      icon: "🕵️",
+      farbe: "#f59e0b",
+      text: "In jeder 3er-Tonfolge steckt ein Ganzton und ein enger Halbton. Deine Aufgabe: Finde heraus, ob der enge <b>Halbton-Schritt gleich am Anfang</b> (Ton 1 → 2) oder <b>erst am Ende</b> (Ton 2 → 3) liegt!",
+      merksatz: "💡 <b>Profi-Tipp:</b> Achte darauf, wo die zwei Töne ganz nah aneinander kleben!",
+      beispiele: Array.of(
+        { label: "1️⃣ Halbton am Anfang", toene: Array.of(60, 61, 63) },
+        { label: "2️⃣ Halbton am Ende", toene: Array.of(60, 62, 63) }
+      )
+    },
+    6: {
+      titel: "7.6 Boss-Challenge: Ohren-Profi",
+      icon: "👑",
+      farbe: "#e11d48",
+      text: "Im Kapitel-Finale warten <b>6 gemischte Hör-Rätsel</b> auf dich: Halbton vs. Ganzton, Richtung nach oben/unten und das Halbton-Versteck!",
+      merksatz: "💡 <b>Boss-Tipp:</b> Du darfst dir jedes Klangbeispiel jederzeit nochmals in Ruhe vorspielen lassen!",
+      beispiele: Array.of(
+        { label: "🔊 Test-Klang anhören", toene: Array.of(65, 66, 68) }
+      )
+    }
+  };
 
   function styles7() {
     return (
@@ -389,13 +457,38 @@
     render();
   }
 
+  function zeigeKap7Intro(nr, startFn) {
+    var info = KAP7_INTROS[nr];
+    if (!info) { startFn(); return; }
+    var btnsHTML = info.beispiele.map(function (b, i) {
+      return '<button type="button" class="btn-ghost" id="btn-kap7-bsp-' + i + '" style="margin:4px;">🔊 ' + b.label + '</button>';
+    }).join("");
+
+    document.getElementById("main-content").innerHTML =
+      '<div style="margin-bottom:14px;"><button type="button" class="btn-ghost" onclick="zeigeKapitel(7)">← Zurück zum Kapitel</button></div>' +
+      '<div class="card" style="border-top:6px solid ' + info.farbe + '; text-align:center; padding:26px 22px;">' +
+        '<div style="font-size:46px; margin-bottom:6px;">' + info.icon + '</div>' +
+        '<h2 style="margin-bottom:10px; color:#0f172a;">' + info.titel + '</h2>' +
+        '<p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">' + info.text + '</p>' +
+        '<div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:14px; padding:12px 16px; font-size:14px; color:#1e293b; max-width:560px; margin:0 auto 16px;">' + info.merksatz + '</div>' +
+        '<div style="margin-bottom:18px;">' + btnsHTML + '</div>' +
+        '<button type="button" class="btn-primary" style="background:' + info.farbe + '; font-size:17px; padding:12px 28px;" id="btn-kap7-intro-start">Alles klar, los geht’s! ▶</button>' +
+      '</div>';
+
+    info.beispiele.forEach(function (b, i) {
+      var btn = document.getElementById("btn-kap7-bsp-" + i);
+      if (btn) btn.onclick = function () { spieleKlang7(b.toene, false, 480); };
+    });
+    document.getElementById("btn-kap7-intro-start").onclick = function () { startFn(); };
+  }
+
   window.starteKap7Spiel = function (nr) {
     if (typeof appMusik !== "undefined" && appMusik.stop) appMusik.stop();
-    if (nr === 1) spiel7_1();
-    else if (nr === 2) spiel7_2();
-    else if (nr === 3) spiel7_3();
-    else if (nr === 4) spiel7_4();
-    else if (nr === 5) spiel7_5();
-    else if (nr === 6) spiel7_6();
+    if (nr === 1) zeigeKap7Intro(1, spiel7_1);
+    else if (nr === 2) zeigeKap7Intro(2, spiel7_2);
+    else if (nr === 3) zeigeKap7Intro(3, spiel7_3);
+    else if (nr === 4) zeigeKap7Intro(4, spiel7_4);
+    else if (nr === 5) zeigeKap7Intro(5, spiel7_5);
+    else if (nr === 6) zeigeKap7Intro(6, spiel7_6);
   };
 })();

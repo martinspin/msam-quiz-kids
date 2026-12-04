@@ -61,6 +61,7 @@ const band23 = {
     g.connect(ctx.destination);
     noise.start(zeit);
   },
+
   hihat(zeit, offen = false) {
     const ctx = this.holeCtx();
     const dauer = offen ? 0.18 : 0.045;
@@ -159,18 +160,6 @@ function mischeZufallKap23(liste) {
   }
   return kopie;
 }
-
-function starteKap23Spiel(nummer) {
-  if (typeof appMusik !== "undefined") appMusik.stop();
-  band23.stop();
-  if (typeof stopAlleToene === "function") stopAlleToene();
-  if (nummer === 1) starteKap23Schokolade();
-  if (nummer === 2) starteKap23Kombis();
-  if (nummer === 3) starteKap23Hoeren();
-  if (nummer === 4) starteKap23Auftakt();
-  if (nummer === 5) starteKap23Schlusstakt();
-  if (nummer === 6) starteKap23Mix();
-}
 // =========================================================
 // Linksbündige SVG-Notenköpfe mit exakter Silben-Zuordnung
 // =========================================================
@@ -239,7 +228,115 @@ function baueKap23RhythmusSVG(symbole, taktArt = "") {
   const svg = `<svg viewBox="0 0 ${gesamtBreite} 166" style="width:100% !important; min-width:100% !important; height:auto !important; display:block !important; margin:0 !important;">${innerSvg}</svg>`;
   return { svg, ersteNoteX, taktEndeX, gesamtBreite };
 }
+const KAP23_INTROS = {
+  1: {
+    titel: "23.1 Sechzehntelnoten: Scho-ko-la-de! 🍫",
+    icon: "🍫",
+    farbe: "#7c3aed",
+    text: "Teilst du <b>1 Viertelschlag (da)</b> in <b>4 gleich schnelle Töne</b>, entstehen <b>4 Sechzehntelnoten</b> mit <b>zwei dicken Balken</b> oben – gesprochen als <b>Scho-ko-la-de</b>!",
+    merksatz: "💡 <b>Balken-Check:</b> <b>1 Balken</b> = 2 Achtel (lo-li) • <b>2 Balken</b> = 4 Sechzehntel (Scho-ko-la-de)!",
+    symbole: Array.of("da", "loli", "schoko"),
+    takt: "",
+    muster: Array.of(0.5, 0.25, 0.25, 0.125, 0.125, 0.125, 0.125)
+  },
+  2: {
+    titel: "23.2 Süssigkeiten-Kombis: Nuss-gip-fel, Mar-zi-pan &amp; Pra-li-ne",
+    icon: "🥐",
+    farbe: "#b45309",
+    text: "Mischt man Achtel (lang) und Sechzehntel (kurz) innerhalb von <b>1 Schlag</b>, entstehen drei berühmte Rhythmen: <b>Nuss-gip-fel</b> (lang–kurz–kurz), <b>Mar-zi-pan</b> (kurz–kurz–lang) und <b>Pra-li-ne</b> (kurz–LANG–kurz)!",
+    merksatz: "💡 <b>Doppelbalken-Trick:</b> Wo der <b>zweite kleine Balken</b> klebt, sitzen die beiden schnellen Sechzehntel!",
+    symbole: Array.of("nuss", "marzi", "praline"),
+    takt: "",
+    muster: Array.of(0.25, 0.125, 0.125, 0.125, 0.125, 0.25, 0.125, 0.25, 0.125)
+  },
+  3: {
+    titel: "23.3 Live-Tap-Groove: Süssigkeiten-Band 🎸",
+    icon: "🎸",
+    farbe: "#0891b2",
+    text: "Jetzt spielst du live mit der <b>Groove-Band</b>! Nach dem 4er-Einzähler läuft der Balken über <b>Scho-ko-la-de, Nuss-gip-fel, Mar-zi-pan &amp; Pra-li-ne</b> – spiele mit der <b>Leertaste</b> oder per Klick exakt mit!",
+    merksatz: "💡 <b>Groove-Tipp:</b> Sprich die Süssigkeiten beim Tippen innerlich mit – schaffe <b>2 saubere Takte</b>!",
+    symbole: Array.of("schoko", "nuss", "marzi", "praline"),
+    takt: "4/4",
+    muster: Array.of(0.125, 0.125, 0.125, 0.125, 0.25, 0.125, 0.125, 0.125, 0.125, 0.25, 0.125, 0.25, 0.125)
+  },
+  4: {
+    titel: "23.4 Live-Tap-Groove: Der Auftakt über den Taktstrich 🚀",
+    icon: "🚀",
+    farbe: "#0e7490",
+    text: "Manche Stücke starten nicht auf Schlag 1, sondern mit einem <b>unvollständigen Auftakt</b> vor dem ersten Taktstrich! Wir zählen <b>1 – 2 – 3</b> ein, und auf <b>Schlag 4</b> startest du direkt über den Taktstrich in den nächsten Takt!",
+    merksatz: "💡 <b>Auftakt-Trick:</b> Auftakt (1 Schlag) + Resttakt danach (3 Schläge) ergeben zusammen genau <b>4 Schläge (1 ganzen Takt)</b>!",
+    symbole: Array.of("da", "taktstrich", "da", "bonbon"),
+    takt: "",
+    muster: Array.of(0.5, 0.5, 1.0)
+  },
+  5: {
+    titel: "23.5 Die goldene Auftakt- &amp; Schlusstakt-Regel 🧮",
+    icon: "🧮",
+    farbe: "#0d9488",
+    text: "In der Musik gilt immer: <b>Auftakt + letzter Takt (Schlusstakt) = 1 vollständiger Takt!</b> Fehlt am Anfang 1 Schlag, hat der Schlusstakt im 4/4-Takt genau 3 Schläge.",
+    merksatz: "💡 <b>Rechen-Formel:</b> <b>Ganzer Takt minus Auftakt = Schlusstakt</b> (z. B. 4/4 minus 1 Schlag <i>da</i> = 3 Schläge <i>Kau-gum-mi</i>)!",
+    symbole: Array.of("da", "taktstrich", "kaugummi"),
+    takt: "4/4",
+    muster: Array.of(0.5, 1.5)
+  },
+  6: {
+    titel: "23.6 Boss-Challenge: Süssigkeiten- &amp; Auftakt-Finale 🏆",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Im grossen Kapitel-Finale groovst du durch <b>3 Live-Band-Runden</b> mit allen Sechzehntel-Süssigkeiten und einem <b>Auftakt-Takt</b>! Schaffe jeweils <b>2 saubere Takte</b> für den Pokal!",
+    merksatz: "💡 <b>Finale-Tipp:</b> Achte bei Runde 2 auf das <b>3er-Einzählen (1 – 2 – 3)</b>, damit du exakt auf Schlag 4 mit <i>lo-li</i> einsteigst!",
+    symbole: Array.of("praline", "schoko", "bonbon"),
+    takt: "4/4",
+    muster: Array.of(0.125, 0.25, 0.125, 0.125, 0.125, 0.125, 0.125, 1.0)
+  }
+};
 
+function zeigeKap23Intro(nr, startFn) {
+  const info = KAP23_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  const svgHTML = baueKap23RhythmusSVG(info.symbole, info.takt).svg;
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="band23.stop(); zeigeKapitel(23)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div style="width:100%; margin:8px 0; padding:10px 14px; background:#ecfeff; border:3px solid #0891b2; border-radius:16px; box-sizing:border-box;">${svgHTML}</div>
+        <div style="margin:6px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap23-intro-hoeren">🔊 Beispiel-Rhythmus anhören</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#ecfeff; border:2px solid #a5f3fc; border-radius:14px; padding:12px 16px; font-size:14px; color:#164e63; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap23-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap23-intro-hoeren").onclick = () => {
+    band23.stop();
+    let t = 0;
+    info.muster.forEach((d, k) => {
+      band23.timers.push(setTimeout(() => band23.tapSound(d * 0.45, k === 0), t));
+      t += Math.round(d * 536);
+    });
+  };
+  document.getElementById("btn-kap23-intro-start").onclick = () => { band23.stop(); startFn(); };
+}
+
+function starteKap23Spiel(nummer) {
+  if (typeof appMusik !== "undefined") appMusik.stop();
+  band23.stop();
+  if (typeof stopAlleToene === "function") stopAlleToene();
+  if (nummer === 1) starteKap23Schokolade();
+  if (nummer === 2) starteKap23Kombis();
+  if (nummer === 3) starteKap23Hoeren();
+  if (nummer === 4) starteKap23Auftakt();
+  if (nummer === 5) starteKap23Schlusstakt();
+  if (nummer === 6) starteKap23Mix();
+}
 function starteKap23LiveTapRunde(cfg) {
   band23.stop();
   if (typeof stopAlleToene === "function") stopAlleToene();
@@ -450,8 +547,9 @@ function starteKap23LiveTapRunde(cfg) {
     statusEl.textContent = "⏹ Gestoppt – tippe auf Start für einen neuen Versuch!";
   };
 }
+function starteKap23Schokolade(skipIntro = false) {
+  if (!skipIntro) { zeigeKap23Intro(1, () => starteKap23Schokolade(true)); return; }
 
-function starteKap23Schokolade() {
   const spielePattern = (symbole) => {
     band23.stop();
     const schritt = 0.268;
@@ -513,7 +611,9 @@ function starteKap23Schokolade() {
   render();
 }
 
-function starteKap23Kombis() {
+function starteKap23Kombis(skipIntro = false) {
+  if (!skipIntro) { zeigeKap23Intro(2, () => starteKap23Kombis(true)); return; }
+
   const spieleKombi = (typ) => {
     band23.stop();
     const m = typ === "nuss" ? Array.of(0.536, 0.268, 0.268) : typ === "marzi" ? Array.of(0.268, 0.268, 0.536) : typ === "praline" ? Array.of(0.268, 0.536, 0.268) : Array.of(0.268, 0.268, 0.268, 0.268);
@@ -568,8 +668,9 @@ function starteKap23Kombis() {
   };
   render();
 }
+function starteKap23Hoeren(skipIntro = false) {
+  if (!skipIntro) { zeigeKap23Intro(3, () => starteKap23Hoeren(true)); return; }
 
-function starteKap23Hoeren() {
   const runden = Array.of(
     { symbole: Array.of("schoko", "da", "da", "da"), ziele: Array.of(0, 0.0625, 0.125, 0.1875, 0.25, 0.5, 0.75) },
     { symbole: Array.of("nuss", "da", "marzi", "da"), ziele: Array.of(0, 0.125, 0.1875, 0.25, 0.5, 0.5625, 0.625, 0.75) },
@@ -594,7 +695,9 @@ function starteKap23Hoeren() {
   weiter();
 }
 
-function starteKap23Auftakt() {
+function starteKap23Auftakt(skipIntro = false) {
+  if (!skipIntro) { zeigeKap23Intro(4, () => starteKap23Auftakt(true)); return; }
+
   const runden = Array.of(
     {
       hinweis: "Einzählen: 1 – 2 – 3 → auf 4 los: [da (4)] | [da (1)] – bon-bon (2–3) = 4 Schläge!",
@@ -644,8 +747,9 @@ function starteKap23Auftakt() {
   window.k23Go4 = () => { idx = 0; weiter(); };
   weiter();
 }
+function starteKap23Schlusstakt(skipIntro = false) {
+  if (!skipIntro) { zeigeKap23Intro(5, () => starteKap23Schlusstakt(true)); return; }
 
-function starteKap23Schlusstakt() {
   const aufg = Array.of(
     { takt: "4/4", auftakt: Array.of("da"), schluss: Array.of("kaugummi"), opts: Array.of("kau|Kau-gum-mi (3 Schläge)", "bon|Bon-bon (2 Schläge)", "da|da (1 Schlag)"), ok: "kau", e: "1 (da) + 3 (Kau-gum-mi) = 4 Schläge!" },
     { takt: "3/4", auftakt: Array.of("da"), schluss: Array.of("bonbon"), opts: Array.of("bon|Bon-bon (2 Schläge)", "da|da (1 Schlag)", "kau|Kau-gum-mi (3 Schläge)"), ok: "bon", e: "1 (da) + 2 (Bon-bon) = 3 Schläge!" },
@@ -707,7 +811,9 @@ function starteKap23Schlusstakt() {
   show();
 }
 
-function starteKap23Mix() {
+function starteKap23Mix(skipIntro = false) {
+  if (!skipIntro) { zeigeKap23Intro(6, () => starteKap23Mix(true)); return; }
+
   const runden = Array.of(
     {
       titel: "23.6 Boss-Challenge: Runde 1 / 3",

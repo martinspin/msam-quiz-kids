@@ -25,6 +25,57 @@
       setTimeout(function () { spieleTonSicher(midi, 0.25, 0.6); }, idx * 120);
     });
   }
+  const KAP8_INTROS = {
+    1: {
+      titel: "8.1 Die Zauber-Endung „-is“",
+      icon: "✨",
+      farbe: "#f59e0b",
+      text: "Steht ein <b>Kreuz-Vorzeichen (♯)</b> vor einem Stammton, wird der Ton um einen Halbton höher – und an seinen Namen hängen wir einfach die Silbe <b>«-is»</b> an!",
+      merksatz: "💡 <b>Profi-Tipp:</b> Tippe auf die 5 Karten unten und höre, wie der Ton mit <b>«-is»</b> einen Schritt höher steigt!",
+      karten: kap8Toene
+    },
+    2: {
+      titel: "8.2 Die „-is“ Wort-Fabrik",
+      icon: "🏭",
+      farbe: "#d97706",
+      text: "Jeder Kreuzton besteht aus genau zwei Bausteinen: dem <b>Stammton-Buchstaben</b> (C, D, F, G oder A) und dem <b>Kreuz ♯</b> (= Endung «-is»).",
+      merksatz: "💡 <b>Beispiel:</b> Suchst du <b>Fis</b>, kombiniere <b>F</b> + <b>♯</b>!",
+      karten: kap8Toene
+    },
+    3: {
+      titel: "8.3 Sortier-Maschine: Stammton vs. Kreuzton",
+      icon: "🧰",
+      farbe: "#0284c7",
+      text: "Jetzt trennen wir die beiden Familien sauber: <b>Stammtöne</b> haben nur einen einzelnen Buchstaben (C, D, F, G, A). <b>Kreuztöne</b> erkennst du sofort an der Endung <b>«-is»</b>!",
+      merksatz: "💡 <b>Profi-Tipp:</b> Endet der Name auf <b>«-is»</b>, gehört er immer in die grüne Kreuzton-Truhe!",
+      karten: kap8Toene
+    },
+    4: {
+      titel: "8.4 Paare-Memory (Stammton & Kreuzton)",
+      icon: "🃏",
+      farbe: "#10b981",
+      text: "Finde die 5 zusammengehörigen Paare! Zu jedem Stammton gehört sein erhöhter Partner mit <b>«-is»</b> (z. B. <b>F &amp; Fis</b> oder <b>G &amp; Gis</b>).",
+      merksatz: "💡 <b>Merkhilfe:</b> Achte auf den Anfangsbuchstaben – <b>C</b> gehört zu <b>Cis</b>, <b>D</b> zu <b>Dis</b>!",
+      karten: kap8Toene
+    },
+    5: {
+      titel: "8.5 Kreuz-Detektiv: Wahr oder Quatsch?",
+      icon: "🕵️",
+      farbe: "#8b5cf6",
+      text: "Achtung, hier haben sich falsche Tonnamen eingeschlichen (wie «Ges» oder «Fas»)! Prüfe bei jeder Aussage genau, ob wirklich die Endung <b>«-is»</b> verwendet wurde.",
+      merksatz: "💡 <b>Detektiv-Regel:</b> Mit einem Kreuz <b>♯</b> heisst die Endung <b>immer «-is»</b> – niemals «-es» oder «-as»!",
+      karten: kap8Toene
+    },
+    6: {
+      titel: "8.6 Boss-Challenge: Meister-Übersetzer",
+      icon: "👑",
+      farbe: "#e11d48",
+      text: "Im grossen Kapitel-Finale übersetzt du in beide Richtungen: vom <b>Stammton + ♯ zum Kreuzton</b> (z. B. G + ♯ → Gis) und vom <b>Kreuzton zurück zum Stammton</b> (Ais → A)!",
+      merksatz: "💡 <b>Boss-Tipp:</b> Streichst du beim Kreuzton das <b>«-is»</b> weg, bleibt sofort der Stammton übrig!",
+      karten: kap8Toene
+    }
+  };
+
 
   function mischen(liste) {
     var kopie = Array.from(liste);
@@ -399,13 +450,43 @@
     render();
   }
 
+  function zeigeKap8Intro(nr, startFn) {
+    var info = KAP8_INTROS[nr];
+    if (!info) { startFn(); return; }
+
+    var kartenHTML = info.karten.map(function (t) {
+      return '<button type="button" class="k8-chip" style="font-size:15px; padding:10px 12px; border-color:#fde68a; background:#fffbeb;" ' +
+             'onclick="klavierAudio && klavierAudio.spieleMidi(' + t.midiStamm + ', 0.3, 0.6); setTimeout(function(){ klavierAudio && klavierAudio.spieleMidi(' + t.midiKreuz + ', 0.5, 0.85); }, 340);">' +
+             '<b>' + t.stamm + '</b> + ♯ = <span style="color:#047857;">' + t.kreuz + '</span> 🔊</button>';
+    }).join("");
+
+    document.getElementById("main-content").innerHTML =
+      holeStyles() +
+      '<div style="max-width:760px; margin:0 auto; padding:14px 14px 0;">' +
+        '<button type="button" class="btn-ghost" onclick="zeigeKapitel(8)">← Zurück zum Kapitel</button>' +
+      '</div>' +
+      '<div class="k8-wrap">' +
+        '<div class="k8-card" style="border-top:6px solid ' + info.farbe + '; border-color:#e2e8f0; padding:26px 22px;">' +
+          '<div style="font-size:46px; margin-bottom:6px;">' + info.icon + '</div>' +
+          '<h2 style="margin-bottom:10px; color:#0f172a;">' + info.titel + '</h2>' +
+          '<p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">' + info.text + '</p>' +
+          '<div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:14px; padding:12px 16px; font-size:14px; color:#1e293b; max-width:560px; margin:0 auto 16px;">' + info.merksatz + '</div>' +
+          '<div style="display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-bottom:18px;">' + kartenHTML + '</div>' +
+          '<button type="button" class="btn-primary" style="background:' + info.farbe + '; font-size:17px; padding:12px 28px;" id="btn-kap8-intro-start">Alles klar, los geht’s! ▶</button>' +
+        '</div>' +
+      '</div>';
+
+    document.getElementById("btn-kap8-intro-start").onclick = function () { startFn(); };
+  }
+
   window.starteKap8Spiel = function (nr) {
     if (typeof appMusik !== "undefined" && appMusik.stop) appMusik.stop();
-    if (nr === 1) starteSpiel1();
-    else if (nr === 2) starteSpiel2();
-    else if (nr === 3) starteSpiel3();
-    else if (nr === 4) starteSpiel4();
-    else if (nr === 5) starteSpiel5();
-    else if (nr === 6) starteSpiel6();
+    if (nr === 1) zeigeKap8Intro(1, starteSpiel1);
+    else if (nr === 2) zeigeKap8Intro(2, starteSpiel2);
+    else if (nr === 3) zeigeKap8Intro(3, starteSpiel3);
+    else if (nr === 4) zeigeKap8Intro(4, starteSpiel4);
+    else if (nr === 5) zeigeKap8Intro(5, starteSpiel5);
+    else if (nr === 6) zeigeKap8Intro(6, starteSpiel6);
   };
+
 })();

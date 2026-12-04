@@ -1,6 +1,5 @@
 // =========================================================
 // KAPITEL 21: Die Dur-Tonleiter (C-Dur, G-Dur & F-Dur)
-// Teil 1: Basis-Helfer & 21.1 Gehör-Check (4er-Baustein G-G-H)
 // =========================================================
 
 const K21_C = Array.of({ n: "c’", s: -2, m: 60 }, { n: "d’", s: -1, m: 62 }, { n: "e’", s: 0, m: 64 }, { n: "f’", s: 1, m: 65 }, { n: "g’", s: 2, m: 67 }, { n: "a’", s: 3, m: 69 }, { n: "h’", s: 4, m: 71 }, { n: "c’’", s: 5, m: 72 });
@@ -15,7 +14,6 @@ function spieleK21(m, d = 0.5) {
   else if (klavierAudio.playNote) klavierAudio.playNote(m, d);
 }
 
-// HIER EINFÜGEN: Spielt Tonleitern/Bausteine mit langem 4. & 8. Ton
 function spieleLeiterK21(toene) {
   let zeit = 0;
   toene.forEach((m, k) => {
@@ -32,9 +30,93 @@ function notenK21(id, l, akt = -1, col = "#2563eb") {
   });
 }
 
+const KAP21_INTROS = {
+  1: {
+    titel: "21.1 Gehör-Check: Der Tetrachord (4er-Baustein) (G – G – H)",
+    icon: "🎧",
+    farbe: "#2563eb",
+    text: "Jede Dur-Tonleiter startet mit einem fröhlichen <b>Tetrachord (4er-Baustein)</b> aus zwei Ganztonschritten und einem kleinen Halbtonschritt am Ende (<b>G – G – H</b>): Aufwärts landet der 4. Ton weich auf der Spitze – abwärts rutscht dieser <b>Gleitton (4 → 3)</b> sanft einen Halbton hinunter!",
+    merksatz: "💡 <b>Hör-Tipp:</b> Achte auf die <b>gelbe 4</b>: Stimmt der winzige Halbtonschritt zwischen <b>3 und 4</b>, klingt es sofort fröhlich nach Dur!",
+    leiter: K21_C.slice(0, 4),
+    toene: Array.of(60, 62, 64, 65)
+  },
+  2: {
+    titel: "21.2 Die Tonleiter-Treppe (Bauplan 4 + 4)",
+    icon: "🪜",
+    farbe: "#0284c7",
+    text: "Eine ganze Dur-Tonleiter aus 8 Tönen besteht aus <b>zwei gleichen Tetrachorden (4er-Bausteinen) (G – G – H)</b>, die in der Mitte durch eine <b>Ganzton-Brücke (G)</b> verbunden sind!",
+    merksatz: "💡 <b>Geheimformel:</b> <b>G – G – H</b> (1. Baustein) + <b>G</b> (Brücke 4→5) + <b>G – G – H</b> (2. Baustein) → Halbtonschritte liegen immer bei <b>3–4</b> und <b>7–8</b>!",
+    leiter: K21_C,
+    toene: Array.of(60, 62, 64, 65, 67, 69, 71, 72)
+  },
+  3: {
+    titel: "21.3 C-Dur: Zwei fertige Tetrachorde (4er-Bausteine) ohne Vorzeichen",
+    icon: "🎹",
+    farbe: "#0d9488",
+    text: "In <b>C-Dur</b> passen alle weissen Tasten von <b>c’ bis c’’</b> ganz ohne Vorzeichen! Der <b>1. Baustein</b> ist <code>c’–d’–e’–f’</code> (Gleitton <b>f’</b>) und der <b>2. Baustein</b> ist <code>g’–a’–h’–c’’</code> (Leitton <b>h’</b>).",
+    merksatz: "💡 <b>C-Dur-Kompass:</b> Die <b>blaue Trennlinie</b> auf der Klaviatur teilt deine 8 Tasten genau in den 1. und den 2. Tetrachord (4er-Baustein)!",
+    leiter: K21_C,
+    toene: Array.of(60, 62, 64, 65, 67, 69, 71, 72)
+  },
+  4: {
+    titel: "21.4 G-Dur &amp; das Kreuz (#) für Fis",
+    icon: "⚡",
+    farbe: "#dc2626",
+    text: "Starten wir auf <b>g’</b>, ist der 1. Baustein (<code>g’–a’–h’–c’’</code>) schon fertig! Oben im 2. Baustein braucht der Leitton aber ein <b>Kreuz (#)</b>, damit aus <code>f’’</code> die schwarze Taste <b>fis’’</b> wird und strahlend ins Ziel <b>g’’</b> zieht!",
+    merksatz: "💡 <b>Vorzeichen-Trick:</b> Erst lernst du <b>fis’’</b> mit dem <b>#</b> direkt vor der Note (Teil A) – danach als <b>Generalvorzeichen</b> ganz vorne am Schlüssel (Teil B)!",
+    leiter: K21_G,
+    toene: Array.of(67, 69, 71, 72, 74, 76, 78, 79)
+  },
+  5: {
+    titel: "21.5 F-Dur &amp; das Be (♭) für B",
+    icon: "🛝",
+    farbe: "#7c3aed",
+    text: "Starten wir auf <b>f’</b>, ist der obere 2. Baustein (<code>c’’–d’’–e’’–f’’</code>) schon fertig! Unten im 1. Baustein braucht der 4. Ton ein <b>Be (♭)</b>, damit aus <code>h’</code> die schwarze Taste <b>b’</b> wird und weich auf <b>a’</b> herunterrutscht!",
+    merksatz: "💡 <b>F-Dur-Merksatz:</b> <b>F-Dur hat ein Be (♭)</b> – dadurch wird jedes <b>h’</b> automatisch zum tiefen <b>b’</b>!",
+    leiter: K21_F,
+    toene: Array.of(65, 67, 69, 70, 72, 74, 76, 77)
+  },
+  6: {
+    titel: "21.6 Boss-Challenge: Tonleiter-Champion! 🏆",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Im grossen Tonleiter-Finale beweist du dein Wissen über <b>C-Dur, G-Dur und F-Dur</b> in <b>10 Quiz-Runden</b> mit <b>3 Herzen ❤️❤️❤️</b>!",
+    merksatz: "💡 <b>Champion-Spickzettel:</b> C-Dur = <b>0 Vorzeichen</b> • G-Dur = <b>1 ♯ (Fis)</b> • F-Dur = <b>1 ♭ (B)</b> • Halbtonschritte immer <b>3–4 &amp; 7–8</b>!",
+    leiter: K21_C,
+    toene: Array.of(60, 62, 64, 65, 67, 69, 71, 72)
+  }
+};
 
-// 21.1 Gehör-Check: 5x 4er-Baustein aufwärts & 5x Gleitton (4→3) abwärts
-function starteKap21Hoeren() {
+function zeigeKap21Intro(nr, startFn) {
+  const info = KAP21_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(21)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div id="kap21-intro-noten" style="margin:6px 0;"></div>
+        <div style="margin:6px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap21-intro-hoeren">🔊 Beispiel anhören</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#eff6ff; border:2px solid #bfdbfe; border-radius:14px; padding:12px 16px; font-size:14px; color:#1e3a8a; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap21-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  notenK21("kap21-intro-noten", info.leiter, -1, info.farbe);
+  document.getElementById("btn-kap21-intro-hoeren").onclick = () => spieleLeiterK21(info.toene);
+  document.getElementById("btn-kap21-intro-start").onclick = () => startFn();
+}
+// 21.1 Gehör-Check: 5x Tetrachord (4er-Baustein) aufwärts & 5x Gleitton (4→3) abwärts
+function starteKap21Hoeren(skipIntro = false) {
+  if (!skipIntro) { zeigeKap21Intro(1, () => starteKap21Hoeren(true)); return; }
+
   const runden = Array.of(
     { ab: false, ok: true, m: Array.of(60, 62, 64, 65), t: "Fröhliches Dur (G-G-H) – der 4. Ton landet weich auf der Spitze!" },
     { ab: false, ok: false, m: Array.of(60, 62, 63, 65), t: "Der 3. Ton war zu tief und klang traurig!" },
@@ -64,15 +146,15 @@ function starteKap21Hoeren() {
   };
 
   const show = (fb = "") => {
-    if (i >= 10) return abschliessenSpiel("kap21_1", 100, "4er-Baustein-Profi! 🎧⭐", "Du hörst sofort, ob der 4er-Baustein (G-G-H) und der Gleitton (4→3) stimmen!");
+    if (i >= 10) return abschliessenSpiel("kap21_1", 100, "Tetrachord (4er-Baustein)-Profi! 🎧⭐", "Du hörst sofort, ob der Tetrachord (4er-Baustein) (G-G-H) und der Gleitton (4→3) stimmen!");
     const r = runden.at(i);
     const ziele = r.ab ? Array.of(4, 3, 2, 1) : Array.of(1, 2, 3, 4);
     const dots = ziele.map((n) => `<span class="k21-dot" data-n="${n}" style="width:32px; height:32px; line-height:32px; border-radius:999px; background:${n === 4 ? "#fef3c7" : "#e2e8f0"}; border:${n === 4 ? "2px solid #f59e0b" : "none"}; font-weight:900; font-size:15px; display:inline-block;">${n}</span>`).join("");
-    const titel = r.ab ? "⬇️ Abwärts: Rutscht der Gleitton (4) weich auf (3)?" : "⬆️ Aufwärts: Klingt der 4er-Baustein fröhlich nach Dur?";
+    const titel = r.ab ? "⬇️ Abwärts: Rutscht der Gleitton (4) weich auf (3)?" : "⬆️ Aufwärts: Klingt der Tetrachord (4er-Baustein) fröhlich nach Dur?";
 
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>21.1 Gehör-Check (4er-Baustein)</span><span>${i + 1} / 10</span></div>
+        <div class="quiz-meta"><span>21.1 Gehör-Check (Tetrachord (4er-Baustein))</span><span>${i + 1} / 10</span></div>
         <h2>${titel} 🎧</h2>
         <div style="display:flex; justify-content:center; gap:10px; margin:12px 0;">${dots}</div>
         <button type="button" class="btn-primary" style="background:#2563eb; margin:8px auto;" onclick="k21Play1()">🔊 Langsam nochmals hören</button>
@@ -93,28 +175,24 @@ function starteKap21Hoeren() {
   };
   show();
 }
-// =========================================================
-// KAPITEL 21 – Teil 2: 21.2 Die Tonleiter-Treppe (Erst entdecken, dann 10 Runden)
-// =========================================================
+// 21.2 Die Tonleiter-Treppe (Erst entdecken, dann 10 Runden)
+function starteKap21Bauplan(skipIntro = false) {
+  if (!skipIntro) { zeigeKap21Intro(2, () => starteKap21Bauplan(true)); return; }
 
-function starteKap21Bauplan() {
   const fragen = Array.of(
     { s: 0, block: "1. Baustein (unten)", p: "1. → 2. Ton (c’ → d’)", t: "G", info: "Zwischen c’ und d’ liegt cis’ → Ganzton (G)!" },
     { s: 1, block: "1. Baustein (unten)", p: "2. → 3. Ton (d’ → e’)", t: "G", info: "Zwischen d’ und e’ liegt dis’ → Ganzton (G)!" },
     { s: 2, block: "1. Baustein (unten)", p: "3. → 4. Ton (e’ → f’ – Gleitton!)", t: "H", info: "Keine schwarze Taste! Der Gleitton (4) liegt nur einen Halbton (H) über der 3!" },
-    { s: 3, block: "Die Brücke in der Mitte", p: "4. → 5. Ton (f’ → g’)", t: "G", info: "Ein Ganzton (G) verbindet den 1. und den 2. 4er-Baustein wie eine Brücke!" },
+    { s: 3, block: "Die Brücke in der Mitte", p: "4. → 5. Ton (f’ → g’)", t: "G", info: "Ein Ganzton (G) verbindet den 1. und den 2. Tetrachord (4er-Baustein) wie eine Brücke!" },
     { s: 4, block: "2. Baustein (oben)", p: "5. → 6. Ton (g’ → a’)", t: "G", info: "Der 2. Baustein startet genau gleich wie der 1. → Ganzton (G)!" },
     { s: 5, block: "2. Baustein (oben)", p: "6. → 7. Ton (a’ → h’)", t: "G", info: "Auch der zweite Schritt im 2. Baustein ist ein Ganzton (G)!" },
     { s: 6, block: "2. Baustein (oben)", p: "7. → 8. Ton (h’ → c’’ – Leitton!)", t: "H", info: "Der Leitton (7) liegt nur einen Halbton (H) unter dem Zielton (8)!" },
-    { s: 3, block: "Baukasten-Check", p: "Was liegt genau zwischen den zwei 4er-Bausteinen (4. → 5. Ton)?", t: "G", info: "Immer eine Ganzton-Brücke (G)!" },
+    { s: 3, block: "Baukasten-Check", p: "Was liegt genau zwischen den zwei en (4er-Bausteinen) (4. → 5. Ton)?", t: "G", info: "Immer eine Ganzton-Brücke (G)!" },
     { s: 2, block: "Gleitton-Check", p: "Wie gross ist der Schritt unter dem Gleitton (3. → 4. Ton)?", t: "H", info: "Ein winziger Halbton (H), damit der Gleitton (4) weich auf die 3 rutscht!" },
     { s: 6, block: "Leitton-Check", p: "Wie gross ist der Schritt vom Leitton ins Ziel (7. → 8. Ton)?", t: "H", info: "Ein winziger Halbton (H), damit der Leitton (7) stark ins Ziel (8) zieht!" }
   );
   let i = -1;
-
-     const spieleFolge = spieleLeiterK21;
-
-
+  const spieleFolge = spieleLeiterK21;
 
   const show = (fb = "") => {
     if (i === -1) {
@@ -123,7 +201,7 @@ function starteKap21Bauplan() {
           <div class="quiz-meta"><span>21.2 Erst entdecken</span><span>Bauplan der Dur-Tonleiter</span></div>
           <h2>So ist jede Dur-Tonleiter gebaut 🪜✨</h2>
           <p style="font-size:15px; line-height:1.5; margin:8px 0;">
-            Eine Dur-Tonleiter hat 8 Töne und besteht aus <strong>zwei gleichen 4er-Bausteinen</strong> mit einer <strong>Ganzton-Brücke (G)</strong> genau in der Mitte:
+            Eine Dur-Tonleiter hat 8 Töne und besteht aus <strong>zwei gleichen Tetrachord (4er-Baustein)en</strong> mit einer <strong>Ganzton-Brücke (G)</strong> genau in der Mitte:
           </p>
           <div style="background:#f8fafc; border:2px solid #cbd5e1; border-radius:12px; padding:10px; margin:8px 0; font-weight:900; font-size:15px;">
             1. Baustein (1–4): <span style="color:#2563eb;">G – G – H</span> &nbsp;|&nbsp; Brücke (4→5): <span style="color:#0f172a;">G</span> &nbsp;|&nbsp; 2. Baustein (5–8): <span style="color:#2563eb;">G – G – H</span>
@@ -142,7 +220,7 @@ function starteKap21Bauplan() {
       return;
     }
 
-    if (i >= 10) return abschliessenSpiel("kap21_2", 100, "Treppen-Baumeister:in! 🪜✨", "Du kennst den Bauplan aus zwei 4er-Bausteinen (G-G-H) und der Ganzton-Brücke!");
+    if (i >= 10) return abschliessenSpiel("kap21_2", 100, "Treppen-Baumeister:in! 🪜✨", "Du kennst den Bauplan aus zwei en (4er-Bausteinen) (G-G-H) und der Ganzton-Brücke!");
     const akt = fragen.at(i);
     const bar = K21_PLAN.map((b, k) => {
       const aktiv = k === akt.s;
@@ -162,7 +240,7 @@ function starteKap21Bauplan() {
         </div>
         <div style="display:flex; gap:4px; margin:6px 0 10px;">${bar}</div>
         <p style="font-size:17px; font-weight:900; margin:6px 0;">${akt.p}</p>
-        <p class="quiz-hint" style="font-weight:800; min-height:22px;">${fb || "Zwei gleiche 4er-Bausteine (G-G-H) + Ganzton-Brücke (G) in der Mitte!"}</p>
+        <p class="quiz-hint" style="font-weight:800; min-height:22px;">${fb || "Zwei gleiche Tetrachorde (4er-Bausteine) (G-G-H) + Ganzton-Brücke (G) in der Mitte!"}</p>
         <div class="answer-grid" style="grid-template-columns:1fr 1fr; margin-top:8px;">
           <button type="button" class="answer-btn" onclick="k21A2('G')">🥾 Ganzton (G)</button>
           <button type="button" class="answer-btn" onclick="k21A2('H')">👟 Halbton (H)</button>
@@ -189,12 +267,10 @@ function starteKap21Bauplan() {
   };
   show();
 }
+// 21.3 C-Dur (Zwei fertige Tetrachorde (4er-Bausteine)
+function starteKap21CDur(skipIntro = false) {
+  if (!skipIntro) { zeigeKap21Intro(3, () => starteKap21CDur(true)); return; }
 
-// =========================================================
-// KAPITEL 21 – Teil 3: 21.3 C-Dur (Zwei fertige 4er-Bausteine)
-// =========================================================
-
-function starteKap21CDur() {
   const aufg = Array.of(
     { z: 0, txt: "Startton im 1. Baustein (c’)" },
     { z: 3, txt: "Der Gleitton im 1. Baustein (4. Ton: f’)" },
@@ -210,9 +286,8 @@ function starteKap21CDur() {
   let i = 0;
 
   const show = (fb = "") => {
-    if (i >= 10) return abschliessenSpiel("kap21_3", 120, "C-Dur-Meister:in! 🎹☀️", "Du kennst beide 4er-Bausteine von C-Dur (inkl. Gleitton f’ und Leitton h’) auswendig!");
+    if (i >= 10) return abschliessenSpiel("kap21_3", 120, "C-Dur-Meister:in! 🎹☀️", "Du kennst beide Tetrachorde (4er-Bausteine) von C-Dur (inkl. Gleitton f’ und Leitton h’) auswendig!");
     const akt = aufg.at(i);
-    const zielTon = K21_C.at(akt.z);
     const baustein = akt.z < 4 ? "1. Baustein (c’ – d’ – e’ – f’)" : "2. Baustein (g’ – a’ – h’ – c’’)";
     const keys = K21_C.map((t, k) => `<button type="button" onclick="k21A3(${t.m})" style="flex:1; height:112px; background:${k < 4 ? "#ffffff" : "#f8fafc"}; border:2px solid ${k === 3 ? "#f59e0b" : "#334155"}; border-right:${k === 3 ? "4px solid #2563eb" : "2px solid #334155"}; border-radius:0 0 10px 10px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px; font-weight:900; font-size:15px; color:#1e293b; cursor:pointer;">${(k === 0 || k === 7) ? t.n : ""}</button>`).join("");
 
@@ -222,7 +297,7 @@ function starteKap21CDur() {
         <h2>${akt.txt} 🎹</h2>
         <div style="font-size:13px; font-weight:900; color:#2563eb; margin:4px 0;">${baustein}</div>
         <div id="k21-n3" style="margin:6px 0;"></div>
-        <p class="quiz-hint" style="font-weight:800; min-height:22px;">${fb || "Die blaue Linie trennt den 1. und den 2. 4er-Baustein!"}</p>
+        <p class="quiz-hint" style="font-weight:800; min-height:22px;">${fb || "Die blaue Linie trennt den 1. und den 2. Tetrachord (4er-Baustein)!"}</p>
         <div style="display:flex; gap:4px; max-width:440px; margin:8px auto;">${keys}</div>
       </div>`;
     notenK21("k21-n3", K21_C, akt.z, "#2563eb");
@@ -241,11 +316,10 @@ function starteKap21CDur() {
   };
   show();
 }
-// =========================================================
-// KAPITEL 21 – Teil 4: 21.4 G-Dur (Teil A: # vor Note, Teil B: Generalvorzeichen)
-// =========================================================
+// 21.4 G-Dur (Teil A: # vor Note, Teil B: Generalvorzeichen)
+function starteKap21GDur(skipIntro = false) {
+  if (!skipIntro) { zeigeKap21Intro(4, () => starteKap21GDur(true)); return; }
 
-function starteKap21GDur() {
   const aufg = Array.of(
     { z: 0, txt: "Teil A: Start in G-Dur (1. Baustein: g’)" },
     { z: 3, txt: "Teil A: Gleitton im fertigen 1. Baustein (c’’)" },
@@ -267,7 +341,6 @@ function starteKap21GDur() {
   let i = -1;
   let gvErklaert = false;
 
-  // In 21.4 (starteKap21GDur):
   const zeichneG = (id, aktIdx, mitGv) => {
     renderNotenSystem(id, {
       schluessel: "violin",
@@ -280,8 +353,6 @@ function starteKap21GDur() {
       }))
     });
   };
-
-
 
   const show = (fb = "") => {
     if (i === -1) {
@@ -364,13 +435,10 @@ function starteKap21GDur() {
   };
   show();
 }
+// 21.5 F-Dur (Teil A: ♭ vor Note, Teil B: Generalvorzeichen)
+function starteKap21FDur(skipIntro = false) {
+  if (!skipIntro) { zeigeKap21Intro(5, () => starteKap21FDur(true)); return; }
 
-
-// =========================================================
-// KAPITEL 21 – Teil 5: 21.5 F-Dur (Teil A: ♭ vor Note, Teil B: Generalvorzeichen)
-// =========================================================
-
-function starteKap21FDur() {
   const aufg = Array.of(
     { z: 0, txt: "Teil A: Start in F-Dur (1. Baustein: f’)" },
     { z: 2, txt: "Teil A: 3. Ton im 1. Baustein (a’)" },
@@ -392,7 +460,6 @@ function starteKap21FDur() {
   let i = -1;
   let gvErklaert = false;
 
-  // In 21.5 (starteKap21FDur):
   const zeichneF = (id, aktIdx, mitGv) => {
     renderNotenSystem(id, {
       schluessel: "violin",
@@ -449,7 +516,7 @@ function starteKap21FDur() {
 
     if (i >= 10) return abschliessenSpiel("kap21_5", 130, "F-Dur & Vorzeichen-Profi! 🛝🎼", "Du kennst sowohl das ♭ vor der Note als auch das Generalvorzeichen von F-Dur am Zeilenanfang!");
     const akt = aufg.at(i);
-        const keys = tasten.map((t) => {
+    const keys = tasten.map((t) => {
       const bg = t.sw ? "#0f172a" : (t.ers ? "#e2e8f0" : "#fff");
       const col = t.sw ? "#fef08a" : (t.ers ? "#94a3b8" : "#1e293b");
       const brd = t.ers ? "#cbd5e1" : "#334155";
@@ -471,7 +538,6 @@ function starteKap21FDur() {
     if (nr === 0) spieleLeiterK21(Array.of(77, 76, 74, 72, 71, 69, 67, 65));
     else spieleLeiterK21(Array.of(77, 76, 74, 72, 70, 69, 67, 65));
   };
-
   window.k21Start5 = () => { i = 0; show(); };
   window.k21Start5B = () => { gvErklaert = true; show(); };
   window.k21A5 = (m) => {
@@ -488,16 +554,13 @@ function starteKap21FDur() {
   };
   show();
 }
+// 21.6 Tonleiter-Champion (C-Dur, G-Dur & F-Dur)
+function starteKap21Mix(skipIntro = false) {
+  if (!skipIntro) { zeigeKap21Intro(6, () => starteKap21Mix(true)); return; }
 
-
-// =========================================================
-// KAPITEL 21 – Teil 6: 21.6 Tonleiter-Champion (C-Dur, G-Dur & F-Dur)
-// =========================================================
-
-function starteKap21Mix() {
   const fragen = Array.of(
-    { q: "Wie lautet der geheime Bauplan für einen 4er-Baustein in Dur?", o: Array.of("G - G - H", "G - H - G", "H - G - G"), ok: "G - G - H" },
-    { q: "Was verbindet die zwei 4er-Bausteine genau in der Mitte (4. → 5. Ton)?", o: Array.of("Eine Ganzton-Brücke (G)", "Ein Halbtonschritt (H)", "Eine Pause"), ok: "Eine Ganzton-Brücke (G)" },
+    { q: "Wie lautet der geheime Bauplan für einen Tetrachord (4er-Baustein) in Dur?", o: Array.of("G - G - H", "G - H - G", "H - G - G"), ok: "G - G - H" },
+    { q: "Was verbindet die zwei Tetrachorde (4er-Bausteine) genau in der Mitte (4. → 5. Ton)?", o: Array.of("Eine Ganzton-Brücke (G)", "Ein Halbtonschritt (H)", "Eine Pause"), ok: "Eine Ganzton-Brücke (G)" },
     { q: "Welche Dur-Tonleiter kommt ganz ohne Vorzeichen aus?", o: Array.of("C-Dur", "G-Dur", "F-Dur"), ok: "C-Dur" },
     { q: "Welches Vorzeichen braucht G-Dur, damit der Leitton (7 → 8) stimmt?", o: Array.of("1 Kreuz (#) für Fis", "1 Be (♭) für B", "Gar keines"), ok: "1 Kreuz (#) für Fis" },
     { q: "Welches Vorzeichen braucht F-Dur, damit der Gleitton (4 → 3) weich rutscht?", o: Array.of("1 Be (♭) für B", "1 Kreuz (#) für Fis", "Gar keines"), ok: "1 Be (♭) für B" },
@@ -512,10 +575,10 @@ function starteKap21Mix() {
 
   const show = (fb = "") => {
     if (hp <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:24px;"><div style="font-size:48px;">💔</div><h2>Knapp am Champion-Pokal vorbei!</h2><button type="button" class="btn-primary" onclick="starteKap21Mix()">Nochmal versuchen</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:24px;"><div style="font-size:48px;">💔</div><h2>Knapp am Champion-Pokal vorbei!</h2><button type="button" class="btn-primary" onclick="starteKap21Mix(true)">Nochmal versuchen</button></div>`;
       return;
     }
-    if (i >= 10) return abschliessenSpiel("kap21_6", 150, "Tonleiter-Champion! 🏆🎼", "10 von 10! Du beherrschst C-Dur, G-Dur & F-Dur mit dem 4er-Baustein G-G-H, Gleitton und Leitton!");
+    if (i >= 10) return abschliessenSpiel("kap21_6", 150, "Tonleiter-Champion! 🏆🎼", "10 von 10! Du beherrschst C-Dur, G-Dur & F-Dur mit dem Tetrachord (4er-Baustein) G-G-H, Gleitton und Leitton!");
     const akt = fragen.at(i);
     const herzen = "❤️".repeat(hp) + "🤍".repeat(3 - hp);
     const btns = akt.o.map((o) => `<button type="button" class="answer-btn" onclick="k21A6('${o}')">${o}</button>`).join("");

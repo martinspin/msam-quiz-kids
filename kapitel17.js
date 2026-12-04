@@ -278,12 +278,12 @@ function baueKap17RhythmusSVG(symbole, taktArt = "") {
   symbole.forEach((typ) => {
     const w = (einheitenMap[typ] || 1) * pxProEinheit;
     const nx = curNoteX;
-    const labelX = nx + w * 0.36;
 
     if (typ === "da") {
       innerSvg += `<ellipse cx="${nx}" cy="${y}" rx="16" ry="11.5" transform="rotate(-18 ${nx} ${y})" fill="#0f172a" />`;
       innerSvg += `<line x1="${nx + 14.5}" y1="${y}" x2="${nx + 14.5}" y2="${y - 54}" stroke="#0f172a" stroke-width="3.6" />`;
       innerSvg += `<text x="${nx}" y="132" text-anchor="middle" font-size="16.5" font-weight="800" fill="#475569">da</text>`;
+
     } else if (typ === "loli") {
       const x1 = nx, x2 = nx + w * 0.5;
       innerSvg += `<ellipse cx="${x1}" cy="${y}" rx="14.5" ry="10.5" transform="rotate(-18 ${x1} ${y})" fill="#0f172a" />`;
@@ -291,21 +291,28 @@ function baueKap17RhythmusSVG(symbole, taktArt = "") {
       innerSvg += `<line x1="${x1 + 13}" y1="${y}" x2="${x1 + 13}" y2="${y - 52}" stroke="#0f172a" stroke-width="3.4" />`;
       innerSvg += `<line x1="${x2 + 13}" y1="${y}" x2="${x2 + 13}" y2="${y - 52}" stroke="#0f172a" stroke-width="3.4" />`;
       innerSvg += `<line x1="${x1 + 11.5}" y1="${y - 52}" x2="${x2 + 14.5}" y2="${y - 52}" stroke="#0f172a" stroke-width="7.5" />`;
-      innerSvg += `<text x="${(x1 + x2) / 2}" y="132" text-anchor="middle" font-size="16.5" font-weight="800" fill="#0284c7">lo-li</text>`;
+      innerSvg += `<text x="${x1}" y="132" text-anchor="middle" font-size="16.5" font-weight="800" fill="#0284c7">lo-</text>`;
+      innerSvg += `<text x="${x2}" y="132" text-anchor="middle" font-size="16.5" font-weight="800" fill="#0284c7">li</text>`;
+
     } else if (typ === "bonbon") {
       innerSvg += `<ellipse cx="${nx}" cy="${y}" rx="16" ry="11.5" transform="rotate(-18 ${nx} ${y})" fill="none" stroke="#0f172a" stroke-width="3.8" />`;
       innerSvg += `<line x1="${nx + 14.5}" y1="${y}" x2="${nx + 14.5}" y2="${y - 54}" stroke="#0f172a" stroke-width="3.6" />`;
-      innerSvg += `<text x="${labelX}" y="132" text-anchor="middle" font-size="16.5" font-weight="800" fill="#0d9488">bon-bon</text>`;
+      innerSvg += `<text x="${nx}" y="132" text-anchor="middle" font-size="16.5" font-weight="800" fill="#0d9488">bon-</text>`;
+      innerSvg += `<text x="${nx + w * 0.5}" y="132" text-anchor="middle" font-size="16.5" font-weight="800" fill="#0d9488">bon</text>`;
+
     } else if (typ === "punktViertel") {
       innerSvg += `<ellipse cx="${nx}" cy="${y}" rx="16" ry="11.5" transform="rotate(-18 ${nx} ${y})" fill="#0f172a" />`;
       innerSvg += `<line x1="${nx + 14.5}" y1="${y}" x2="${nx + 14.5}" y2="${y - 54}" stroke="#0f172a" stroke-width="3.6" />`;
       innerSvg += `<circle cx="${nx + 27}" cy="${y}" r="5.2" fill="#d97706" />`;
-      innerSvg += `<text x="${nx + 20}" y="132" text-anchor="middle" font-size="16.5" font-weight="900" fill="#b45309">da-a (1½)</text>`;
+      innerSvg += `<text x="${nx}" y="132" text-anchor="middle" font-size="16.5" font-weight="900" fill="#b45309">da-</text>`;
+      innerSvg += `<text x="${nx + w * 0.66}" y="132" text-anchor="middle" font-size="16.5" font-weight="900" fill="#b45309">a</text>`;
+
     } else if (typ === "einzelAchtel") {
       innerSvg += `<ellipse cx="${nx}" cy="${y}" rx="14.5" ry="10.5" transform="rotate(-18 ${nx} ${y})" fill="#0f172a" />`;
       innerSvg += `<line x1="${nx + 13}" y1="${y}" x2="${nx + 13}" y2="${y - 54}" stroke="#0f172a" stroke-width="3.6" />`;
       innerSvg += `<path d="M ${nx + 13} ${y - 54} Q ${nx + 31} ${y - 42} ${nx + 26} ${y - 22}" fill="none" stroke="#0f172a" stroke-width="3.8" />`;
-      innerSvg += `<text x="${nx + 6}" y="132" text-anchor="middle" font-size="16.5" font-weight="800" fill="#0284c7">-li (½)</text>`;
+      innerSvg += `<text x="${nx}" y="132" text-anchor="middle" font-size="16.5" font-weight="800" fill="#0284c7">-li</text>`;
+
     } else if (typ === "daali") {
       const x1 = nx, x2 = nx + w * 0.75;
       innerSvg += `<ellipse cx="${x1}" cy="${y}" rx="15.5" ry="11" transform="rotate(-18 ${x1} ${y})" fill="#0f172a" />`;
@@ -314,23 +321,29 @@ function baueKap17RhythmusSVG(symbole, taktArt = "") {
       innerSvg += `<ellipse cx="${x2}" cy="${y}" rx="14.5" ry="10.5" transform="rotate(-18 ${x2} ${y})" fill="#0f172a" />`;
       innerSvg += `<line x1="${x2 + 13}" y1="${y}" x2="${x2 + 13}" y2="${y - 54}" stroke="#0f172a" stroke-width="3.6" />`;
       innerSvg += `<path d="M ${x2 + 13} ${y - 54} Q ${x2 + 31} ${y - 42} ${x2 + 26} ${y - 22}" fill="none" stroke="#0f172a" stroke-width="3.8" />`;
-      innerSvg += `<text x="${(x1 + x2) / 2}" y="132" text-anchor="middle" font-size="16.5" font-weight="900" fill="#b45309">da-a-li</text>`;
+      innerSvg += `<text x="${x1}" y="132" text-anchor="middle" font-size="16.5" font-weight="900" fill="#b45309">da-</text>`;
+      innerSvg += `<text x="${x1 + w * 0.5}" y="132" text-anchor="middle" font-size="16.5" font-weight="900" fill="#b45309">a-</text>`;
+      innerSvg += `<text x="${x2}" y="132" text-anchor="middle" font-size="16.5" font-weight="900" fill="#b45309">li</text>`;
+
     } else if (typ === "sch") {
       innerSvg += `<path d="M ${nx - 6} 40 L ${nx + 7} 56 L ${nx - 6} 71 L ${nx + 7} 86 Q ${nx - 6} 92 ${nx + 3} 102" fill="none" stroke="#475569" stroke-width="4.2" stroke-linecap="round" />`;
       innerSvg += `<text x="${nx}" y="132" text-anchor="middle" font-size="16.5" font-weight="800" fill="#64748b">sch</text>`;
+
     } else if (typ === "punktViertelPause") {
       innerSvg += `<path d="M ${nx - 7} 40 L ${nx + 6} 56 L ${nx - 7} 71 L ${nx + 6} 86 Q ${nx - 7} 92 ${nx + 2} 102" fill="none" stroke="#475569" stroke-width="4.2" stroke-linecap="round" />`;
       innerSvg += `<circle cx="${nx + 20}" cy="72" r="5.2" fill="#d97706" />`;
-      innerSvg += `<text x="${labelX}" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="#b45309">sch-a</text>`;
+      innerSvg += `<text x="${nx}" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="#b45309">sch-</text>`;
+      innerSvg += `<text x="${nx + w * 0.66}" y="132" text-anchor="middle" font-size="16" font-weight="800" fill="#b45309">a</text>`;
+
     } else if (typ === "schokola" || typ === "kokona") {
-      const label = typ === "schokola" ? "scho-ko-la" : "ko-ko-na";
+      const silben = typ === "schokola" ? Array.of("scho-", "ko-", "la") : Array.of("ko-", "ko-", "na");
       const xs = Array.of(nx, nx + w / 3, nx + (2 * w) / 3);
-      xs.forEach((px) => {
+      xs.forEach((px, idx) => {
         innerSvg += `<ellipse cx="${px}" cy="${y}" rx="13" ry="9.5" transform="rotate(-18 ${px} ${y})" fill="#0f172a" />`;
         innerSvg += `<line x1="${px + 11.5}" y1="${y}" x2="${px + 11.5}" y2="${y - 52}" stroke="#0f172a" stroke-width="3.4" />`;
+        innerSvg += `<text x="${px}" y="132" text-anchor="middle" font-size="16.5" font-weight="800" fill="#b45309">${silben.at(idx)}</text>`;
       });
       innerSvg += `<line x1="${xs.at(0) + 10}" y1="${y - 52}" x2="${xs.at(2) + 13}" y2="${y - 52}" stroke="#0f172a" stroke-width="7.5" />`;
-      innerSvg += `<text x="${xs.at(1)}" y="132" text-anchor="middle" font-size="16.5" font-weight="800" fill="#b45309">${label}</text>`;
     }
     curNoteX += w;
   });
@@ -341,16 +354,112 @@ function baueKap17RhythmusSVG(symbole, taktArt = "") {
   return { svg, ersteNoteX, taktEndeX, gesamtBreite };
 }
 
+
+const KAP17_INTROS = {
+  1: {
+    titel: "17.1 Süssigkeiten-Notenwerte: da-a-li &amp; scho-ko-la",
+    icon: "🦘",
+    farbe: "#d97706",
+    text: "Ein <b>Punkt hinter einer Note oder Pause</b> verlängert sie um die Hälfte! Aus Viertel (1) + Punkt (½) + Achtel (½) wird unser Hüpf-Rhythmus <b>da-a-li</b> (zusammen <b>2 Schläge</b>) – und im 3/8- oder 6/8-Takt schaukeln drei Achtel als <b>scho-ko-la</b> und <b>ko-ko-na</b>!",
+    merksatz: "💡 <b>Punkt-Regel:</b> <b>da-a-li</b> = 1½ + ½ = <b>2 Schläge</b> • <b>sch-a</b> (punktierte Viertelpause) = <b>1½ Schläge Pause</b>!",
+    symbole: Array.of("daali", "punktViertelPause"),
+    takt: "",
+    beispiel: Array.of({ d: 1.5, akzent: true }, { d: 0.5, akzent: false })
+  },
+  2: {
+    titel: "17.2 Schläge zählen &amp; Takte füllen",
+    icon: "🧮",
+    farbe: "#b45309",
+    text: "Zähle alle Viertel- oder Achtelschläge im Takt genau zusammen: Im <b>4/4-Takt</b> ergeben zum Beispiel <b>da-a-li (2) + bon-bon (2) = 4 Schläge</b>, und im <b>6/8-Takt</b> ergeben <b>scho-ko-la (3) + ko-ko-na (3) = 6 Achtelschläge</b>!",
+    merksatz: "💡 <b>Rechen-Tipp:</b> Im 6/8-Takt ist eine <b>punktierte Viertelpause (sch-a)</b> genau <b>3 Achtel</b> lang (eine ganze Takthälfte)!",
+    symbole: Array.of("daali", "bonbon"),
+    takt: "4/4",
+    beispiel: Array.of({ d: 1.5, akzent: true }, { d: 0.5, akzent: false }, { d: 2, akzent: true })
+  },
+  3: {
+    titel: "17.3 Live-Tap-Groove: Funky da-a-li (4/4)",
+    icon: "🎸",
+    farbe: "#059669",
+    text: "Jetzt spielst du live mit unserer <b>Funk-Band</b>! Nach dem 4er-Einzähler läuft der gelbe Balken über die Noten – klopfe immer genau dann mit der <b>Leertaste</b> oder per Klick mit, wenn der Balken eine Note trifft!",
+    merksatz: "💡 <b>Groove-Tipp:</b> Beim <b>da-a-li</b> kommt das <b>«-li»</b> kurz vor der nächsten Zahl (auf «3-und» bzw. «1-und»)! Schaffe <b>2 saubere Takte</b>!",
+    symbole: Array.of("daali", "da", "da"),
+    takt: "4/4",
+    beispiel: Array.of({ d: 1.5, akzent: true }, { d: 0.5, akzent: false }, { d: 1, akzent: true }, { d: 1, akzent: false })
+  },
+  4: {
+    titel: "17.4 Live-Tap-Groove: 3/8 &amp; 6/8 Schaukel-Funk",
+    icon: "🍫",
+    farbe: "#0284c7",
+    text: "Im <b>6/8-Takt</b> schaukelt die Funk-Band im schnellen Dreier-Puls (<b>1-2-3, 4-5-6</b>): Auf <b>scho-ko-la</b> und <b>ko-ko-na</b> klopfst du alle drei Achtel gleichmässig mit – bei <b>sch-a</b> machst du 3 Achtel lang Pause!",
+    merksatz: "💡 <b>Schaukel-Trick:</b> Sprich innerlich laut <b>«scho-ko-la ko-ko-na»</b> mit, dann sitzt jeder Schlag automatisch!",
+    symbole: Array.of("schokola", "kokona"),
+    takt: "6/8",
+    beispiel: Array.of(
+      { d: 0.34, akzent: true }, { d: 0.34, akzent: false }, { d: 0.34, akzent: false },
+      { d: 0.34, akzent: true }, { d: 0.34, akzent: false }, { d: 0.34, akzent: false }
+    )
+  },
+  5: {
+    titel: "17.5 Rhythmus-Entdecker (Klavier hören)",
+    icon: "🎹",
+    farbe: "#7c3aed",
+    text: "Höre dem Steinway-Klavier genau zu: Achte darauf, ob ein Ton extra lang gehalten wird und danach ein kurzes Hüpf-Achtel folgt (<b>da-a-li</b>) – oder ob es im Dreier-Takt schaukelt (<b>scho-ko-la / ko-ko-na</b>)!",
+    merksatz: "💡 <b>Hör-Tipp:</b> Du kannst dir die Klaviermelodie in jeder Runde beliebig oft vorspielen lassen!",
+    symbole: Array.of("daali", "loli", "da"),
+    takt: "4/4",
+    beispiel: Array.of({ d: 1.5, akzent: true }, { d: 0.5, akzent: false }, { d: 0.5, akzent: true }, { d: 0.5, akzent: false }, { d: 1, akzent: true })
+  },
+  6: {
+    titel: "17.6 Boss-Challenge: Disco-Funk-Finale! 🏆",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Im grossen <b>Disco-Funk-Finale</b> groovst du die Kombination <b>da-a-li – lo-li – da</b> live zur vollen Band! Schaffe <b>2 saubere Takte</b> im Timing für die Trophäe!",
+    merksatz: "💡 <b>Finale-Tipp:</b> Erst <b>da-a-li</b> (lang + kurz), dann direkt <b>lo-li</b> (zwei schnelle Achtel) und zum Schluss ein kräftiges <b>da</b>!",
+    symbole: Array.of("daali", "loli", "da"),
+    takt: "4/4",
+    beispiel: Array.of({ d: 1.5, akzent: true }, { d: 0.5, akzent: false }, { d: 0.5, akzent: true }, { d: 0.5, akzent: false }, { d: 1, akzent: true })
+  }
+};
+
+function zeigeKap17Intro(nr, startFn) {
+  const info = KAP17_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  const svgHTML = baueKap17RhythmusSVG(info.symbole, info.takt).svg;
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="funkBand17.stop(); zeigeKapitel(17)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div style="margin:6px 0;">${svgHTML}</div>
+        <div style="margin:6px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap17-intro-hoeren">🔊 Beispiel-Rhythmus anhören</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#fffbeb; border:2px solid #fde68a; border-radius:14px; padding:12px 16px; font-size:14px; color:#78350f; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap17-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap17-intro-hoeren").onclick = () => funkBand17.spieleBeispiel(info.beispiel, 480);
+  document.getElementById("btn-kap17-intro-start").onclick = () => { funkBand17.stop(); startFn(); };
+}
+
 function starteKap17Spiel(nummer) {
   if (typeof appMusik !== "undefined") appMusik.stop();
   funkBand17.stop();
-  if (nummer === 1) zeigeKap17Erklaerung(() => starteKap17Notenwerte());
-  if (nummer === 2) starteKap17Zaehlen();
-  if (nummer === 3) starteKap17TapFunk44();
-  if (nummer === 4) starteKap17TapFunk68();
-  if (nummer === 5) starteKap17Hoeren();
-  if (nummer === 6) starteKap17Boss();
+  if (nummer === 1) zeigeKap17Intro(1, starteKap17Notenwerte);
+  if (nummer === 2) zeigeKap17Intro(2, starteKap17Zaehlen);
+  if (nummer === 3) zeigeKap17Intro(3, starteKap17TapFunk44);
+  if (nummer === 4) zeigeKap17Intro(4, starteKap17TapFunk68);
+  if (nummer === 5) zeigeKap17Intro(5, starteKap17Hoeren);
+  if (nummer === 6) zeigeKap17Intro(6, starteKap17Boss);
 }
+
 // =========================================================
 // 17.1 Süssigkeiten-Notenwerte: da-a-li & scho-ko-la
 // =========================================================

@@ -30,6 +30,80 @@
       setTimeout(function () { spieleTon10(m, 0.25, 0.6); }, i * 120);
     });
   }
+  const KAP10_INTROS = {
+    1: {
+      titel: "10.1 Das Kreuz (♯) vor der Note",
+      icon: "🛡️",
+      farbe: "#8b5cf6",
+      text: "Im Notensystem steht das <b>Kreuz (♯)</b> immer <b>direkt links vor dem Notenkopf</b> – und zwar auf exakt derselben Linie oder im selben Zwischenraum wie die Note selbst!",
+      merksatz: "💡 <b>Profi-Tipp:</b> Schau auf das Beispiel unten: Das ♯ sitzt genau auf der ersten Lücke bei <b>f'</b> und macht daraus ein <b>fis'</b>!",
+      noten: Array.of(
+        { stufe: 1, farbe: "#1e293b", label: "f'", kreuz: false, mitHals: true },
+        { stufe: 1, farbe: "#7c3aed", label: "fis'", kreuz: true, mitHals: true }
+      )
+    },
+    2: {
+      titel: "10.2 Der Kreuz-Platzierer",
+      icon: "🎯",
+      farbe: "#7c3aed",
+      text: "Damit jeder sofort erkennt, welche Note erhöht wird, muss das Kästchen in der Mitte des <b>♯</b> genau dieselbe Linie oder Lücke treffen wie der Notenkopf.",
+      merksatz: "💡 <b>Merkhilfe:</b> Liegt die Note auf der <b>Hilfslinie (c')</b>, gehört auch das ♯ auf die Hilfslinie!",
+      noten: Array.of(
+        { stufe: -2, farbe: "#7c3aed", label: "cis'", kreuz: true, mitHals: true },
+        { stufe: 2, farbe: "#7c3aed", label: "gis'", kreuz: true, mitHals: true }
+      )
+    },
+    3: {
+      titel: "10.3 Die Taktstrich-Mauer",
+      icon: "🧱",
+      farbe: "#0284c7",
+      text: "Ein Kreuz gilt wie ein Schutzschild für alle gleichen Noten <b>bis zum nächsten Taktstrich</b>. Sobald der Taktstrich kommt, wirkt er wie eine Mauer und löscht das Kreuz wieder!",
+      merksatz: "💡 <b>Beispiel unten:</b> Im ersten Takt bleiben beide Noten <b>fis'</b> – hinter dem Taktstrich wird daraus wieder normales <b>f'</b>!",
+      noten: Array.of(
+        { stufe: 1, farbe: "#7c3aed", label: "fis'", kreuz: true, mitHals: true },
+        { stufe: 1, farbe: "#7c3aed", label: "fis'", kreuz: false, mitHals: true },
+        { stufe: 1, farbe: "#059669", label: "f'", kreuz: false, mitHals: true }
+      ),
+      taktstrichNach: 1
+    },
+    4: {
+      titel: "10.4 Takt-Detektiv",
+      icon: "🕵️",
+      farbe: "#10b981",
+      text: "Jetzt bist du als Takt-Detektiv gefragt: Markiere alle Noten, die wegen eines Kreuzes im <b>selben Takt</b> noch erhöht bleiben – und stoppe rechtzeitig am Taktstrich!",
+      merksatz: "💡 <b>Profi-Tipp:</b> Das Kreuz wirkt nur auf <b>genau dieselbe Tonhöhe</b> (z. B. gilt ein ♯ bei f' nicht für ein g').",
+      noten: Array.of(
+        { stufe: 1, farbe: "#7c3aed", label: "fis'", kreuz: true, mitHals: true },
+        { stufe: 2, farbe: "#1e293b", label: "g'", kreuz: false, mitHals: true },
+        { stufe: 1, farbe: "#7c3aed", label: "fis'", kreuz: false, mitHals: true }
+      )
+    },
+    5: {
+      titel: "10.5 Noten & Tasten verbinden",
+      icon: "🎹",
+      farbe: "#f59e0b",
+      text: "Lies zuerst den Stammton der Note im Violinschlüssel (c', d', f', g' oder a') und drücke dann die <b>schwarze Taste direkt rechts daneben</b> auf der Klaviatur!",
+      merksatz: "💡 <b>Profi-Tipp:</b> Zwillinge = <b>cis', dis'</b> • Drillinge = <b>fis', gis', ais'</b>!",
+      noten: Array.of(
+        { stufe: -1, farbe: "#7c3aed", label: "dis'", kreuz: true, mitHals: true },
+        { stufe: 3, farbe: "#7c3aed", label: "ais'", kreuz: true, mitHals: true }
+      )
+    },
+    6: {
+      titel: "10.6 Boss-Challenge: Meister-Melodien",
+      icon: "👑",
+      farbe: "#e11d48",
+      text: "Im grossen Kapitel-Finale spielst du <b>10 komplette Melodien</b> auf der Klaviatur nach – inklusive Taktstrich-Regel!",
+      merksatz: "💡 <b>Boss-Tipp:</b> Schau vor jedem Ton kurz, ob im aktuellen Takt schon ein <b>♯</b> auf dieser Höhe stand!",
+      noten: Array.of(
+        { stufe: 1, farbe: "#7c3aed", label: "fis'", kreuz: true, mitHals: true },
+        { stufe: 2, farbe: "#1e293b", label: "g'", kreuz: false, mitHals: true },
+        { stufe: 1, farbe: "#7c3aed", label: "fis'", kreuz: false, mitHals: true },
+        { stufe: 1, farbe: "#059669", label: "f'", kreuz: false, mitHals: true }
+      ),
+      taktstrichNach: 2
+    }
+  };
 
   function mischen10(liste) {
     var kopie = Array.from(liste);
@@ -447,13 +521,45 @@
     render();
   }
 
+  function zeigeKap10Intro(nr, startFn) {
+    var info = KAP10_INTROS[nr];
+    if (!info) { startFn(); return; }
+
+    document.getElementById("main-content").innerHTML =
+      holeStyles10() +
+      '<div style="max-width:760px; margin:0 auto; padding:14px 14px 0;">' +
+        '<button type="button" class="btn-ghost" onclick="zeigeKapitel(10)">← Zurück zum Kapitel</button>' +
+      '</div>' +
+      '<div class="k10-wrap">' +
+        '<div class="k10-card" style="border-top:6px solid ' + info.farbe + '; border-color:#e2e8f0; padding:26px 22px;">' +
+          '<div style="font-size:46px; margin-bottom:6px;">' + info.icon + '</div>' +
+          '<h2 style="margin-bottom:10px; color:#0f172a;">' + info.titel + '</h2>' +
+          '<p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">' + info.text + '</p>' +
+          '<div style="background:#f8fafc; border:2px solid #e2e8f0; border-radius:14px; padding:12px 16px; font-size:14px; color:#1e293b; max-width:560px; margin:0 auto 14px;">' + info.merksatz + '</div>' +
+          '<div id="k10-intro-notenbox" style="margin:10px auto 18px; max-width:540px;"></div>' +
+          '<button type="button" class="btn-primary" style="background:' + info.farbe + '; font-size:17px; padding:12px 28px;" id="btn-kap10-intro-start">Alles klar, los geht’s! ▶</button>' +
+        '</div>' +
+      '</div>';
+
+    if (typeof renderNotenSystem === "function") {
+      renderNotenSystem("k10-intro-notenbox", {
+        schluessel: "violin",
+        noten: info.noten,
+        taktstrichNach: info.taktstrichNach !== undefined ? info.taktstrichNach : null
+      });
+    }
+
+    document.getElementById("btn-kap10-intro-start").onclick = function () { startFn(); };
+  }
+
   window.starteKap10Spiel = function (nr) {
     if (typeof appMusik !== "undefined" && appMusik.stop) appMusik.stop();
-    if (nr === 1) starteKap10Spiel1();
-    else if (nr === 2) starteKap10Spiel2();
-    else if (nr === 3) starteKap10Spiel3();
-    else if (nr === 4) starteKap10Spiel4();
-    else if (nr === 5) starteKap10Spiel5();
-    else if (nr === 6) starteKap10Spiel6();
+    if (nr === 1) zeigeKap10Intro(1, starteKap10Spiel1);
+    else if (nr === 2) zeigeKap10Intro(2, starteKap10Spiel2);
+    else if (nr === 3) zeigeKap10Intro(3, starteKap10Spiel3);
+    else if (nr === 4) zeigeKap10Intro(4, starteKap10Spiel4);
+    else if (nr === 5) zeigeKap10Intro(5, starteKap10Spiel5);
+    else if (nr === 6) zeigeKap10Intro(6, starteKap10Spiel6);
   };
+
 })();
