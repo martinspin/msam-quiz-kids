@@ -1,5 +1,5 @@
 // =========================================================
-// HERZEN.JS – 3-Herzen-System (1 Herz beim letzten Spiel jedes Kapitels)
+// HERZEN.JS – 3-Herzen-System, Anti-Drücker & Anti-Spicker
 // =========================================================
 
 (function () {
@@ -35,6 +35,40 @@
       text.includes("meister") ||
       text.includes("champion")
     );
+  }
+
+  // Entfernt verräterische Erklärungen in Klammern aus Antwort-Buttons und strafft Hinweise
+  function bereinigeSpickerImSpiel() {
+    const main = document.getElementById("main-content");
+    if (!main || !window._msamHerzen.aktiv) return;
+
+    // Nicht auf der Intro-Karte eingreifen (dort stehen die Erklärungen absichtlich)
+    const istIntro = !!main.querySelector('button[onclick*="IntroGo"]');
+    if (istIntro) return;
+
+    // 1. Antwort-Buttons von erklärenden Klammern befreien: z.B. "Staccato (kurz & hüpfend)" -> "Staccato"
+    main.querySelectorAll(".answer-btn").forEach((btn) => {
+      if (btn.dataset.msamBereinigt === "1") return;
+      const orig = btn.innerHTML;
+      // Klammerzusätze am Ende wie " (kurz & hüpfend)" oder " (Treppe rauf)" entfernen
+      const ohneKlammer = orig.replace(/\s*\([^)]{4,}\)\s*$/g, "").trim();
+      if (ohneKlammer && ohneKlammer !== orig) {
+        btn.innerHTML = ohneKlammer;
+      }
+      btn.dataset.msamBereinigt = "1";
+    });
+
+    // 2. Verräterische Fragetexte neutralisieren, wenn sie die Lösungswörter schon verraten
+    main.querySelectorAll(".quiz-hint").forEach((hint) => {
+      if (hint.dataset.msamBereinigt === "1") return;
+      const txt = (hint.innerText || "").trim();
+      // Wenn es kein Fehler-Tipp nach einer falschen Antwort ist, sondern die eigentliche Frage mit Erklärung:
+      const istFehlerTipp = /^(tipp:|hör nochmal|hör auf|schau dir|leider|nicht ganz|falsch)/i.test(txt);
+      if (!istFehlerTipp && (txt.includes("(") || txt.length > 75)) {
+        hint.innerText = "Wähle die richtige Antwort:";
+      }
+      hint.dataset.msamBereinigt = "1";
+    });
   }
 
   // 1. Spielstart erkennen & Klick-Sperre gegen wildes Durchklicken
@@ -73,7 +107,10 @@
         window._msamHerzen.gesperrtBis = 0;
         window._msamHerzen.letzterAbzug = 0;
 
-        setTimeout(zeichneHerzLeiste, 20);
+        setTimeout(() => {
+          zeichneHerzLeiste();
+          bereinigeSpickerImSpiel();
+        }, 20);
         return;
       }
 
@@ -217,8 +254,11 @@
       klavierAudio.spieleQuietsch._hatHerzHook = true;
     }
 
-    if (window._msamHerzen.aktiv && !document.getElementById("msam-herzen-bar")) {
-      zeichneHerzLeiste();
+    if (window._msamHerzen.aktiv) {
+      if (!document.getElementById("msam-herzen-bar")) {
+        zeichneHerzLeiste();
+      }
+      bereinigeSpickerImSpiel();
     }
   }, 120);
 })();
