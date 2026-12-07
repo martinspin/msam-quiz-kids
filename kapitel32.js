@@ -28,8 +28,107 @@ function spieleKap32Intervall(midi1, midi2, zusammen = false) {
   ton(midi2, zusammen ? 0 : 0.42);
 }
 
+const KAP32_INTROS = {
+  1: {
+    titel: "32.1 Sprung-Radar: Sexte (6), Septime (7) & Oktave (8)",
+    icon: "📏",
+    farbe: "#ea580c",
+    text: "Nach Prime bis Quinte kommen jetzt die <b>grossen Sprünge</b> im Fuchs-Wald! Zähle den Startton immer als <b>1</b> mit: 6 Stammtöne = <b>Sexte</b>, 7 Stammtöne = <b>Septime</b> und 8 Stammtöne = <b>Oktave</b>.",
+    merksatz: "💡 <b>Zähl-Tipp:</b> Startton = <b>1</b>, dann jede Linie und jeden Zwischenraum einzeln hochzählen (z. B. c-d-e-f-g-a = 6 → <b>Sexte</b>)!",
+    noten: Array.of({ stufe: -2, farbe: "#ea580c", mitHals: true }, { stufe: 3, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 Beispiel-Sexte (c’ – a’) anhören",
+    midi1: 60,
+    midi2: 69
+  },
+  2: {
+    titel: "32.2 Der Fuchs-Trick: Gleich oder Ungleich?",
+    icon: "🦊",
+    farbe: "#2563eb",
+    text: "Mit dem <b>Fuchs-Trick</b> erkennst du grosse Sprünge auf einen Blick: Bei <b>Sexte (6)</b> und <b>Oktave (8)</b> sitzt eine Note auf einer Linie und die andere in einer Lücke (<b>UNGLEICH</b>). Bei der <b>Septime (7)</b> sitzen beide auf Linien oder beide in Lücken (<b>GLEICH</b>)!",
+    merksatz: "💡 <b>Goldene Regel:</b> Ungerade Zahlen (1, 3, 5, <b>7</b>) = immer <b>GLEICH</b> • Gerade Zahlen (2, 4, <b>6</b>, <b>8</b>) = immer <b>UNGLEICH</b>!",
+    noten: Array.of({ stufe: -2, farbe: "#ea580c", mitHals: true }, { stufe: 4, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 Beispiel-Septime (c’ – h’) anhören",
+    midi1: 60,
+    midi2: 71
+  },
+  3: {
+    titel: "32.3 Gehör-Sprung: Sexte, Septime & Oktave hören",
+    icon: "👂",
+    farbe: "#0284c7",
+    text: "Jeder grosse Sprung hat seinen eigenen Klang-Charakter: Die <b>Sexte</b> klingt warm und weich (wie <i>«My Bonnie»</i>), die <b>Septime</b> klingt gespannt kurz vor dem Ziel und die <b>Oktave</b> landet genau auf demselben Tonnamen eine Etage höher!",
+    merksatz: "💡 <b>Hör-Hilfe:</b> Verschmelzen beide Töne wie Zwillinge? Dann ist es die <b>Oktave (8)</b>!",
+    noten: Array.of({ stufe: -2, farbe: "#ea580c", mitHals: true }, { stufe: 5, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 Beispiel-Oktave (c’ – c’’) anhören",
+    midi1: 60,
+    midi2: 72
+  },
+  4: {
+    titel: "32.4 Grosse Sprünge auf der Klaviatur spielen",
+    icon: "🎹",
+    farbe: "#7c3aed",
+    text: "Übertrage die grossen Sprünge jetzt auf die weissen Tasten! Starte auf dem markierten Grundton und greife <b>6 (Sexte)</b>, <b>7 (Septime)</b> oder <b>8 (Oktave)</b> weisse Tasten nach oben.",
+    merksatz: "💡 <b>Oktav-Abkürzung:</b> Für eine <b>Oktave (8)</b> musst du gar nicht abzählen – suche einfach rechts die nächste Taste mit <b>genau demselben Namen</b>!",
+    noten: Array.of({ stufe: -1, farbe: "#ea580c", mitHals: true }, { stufe: 6, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 Oktave d’ – d’’ anhören",
+    midi1: 62,
+    midi2: 74
+  },
+  5: {
+    titel: "32.5 Alle 8 Intervalle (Prime bis Oktave) im Mix",
+    icon: "🎯",
+    farbe: "#059669",
+    text: "Jetzt kommen alle <b>8 Stammintervalle</b> von der <b>Prime (1)</b> bis zur <b>Oktave (8)</b> gemischt dran! Nutze den Fuchs-Trick (gleich/ungleich) und zähle die Stammtöne sicher ab.",
+    merksatz: "💡 <b>Alle 8 auf einen Blick:</b> 1 Prime · 2 Sekunde · 3 Terz · 4 Quarte · 5 Quinte · 6 Sexte · 7 Septime · 8 Oktave!",
+    noten: Array.of({ stufe: 0, farbe: "#ea580c", mitHals: true }, { stufe: 5, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 Sexte e’ – c’’ anhören",
+    midi1: 64,
+    midi2: 72
+  },
+  6: {
+    titel: "32.6 Sprung-Meisterprüfung (3 Herzen)",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Bestehe alle 5 Prüfungsfragen zu <b>Sexte, Septime und Oktave</b> mit deinen <b>3 Herzen ❤️❤️❤️</b> und hol dir das Fuchs-Wald-Abzeichen!",
+    merksatz: "💡 <b>Prüfungs-Tipp:</b> Erst schauen (gleich oder ungleich?), dann Startton als 1 mitzählen, dann antworten!",
+    noten: Array.of({ stufe: 1, farbe: "#ea580c", mitHals: true }, { stufe: 7, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 Septime f’ – e’’ anhören",
+    midi1: 65,
+    midi2: 76
+  }
+};
+
+function zeigeKap32Intro(nr, startFn) {
+  const info = KAP32_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(32)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div id="kap32-intro-noten" style="max-width:460px; margin:6px auto;"></div>
+        <div style="margin:6px 0 12px;">
+          <button type="button" class="btn-ghost" onclick="spieleKap32Intervall(${info.midi1}, ${info.midi2}, false)">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#fff7ed; border:2px solid #fed7aa; border-radius:14px; padding:12px 16px; font-size:14px; color:#7c2d12; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap32-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  renderNotenSystem("kap32-intro-noten", {
+    schluessel: "violin",
+    noten: info.noten
+  });
+
+  document.getElementById("btn-kap32-intro-start").onclick = () => startFn();
+}
 // 32.1 Sprung-Radar: Sexte (6), Septime (7) und Oktave (8) im Notenbild abzählen!
-function starteKap32Zaehlen() {
+function starteKap32Zaehlen(skipIntro = false) {
+  if (!skipIntro) { zeigeKap32Intro(1, () => starteKap32Zaehlen(true)); return; }
   const aufgaben = Array.of(
     {
       noten: Array.of(
@@ -134,8 +233,10 @@ function starteKap32Zaehlen() {
   };
   render();
 }
+
 // 32.2 Der Fuchs-Trick: Gleich oder Ungleich? (Sexte & Oktave = ungleich, Septime = gleich!)
-function starteKap32Trick() {
+function starteKap32Trick(skipIntro = false) {
+  if (!skipIntro) { zeigeKap32Intro(2, () => starteKap32Trick(true)); return; }
   const aufgaben = Array.of(
     {
       noten: Array.of(
@@ -235,7 +336,8 @@ function starteKap32Trick() {
   render();
 }
 // 32.3 Gehör-Sprung: Sexte (weich & offen), Septime (spannend/scharf) & Oktave (gleicher Ton hoch) hören!
-function starteKap32Hoeren() {
+function starteKap32Hoeren(skipIntro = false) {
+  if (!skipIntro) { zeigeKap32Intro(3, () => starteKap32Hoeren(true)); return; }
   const runden = Array.of(
     { titel: "Klang 1: Gleicher Ton – einmal tief, einmal hoch (c' → c'')", midi1: 60, midi2: 72, opt: Array.of("Sexte (6)", "Septime (7)", "Oktave (8)"), richtig: 2 },
     { titel: "Klang 2: Weicher, warmer Schwung (c' → a', wie «My Bonnie»)", midi1: 60, midi2: 69, opt: Array.of("Sexte (6)", "Septime (7)", "Oktave (8)"), richtig: 0 },
@@ -285,8 +387,10 @@ function starteKap32Hoeren() {
   render();
   setTimeout(spieleAkt, 250);
 }
+
 // 32.4 Grosse Sprünge auf der Klaviatur spielen!
-function starteKap32Klavier() {
+function starteKap32Klavier(skipIntro = false) {
+  if (!skipIntro) { zeigeKap32Intro(4, () => starteKap32Klavier(true)); return; }
   const missionen = Array.of(
     { startName: "c'", startMidi: 60, intervall: "Oktave (8)", zielMidi: 72, hinweis: "Gleicher Tonname eine Etage höher!" },
     { startName: "c'", startMidi: 60, intervall: "Sexte (6)", zielMidi: 69, hinweis: "6 weisse Tasten ab c' zählen: c-d-e-f-g-a!" },
@@ -333,7 +437,8 @@ function starteKap32Klavier() {
   render();
 }
 // 32.5 Alle 8 Intervalle (Prime bis Oktave) im schnellen Mix!
-function starteKap32Alle8() {
+function starteKap32Alle8(skipIntro = false) {
+  if (!skipIntro) { zeigeKap32Intro(5, () => starteKap32Alle8(true)); return; }
   const mix = Array.of(
     { noten: Array.of({ stufe: -2, farbe: "#ea580c", mitHals: true }, { stufe: 2, farbe: "#2563eb", mitHals: true }), midi1: 60, midi2: 67, frage: "5 Stammtöne (c' bis g'): Welches Intervall ist das?", opt: Array.of("Quarte (4)", "Quinte (5)", "Sexte (6)", "Terz (3)"), richtig: 1 },
     { noten: Array.of({ stufe: -2, farbe: "#ea580c", mitHals: true }, { stufe: 3, farbe: "#2563eb", mitHals: true }), midi1: 60, midi2: 69, frage: "6 Stammtöne (c' bis a'): Welches Intervall ist das?", opt: Array.of("Septime (7)", "Quinte (5)", "Sexte (6)", "Oktave (8)"), richtig: 2 },
@@ -383,8 +488,10 @@ function starteKap32Alle8() {
   };
   render();
 }
+
 // 32.6 Sprung-Meisterprüfung (3 Herzen!)
-function starteKap32Finale() {
+function starteKap32Finale(skipIntro = false) {
+  if (!skipIntro) { zeigeKap32Intro(6, () => starteKap32Finale(true)); return; }
   const fragen = Array.of(
     {
       noten: Array.of({ stufe: -2, farbe: "#ea580c", mitHals: true }, { stufe: 3, farbe: "#2563eb", mitHals: true }),
@@ -432,7 +539,7 @@ function starteKap32Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Sprung-Prüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap32Finale()">Sprung-Meisterprüfung neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Sprung-Prüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap32Finale(true)">Sprung-Meisterprüfung neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

@@ -596,7 +596,7 @@ function starteKap6FinaleDiplom() {
           <div style="font-size:52px;">💔</div>
           <h2>Fast am Diplom!</h2>
           <p class="quiz-hint" style="margin:10px 0 20px;">Alle 3 Herzen aufgebraucht – starte gleich den nächsten Versuch!</p>
-          <button class="btn-primary" onclick="starteKap6FinaleDiplom()">Abschlussprüfung neu starten</button>
+          <button class="btn-primary" onclick="starteKap6FinaleDiplom(true)">Abschlussprüfung neu starten</button>
         </div>`;
       return;
     }

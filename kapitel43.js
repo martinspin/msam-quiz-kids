@@ -65,9 +65,92 @@ function spieleKap43Muster(gruppen, tempoMs = 420) {
     pos += g;
   });
 }
+const KAP43_INTROS = {
+  1: {
+    titel: "43.1 Balken-Detektiv: Achtel-Gruppen in echter Notation lesen",
+    icon: "🎼",
+    farbe: "#db2777",
+    text: "In echter Notenschrift zeigen dir die <b>Querbalken</b> oben sofort, wie die 8 Achtel eines 4/4-Takts gebündelt sind: Sind 3 Notenköpfe unter einem Balken verbunden, bilden sie eine <b>3er-Gruppe</b> – steht ein Achtel allein, trägt es ein <b>geschwungenes Fähnchen</b>!",
+    merksatz: "💡 <b>Balken-Blick:</b> Pink markiert ist immer der <b>betonte erste Schlag</b> jeder Balkengruppe (z. B. <b>3 + 3 + 2</b> = 8 Achtel)!",
+    gruppen: Array.of(3, 3, 2),
+    klangText: "🔊 Notation 3 + 3 + 2 anhören"
+  },
+  2: {
+    titel: "43.2 Noten-Zuordnung: Gehörten Groove im Notenbild wiedererkennen",
+    icon: "👂",
+    farbe: "#9333ea",
+    text: "Jetzt verbindest du Ohr und Auge! Hör auf die <b>lauten Anfangsschläge</b> und vergleiche, ob vorne ein einzelnes kurzes Achtel mit Fähnchen (<b>1 + 2 + 2 + 3</b>) oder direkt ein breiter 3er-Balken (<b>3 + 3 + 2</b>) erklingt.",
+    merksatz: "💡 <b>Ohr-Auge-Check:</b> Kurzer Auftakt vorne = einzelnes Fähnchen (<b>1</b>) • Langer Schwung = 3er-Balken (<b>3</b>)!",
+    gruppen: Array.of(1, 2, 2, 3),
+    klangText: "🔊 Notation 1 + 2 + 2 + 3 anhören"
+  },
+  3: {
+    titel: "43.3 Live-Tap 1: 3 + 3 + 2 Balken-Anfänge im Takt tippen",
+    icon: "🔥",
+    farbe: "#ec4899",
+    text: "Gleich wandern die gebalkten Notengruppen von rechts nach links in die Zielzone! Wichtig: Du tippst (oder drückst die <b>Leertaste</b>) <b>NUR auf den pinken ersten Ton</b> jeder Balkengruppe – bei <b>3 + 3 + 2</b> also genau 3-mal pro Takt!",
+    merksatz: "💡 <b>Sprech-Hilfe:</b> Sprich mit: <b>«TA-ka-ta | TA-ka-ta | TA-ka»</b> und tippe nur auf jedes pinke <b>TA</b>!",
+    gruppen: Array.of(3, 3, 2),
+    klangText: "🔊 3 + 3 + 2 Groove vorhören"
+  },
+  4: {
+    titel: "43.4 Live-Tap 2: 1 + 2 + 2 + 3 Balken-Anfänge tippen",
+    icon: "⚡",
+    farbe: "#0284c7",
+    text: "Jetzt kommt das einzelne Achtel mit Fähnchen ganz vorne! Tippe auf das <b>einzelne pinke Achtel (1)</b> und danach jeweils auf den pinken Start-Ton der nächsten drei Balkengruppen (<b>1 · 1-2 · 1-2 · 1-2-3</b>).",
+    merksatz: "💡 <b>Achtung Start:</b> Direkt nach dem ersten Tap folgt sofort der Anfang des ersten 2er-Balkens (<b>1 · 1-2</b>)!",
+    gruppen: Array.of(1, 2, 2, 3),
+    klangText: "🔊 1 + 2 + 2 + 3 Groove vorhören"
+  },
+  5: {
+    titel: "43.5 Live-Tap 3: 3 + 2 + 1 + 2 & grosser Groove-Mix",
+    icon: "🐉",
+    farbe: "#d97706",
+    text: "Die Drachen-Rhythmus-Challenge! Hier wandert das einzelne Achtel mit Fähnchen an die <b>3. Stelle</b> (<b>3 + 2 + 1 + 2</b>) – und in der Finalrunde wechseln sich alle drei Grooves im Takt ab!",
+    merksatz: "💡 <b>Blick nach vorn:</b> Schau immer eine Gruppe voraus auf die pinken Notenköpfe und die Zahlen darunter!",
+    gruppen: Array.of(3, 2, 1, 2),
+    klangText: "🔊 3 + 2 + 1 + 2 Groove vorhören"
+  },
+  6: {
+    titel: "43.6 Achtel-Notations-Meisterprüfung (3 Herzen)",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Bestehe alle 8 Prüfungsfragen zur <b>Achtel-Notation (Balken, Fähnchen & Gruppen-Summen)</b> mit deinen <b>3 Herzen ❤️❤️❤️</b>!",
+    merksatz: "💡 <b>Prüfungs-Tipp:</b> Im 4/4-Takt ergeben alle Balken- und Fähnchen-Gruppen zusammen immer <b>8 Achtel</b>!",
+    gruppen: Array.of(2, 3, 3),
+    klangText: "🔊 Notation 2 + 3 + 3 anhören"
+  }
+};
+
+function zeigeKap43Intro(nr, startFn) {
+  const info = KAP43_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(43)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        ${baueKap43AchtelNotationSVG(info.gruppen, true)}
+        <div style="margin:6px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap43-intro-sound">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#fdf2f8; border:2px solid #fbcfe8; border-radius:14px; padding:12px 16px; font-size:14px; color:#831843; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap43-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap43-intro-sound").onclick = () => spieleKap43Muster(info.gruppen);
+  document.getElementById("btn-kap43-intro-start").onclick = () => startFn();
+}
 
 // 43.1 Balken-Detektiv: Achtel-Gruppen im Notenbild erkennen – 8 Übungen
-function starteKap43Balken() {
+function starteKap43Balken(skipIntro = false) {
+  if (!skipIntro) { zeigeKap43Intro(1, () => starteKap43Balken(true)); return; }
   const aufgaben = Array.of(
     {
       gruppen: Array.of(3, 3, 2),
@@ -165,7 +248,8 @@ function starteKap43Balken() {
   render();
 }
 // 43.2 Noten-Zuordnung: Welches Notenbild gehört zum Groove? – 8 Übungen
-function starteKap43Zuordnung() {
+function starteKap43Zuordnung(skipIntro = false) {
+  if (!skipIntro) { zeigeKap43Intro(2, () => starteKap43Zuordnung(true)); return; }
   const runden = Array.of(
     {
       ziel: Array.of(3, 3, 2),
@@ -272,7 +356,8 @@ function starteKap43Zuordnung() {
   setTimeout(spieleAkt, 250);
 }
 // Live-Tap-Engine: Man tappt NUR den pinken Anfang jeder Balkengruppe (z.B. 3 + 3 + 2 = 3 Taps pro Takt!)
-function starteKap43SongTrackEngine(cfg) {
+function starteKap43Tap1(skipIntro = false) {
+  if (!skipIntro) { zeigeKap43Intro(3, () => starteKap43Tap1(true)); return; }
   let songIdx = 0, animId = null, aktiv = false, startZeit = 0, gruppenListe = Array.of(), gedrueckt = false;
   const pxProBeat = 115, zielX = 85;
 
@@ -430,7 +515,8 @@ function starteKap43SongTrackEngine(cfg) {
 
 
 // 43.3 Live-Tap: 3 + 3 + 2 Gruppen-Anfänge mitklatschen
-function starteKap43Tap1() {
+function starteKap43Tap2(skipIntro = false) {
+  if (!skipIntro) { zeigeKap43Intro(4, () => starteKap43Tap2(true)); return; }
   starteKap43SongTrackEngine({
     svgId: "kap43-svg-3", msgId: "kap43-msg-3", padId: "kap43-pad-3", tapFnName: "tapKap43_3",
     zoneFill: "#fce7f3", zoneStroke: "#db2777", btnBorder: "#be185d", btnBg: "linear-gradient(135deg,#ec4899,#be185d)", btnShadow: "#831843",
@@ -444,7 +530,8 @@ function starteKap43Tap1() {
 }
 
 // 43.4 Live-Tap: 1 + 2 + 2 + 3 Gruppen-Anfänge mitklatschen
-function starteKap43Tap2() {
+function starteKap43Tap2(skipIntro = false) {
+  if (!skipIntro) { zeigeKap43Intro(4, () => starteKap43Tap2(true)); return; }
   starteKap43SongTrackEngine({
     svgId: "kap43-svg-4", msgId: "kap43-msg-4", padId: "kap43-pad-4", tapFnName: "tapKap43_4",
     zoneFill: "#e0f2fe", zoneStroke: "#0284c7", btnBorder: "#0369a1", btnBg: "linear-gradient(135deg,#0ea5e9,#0369a1)", btnShadow: "#0c4a6e",
@@ -458,7 +545,8 @@ function starteKap43Tap2() {
 }
 
 // 43.5 Live-Tap: 3 + 2 + 1 + 2 & Mix
-function starteKap43Tap3() {
+function starteKap43Tap2(skipIntro = false) {
+  if (!skipIntro) { zeigeKap43Intro(4, () => starteKap43Tap2(true)); return; }
   starteKap43SongTrackEngine({
     svgId: "kap43-svg-5", msgId: "kap43-msg-5", padId: "kap43-pad-5", tapFnName: "tapKap43_5",
     zoneFill: "#fef3c7", zoneStroke: "#d97706", btnBorder: "#b45309", btnBg: "linear-gradient(135deg,#f59e0b,#b45309)", btnShadow: "#78350f",
@@ -473,7 +561,8 @@ function starteKap43Tap3() {
 
 
 // 43.6 Achtel-Notation-Meisterprüfung (8 Übungen & 3 Herzen!)
-function starteKap43Finale() {
+function starteKap43Finale(skipIntro = false) {
+  if (!skipIntro) { zeigeKap43Intro(6, () => starteKap43Finale(true)); return; }
   const fragen = Array.of(
     {
       gruppen: Array.of(3, 3, 2),
@@ -529,7 +618,7 @@ function starteKap43Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔🎼</div><h2>Achtel-Meisterprüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap43Finale()">Meisterprüfung neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔🎼</div><h2>Achtel-Meisterprüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap43Finale(true)">Meisterprüfung neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

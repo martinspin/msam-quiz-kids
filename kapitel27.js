@@ -38,9 +38,97 @@ function spieleKap27Ton(midi) {
   osc.start(t0);
   osc.stop(t0 + 0.38);
 }
+const KAP27_INTROS = {
+  1: {
+    titel: "27.1 Die 4 Geheimtüren: eis, his, ces &amp; fes 🚪",
+    icon: "🚪",
+    farbe: "#7c3aed",
+    text: "Auf der unbeschrifteten Klaviatur öffnen 4 Geheimnamen direkt weisse Nachbartasten: <b>eis = f</b> (1 Schritt über e), <b>his = c</b> (1 Schritt über h), <b>ces = h</b> (1 Schritt unter c) und <b>fes = e</b> (1 Schritt unter f)!",
+    merksatz: "💡 <b>Labyrinth-Kompass:</b> <b>♯ (-is)</b> = 1 Taste nach <b>rechts</b> • <b>♭ (-es)</b> = 1 Taste nach <b>links</b>!",
+    highlight: Array.of(60, 64, 65, 71),
+    namen: true
+  },
+  2: {
+    titel: "27.2 Tasten-Fährtenleser: Leuchtende Taste → Geheimname 👣",
+    icon: "👣",
+    farbe: "#6d28d9",
+    text: "Eine weisse Taste im Labyrinth leuchtet auf – jetzt liest du die Spur rückwärts! Überlege, welcher Nachbarbuchstabe durch <b>♯ (+1 nach rechts)</b> oder <b>♭ (-1 nach links)</b> genau auf dieser Taste landet.",
+    merksatz: "💡 <b>Spuren-Trick:</b> Leuchtet <b>f</b> → <i>eis</i> • leuchtet <b>c</b> → <i>his</i> • leuchtet <b>h</b> → <i>ces</i> • leuchtet <b>e</b> → <i>fes</i>!",
+    highlight: Array.of(65, 71),
+    namen: false
+  },
+  3: {
+    titel: "27.3 Berggeist-Schalter: Schwarze &amp; geheime weisse Tasten 👻",
+    icon: "👻",
+    farbe: "#4f46e5",
+    text: "Der Berggeist mischt normale Vorzeichen-Töne (<b>fis, b, es, gis</b> auf schwarzen Tasten) mit unseren 4 Geheimtüren (<b>eis, his, ces, fes</b> auf weissen Tasten)!",
+    merksatz: "💡 <b>Berggeist-Regel:</b> Schau immer, ob rechts/links eine <b>schwarze Taste</b> liegt – oder ob du direkt auf einer weissen Nachbartaste landest!",
+    highlight: Array.of(63, 64, 65, 66),
+    namen: false
+  },
+  4: {
+    titel: "27.4 Doppelgänger-Jagd: Zwei Namen, eine Taste 🎯",
+    icon: "🎯",
+    farbe: "#0d9488",
+    text: "Im Tasten-Labyrinth hat fast jede Taste einen <b>Doppelgänger-Namen</b> (enharmonische Verwechslung): <b>cis = des</b>, <b>ais = b</b>, aber auch <b>eis = f</b> und <b>ces = h</b>!",
+    merksatz: "💡 <b>Zwilling-Check:</b> Tippe die leuchtende Taste an und schau, welcher Ton <b>links (-is)</b> und welcher <b>rechts (-es)</b> daneben liegt!",
+    highlight: Array.of(61, 70),
+    namen: false
+  },
+  5: {
+    titel: "27.5 Gipfel-Tasten-Sprint (10 Töne querbeet) ⚡",
+    icon: "⚡",
+    farbe: "#2563eb",
+    text: "Jetzt geht es im Sprint über alle <b>10 Töne</b> quer durchs Labyrinth – weisse Stammtöne (<b>d, g</b>), schwarze Tasten (<b>des, fis, b, gis</b>) und alle 4 Geheimtüren (<b>eis, his, ces, fes</b>)!",
+    merksatz: "💡 <b>Sprint-Tipp:</b> Orientiere dich immer blitzschnell an den <b>Zwillingen (c–d–e)</b> und <b>Drillingen (f–g–a–h)</b>!",
+    highlight: Array.of(60, 65),
+    namen: false
+  },
+  6: {
+    titel: "27.6 Labyrinth-Meisterprüfung (mit 3 Herzen!) 🏆",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Alle <b>8 Labyrinth-Wächter</b> stellen sich dir in den Weg! Finde jeden gesuchten Ton ohne Notennamen auf der Klaviatur – du hast <b>3 Herzen ❤️❤️❤️</b> für das Meister-Abzeichen!",
+    merksatz: "💡 <b>Prüfungs-Spickzettel:</b> <b>eis = f</b> • <b>his = c</b> • <b>ces = h</b> • <b>fes = e</b> • deutsches <b>b = ais</b>!",
+    highlight: Array.of(60, 64, 65, 71),
+    namen: false
+  }
+};
+
+function zeigeKap27Intro(nr, startFn) {
+  const info = KAP27_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(27)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div id="kap27-intro-klavier" style="max-width:440px; margin:10px auto;"></div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:12px auto 14px;">${info.text}</p>
+        <div style="background:#f5f3ff; border:2px solid #ddd6fe; border-radius:14px; padding:12px 16px; font-size:14px; color:#2e1065; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap27-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  if (typeof baueKlaviatur === "function") {
+    baueKlaviatur("kap27-intro-klavier", {
+      startMidi: 60,
+      endMidi: 76,
+      highlightMidis: info.highlight,
+      zeigeNotennamen: info.namen,
+      onKeyClick: (midi) => spieleKap27Ton(midi)
+    });
+  }
+  document.getElementById("btn-kap27-intro-start").onclick = () => startFn();
+}
 
 // 27.1 Die 4 Geheimtüren: Triff eis, his, ces und fes auf der Klaviatur!
-function starteKap27Geheimtueren() {
+function starteKap27Geheimtueren(skipIntro = false) {
+  if (!skipIntro) { zeigeKap27Intro(1, () => starteKap27Geheimtueren(true)); return; }
   const runden = Array.of(
     KAP27_GEHEIMTUEREN[0], KAP27_GEHEIMTUEREN[1],
     KAP27_GEHEIMTUEREN[2], KAP27_GEHEIMTUEREN[3],
@@ -84,7 +172,8 @@ function starteKap27Geheimtueren() {
   render();
 }
 // 27.2 Tasten-Fährtenleser: Eine Taste leuchtet -> Welcher Geheimname passt?
-function starteKap27Faehrtenleser() {
+function starteKap27Faehrtenleser(skipIntro = false) {
+  if (!skipIntro) { zeigeKap27Intro(2, () => starteKap27Faehrtenleser(true)); return; }
   const runden = Array.of(
     { midi: 65, richtig: "eis", opt: Array.of("eis", "fes", "his", "ces") },
     { midi: 71, richtig: "ces", opt: Array.of("ces", "his", "eis", "fes") },
@@ -137,7 +226,8 @@ function starteKap27Faehrtenleser() {
   render();
 }
 // 27.3 Berggeist-Schalter: Schwarze (#/b) und geheime weisse (eis/his/ces/fes) Tasten gemischt!
-function starteKap27Berggeist() {
+function starteKap27Berggeist(skipIntro = false) {
+  if (!skipIntro) { zeigeKap27Intro(3, () => starteKap27Berggeist(true)); return; }
   const runden = Array.of(
     { name: "fis", rest: 6 },
     { name: "eis", rest: 5 },
@@ -185,7 +275,8 @@ function starteKap27Berggeist() {
   render();
 }
 // 27.4 Doppelgänger-Jagd: Zwei Namen für dieselbe Taste finden!
-function starteKap27Doppelgaenger() {
+function starteKap27Doppelgaenger(skipIntro = false) {
+  if (!skipIntro) { zeigeKap27Intro(4, () => starteKap27Doppelgaenger(true)); return; }
   const runden = Array.of(
     { name: "eis", midi: 65, richtig: "f", opt: Array.of("f", "fis", "es", "e") },
     { name: "cis", midi: 61, richtig: "des", opt: Array.of("des", "d", "ces", "es") },
@@ -238,7 +329,8 @@ function starteKap27Doppelgaenger() {
   render();
 }
 // 27.5 Gipfel-Tasten-Sprint: 10 gemischte Töne (weiss, schwarz & eis/his/ces/fes) treffen!
-function starteKap27Sprint() {
+function starteKap27Sprint(skipIntro = false) {
+  if (!skipIntro) { zeigeKap27Intro(5, () => starteKap27Sprint(true)); return; }
   const aufgaben = Array.of(
     { name: "eis", rest: 5 },
     { name: "des", rest: 1 },
@@ -288,7 +380,8 @@ function starteKap27Sprint() {
   render();
 }
 // 27.6 Labyrinth-Meisterprüfung: Alle Tasten im Finale (3 Herzen!)
-function starteKap27Finale() {
+function starteKap27Finale(skipIntro = false) {
+  if (!skipIntro) { zeigeKap27Intro(6, () => starteKap27Finale(true)); return; }
   const fragen = Array.of(
     { name: "eis", rest: 5, text: "Prüfung 1: Zeig den Ausgang für «eis»!" },
     { name: "es", rest: 3, text: "Prüfung 2: Wo versteckt sich «es»?" },
@@ -304,7 +397,7 @@ function starteKap27Finale() {
 
   const render = (fb = "", leuchtMidi = -1) => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Im Tasten-Labyrinth verirrt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Durchlauf!</p><button type="button" class="btn-primary" onclick="starteKap27Finale()">Meisterprüfung neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Im Tasten-Labyrinth verirrt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Durchlauf!</p><button type="button" class="btn-primary" onclick="starteKap27Finale(true)">Meisterprüfung neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

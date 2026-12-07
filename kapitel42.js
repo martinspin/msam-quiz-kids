@@ -12,9 +12,91 @@ function spieleKap42Ton(midis, alsAkkord = false) {
     setTimeout(() => fn(m, alsAkkord ? 1.4 : 0.85, 0.85), alsAkkord ? 0 : idx * 240);
   });
 }
+const KAP42_INTROS = {
+  1: {
+    titel: "42.1 Kreis schliessen: E, H, Fis (4–6 ♯) & As, Des, Ges (4–6 ♭)",
+    icon: "🧭",
+    farbe: "#2563eb",
+    text: "Jetzt schliesst du den <b>gesamten Quintenzirkel</b> bis ganz nach unten zu <b>6 Uhr</b>! Auf der Kreuz-Seite folgen <b>E-Dur (4♯)</b>, <b>H-Dur (5♯)</b> und <b>Fis-Dur (6♯)</b> – auf der Be-Seite <b>As-Dur (4♭)</b>, <b>Des-Dur (5♭)</b> und <b>Ges-Dur (6♭)</b>.",
+    merksatz: "💡 <b>Alle 6 Wörter:</b> Rechts = <b>G</b>eh <b>D</b>u <b>A</b>lter <b>E</b>sel <b>H</b>ole <b>F</b>ische • Links = <b>F</b>rida, <b>B</b>erta, <b>Es</b>ther <b>as</strong>sen <b>Des</strong>sert <b>ges</strong>tern!",
+    aktiv: "E",
+    klangText: "🔊 E-Dur-Akkord (4 Uhr = 4♯) anhören",
+    midis: Array.of(64, 68, 71, 76)
+  },
+  2: {
+    titel: "42.2 Vorzeichen-Setzer: Alle 4, 5 & 6 Kreuze und Bes lesen",
+    icon: "♯",
+    farbe: "#ea580c",
+    text: "Je weiter du nach unten wanderst, desto mehr Vorzeichen stehen direkt nach dem Violinschlüssel! Die Reihenfolge der Kreuze lautet <b>fis – cis – gis – dis – ais – eis</b>, die der Bes genau rückwärts <b>b – es – as – des – ges – ces</b>.",
+    merksatz: "💡 <b>Spiegel-Trick:</b> Die 6 Kreuze (<b>fis–cis–gis–dis–ais–eis</b>) sind genau rückwärts gelesen die 6 Bes (<b>b–es–as–des–ges–ces</b>)!",
+    aktiv: "H",
+    klangText: "🔊 H-Dur-Akkord (5 Uhr = 5♯) anhören",
+    midis: Array.of(59, 63, 66, 71)
+  },
+  3: {
+    titel: "42.3 Moll-Partner-Check: cis-, gis-, dis-Moll & f-, b-, es-Moll",
+    icon: "🎭",
+    farbe: "#7c3aed",
+    text: "Auch die grossen Tonarten bis 6 Vorzeichen haben ihre <b>Moll-Schwestern</b>! Geh wie immer vom Dur-Grundton <b>3 Halbtonschritte abwärts</b>: So gehören <b>E-Dur & cis-Moll (4♯)</b>, <b>H-Dur & gis-Moll (5♯)</b> sowie <b>As-Dur & f-Moll (4♭)</b>, <b>Des-Dur & b-Moll (5♭)</b> zusammen.",
+    merksatz: "💡 <b>6-Uhr-Moll-Paar:</b> Unten auf 6 Uhr treffen sich auch die beiden Moll-Parallelen <b>dis-Moll (6♯)</b> und <b>es-Moll (6♭)</b>!",
+    aktiv: "As",
+    klangText: "🔊 f-Moll-Dreiklang (Parallele zu As-Dur) anhören",
+    midis: Array.of(65, 68, 72)
+  },
+  4: {
+    titel: "42.4 Enharmonisches Geheimnis auf 6 Uhr: Fis-Dur = Ges-Dur",
+    icon: "🕕",
+    farbe: "#0d9488",
+    text: "Ganz unten auf <b>6 Uhr</b> berühren sich beide Seiten des Kompasses! <b>Fis-Dur (6♯)</b> und <b>Ges-Dur (6♭)</b> werden unterschiedlich notiert, benutzen auf dem Klavier aber <b>genau dieselben Tasten</b> (<b>enharmonische Verwechslung</b>).",
+    merksatz: "💡 <b>Weisse-Tasten-Überraschung:</b> In Fis-Dur heisst das 6. Kreuz <b>eis</b> (= Taste F) – in Ges-Dur heisst das 6. Be <b>ces</b> (= Taste H)!",
+    aktiv: "Fis/Ges",
+    klangText: "🔊 Fis-Dur / Ges-Dur (6 Uhr) anhören",
+    midis: Array.of(66, 70, 73, 78)
+  },
+  5: {
+    titel: "42.5 Drachen-Kompass-Finale (3 Herzen)",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Bestehe alle 8 Prüfungsfragen rund um den <b>gesamten Quintenzirkel bis 6 ♯ und 6 ♭</b> mit deinen <b>3 Herzen ❤️❤️❤️</b>!",
+    merksatz: "💡 <b>Prüfungs-Tipp:</b> 4 Vorzeichen = E / As · 5 Vorzeichen = H / Des · 6 Vorzeichen (6 Uhr) = Fis / Ges!",
+    aktiv: "C",
+    klangText: "🔊 C-Dur-Akkord (12 Uhr) anhören",
+    midis: Array.of(60, 64, 67, 72)
+  }
+};
+
+function zeigeKap42Intro(nr, startFn) {
+  const info = KAP42_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(42)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div id="kap42-intro-kreis"></div>
+        <div style="margin:6px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap42-intro-sound">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#eff6ff; border:2px solid #bfdbfe; border-radius:14px; padding:12px 16px; font-size:14px; color:#1e3a8a; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap42-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  if (typeof zeichneQuintenzirkelSVG === "function") {
+    zeichneQuintenzirkelSVG("kap42-intro-kreis", info.aktiv);
+  }
+  document.getElementById("btn-kap42-intro-sound").onclick = () => spieleKap42Ton(info.midis, true);
+  document.getElementById("btn-kap42-intro-start").onclick = () => startFn();
+}
 
 // 42.1 Kreis schliessen: E, H, Fis (4–6 ♯) & As, Des, Ges (4–6 ♭) – 8 Übungen
-function starteKap42Kompass() {
+function starteKap42Kompass(skipIntro = false) {
+  if (!skipIntro) { zeigeKap42Intro(1, () => starteKap42Kompass(true)); return; }
   const fragen = Array.of(
     {
       aktiv: "E",
@@ -114,7 +196,8 @@ function starteKap42Kompass() {
   render();
 }
 // 42.2 Vorzeichen-Setzer: Alle 4, 5 & 6 Kreuze und Bes lesen – 8 Übungen
-function starteKap42Vorzeichen() {
+function starteKap42Vorzeichen(skipIntro = false) {
+  if (!skipIntro) { zeigeKap42Intro(2, () => starteKap42Vorzeichen(true)); return; }
   const aufgaben = Array.of(
     {
       anzeige: "𝄞  ♯ ♯ ♯ ♯",
@@ -222,7 +305,8 @@ function starteKap42Vorzeichen() {
 }
 
 // 42.3 Moll-Partner-Check: cis-, gis-, dis-Moll & f-, b-, es-Moll – 8 Übungen
-function starteKap42Moll() {
+function starteKap42Moll(skipIntro = false) {
+  if (!skipIntro) { zeigeKap42Intro(3, () => starteKap42Moll(true)); return; }
   const aufgaben = Array.of(
     {
       aktiv: "E",
@@ -328,7 +412,8 @@ function starteKap42Moll() {
 }
 
 // 42.4 Enharmonisches Geheimnis auf 6 Uhr: Fis-Dur = Ges-Dur – 8 Übungen
-function starteKap42Mix() {
+function starteKap42Mix(skipIntro = false) {
+  if (!skipIntro) { zeigeKap42Intro(4, () => starteKap42Mix(true)); return; }
   const aufgaben = Array.of(
     {
       aktiv: "Fis/Ges",
@@ -439,7 +524,8 @@ function starteKap42Mix() {
 }
 
 // 42.5 Drachen-Kompass-Finale (Alle 12 Tonarten, 8 Übungen & 3 Herzen!)
-function starteKap42Finale() {
+function starteKap42Finale(skipIntro = false) {
+  if (!skipIntro) { zeigeKap42Intro(5, () => starteKap42Finale(true)); return; }
   const fragen = Array.of(
     {
       aktiv: "E",
@@ -503,7 +589,7 @@ function starteKap42Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔🧭</div><h2>Drachen-Kompass-Prüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap42Finale()">Drachen-Kompass-Finale neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔🧭</div><h2>Drachen-Kompass-Prüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap42Finale(true)">Drachen-Kompass-Finale neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

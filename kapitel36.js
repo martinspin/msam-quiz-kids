@@ -24,9 +24,107 @@ function spieleKap36Klang(midis, alsAkkord = false) {
     osc.stop(t0 + 0.58);
   });
 }
+const KAP36_INTROS = {
+  1: {
+    titel: "36.1 Gehör-Labor: Strahlendes Dur (☀️) oder sanftes Moll (🌙)?",
+    icon: "🎭",
+    farbe: "#7c3aed",
+    text: "Hör genau auf die Stimmung eines Dreiklangs: <b>Dur</b> klingt hell, fröhlich und strahlend wie Sonnenschein ☀️ – <b>Moll</b> klingt weich, geheimnisvoll oder nachdenklich wie sanfter Mondschein 🌙.",
+    merksatz: "💡 <b>Klang-Geheimnis:</b> Der mittlere Ton (die <b>Terz</b>) liegt in <b>Moll einen Halbton tiefer</b> als in Dur – das verändert sofort die ganze Gefühlswelt!",
+    noten: Array.of({ stufe: -2, farbe: "#eab308", mitHals: true }, { stufe: 0, farbe: "#eab308", mitHals: true }, { stufe: 2, farbe: "#eab308", mitHals: true }),
+    klangText: "🔊 C-Dur (☀️) vs. a-Moll (🌙) anhören",
+    midis: Array.of(60, 64, 67, 57, 60, 64)
+  },
+  2: {
+    titel: "36.2 Der 3-Halbtöne-Abwärts-Trick: Paralleltonarten finden",
+    icon: "🪜",
+    farbe: "#2563eb",
+    text: "Jede Dur-Tonart hat eine <b>Moll-Schwester (Paralleltonart)</b>, die <b>genau dieselben Vorzeichen</b> benutzt! Geh vom Dur-Grundton einfach <b>3 Halbtonschritte abwärts</b> (jede Taste zählt mit!), schon landest du auf dem Grundton der Moll-Parallele.",
+    merksatz: "💡 <b>Schreib-Regel:</b> <b>Dur</b> schreibt man immer <b>GROSS</b> (z. B. C-Dur) – <b>Moll</b> schreibt man immer <b>klein</b> (z. B. a-Moll)!",
+    noten: Array.of({ stufe: -2, farbe: "#2563eb", mitHals: true }, { stufe: -4, farbe: "#7c3aed", mitHals: true }),
+    klangText: "🔊 Sprung c’ → a (3 Halbtöne tiefer) anhören",
+    midis: Array.of(60, 57)
+  },
+  3: {
+    titel: "36.3 Moll-Parallelen-Paare: Geschwister-Tonarten zuordnen",
+    icon: "🃏",
+    farbe: "#0d9488",
+    text: "Jetzt verbindest du alle wichtigen Geschwisterpaare miteinander! Weil beide Tonarten dieselben Vorzeichen vorne am Notenschlüssel tragen, teilen sie sich denselben Tonvorrat.",
+    merksatz: "💡 <b>Die wichtigsten Paare:</b> <b>C-Dur / a-Moll</b> (0) • <b>G-Dur / e-Moll</b> (1♯) • <b>F-Dur / d-Moll</b> (1♭) • <b>D-Dur / h-Moll</b> (2♯) • <b>B-Dur / g-Moll</b> (2♭)!",
+    tonart: "G",
+    noten: Array.of({ stufe: 2, farbe: "#0284c7", mitHals: true }, { stufe: 0, farbe: "#7c3aed", mitHals: true }),
+    klangText: "🔊 G-Dur & e-Moll (beide 1♯) anhören",
+    midis: Array.of(67, 71, 74, 64, 67, 71)
+  },
+  4: {
+    titel: "36.4 Die natürliche a-Moll-Tonleiter auf dem Klavier",
+    icon: "🎹",
+    farbe: "#d97706",
+    text: "Genau wie C-Dur braucht auch ihre Moll-Schwester <b>a-Moll</b> <b>keine einzige schwarze Taste</b>! Sie startet aber nicht auf c’, sondern auf dem tiefen <b>a</b> und wandert über nur weisse Tasten hoch bis zum <b>a’</b>.",
+    merksatz: "💡 <b>a-Moll-Leiter:</b> <b>a – h – c’ – d’ – e’ – f’ – g’ – a’</b> (nur weisse Tasten)!",
+    noten: Array.of({ stufe: -4, farbe: "#7c3aed", mitHals: true }, { stufe: -2, farbe: "#0f172a", mitHals: true }, { stufe: 0, farbe: "#0f172a", mitHals: true }, { stufe: 3, farbe: "#7c3aed", mitHals: true }),
+    klangText: "🔊 a-Moll-Dreiklang (a – c’ – e’ – a’) anhören",
+    midis: Array.of(57, 60, 64, 69)
+  },
+  5: {
+    titel: "36.5 Dur- oder Moll-Detektiv im Notenbild",
+    icon: "🔍",
+    farbe: "#059669",
+    text: "Wenn C-Dur und a-Moll beide 0 Vorzeichen haben – wie erkennst du im Notenbild, welche Tonart es ist? Schau auf den <b>Anfangs- und Schlusston</b> (den Grundton) der Melodie!",
+    merksatz: "💡 <b>Detektiv-Regel:</b> Vorzeichen zeigen das Geschwisterpaar – der <b>erste und letzte Ton</b> verrät, ob es Dur oder Moll ist!",
+    tonart: "F",
+    noten: Array.of({ stufe: -1, farbe: "#7c3aed", mitHals: true }, { stufe: 1, farbe: "#0f172a", mitHals: true }, { stufe: 3, farbe: "#0f172a", mitHals: true }, { stufe: -1, farbe: "#7c3aed", mitHals: true }),
+    klangText: "🔊 d-Moll-Melodie (1♭, Grundton d’) anhören",
+    midis: Array.of(62, 65, 69, 62)
+  },
+  6: {
+    titel: "36.6 Dur- & Moll-Finale (3 Herzen)",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Bestehe alle 5 Prüfungsfragen zu <b>Dur, Moll und den Paralleltonarten</b> mit deinen <b>3 Herzen ❤️❤️❤️</b> und schalte die Fuchs-Groove-Werkstatt frei!",
+    merksatz: "💡 <b>Prüfungs-Tipp:</b> Gleiche Vorzeichen + 3 Halbtöne tiefer = Moll-Parallele!",
+    noten: Array.of({ stufe: -2, farbe: "#2563eb", mitHals: true }, { stufe: 0, farbe: "#2563eb", mitHals: true }, { stufe: 2, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 C-Dur-Akkord anhören",
+    midis: Array.of(60, 64, 67)
+  }
+};
+
+function zeigeKap36Intro(nr, startFn) {
+  const info = KAP36_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(36)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div id="kap36-intro-noten" style="max-width:460px; margin:6px auto;"></div>
+        <div style="margin:6px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap36-intro-sound">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#f5f3ff; border:2px solid #ddd6fe; border-radius:14px; padding:12px 16px; font-size:14px; color:#4c1d95; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap36-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  renderNotenSystem("kap36-intro-noten", {
+    schluessel: "violin",
+    tonart: info.tonart || "",
+    noten: info.noten
+  });
+
+  document.getElementById("btn-kap36-intro-sound").onclick = () => spieleKap36Klang(info.midis, false);
+  document.getElementById("btn-kap36-intro-start").onclick = () => startFn();
+}
 
 // 36.1 Gehör-Labor: Strahlendes Dur (fröhlich/hell) oder sanftes Moll (traurig/weich)?
-function starteKap36Hoeren() {
+// 36.1 Gehör-Labor:
+function starteKap36Hoeren(skipIntro = false) {
+  if (!skipIntro) { zeigeKap36Intro(1, () => starteKap36Hoeren(true)); return; }
   const runden = Array.of(
     { titel: "Klang 1: C-Dur (c' – e' – g')", midis: Array.of(60, 64, 67), opt: Array.of("☀️ Strahlendes DUR (fröhlich)", "🌙 Sanftes MOLL (nachdenklich/weich)"), richtig: 0 },
     { titel: "Klang 2: a-Moll (a – c' – e')", midis: Array.of(57, 60, 64), opt: Array.of("☀️ Strahlendes DUR (fröhlich)", "🌙 Sanftes MOLL (nachdenklich/weich)"), richtig: 1 },
@@ -78,7 +176,9 @@ function starteKap36Hoeren() {
   setTimeout(spieleAkt, 250);
 }
 // 36.2 Der 3-Halbtöne-Abwärts-Trick: Jede Dur-Tonart hat eine Moll-Schwester mit denselben Vorzeichen!
-function starteKap36Trick() {
+// 36.2 Der 3-Halbtöne-Abwärts-Trick:
+function starteKap36Trick(skipIntro = false) {
+  if (!skipIntro) { zeigeKap36Intro(2, () => starteKap36Trick(true)); return; }
   const aufgaben = Array.of(
     {
       frage: "Gehe von C-Dur 3 Halbtonschritte abwärts (c → h → b → a): Wie heisst die parallele Moll-Tonart von C-Dur?",
@@ -162,7 +262,9 @@ function starteKap36Trick() {
   render();
 }
 // 36.3 Moll-Parallelen-Paare: Ordne alle Geschwister-Tonarten einander zu!
-function starteKap36Memory() {
+// 36.3 Moll-Parallelen-Paare:
+function starteKap36Memory(skipIntro = false) {
+  if (!skipIntro) { zeigeKap36Intro(3, () => starteKap36Memory(true)); return; }
   const paare = Array.of(
     { dur: "C-Dur (0 Vorzeichen)", frage: "Welche Moll-Tonart hat genau wie C-Dur 0 Vorzeichen?", opt: Array.of("e-Moll", "a-Moll", "d-Moll", "g-Moll"), richtig: 1, midis: Array.of(57, 60, 64) },
     { dur: "G-Dur (1 ♯: fis)", frage: "Welche Moll-Tonart hat genau wie G-Dur 1 Kreuz (fis)?", opt: Array.of("h-Moll", "a-Moll", "e-Moll", "d-Moll"), richtig: 2, midis: Array.of(64, 67, 71) },
@@ -209,7 +311,10 @@ function starteKap36Memory() {
   render();
 }
 // 36.4 Die natürliche Moll-Tonleiter auf dem Klavier (a-Moll: nur weisse Tasten von a bis a'!)
-function starteKap36Klavier() {
+// 36.4 Natürliche a-Moll-Tonleiter:
+function starteKap36Klavier(skipIntro = false) {
+  if (!skipIntro) { zeigeKap36Intro(4, () => starteKap36Klavier(true)); return; }
+  if (!skipIntro) { zeigeKap36Intro(4, () => starteKap36Klavier(true)); return; }
   const toene = Array.of(
     { name: "a (1. Stufe)", midi: 57 },
     { name: "h (2. Stufe)", midi: 59 },
@@ -260,7 +365,10 @@ function starteKap36Klavier() {
   render();
 }
 // 36.5 Dur- oder Moll-Detektiv im Notenbild: Schau auf Vorzeichen UND Anfangs-/Schlusston!
-function starteKap36Detektiv() {
+// 36.5 Dur- oder Moll-Detektiv:
+function starteKap36Detektiv(skipIntro = false) {
+  if (!skipIntro) { zeigeKap36Intro(5, () => starteKap36Detektiv(true)); return; }
+
   const faelle = Array.of(
     {
       tonartProp: "C",
@@ -358,7 +466,8 @@ function starteKap36Detektiv() {
   render();
 }
 // 36.6 Dur- & Moll-Finale (3 Herzen!)
-function starteKap36Finale() {
+function starteKap36Finale(skipIntro = false) {
+  if (!skipIntro) { zeigeKap36Intro(6, () => starteKap36Finale(true)); return; }
   const fragen = Array.of(
     {
       frage: "Prüfung 1: Wie heisst die parallele Moll-Tonart von C-Dur (beide haben 0 Vorzeichen)?",
@@ -401,7 +510,7 @@ function starteKap36Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Dur- & Moll-Finale gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap36Finale()">Dur- & Moll-Finale neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Dur- & Moll-Finale gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap36Finale(true)">Dur- & Moll-Finale neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

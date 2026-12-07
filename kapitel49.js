@@ -282,9 +282,82 @@ function zeichneKap49Noten(typ) {
       </svg>
     </div>`;
 }
+// =========================================================
+// ERKLAERKARTEN / INTROS KAPITEL 49: Tempo-, Vortrags- & Spielanweisungen
+// =========================================================
+
+function spieleKap49TempoDemo(abstandMs) {
+  if (typeof klavierAudio === "undefined" || !klavierAudio.spieleMidi) return;
+  const toene = Array.of(60, 62, 64, 65, 67);
+  toene.forEach((m, i) => setTimeout(() => klavierAudio.spieleMidi(m, 0.25, 0.72), i * abstandMs));
+}
+
+const KAP49_INTROS = {
+  1: {
+    titel: "49.1 Tempo-Tacho: Adagio, Andante, Moderato, Allegro & Presto",
+    icon: "🏎️",
+    farbe: "#92400e",
+    text: "Italienische Tempo-Wörter ganz links über den Noten zeigen dir, wie schnell ein Stück gespielt wird – von ganz ruhig bis blitzschnell! Dazu kommen <b>accelerando</b> (schneller werden) und <b>ritardando</b> (langsamer werden).",
+    merksatz: "💡 <b>Tempo-Reihenfolge (langsam → schnell):</b> <b>Adagio</b> (ruhig) → <b>Andante</b> (gehend) → <b>Moderato</b> (mässig) → <b>Allegro</b> (schnell) → <b>Presto</b> (sehr schnell)!",
+    klangText: "🔊 Allegro-Tonleiter (schnell) anhören",
+    spieleFn: () => spieleKap49TempoDemo(140)
+  },
+  2: {
+    titel: "49.2 Wegweiser im Notenblatt: Wiederholung, Klammer 1/2, D.C. & Fine",
+    icon: "🧭",
+    farbe: "#92400e",
+    text: "Spezielle Wegweiser sparen Platz im Notenblatt: <b>Da Capo (D.C.)</b> schickt dich ganz zurück zum Anfang, <b>Dal Segno (D.S.)</b> zurück zum Zeichen (𝄋), und bei <b>Fine</b> ist endgültig Schluss! Bei <b>Klammer 1 und 2</b> spielst du beim 1. Mal Klammer 1 und springst beim 2. Mal direkt in Klammer 2.",
+    merksatz: "💡 <b>Wegweiser-Spickzettel:</b> <b>D.C. al Fine</b> = zurück zum Anfang bis <i>Fine</i> • <b>D.S. al Fine</b> = zurück zum Segno-Zeichen (𝄋) bis <i>Fine</i>!",
+    klangText: "🔊 Schluss-Signal (Fine) anhören",
+    spieleFn: () => spieleKap49TempoDemo(260)
+  },
+  3: {
+    titel: "49.3 Ausdrucks-Lexikon: dolce, cantabile, espressivo & Fermate",
+    icon: "🎭",
+    farbe: "#92400e",
+    text: "Vortragszeichen verraten dir die Stimmung der Musik: <b>dolce</b> = süss & sanft, <b>cantabile</b> = gesanglich, <b>espressivo</b> = ausdrucksvoll und <b>energico</b> = kraftvoll. Ein Bogen mit Punkt darüber heisst <b>Fermate</b> (𝄐) und hält den Ton genüsslich länger aus!",
+    merksatz: "💡 <b>Ausdrucks-Check:</b> <b>dolce</b> = sanft • <b>cantabile</b> = gesanglich • <b>Fermate (𝄐)</b> = Ruhepunkt (Ton länger halten)!",
+    klangText: "🔊 Sanftes dolce-Motiv anhören",
+    spieleFn: () => spieleKap49TempoDemo(340)
+  },
+  4: {
+    titel: "49.4 Vortragszeichen-Meisterprüfung (Tempo, Wegweiser & Ausdruck)",
+    icon: "🏆",
+    farbe: "#92400e",
+    text: "Beweise jetzt dein Wissen über alle <b>Tempo-Stufen (Adagio bis Presto)</b>, <b>Noten-Wegweiser (D.C., D.S., Fine, Klammer 1/2)</b> sowie <b>Ausdruckszeichen und Fermate</b>!",
+    merksatz: "💡 <b>Dirigenten-Motto:</b> Tempo checken, Wegweiser lesen und mit vollem Ausdruck spielen! 🎼",
+    klangText: "🔊 Presto-Fanfare (sehr schnell) anhören",
+    spieleFn: () => spieleKap49TempoDemo(110)
+  }
+};
+
+function zeigeKap49Intro(nr, startFn) {
+  const info = KAP49_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(49)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:48px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div style="margin:8px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap49-intro-sound">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#fffbeb; border:2px solid #fde68a; border-radius:14px; padding:12px 16px; font-size:14px; color:#78350f; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap49-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap49-intro-sound").onclick = () => info.spieleFn();
+  document.getElementById("btn-kap49-intro-start").onclick = () => startFn();
+}
 
 // 49.1 Tempo-Tacho: Adagio, Andante, Moderato, Allegro & Presto – Merk-Kärtchen + 8 Übungen
-function starteKap49Tempo() {
+function starteKap49Tempo(skipIntro = false) { if (!skipIntro) { zeigeKap49Intro(1, () => starteKap49Tempo(true)); return; }
   const fragen = Array.of(
     { toene: MELODIE49.ADAGIO, frage: "Tempo 1: Welches italienische Tempo-Wort bedeutet «langsam, ruhig»?", opt: Array.of("Adagio", "Allegro", "Presto", "Vivace"), richtig: 0 },
     { toene: MELODIE49.ANDANTE, frage: "Tempo 2: Welches Tempo bedeutet «gehend, im ruhigen Schritt-Tempo»?", opt: Array.of("Presto", "Andante", "Largo", "Prestissimo"), richtig: 1 },
@@ -384,7 +457,7 @@ function starteKap49Tempo() {
 }
 
 // 49.2 Wegweiser im Notenblatt: Wiederholung, Klammer 1/2, D.C. & Fine – 3 Merk-Kärtchen + 8 Übungen
-function starteKap49Wegweiser() {
+function starteKap49Wegweiser(skipIntro = false) { if (!skipIntro) { zeigeKap49Intro(2, () => starteKap49Wegweiser(true)); return; }
   const schlussToene = Array.of(
     { n: Array.of(60), d: 0.48, p: 0.52 },
     { n: Array.of(64), d: 0.48, p: 0.52 },
@@ -496,7 +569,7 @@ function starteKap49Wegweiser() {
 }
 
 // 49.3 Ausdrucks-Lexikon: dolce, cantabile, espressivo & Fermate – Merk-Kärtchen + 8 Übungen
-function starteKap49Ausdruck() {
+function starteKap49Ausdruck(skipIntro = false) { if (!skipIntro) { zeigeKap49Intro(3, () => starteKap49Ausdruck(true)); return; }
   const spieleStreicher = (seq) => {
     stoppeKap49Klang();
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -697,7 +770,7 @@ function starteKap49Ausdruck() {
 }
 
 // 49.4 Vortragszeichen-Meisterprüfung (8 Übungen & 3 Herzen!)
-function starteKap49Finale() {
+function starteKap49Finale(skipIntro = false) { if (!skipIntro) { zeigeKap49Intro(4, () => starteKap49Finale(true)); return; }
   stoppeKap49Klang();
   const fragen = Array.of(
     { frage: "Prüfung 1: Welches Tempo-Wort bedeutet «gehend, im ruhigen Schritt-Tempo»?", opt: Array.of("Andante", "Presto", "Largo", "Allegro"), richtig: 0 },

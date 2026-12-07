@@ -87,8 +87,86 @@ function baueFelsKartenHtml(akzentIndizes = [], aktivIdx = -1, klickFunktion = "
       </div>`;
   }).join("");
 }
+const KAP25_INTROS = {
+  1: {
+    titel: "25.1 Das Donner-Labor: Was ist ein Akzent (&gt;)? ⚡",
+    icon: "⚡",
+    farbe: "#ea580c",
+    text: "Ein spitzer Keil <b>&gt;</b> über oder unter einer Note heisst <b>Akzent</b>: Er macht diesen einzelnen Ton extra kräftig und markant – wie ein Blitz, der auf einem von vier Felsen einschlägt!",
+    merksatz: "💡 <b>Labor-Tipp:</b> Tippe auf die 4 Felsen, um Blitze (<b>&gt;</b>) zu setzen, und hör dir <b>3 verschiedene Gewitter-Muster</b> an!",
+    akz: Array.of(0)
+  },
+  2: {
+    titel: "25.2 Wo schlägt der Blitz ein? (Akzent orten) 🌩️",
+    icon: "🌩️",
+    farbe: "#2563eb",
+    text: "Adler Aquila sendet dir 4 Töne über die Felsen – <b>genau einer davon</b> bekommt einen kräftigen Donner-Akzent (<b>&gt;</b>)! Höre genau hin und tippe auf den getroffenen Felsen.",
+    merksatz: "💡 <b>Hör-Trick:</b> Zähle beim Hören innerlich <b>1 – 2 – 3 – 4</b> mit, dann merkst du sofort, welche Zahl laut hervorsticht!",
+    akz: Array.of(2)
+  },
+  3: {
+    titel: "25.3 Gipfel-Geschichten: Keil (&gt;) vs. Bogen vs. Punkt 🐐",
+    icon: "🐐",
+    farbe: "#0d9488",
+    text: "Jetzt unterscheidest du drei wichtige Spiel-Zeichen: Der <b>spitze Keil (&gt;)</b> betont einen Ton kräftig (Akzent), der <b>weiche Bogen</b> verbindet Töne (legato) und der <b>kleine Punkt</b> lässt sie kurz hüpfen (staccato).",
+    merksatz: "💡 <b>Zeichen-Spickzettel:</b> <b>&gt;</b> = kräftiger Stoss • <b>Bogen</b> = weich gleiten • <b>Punkt</b> = kurz abspringen!",
+    akz: Array.of(0)
+  },
+  4: {
+    titel: "25.4 Aquilas Echo-Radar: Groove-Muster erkennen 📡",
+    icon: "📡",
+    farbe: "#7c3aed",
+    text: "In der Musik geben doppelte Akzente den Groove an: <b>Fels 1 &amp; 3</b> klingen wie ein Marsch (Downbeats), <b>Fels 2 &amp; 4</b> wie Pop &amp; Rock (Backbeat) und <b>Fels 1 &amp; 4</b> geben Schwung in den nächsten Takt!",
+    merksatz: "💡 <b>Radar-Tipp:</b> Das Echo läuft zweimal hintereinander (<b>2 Takte = 8 Schläge</b>) – hör dir beide Durchgänge in Ruhe an!",
+    akz: Array.of(1, 3)
+  },
+  5: {
+    titel: "25.5 Gewitter-Dirigent:in: Blitze (&gt;) selbst setzen 🪄",
+    icon: "🪄",
+    farbe: "#16a34a",
+    text: "Jetzt übernimmst du das Wetter-Kommando! Lies den Regie-Auftrag oben im dunklen Kasten und schalte genau auf den richtigen Felsen die <b>Akzente (&gt;)</b> ein.",
+    merksatz: "💡 <b>Dirigenten-Check:</b> Tippe auf einen Felsen, um <b>&gt;</b> einzuschalten – tippe nochmal drauf, um den Blitz wieder auszuschalten!",
+    akz: Array.of(1, 3)
+  },
+  6: {
+    titel: "25.6 Adler-Schlucht-Finale (mit 3 Herzen!) 🏆",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Im grossen Kapitel-Finale beweist du dein Adler-Gehör in <b>5 gemischten Prüfungsrunden</b> rund um Einzel-Blitze, Backbeats und Akzent-Zeichen – du hast <b>3 Herzen ❤️❤️❤️</b>!",
+    merksatz: "💡 <b>Finale-Tipp:</b> Du kannst dir jedes Donner-Echo beliebig oft vorspielen lassen, bevor du antwortest!",
+    akz: Array.of(0, 3)
+  }
+};
+
+function zeigeKap25Intro(nr, startFn) {
+  const info = KAP25_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(25)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div style="display:flex; gap:8px; margin:10px 0;">${baueFelsKartenHtml(info.akz)}</div>
+        <div style="margin:6px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap25-intro-hoeren">🔊 Donner-Akzent anhören</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#fff7ed; border:2px solid #fed7aa; border-radius:14px; padding:12px 16px; font-size:14px; color:#7c2d12; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap25-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap25-intro-hoeren").onclick = () => spieleAkzentFolge(info.akz, 0);
+  document.getElementById("btn-kap25-intro-start").onclick = () => startFn();
+}
+
 // 25.1 Das Donner-Labor: Akzent (>) selbst ausprobieren!
-function starteKap25Labor() {
+function starteKap25Labor(skipIntro = false) {
+  if (!skipIntro) { zeigeKap25Intro(1, () => starteKap25Labor(true)); return; }
   let gewaehlt = Array.of(0);
   let probiert = 0;
 
@@ -124,7 +202,8 @@ function starteKap25Labor() {
   render();
 }
 // 25.2 Wo schlägt der Blitz ein? (1 Akzent unter 4 Felsen orten)
-function starteKap25BlitzOrtung() {
+function starteKap25BlitzOrtung(skipIntro = false) {
+  if (!skipIntro) { zeigeKap25Intro(2, () => starteKap25BlitzOrtung(true)); return; }
   const runden = Array.of(0, 2, 1, 3, 2, 0);
   let idx = 0;
 
@@ -164,7 +243,9 @@ function starteKap25BlitzOrtung() {
   setTimeout(() => spieleKap25_2Runde(), 250);
 }
 // 25.3 Tier-Geschichten: Akzent (>) vs. Bogen vs. Punkt
-function starteKap25ZeichenStory() {
+function starteKap25ZeichenStory(skipIntro = false) {
+  if (!skipIntro) { zeigeKap25Intro(3, () => starteKap25ZeichenStory(true)); return; }
+
   const karten = Array.of(
     { bild: "🐐💥", titel: "Steinbock-Rammstoss", text: "Zwei Steinböcke springen hoch und knallen ihre Hörner mit voller Kraft zusammen!", richtig: "akzent" },
     { bild: "🦅🌊", titel: "Adler im Gleitflug", text: "Aquila segelt ohne einen einzigen Flügelschlag sanft über den Gipfel.", richtig: "legato" },
@@ -208,7 +289,9 @@ function starteKap25ZeichenStory() {
   render();
 }
 // 25.4 Aquilas Echo-Radar: 2 Takte (8 Schläge) senden für echten Groove & Upbeat-Schwung!
-function starteKap25EchoRadar() {
+function starteKap25EchoRadar(skipIntro = false) {
+  if (!skipIntro) { zeigeKap25Intro(4, () => starteKap25EchoRadar(true)); return; }
+
   const runden = Array.of(
     { akz: Array.of(0, 2) },
     { akz: Array.of(1, 3) },
@@ -265,7 +348,8 @@ function starteKap25EchoRadar() {
 
 
 // 25.5 Gewitter-Dirigent:in: Setze die Blitze (>) genau nach Auftrag!
-function starteKap25Dirigent() {
+function starteKap25Dirigent(skipIntro = false) {
+  if (!skipIntro) { zeigeKap25Intro(5, () => starteKap25Dirigent(true)); return; }
   const auftraege = Array.of(
     { ziel: Array.of(0), titel: "🌩️ Auftrag 1: Der Weckruf", text: "Setze einen einzelnen Blitz (>) nur auf Fels 1!" },
     { ziel: Array.of(1, 3), titel: "🎸 Auftrag 2: Der Gipfel-Groove", text: "Setze zwei Blitze (>) auf Fels 2 und Fels 4!" },
@@ -318,7 +402,8 @@ function starteKap25Dirigent() {
   render();
 }
 // 25.6 Das grosse Adler-Schlucht-Finale (3 Herzen!)
-function starteKap25Finale() {
+function starteKap25Finale(skipIntro = false) {
+  if (!skipIntro) { zeigeKap25Intro(6, () => starteKap25Finale(true)); return; }
   const fragen = Array.of(
     { typ: "hoeren", akz: Array.of(1), frage: "Finale 1: Welcher Fels hat den Donner-Akzent (>)?", opt: Array.of("Fels 1", "Fels 2", "Fels 3", "Fels 4"), richtig: "Fels 2" },
     { typ: "zeichen", bild: "⚡🐐", frage: "Finale 2: Welches Zeichen bedeutet «diesen Ton extra kräftig betonen»?", opt: Array.of("> (Akzent)", "Bogen (legato)", "Punkt (staccato)"), richtig: "> (Akzent)" },
@@ -331,7 +416,7 @@ function starteKap25Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Vom Gipfelwind verweht!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Anflug!</p><button type="button" class="btn-primary" onclick="starteKap25Finale()">Finale neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Vom Gipfelwind verweht!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Anflug!</p><button type="button" class="btn-primary" onclick="starteKap25Finale(true)">Finale neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

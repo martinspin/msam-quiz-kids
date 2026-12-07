@@ -13,7 +13,8 @@ function spieleKap39Intervall(m1, m2) {
 }
 
 // 39.1 Halbton-Labor: Sekunden & Terzen zählen (8 Übungen)
-function starteKap39Labor() {
+function starteKap39Labor(skipIntro = false) {
+  if (!skipIntro) { zeigeKap39Intro(1, () => starteKap39Labor(true)); return; }
   const fragen = Array.of(
     {
       titel: "Kleine Sekunde (kl. 2) = 1 Halbtonschritt",
@@ -135,7 +136,8 @@ function starteKap39Labor() {
 
 
 // 39.2 Noten-Radar: Feinbestimmung im Notenbild (8 Übungen)
-function starteKap39Noten() {
+function starteKap39Noten(skipIntro = false) {
+  if (!skipIntro) { zeigeKap39Intro(2, () => starteKap39Noten(true)); return; }
   const aufgaben = Array.of(
     {
       noten: Array.of(
@@ -266,10 +268,96 @@ function starteKap39Noten() {
   };
   render();
 }
+const KAP39_INTROS = {
+  1: {
+    titel: "39.1 Halbton-Labor: Sekunden & Terzen (1 – 2 – 3 – 4 HT)",
+    icon: "🔢",
+    farbe: "#dc2626",
+    text: "Jetzt schauen wir mit der <b>Drachen-Lupe</b> auf Sekunden und Terzen! Nicht jede Sekunde oder Terz ist gleich gross – die genaue Anzahl der <b>Halbtonschritte (HT)</b> entscheidet, ob ein Intervall <b>klein</b> oder <b>gross</b> ist.",
+    merksatz: "💡 <b>Drachen-Zahlenreihe:</b> <b>kl. 2</b> = 1 HT • <b>gr. 2</b> = 2 HT • <b>kl. 3</b> = 3 HT • <b>gr. 3</b> = 4 HT (einfach 1 – 2 – 3 – 4)!",
+    noten: Array.of({ stufe: -2, farbe: "#dc2626", mitHals: true }, { stufe: 0, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 Grosse Terz (c’ – e’ = 4 HT) anhören",
+    m1: 60,
+    m2: 64
+  },
+  2: {
+    titel: "39.2 Noten-Radar: Feinbestimmung im Notenbild",
+    icon: "🔍",
+    farbe: "#2563eb",
+    text: "Zähle im Notensystem immer zuerst die <b>Stammtöne</b> (2 = Sekunde, 3 = Terz) und prüfe dann die <b>Halbtonschritte</b>! Denk besonders an die beiden natürlichen Halbton-Engstellen <b>E–F</b> und <b>H–C</b> sowie an <b>♯</b> und <b>♭</b>.",
+    merksatz: "💡 <b>Engstellen-Check:</b> Liegt <b>E–F</b> oder <b>H–C</b> dazwischen (ohne Vorzeichen), fehlt 1 Halbton → aus gross wird <b>klein</b>!",
+    noten: Array.of({ stufe: -1, farbe: "#dc2626", mitHals: true }, { stufe: 1, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 Kleine Terz (d’ – f’ = 3 HT) anhören",
+    m1: 62,
+    m2: 65
+  },
+  3: {
+    titel: "39.3 Gehör-Duell: Grosse Terz (Dur) vs. Kleine Terz (Moll)",
+    icon: "👂",
+    farbe: "#0284c7",
+    text: "Mit deinen Drachen-Ohren hörst du den Unterschied sofort: Die <b>grosse Terz (4 HT)</b> klingt strahlend, offen und fröhlich (Dur-Start) – die <b>kleine Terz (3 HT)</b> klingt weich, sanft oder nachdenklich (Moll-Start)!",
+    merksatz: "💡 <b>Klang-Merkhilfe:</b> Strahlend wie Sonnenschein = <b>grosse Terz (4 HT)</b> • Sanft wie Mondschein = <b>kleine Terz (3 HT)</b>!",
+    noten: Array.of({ stufe: -2, farbe: "#dc2626", mitHals: true }, { stufe: 0, be: true, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 Kleine Terz (c’ – es’ = 3 HT) anhören",
+    m1: 60,
+    m2: 63
+  },
+  4: {
+    titel: "39.4 Klaviatur-Sprung: Tasten-Abstände genau abzählen",
+    icon: "🎹",
+    farbe: "#7c3aed",
+    text: "Jetzt baust du jede kleine und grosse Sekunde & Terz direkt auf der Klaviatur! Wichtig: Zähle <b>jede einzelne Taste</b> nach rechts mit – <b>weisse UND schwarze Tasten</b> sind jeweils 1 Halbtonschritt.",
+    merksatz: "💡 <b>Zähl-Regel auf den Tasten:</b> Starttaste = <b>0</b>, erst beim Drücken der nächsten Taste zählst du <b>1, 2, 3, 4</b>!",
+    noten: Array.of({ stufe: -1, farbe: "#dc2626", mitHals: true }, { stufe: 1, kreuz: true, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 Grosse Terz (d’ – fis’ = 4 HT) anhören",
+    m1: 62,
+    m2: 66
+  },
+  5: {
+    titel: "39.5 Drachen-Terzen-Finale (3 Herzen)",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Bestehe alle 5 Prüfungsfragen zur <b>Intervall-Feinbestimmung (kl. 2, gr. 2, kl. 3 & gr. 3)</b> mit deinen <b>3 Herzen ❤️❤️❤️</b> und hol dir das erste Drachen-Abzeichen!",
+    merksatz: "💡 <b>Prüfungs-Formel:</b> kl. 2 = 1 HT · gr. 2 = 2 HT · kl. 3 = 3 HT · gr. 3 = 4 HT!",
+    noten: Array.of({ stufe: 0, farbe: "#dc2626", mitHals: true }, { stufe: 1, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 Kleine Sekunde (e’ – f’ = 1 HT) anhören",
+    m1: 64,
+    m2: 65
+  }
+};
+
+function zeigeKap39Intro(nr, startFn) {
+  const info = KAP39_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(39)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div id="kap39-intro-noten" style="max-width:460px; margin:6px auto;"></div>
+        <div style="margin:6px 0 12px;">
+          <button type="button" class="btn-ghost" onclick="spieleKap39Intervall(${info.m1}, ${info.m2})">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#fef2f2; border:2px solid #fecaca; border-radius:14px; padding:12px 16px; font-size:14px; color:#7f1d1d; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap39-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  if (typeof renderNotenSystem === "function") {
+    renderNotenSystem("kap39-intro-noten", { schluessel: "violin", noten: info.noten });
+  }
+  document.getElementById("btn-kap39-intro-start").onclick = () => startFn();
+}
 
 
 // 39.3 Gehör-Duell: Kleine Terz (Moll) vs. Grosse Terz (Dur) – 8 Übungen in warmer Mittellage
-function starteKap39Hoeren() {
+function starteKap39Hoeren(skipIntro = false) {
+  if (!skipIntro) { zeigeKap39Intro(3, () => starteKap39Hoeren(true)); return; }
   const runden = Array.of(
     {
       frage: "Hör genau hin (c' → e'): Klingt diese Terz strahlend (grosse Terz = 4 HT) oder weich/nachdenklich (kleine Terz = 3 HT)?",
@@ -371,7 +459,8 @@ function starteKap39Hoeren() {
 
 
 // 39.4 Klaviatur-Sprung: Tasten-Abstände bauen (8 Übungen)
-function starteKap39Tasten() {
+function starteKap39Tasten(skipIntro = false) {
+  if (!skipIntro) { zeigeKap39Intro(4, () => starteKap39Tasten(true)); return; }
   const aufgaben = Array.of(
     {
       startName: "c'",
@@ -504,7 +593,8 @@ function starteKap39Tasten() {
 }
 
 // 39.5 Drachen-Terzen-Finale (3 Herzen!)
-function starteKap39Finale() {
+function starteKap39Finale(skipIntro = false) {
+  if (!skipIntro) { zeigeKap39Intro(5, () => starteKap39Finale(true)); return; }
   const fragen = Array.of(
     {
       frage: "Prüfung 1: Wie viele Halbtonschritte hat eine KLEINE Sekunde?",
@@ -547,7 +637,7 @@ function starteKap39Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔🐉</div><h2>Drachen-Prüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap39Finale()">Drachen-Terzen-Finale neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔🐉</div><h2>Drachen-Prüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap39Finale(true)">Drachen-Terzen-Finale neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

@@ -690,7 +690,7 @@ function starteKap5Boss() {
           <div style="font-size:52px;">💔</div>
           <h2>Fast geschafft!</h2>
           <p class="quiz-hint" style="margin:10px 0 20px;">Alle 3 Herzen aufgebraucht – versuche es gleich noch einmal!</p>
-          <button class="btn-primary" onclick="starteKap5Boss()">Boss-Challenge neu starten</button>
+          <button class="btn-primary" onclick="starteKap5Boss(true)">Boss-Challenge neu starten</button>
         </div>`;
       return;
     }

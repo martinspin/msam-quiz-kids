@@ -26,9 +26,95 @@ const SATZ46 = {
   F_IV: Array.of(46, 58, 62, 65),
   F_V:  Array.of(48, 55, 60, 64)
 };
+// =========================================================
+// ERKLAERKARTEN / INTROS KAPITEL 46 (wie KAP45_INTROS)
+// =========================================================
+
+function spieleKap46Akkord(toene) {
+  if (typeof klavierAudio === "undefined" || !klavierAudio.spieleMidi) return;
+  toene.forEach((m, i) => setTimeout(() => klavierAudio.spieleMidi(m, 0.55, 0.7), i * 180));
+  setTimeout(() => toene.forEach((m) => klavierAudio.spieleMidi(m, 0.95, 0.58)), 620);
+}
+
+const KAP46_INTROS = {
+  1: {
+    titel: "46.1 Die drei Säulen: Tonika (I), Subdominante (IV) & Dominante (V)",
+    icon: "🏛️",
+    farbe: "#d97706",
+    text: "Fast jedes Lied baut auf den <b>3 Hauptstufen</b> einer Tonleiter auf: Auf der 1. Stufe steht die <b>Tonika (I)</b>, auf der 4. Stufe die <b>Subdominante (IV)</b> und auf der 5. Stufe die <b>Dominante (V)</b>.",
+    merksatz: "💡 <b>Rollen-Spickzettel:</b> <b>I = Tonika</b> (Zuhause & Ruhe) • <b>IV = Subdominante</b> (Aufbruch & Bewegung) • <b>V = Dominante</b> (Spannung)!",
+    klangText: "🔊 C-Dur Tonika (C – E – G) anhören",
+    spieleFn: () => spieleKap46Akkord(Array.of(60, 64, 67))
+  },
+  2: {
+    titel: "46.2 Kadenz-Baukasten: Akkorde in C-, G- & F-Dur bestimmen",
+    icon: "🧱",
+    farbe: "#d97706",
+    text: "Zähle vom Grundton (I) aus bis zum <b>4. Ton (IV)</b> und zum <b>5. Ton (V)</b> hinauf. Achte dabei immer auf das Vorzeichen der Tonart (in <b>G-Dur</b> ein <b>Fis</b>, in <b>F-Dur</b> ein <b>B</b>)!",
+    merksatz: "💡 <b>Kadenz-Bauplan:</b> <b>C-Dur:</b> C – F – G • <b>G-Dur:</b> G – C – D (d–fis–a) • <b>F-Dur:</b> F – B – C (b–d–f)!",
+    klangText: "🔊 Dominante G-Dur (G – H – D) anhören",
+    spieleFn: () => spieleKap46Akkord(Array.of(67, 71, 74))
+  },
+  3: {
+    titel: "46.3 Gehör-Labor: Zuhause (I), Aufbruch (IV) oder Spannung (V)?",
+    icon: "👂",
+    farbe: "#d97706",
+    text: "Höre genau hin, wie sich der Akkord nach der Tonika (I) anfühlt: Klingt er offen und wanderlustig, ist es die <b>Subdominante (IV)</b>. Drängt er stark zurück nach Hause, hörst du die <b>Dominante (V)</b>!",
+    merksatz: "💡 <b>Hör-Tipp:</b> Bleibt der Grundton im Kopf noch angenehm liegen, ist es oft <b>IV</b> – reibt er sich deutlich, ist es <b>V</b>!",
+    klangText: "🔊 Subdominante F-Dur (F – A – C) anhören",
+    spieleFn: () => spieleKap46Akkord(Array.of(65, 69, 72))
+  },
+  4: {
+    titel: "46.4 Klaviatur-Kadenz: Hauptstufen auf den Tasten finden",
+    icon: "🎹",
+    farbe: "#d97706",
+    text: "Starte auf der Klaviatur beim Grundton (I): Gehe <b>5 Halbtonschritte</b> (reine Quarte) hinauf zur <b>IV. Stufe</b> und <b>7 Halbtonschritte</b> (reine Quinte) hinauf zur <b>V. Stufe</b>!",
+    merksatz: "💡 <b>Nachbar-Trick:</b> Die <b>IV.</b> und die <b>V. Stufe</b> liegen auf dem Klavier immer genau <b>1 Ganztonschritt</b> nebeneinander!",
+    klangText: "🔊 Kadenz-Schluss (G-Dur → C-Dur) anhören",
+    spieleFn: () => {
+      spieleKap46Akkord(Array.of(67, 71, 74));
+      setTimeout(() => spieleKap46Akkord(Array.of(60, 64, 67)), 1100);
+    }
+  },
+  5: {
+    titel: "46.5 Kadenz-Meisterprüfung (I – IV – V – I)",
+    icon: "🏆",
+    farbe: "#d97706",
+    text: "Zeige jetzt alles, was du über <b>Tonika (I), Subdominante (IV) und Dominante (V)</b> in C-, G- und F-Dur gelernt hast!",
+    merksatz: "💡 <b>Meister-Motto:</b> Zuhause (I) → Aufbruch (IV) → Spannung (V) → wieder Zuhause (I)!",
+    klangText: "🔊 Sieger-Tonika (C-Dur) anhören",
+    spieleFn: () => spieleKap46Akkord(Array.of(60, 64, 67, 72))
+  }
+};
+
+function zeigeKap46Intro(nr, startFn) {
+  const info = KAP46_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(46)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:48px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div style="margin:8px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap46-intro-sound">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#fffbeb; border:2px solid #fde68a; border-radius:14px; padding:12px 16px; font-size:14px; color:#78350f; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap46-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap46-intro-sound").onclick = () => info.spieleFn();
+  document.getElementById("btn-kap46-intro-start").onclick = () => startFn();
+}
 
 // 46.1 Die drei Säulen: Tonika (I), Subdominante (IV) & Dominante (V) – 8 Übungen
-function starteKap46Saeulen() {
+function starteKap46Saeulen(skipIntro = false) {
+  if (!skipIntro) { zeigeKap46Intro(1, () => starteKap46Saeulen(true)); return; }
   const fragen = Array.of(
     { toene: Array.of(SATZ46.C_I), frage: "Säule 1: Auf welcher Stufe einer Tonleiter steht die Tonika (I) – das musikalische Zuhause?", opt: Array.of("Auf der 1. Stufe", "Auf der 4. Stufe", "Auf der 5. Stufe", "Auf der 7. Stufe"), richtig: 0 },
     { toene: Array.of(SATZ46.C_IV), frage: "Säule 2: Auf welcher Stufe einer Tonleiter steht die Subdominante (IV)?", opt: Array.of("Auf der 2. Stufe", "Auf der 4. Stufe", "Auf der 5. Stufe", "Auf der 6. Stufe"), richtig: 1 },
@@ -68,7 +154,8 @@ function starteKap46Saeulen() {
   setTimeout(() => spieleKap46Kadenz(fragen[0].toene), 250);
 }
 // 46.2 Kadenz-Baukasten: Akkorde in C-, G- & F-Dur bestimmen – 8 Übungen
-function starteKap46Baukasten() {
+function starteKap46Baukasten(skipIntro = false) {
+  if (!skipIntro) { zeigeKap46Intro(2, () => starteKap46Baukasten(true)); return; }
   const fragen = Array.of(
     { toene: Array.of(SATZ46.G_V), frage: "Baukasten 1: In G-Dur ist G-Dur die Tonika (I). Welcher Akkord ist die Dominante (V)?", opt: Array.of("D-Dur", "C-Dur", "A-Dur", "e-Moll"), richtig: 0 },
     { toene: Array.of(SATZ46.G_IV), frage: "Baukasten 2: Welcher Akkord ist in G-Dur die Subdominante (IV)?", opt: Array.of("D-Dur", "C-Dur", "F-Dur", "a-Moll"), richtig: 1 },
@@ -108,7 +195,8 @@ function starteKap46Baukasten() {
   setTimeout(() => spieleKap46Kadenz(fragen[0].toene), 250);
 }
 // 46.3 Gehör-Labor: Zuhause (I), Aufbruch (IV) oder Spannung (V)? – 8 Übungen
-function starteKap46Hoeren() {
+function starteKap46Hoeren(skipIntro = false) {
+  if (!skipIntro) { zeigeKap46Intro(3, () => starteKap46Hoeren(true)); return; }
   const fragen = Array.of(
     { toene: Array.of(SATZ46.C_I, SATZ46.C_V), frage: "Hör-Labor 1: Erst kommt Zuhause (C-Dur) – wo bleibt die Musik beim 2. Akkord stehen?", opt: Array.of("Auf der Dominante (Halbschluss)", "Auf der Tonika (Ganzschluss)", "Auf der Subdominante (Plagalschluss)", "Auf der parallelen Moll-Tonart"), richtig: 0 },
     { toene: Array.of(SATZ46.C_V, SATZ46.C_I), frage: "Hör-Labor 2: Nach der Spannung (V) kehrt der 2. Akkord nach Hause zurück – wie heisst dieser Schluss?", opt: Array.of("Halbschluss", "Ganzschluss", "Trugschluss", "Plagalschluss"), richtig: 1 },
@@ -148,7 +236,8 @@ function starteKap46Hoeren() {
   render();
 }
 // 46.4 Klaviatur-Kadenz: Hauptstufen auf den Tasten finden – 8 Übungen
-function starteKap46Klavier() {
+function starteKap46Klavier(skipIntro = false) {
+  if (!skipIntro) { zeigeKap46Intro(4, () => starteKap46Klavier(true)); return; }
   const aufgaben = Array.of(
     { text: "Tasten-Check 1: Tippe den Grundton der Tonika (I) in C-Dur an!", ziel: "C", midi: 60 },
     { text: "Tasten-Check 2: Tippe den Grundton der Subdominante (IV) in C-Dur an!", ziel: "F", midi: 65 },
@@ -197,7 +286,8 @@ function starteKap46Klavier() {
   render();
 }
 // 46.5 Kadenz-Meisterprüfung (8 Übungen & 3 Herzen!)
-function starteKap46Finale() {
+function starteKap46Finale(skipIntro = false) {
+  if (!skipIntro) { zeigeKap46Intro(5, () => starteKap46Finale(true)); return; }
   const fragen = Array.of(
     { frage: "Prüfung 1: Welche drei Stufen bilden die Hauptstufen jeder Tonart?", opt: Array.of("I, IV und V", "I, II und III", "II, III und VI", "IV, VI und VII"), richtig: 0 },
     { frage: "Prüfung 2: Wie heisst die 1. Stufe – das musikalische Zuhause?", opt: Array.of("Dominante", "Tonika", "Subdominante", "Leitton"), richtig: 1 },

@@ -21,10 +21,91 @@ function spieleKap41Dreiklang(m1, m2, m3) {
     fn(t3, 1.5, 0.8);
   }, 2150);
 }
+const KAP41_INTROS = {
+  1: {
+    titel: "41.1 Terz-Schicht-Baukasten: Dur (4 + 3 HT) vs. Moll (3 + 4 HT)",
+    icon: "🧱",
+    farbe: "#9333ea",
+    text: "Jeder Dur- und Moll-Dreiklang besteht aus <b>zwei übereinander gestapelten Terzen</b> (zusammen eine reine Quinte = 7 HT)! Bei <b>Dur</b> liegt unten die <b>grosse Terz (4 HT)</b> und oben die <b>kleine (3 HT)</b> – bei <b>Moll</b> ist es genau umgekehrt: unten <b>kleine Terz (3 HT)</b>, oben <b>grosse (4 HT)</b>.",
+    merksatz: "💡 <b>Bau-Formel:</b> <b>Dur</b> = 4 + 3 HT (strahlend) • <b>Moll</b> = 3 + 4 HT (weich)!",
+    noten: Array.of({ stufe: -2, farbe: "#9333ea", mitHals: true }, { stufe: 0, farbe: "#2563eb", mitHals: true }, { stufe: 2, farbe: "#16a34a", mitHals: true }),
+    klangText: "🔊 C-Dur-Dreiklang (c’ – e’ – g’) anhören",
+    toene: Array.of(60, 64, 67)
+  },
+  2: {
+    titel: "41.2 Akkord-Dreher: Grundstellung, 1. & 2. Umkehrung",
+    icon: "🔄",
+    farbe: "#2563eb",
+    text: "Wenn du den untersten Ton eines Dreiklangs eine Oktave nach oben schiebst, entsteht eine <b>Umkehrung</b>: Aus <b>c’–e’–g’</b> (Grundstellung) wird <b>e’–g’–c’’</b> (<b>1. Umkehrung = Sextakkord</b>) und dann <b>g’–c’’–e’’</b> (<b>2. Umkehrung = Quartsextakkord</b>)!",
+    merksatz: "💡 <b>Wo sitzt der Grundton?</b> Ganz <b>unten</b> = Grundstellung • Ganz <b>oben</b> = 1. Umkehrung • In der <b>Mitte</b> = 2. Umkehrung!",
+    noten: Array.of({ stufe: 0, farbe: "#2563eb", mitHals: true }, { stufe: 2, farbe: "#16a34a", mitHals: true }, { stufe: 5, farbe: "#9333ea", mitHals: true }),
+    klangText: "🔊 1. Umkehrung / Sextakkord (e’ – g’ – c’’) anhören",
+    toene: Array.of(64, 67, 72)
+  },
+  3: {
+    titel: "41.3 Notenbild-Check: Dur, Moll & Umkehrungen erkennen",
+    icon: "🎼",
+    farbe: "#059669",
+    text: "Im Notenbild verrät dir die <b>Stapelform</b> sofort die Stellung: Sitzen alle drei Noten wie ein ordentlicher Schneemann auf Linien oder in Lücken (<b>Terz + Terz</b>), ist es die <b>Grundstellung</b> – siehst du einen grösseren Sprung (eine <b>Quarte</b>), ist es eine <b>Umkehrung</b>!",
+    merksatz: "💡 <b>Stapel-Blick:</b> Grosser Sprung <b>oben</b> = 1. Umkehrung (Sextakkord) • Grosser Sprung <b>unten</b> = 2. Umkehrung (Quartsextakkord)!",
+    noten: Array.of({ stufe: 2, farbe: "#16a34a", mitHals: true }, { stufe: 5, farbe: "#9333ea", mitHals: true }, { stufe: 7, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 2. Umkehrung / Quartsextakkord (g’ – c’’ – e’’) anhören",
+    toene: Array.of(55, 60, 64)
+  },
+  4: {
+    titel: "41.4 Klang-Check: Strahlendes Dur oder weiches Moll?",
+    icon: "🎧",
+    farbe: "#d97706",
+    text: "Hör genau auf den <b>mittleren Ton (die Terz)</b> eines Dreiklangs: Liegt er hoch (4 HT über dem Grundton), strahlt der Akkord hell in <b>Dur</b> – rückt er einen Halbton tiefer (3 HT), klingt derselbe Akkord sofort weich und nachdenklich in <b>Moll</b>!",
+    merksatz: "💡 <b>Verwandlungs-Trick:</b> Nimm bei C-Dur (<b>c’–e’–g’</b>) das <b>e’</b> einen Halbton tiefer zu <b>es’</b> → schon hast du <b>c-Moll</b>!",
+    noten: Array.of({ stufe: -2, farbe: "#9333ea", mitHals: true }, { stufe: 0, be: true, farbe: "#2563eb", mitHals: true }, { stufe: 2, farbe: "#16a34a", mitHals: true }),
+    klangText: "🔊 c-Moll-Dreiklang (c’ – es’ – g’) anhören",
+    toene: Array.of(60, 63, 67)
+  },
+  5: {
+    titel: "41.5 Drachen-Dreiklang-Finale (3 Herzen)",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Bestehe alle 8 Prüfungsfragen zu <b>Dur- & Moll-Dreiklängen und ihren Umkehrungen</b> mit deinen <b>3 Herzen ❤️❤️❤️</b>!",
+    merksatz: "💡 <b>Prüfungs-Tipp:</b> Dur = 4 + 3 HT · Moll = 3 + 4 HT · 1. Umkehrung = Sextakkord · 2. Umkehrung = Quartsextakkord!",
+    noten: Array.of({ stufe: -1, farbe: "#9333ea", mitHals: true }, { stufe: 1, kreuz: true, farbe: "#2563eb", mitHals: true }, { stufe: 3, farbe: "#16a34a", mitHals: true }),
+    klangText: "🔊 D-Dur-Dreiklang (d’ – fis’ – a’) anhören",
+    toene: Array.of(62, 66, 69)
+  }
+};
+
+function zeigeKap41Intro(nr, startFn) {
+  const info = KAP41_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(41)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div id="kap41-intro-noten" style="max-width:460px; margin:6px auto;"></div>
+        <div style="margin:6px 0 12px;">
+          <button type="button" class="btn-ghost" onclick="spieleKap41Dreiklang(${info.toene[0]}, ${info.toene[1]}, ${info.toene[2]})">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#faf5ff; border:2px solid #e9d5ff; border-radius:14px; padding:12px 16px; font-size:14px; color:#581c87; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap41-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  if (typeof renderNotenSystem === "function") {
+    renderNotenSystem("kap41-intro-noten", { schluessel: "violin", noten: info.noten });
+  }
+  document.getElementById("btn-kap41-intro-start").onclick = () => startFn();
+}
 
 
 // 41.1 Terz-Schicht-Baukasten: Dur (4+3 HT) vs. Moll (3+4 HT) – 8 Übungen
-function starteKap41TerzBau() {
+function starteKap41TerzBau(skipIntro = false) {
+  if (!skipIntro) { zeigeKap41Intro(1, () => starteKap41TerzBau(true)); return; }
   const fragen = Array.of(
     {
       titel: "Bauplan für einen DUR-Dreiklang",
@@ -141,7 +222,8 @@ function starteKap41TerzBau() {
   render();
 }
 // 41.2 Akkord-Dreher: Grundstellung, 1. Umkehrung (Sextakkord) & 2. Umkehrung (Quartsextakkord) – 8 Übungen
-function starteKap41Umkehrung() {
+function starteKap41Umkehrung(skipIntro = false) {
+  if (!skipIntro) { zeigeKap41Intro(2, () => starteKap41Umkehrung(true)); return; }
   const fragen = Array.of(
     {
       titel: "Grundstellung (Terz + Terz)",
@@ -258,7 +340,8 @@ function starteKap41Umkehrung() {
   render();
 }
 // 41.3 Notenbild-Check: Dur, Moll & Umkehrungen im Violinschlüssel erkennen – 8 Übungen
-function starteKap41Noten() {
+function starteKap41Noten(skipIntro = false) {
+  if (!skipIntro) { zeigeKap41Intro(3, () => starteKap41Noten(true)); return; }
   const aufgaben = Array.of(
     {
       noten: Array.of(
@@ -390,7 +473,9 @@ function starteKap41Noten() {
   render();
 }
 // 41.4 Klang-Check: Dur oder Moll? (8 Übungen in warmer Mittellage)
-function starteKap41Hoeren() {
+function starteKap41Hoeren(skipIntro = false) {
+  if (!skipIntro) { zeigeKap41Intro(4, () => starteKap41Hoeren(true)); return; }
+
   const runden = Array.of(
     {
       frage: "Hör genau hin (c' – e' – g'): Klingt dieser Dreiklang strahlend & fröhlich (Dur) oder weich & nachdenklich (Moll)?",
@@ -482,7 +567,8 @@ function starteKap41Hoeren() {
   setTimeout(spieleAkt, 300);
 }
 // 41.5 Drachen-Dreiklang-Finale (8 Übungen mit 3 Herzen!)
-function starteKap41Finale() {
+function starteKap41Finale(skipIntro = false) {
+  if (!skipIntro) { zeigeKap41Intro(5, () => starteKap41Finale(true)); return; }
   const fragen = Array.of(
     {
       frage: "Prüfung 1: Aus welchen Terzen besteht ein DUR-Dreiklang (von unten nach oben)?",
@@ -553,7 +639,7 @@ function starteKap41Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔🐉</div><h2>Drachen-Prüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap41Finale()">Dreiklang-Finale neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔🐉</div><h2>Drachen-Prüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap41Finale(true)">Dreiklang-Finale neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

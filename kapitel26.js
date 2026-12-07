@@ -28,9 +28,91 @@ function spieleKap26Ton(midi) {
   osc.start(t0);
   osc.stop(t0 + 0.4);
 }
+const KAP26_INTROS = {
+  1: {
+    titel: "26.1 Agenten-Hauptquartier: eis, his, ces &amp; fes 🕵️",
+    icon: "🕵️",
+    farbe: "#4f46e5",
+    text: "Auf dem Klavier liegt zwischen <b>E–F</b> und <b>H–C</b> keine schwarze Taste! Darum verkleiden sich 4 besondere Vorzeichen-Töne als weisse Tasten: <b>eis = f</b> • <b>his = c</b> • <b>ces = h</b> • <b>fes = e</b>!",
+    merksatz: "💡 <b>Geheim-Formel:</b> <b>♯ (-is)</b> = 1 Taste nach rechts (<i>eis → f, his → c</i>) • <b>♭ (-es)</b> = 1 Taste nach links (<i>ces → h, fes → e</i>)!",
+    highlight: Array.of(60, 64, 65, 71)
+  },
+  2: {
+    titel: "26.2 Tarnanzug-Scanner: Deckname → Stammton 🔍",
+    icon: "🔍",
+    farbe: "#2563eb",
+    text: "Jetzt wird dein Röntgen-Blick getestet! Auf dem Bildschirm erscheint der Deckname (<b>eis, his, ces</b> oder <b>fes</b>) – nutze die Klaviatur als Sehhilfe und wähle den richtigen weissen Stammton (<b>c, e, f</b> oder <b>h</b>).",
+    merksatz: "💡 <b>Scanner-Trick:</b> Suche auf der Klaviatur zuerst den Grundbuchstaben und geh dann 1 Taste nach <b>rechts (-is)</b> oder <b>links (-es)</b>!",
+    highlight: Array.of(65, 71)
+  },
+  3: {
+    titel: "26.3 Doppelagenten-Memory: Die 4 Geheim-Paare 🃏",
+    icon: "🃏",
+    farbe: "#7c3aed",
+    text: "Decke immer zwei passende Karten auf: Jeder der <b>4 Geheimagenten</b> (<i>eis, his, ces, fes</i>) gehört zu genau einer <b>weissen Tarn-Taste</b> (<i>f, c, h, e</i>)!",
+    merksatz: "💡 <b>Merk-Paare:</b> <b>eis ↔ f</b> • <b>his ↔ c</b> • <b>ces ↔ h</b> • <b>fes ↔ e</b>!",
+    highlight: Array.of(60, 64)
+  },
+  4: {
+    titel: "26.4 Geheimcode-Funkspruch übersetzen 📻",
+    icon: "📻",
+    farbe: "#0284c7",
+    text: "Aus der Adler-Station treffen verschlüsselte Tonfolgen ein (z. B. <b>«eis – a – his»</b>)! Übersetze jeden Geheimnamen in seinen echten Stammton, um die geheime Melodie abzuspielen.",
+    merksatz: "💡 <b>Funk-Tipp:</b> Übersetze den Code Wort für Wort von links nach rechts – normale Buchstaben wie <b>a, e, g</b> bleiben einfach gleich!",
+    highlight: Array.of(60, 65)
+  },
+  5: {
+    titel: "26.5 Agenten-Verhör: Wahrheit oder Schummler? 💬",
+    icon: "💬",
+    farbe: "#0d9488",
+    text: "Im Verhörraum behaupten die Agenten Dinge über ihre Tarnung – aber manche versuchen dich aufs Glatteis zu führen! Prüfe genau, ob der Satz stimmt (<b>Wahrheit</b>) oder nicht (<b>Schummler</b>).",
+    merksatz: "💡 <b>Verhör-Check:</b> <b>♯ (-is)</b> geht immer einen Halbton <b>höher</b> • <b>♭ (-es)</b> immer einen Halbton <b>tiefer</b>!",
+    highlight: Array.of(64, 71)
+  },
+  6: {
+    titel: "26.6 Geheimdienst-Finale (mit 3 Herzen!) 🏆",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "In der grossen Abschluss-Mission knackst du <b>6 Geheimakten</b> rund um <b>eis, his, ces</b> und <b>fes</b> – du hast <b>3 Herzen ❤️❤️❤️</b> für das Agenten-Abzeichen!",
+    merksatz: "💡 <b>Spickzettel:</b> <b>eis = f</b> • <b>his = c</b> • <b>ces = h</b> • <b>fes = e</b>!",
+    highlight: Array.of(60, 64, 65, 71)
+  }
+};
+
+function zeigeKap26Intro(nr, startFn) {
+  const info = KAP26_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(26)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div id="kap26-intro-klavier" style="max-width:380px; margin:10px auto;"></div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:12px auto 14px;">${info.text}</p>
+        <div style="background:#eef2ff; border:2px solid #c7d2fe; border-radius:14px; padding:12px 16px; font-size:14px; color:#1e1b4b; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap26-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  if (typeof baueKlaviatur === "function") {
+    baueKlaviatur("kap26-intro-klavier", {
+      startMidi: 60,
+      endMidi: 72,
+      highlightMidis: info.highlight,
+      zeigeNotennamen: true,
+      onKeyClick: (midi) => spieleKap26Ton(midi)
+    });
+  }
+  document.getElementById("btn-kap26-intro-start").onclick = () => startFn();
+}
 
 // 26.1 Agenten-Hauptquartier: Lerne die 4 Geheimnamen & sieh ihre Taste auf der Klaviatur!
-function starteKap26Hauptquartier() {
+function starteKap26Hauptquartier(skipIntro = false) {
+  if (!skipIntro) { zeigeKap26Intro(1, () => starteKap26Hauptquartier(true)); return; }
   let idx = 0;
   let enttarnt = false;
 
@@ -86,7 +168,8 @@ function starteKap26Hauptquartier() {
 }
 
 // 26.2 Tarnanzug-Scanner: Deckname gegeben -> Welche weisse Taste steckt darunter? (mit unbeschrifteter Klaviatur als Seh-Hilfe!)
-function starteKap26Scanner() {
+function starteKap26Scanner(skipIntro = false) {
+  if (!skipIntro) { zeigeKap26Intro(2, () => starteKap26Scanner(true)); return; }
   const runden = Array.of(
     { code: "eis", richtig: "f", midi: 65, emoji: "🕵️‍♂️🧊" },
     { code: "ces", richtig: "h", midi: 71, emoji: "🥷🕶️" },
@@ -143,7 +226,8 @@ function starteKap26Scanner() {
 }
 
 // 26.3 Doppelagenten-Memory: Finde die 4 geheimen Agenten-Paare!
-function starteKap26Memory() {
+function starteKap26Memory(skipIntro = false) {
+  if (!skipIntro) { zeigeKap26Intro(3, () => starteKap26Memory(true)); return; }
   const paare = Array.of(
     { id: "eis", text: "🕵️‍♂️ eis", midi: 65 },
     { id: "eis", text: "🎹 f", midi: 65 },
@@ -202,7 +286,8 @@ function starteKap26Memory() {
   render();
 }
 // 26.4 Geheimcode-Funkspruch: Verschlüsselte Agenten-Codes übersetzen!
-function starteKap26Funkspruch() {
+function starteKap26Funkspruch(skipIntro = false) {
+  if (!skipIntro) { zeigeKap26Intro(4, () => starteKap26Funkspruch(true)); return; }
   const sprueche = Array.of(
     { code: "eis – a – his", opt: Array.of("f – a – c", "e – a – h", "fis – a – cis"), richtig: "f – a – c", toene: Array.of(65, 69, 72) },
     { code: "ces – a – fes", opt: Array.of("h – a – e", "c – a – f", "b – a – es"), richtig: "h – a – e", toene: Array.of(71, 69, 64) },
@@ -246,7 +331,8 @@ function starteKap26Funkspruch() {
   render();
 }
 // 26.5 Agenten-Verhör: Stimmt die Aussage des Agenten oder schummelt er?
-function starteKap26Verhoer() {
+function starteKap26Verhoer(skipIntro = false) {
+  if (!skipIntro) { zeigeKap26Intro(5, () => starteKap26Verhoer(true)); return; }
   const aussagen = Array.of(
     { emoji: "🕵️‍♂️🧊", name: "Agent Eis", satz: "«Ich bin ein e mit einem Kreuz (♯) – also klinge ich genau wie ein f!»", wahr: true, info: "Stimmt! Ein Halbton über e ist direkt das f." },
     { emoji: "🥷🕶️", name: "Agent Ces", satz: "«Ich bin ein c mit einem Be (♭) – also bin ich genau das d!»", wahr: false, info: "Erwischt! Ein Halbton unter c ist das h (nicht d)." },
@@ -291,7 +377,8 @@ function starteKap26Verhoer() {
   render();
 }
 // 26.6 Geheimdienst-Finale: Die grosse Abschluss-Mission (3 Herzen!)
-function starteKap26Finale() {
+function starteKap26Finale(skipIntro = false) {
+  if (!skipIntro) { zeigeKap26Intro(6, () => starteKap26Finale(true)); return; }
   const fragen = Array.of(
     { emoji: "🕵️‍♂️🧊", frage: "Finale 1: Welcher Stammton versteckt sich hinter «eis»?", opt: Array.of("f", "e", "fis", "d"), richtig: "f", midi: 65 },
     { emoji: "🥷🕶️", frage: "Finale 2: Welcher Stammton versteckt sich hinter «ces»?", opt: Array.of("h", "c", "b", "a"), richtig: "h", midi: 71 },
@@ -305,7 +392,7 @@ function starteKap26Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Tarnung aufgeflogen!</h2><p class="quiz-hint">Alle 3 Herzen verbraucht – starte gleich die nächste Geheim-Mission!</p><button type="button" class="btn-primary" onclick="starteKap26Finale()">Finale neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Tarnung aufgeflogen!</h2><p class="quiz-hint">Alle 3 Herzen verbraucht – starte gleich die nächste Geheim-Mission!</p><button type="button" class="btn-primary" onclick="starteKap26Finale(true)">Finale neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

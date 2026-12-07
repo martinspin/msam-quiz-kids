@@ -79,9 +79,103 @@ function zeichneKap50Noten(typ) {
 
   return `<div style="background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:6px;margin:8px auto;max-width:560px;"><svg viewBox="0 0 ${b} ${h}" style="width:100%;height:auto;display:block;"><line x1="24" y1="${y}" x2="${b - 24}" y2="${y}" stroke="#334155" stroke-width="2.2"/><image href="4_4.svg" x="52" y="${y - 22}" width="32" height="44" preserveAspectRatio="xMidYMid meet"/>${g}<line x1="${b - 34}" y1="${y - 22}" x2="${b - 34}" y2="${y + 22}" stroke="#0f172a" stroke-width="2"/><rect x="${b - 29}" y="${y - 22}" width="5.5" height="44" fill="#0f172a"/></svg></div>`;
 }
+// =========================================================
+// ERKLAERKARTEN / INTROS KAPITEL 50: Rhythmus-Meisterklasse
+// =========================================================
+
+function spieleKap50GrooveDemo(typ) {
+  if (typeof klavierAudio === "undefined" || !klavierAudio.spieleMidi) return;
+  if (typ === "synkope") {
+    // 1 (Achtel) -> + (Viertel-Synkope betont) -> + (Achtel) -> 3 (Viertel) -> 4 (Viertel)
+    klavierAudio.spieleMidi(60, 0.16, 0.45);
+    setTimeout(() => klavierAudio.spieleMidi(76, 0.36, 0.9), 220);
+    setTimeout(() => klavierAudio.spieleMidi(64, 0.16, 0.55), 660);
+    setTimeout(() => klavierAudio.spieleMidi(67, 0.3, 0.65), 880);
+    setTimeout(() => klavierAudio.spieleMidi(72, 0.35, 0.7), 1320);
+  } else {
+    // Tri-o-le (3 gleichmaessige Toene auf 1 Schlag) + da
+    Array.of(67, 69, 71).forEach((m, i) => {
+      setTimeout(() => klavierAudio.spieleMidi(m, 0.18, i === 0 ? 0.85 : 0.6), i * 160);
+    });
+    setTimeout(() => klavierAudio.spieleMidi(72, 0.35, 0.85), 520);
+  }
+}
+
+const KAP50_INTROS = {
+  1: {
+    titel: "50.1 Synkopen & Off-Beats im Notenbild verstehen",
+    icon: "🧭",
+    farbe: "#b91c1c",
+    text: "Während der <b>Off-Beat</b> genau auf die unbetonte Zählzeit <b>«+»</b> fällt, verschiebt eine <b>Synkope</b> den Schwerpunkt noch spannender: Ein Ton beginnt auf einer leichten Stelle (z. B. auf «+») und wird über den nächsten schweren Schlag hinweg gehalten oder mit einem Haltebogen verbunden!",
+    merksatz: "💡 <b>Synkopen-Erkennungszeichen:</b> Eine lange Note (oder ein Haltebogen) startet auf einer <b>leichten Achtel («+»)</b> – genau dort sitzt der vorgezogene Akzent!",
+    klangText: "🔊 Typischen Synkopen-Groove anhören",
+    spieleFn: () => spieleKap50GrooveDemo("synkope")
+  },
+  2: {
+    titel: "50.2 Gehör-Radar: Gerader Takt, Off-Beat oder Synkope?",
+    icon: "👂",
+    farbe: "#b91c1c",
+    text: "Höre auf den ruhigen Grundschlag im Bass (1 – 2 – 3 – 4) und vergleiche ihn mit der Melodie oben: Sitzen die Schläge direkt auf 1–2–3–4 (<b>gerader Takt</b>), hüpfen sie dazwischen auf «+» (<b>Off-Beat</b>) oder ziehen sie den Schwerpunkt vor (<b>Synkope</b>)?",
+    merksatz: "💡 <b>Hör-Trick:</b> Klopfe den ruhigen Puls <b>1 – 2 – 3 – 4</b> mit dem Fuss mit – so spürst du sofort, ob ein Ton vorgezogen wird!",
+    klangText: "🔊 Synkopen-Beispiel vorhören",
+    spieleFn: () => spieleKap50GrooveDemo("synkope")
+  },
+  3: {
+    titel: "50.3 Live-Tap 1: Off-Beat- & Synkopen-Groove im Takt tappen",
+    icon: "🔥",
+    farbe: "#b91c1c",
+    text: "Jetzt wird gegroovt! Halte innerlich den gleichmässigen 4/4-Puls fest und tippe (oder drücke die <b>Leertaste</b>) die vorgezogenen Akzente der <b>Synkopen</b> und <b>Off-Beats</b> punktgenau in der Zielzone mit!",
+    merksatz: "💡 <b>Groove-Tipp:</b> Nicht schneller werden! Lass den Grundschlag ruhig weiterlaufen, während dein Finger auf «+» vorzieht.",
+    klangText: "🔊 Groove-Startsignal anhören",
+    spieleFn: () => spieleKap50GrooveDemo("synkope")
+  },
+  4: {
+    titel: "50.4 Live-Tap 2: Königs-Mix (Synkopen, lo-li & Tri-o-le)",
+    icon: "🦁",
+    farbe: "#b91c1c",
+    text: "Die Königsdisziplin der Rhythmik: Hier wechseln sich <b>Synkopen</b>, flinke <b>Achtel (lo-li)</b> und gleichmässige <b>Triolen (Tri-o-le)</b> direkt im Takt ab!",
+    merksatz: "💡 <b>Wechsel-Trick:</b> <b>lo-li</b> = 2 Achtel pro Schlag • <b>Tri-o-le</b> (mit der kleinen «3») = 3 gleichmässige Töne pro Schlag!",
+    klangText: "🔊 Tri-o-le + da vorhören",
+    spieleFn: () => spieleKap50GrooveDemo("triole")
+  },
+  5: {
+    titel: "50.5 Rhythmus-Meisterprüfung (Off-Beats, Synkopen & Triolen)",
+    icon: "🏆",
+    farbe: "#b91c1c",
+    text: "Zeige jetzt dein ganzes Rhythmus-Können über <b>Off-Beats, Synkopen, Haltebögen und Triolen</b> im Notenbild und Gehör!",
+    merksatz: "💡 <b>Meister-Motto:</b> Puls im Herzen halten, Synkopen knackig vorziehen und Triolen ganz gleichmässig zählen! 🥁",
+    klangText: "🔊 Meister-Fanfare anhören",
+    spieleFn: () => spieleKap50GrooveDemo("triole")
+  }
+};
+
+function zeigeKap50Intro(nr, startFn) {
+  const info = KAP50_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(50)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:48px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div style="margin:8px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap50-intro-sound">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#fef2f2; border:2px solid #fecaca; border-radius:14px; padding:12px 16px; font-size:14px; color:#7f1d1d; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap50-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap50-intro-sound").onclick = () => info.spieleFn();
+  document.getElementById("btn-kap50-intro-start").onclick = () => startFn();
+}
 
 // 50.1 Synkopen & Off-Beats im Notenbild verstehen (+170 ⭐)
-function starteKap50Notenbild() {
+function starteKap50Notenbild(skipIntro = false) { if (!skipIntro) { zeigeKap50Intro(1, () => starteKap50Notenbild(true)); return; }
   const muster = {
     GERADE: Array.of({ beat: 0, akzent: true }, { beat: 1 }, { beat: 2, akzent: true }, { beat: 3 }),
     OFFBEAT: Array.of({ beat: 0.5, akzent: true }, { beat: 1.5, akzent: true }, { beat: 2.5, akzent: true }, { beat: 3.5, akzent: true }),
@@ -303,7 +397,7 @@ function starteKap50LiveTapRunden(config) {
   };
   render();
 }
-function starteKap50LiveTap1() {
+function starteKap50LiveTap1(skipIntro = false) { if (!skipIntro) { zeigeKap50Intro(3, () => starteKap50LiveTap1(true)); return; }
   starteKap50LiveTapRunden({
     id: "kap50_3", kapitelLabel: "50.3 Live-Tap 1: Off-Beat & Synkope", punkte: 190, titelEnde: "Groove-Maschine! 🔥🥁", textEnde: "Alle 5 Grooves exakt auf den Punkt getappt!",
     runden: Array.of(
@@ -316,7 +410,7 @@ function starteKap50LiveTap1() {
   });
 }
 
-function starteKap50LiveTap2() {
+function starteKap50LiveTap2(skipIntro = false) { if (!skipIntro) { zeigeKap50Intro(4, () => starteKap50LiveTap2(true)); return; }
   starteKap50LiveTapRunden({
     id: "kap50_4", kapitelLabel: "50.4 Live-Tap 2: Königs-Mix", punkte: 200, titelEnde: "Rhythmus-König:in! 👑🦁", textEnde: "Triolen, Achtel und Synkopen fehlerfrei kombiniert!",
     runden: Array.of(
@@ -330,7 +424,7 @@ function starteKap50LiveTap2() {
 }
 
 // 50.5 Rhythmus-Meisterprüfung – 10 Fragen (+240 ⭐)
-function starteKap50Pruefung() {
+function starteKap50Pruefung(skipIntro = false) { if (!skipIntro) { zeigeKap50Intro(5, () => starteKap50Pruefung(true)); return; } 
   const muster = {
     GERADE: Array.of({ beat: 0, akzent: true }, { beat: 1 }, { beat: 2, akzent: true }, { beat: 3 }),
     OFFBEAT: Array.of({ beat: 0.5, akzent: true }, { beat: 1.5, akzent: true }, { beat: 2.5, akzent: true }, { beat: 3.5, akzent: true }),

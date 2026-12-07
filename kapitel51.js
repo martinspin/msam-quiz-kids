@@ -76,9 +76,110 @@ function spieleKap51Schlag(typ = "klick", betonung = false) {
     osc.stop(jetzt + 0.14);
   }
 }
+// =========================================================
+// ERKLAERKARTEN / INTROS KAPITEL 51: Meister-Löwen-Thron (Finale)
+// =========================================================
+
+function spieleKap51Fanfare(typ) {
+  if (typeof klavierAudio === "undefined" || !klavierAudio.spieleMidi) return;
+  if (typ === "kadenz") {
+    // I -> IV -> V7 -> I in C-Dur
+    const akkorde = Array.of(
+      Array.of(60, 64, 67),
+      Array.of(60, 65, 69),
+      Array.of(59, 62, 65, 67),
+      Array.of(60, 64, 67, 72)
+    );
+    akkorde.forEach((toene, idx) => {
+      setTimeout(() => {
+        toene.forEach((m) => klavierAudio.spieleMidi(m, 0.55, 0.62));
+      }, idx * 520);
+    });
+  } else {
+    // Majestaetische Loewen-Fanfare
+    const fanfare = Array.of(60, 64, 67, 72, 67, 72);
+    const zeiten = Array.of(0, 180, 360, 560, 860, 1060);
+    fanfare.forEach((m, i) => {
+      setTimeout(() => klavierAudio.spieleMidi(m, i === 5 ? 0.8 : 0.25, 0.78), zeiten[i]);
+    });
+  }
+}
+
+const KAP51_INTROS = {
+  1: {
+    titel: "51.1 Etappe 1: Harmonie- & Kadenz-Prüfung (I – IV – V7 – I)",
+    icon: "🏛️",
+    farbe: "#d97706",
+    text: "Auftakt auf dem Weg zum <b>Meister-Löwen-Thron</b>! In dieser ersten Etappe prüfst du dein Wissen über die Hauptstufen <b>Tonika (I), Subdominante (IV), Dominante (V)</b> sowie den spannungsvollen <b>Dominantseptakkord (V7)</b> und seine Auflösung.",
+    merksatz: "💡 <b>Harmonie-Spickzettel:</b> <b>I = Zuhause</b> • <b>IV = Aufbruch</b> • <b>V7 = volle Spannung</b> (Leitton steigt 1 HT auf, Septime sinkt 1 Schritt ab)!",
+    klangText: "🔊 Volle Kadenz (I – IV – V7 – I) anhören",
+    spieleFn: () => spieleKap51Fanfare("kadenz")
+  },
+  2: {
+    titel: "51.2 Etappe 2: Formen- & Tempo-Expedition",
+    icon: "🏰",
+    farbe: "#d97706",
+    text: "In der zweiten Etappe liest du die Baupläne und Spielanweisungen grosser Musikstücke: vom <b>Motiv</b> über die <b>Liedform (A–B–A)</b> und das <b>Rondo (A–B–A–C–A)</b> bis zu Tempo-Begriffen (<i>Adagio</i> bis <i>Presto</i>) und Wegweisern (<i>D.C. al Fine</i>, <i>Fermate</i>).",
+    merksatz: "💡 <b>Form- & Tempo-Check:</b> <b>Rondo</b> = A–B–A–C–A • <b>D.C. al Fine</b> = zurück zum Anfang bis <i>Fine</i> • <b>Fermate (𝄐)</b> = Ton länger halten!",
+    klangText: "🔊 Meister-Motiv anhören",
+    spieleFn: () => spieleKap51Fanfare("fanfare")
+  },
+  3: {
+    titel: "51.3 Etappe 3: Grosses Meister-Gehör-Duell",
+    icon: "👂",
+    farbe: "#d97706",
+    text: "Jetzt spitzt du deine Ohren wie ein echter Kapellmeister! Erkenne im direkten Hör-Vergleich <b>Kadenzen (Ganzschluss vs. Halbschluss), V7-Spannung, Formteile (Frage & Antwort) sowie Off-Beats und Synkopen</b>.",
+    merksatz: "💡 <b>Meister-Hörtipp:</b> Lausche immer zuerst auf den <b>Schlusston</b> (Zuhause vs. offen) und klopfe den <b>Grundschlag</b> leise mit!",
+    klangText: "🔊 Kadenz-Hörprobe starten",
+    spieleFn: () => spieleKap51Fanfare("kadenz")
+  },
+  4: {
+    titel: "51.4 Etappe 4: Rhythmus-Krönung (Live-Tap: Off-Beats, Synkopen & Tri-o-le)",
+    icon: "🥁",
+    farbe: "#d97706",
+    text: "Ab an das Schlagzeug der Königsband! Halte den ruhigen 4/4-Puls stabil und tippe (oder drücke die <b>Leertaste</b>) <b>Off-Beats, vorgezogene Synkopen, Achtel (lo-li) und Triolen (Tri-o-le)</b> punktgenau im Takt mit!",
+    merksatz: "💡 <b>Krönungs-Groove:</b> Ruhig einzählen lassen (1 – 2 – 3 – 4), Puls im Körper behalten und bei der <b>Triole</b> auf die kleine <b>«3»</b> achten!",
+    klangText: "🔊 Krönungs-Signal anhören",
+    spieleFn: () => spieleKap51Fanfare("fanfare")
+  },
+  5: {
+    titel: "51.5 Meister-Löwen-Abschlussprüfung (Finale aller 8 Stufen · 3 Herzen)",
+    icon: "🏆",
+    farbe: "#d97706",
+    text: "Die allerletzte Prüfung auf dem <b>Meister-Löwen-Thron</b>! Bestehe alle Abschlussfragen quer durch alle 8 Stufen mit deinen <b>3 Herzen ❤️❤️❤️</b> und schalte dein offizielles <b>Musik-Meister-Diplom</b> frei!",
+    merksatz: "💡 <b>Löwen-Motto:</b> Tief durchatmen, genau lesen und dein ganzes Können aus 51 Kapiteln zeigen – du bist bereit! 🦁👑",
+    klangText: "🔊 Löwen-Thron-Fanfare anhören",
+    spieleFn: () => spieleKap51Fanfare("fanfare")
+  }
+};
+
+function zeigeKap51Intro(nr, startFn) {
+  const info = KAP51_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(51)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:48px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div style="margin:8px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap51-intro-sound">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#fffbeb; border:2px solid #fde68a; border-radius:14px; padding:12px 16px; font-size:14px; color:#78350f; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap51-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap51-intro-sound").onclick = () => info.spieleFn();
+  document.getElementById("btn-kap51-intro-start").onclick = () => startFn();
+}
 
 // 51.1 Harmonie- & Kadenz-Prüfung (I – IV – V7 – I) – 8 Aufgaben (+180 ⭐)
-function starteKap51Harmonie() {
+function starteKap51Harmonie(skipIntro = false) { if (!skipIntro) { zeigeKap51Intro(1, () => starteKap51Harmonie(true)); return; } 
   const klaenge = {
     CDUR_KADENZ: Array.of(
       { zeitMs: 0, midis: Array.of(60, 64, 67), dauer: 0.65 },
@@ -160,7 +261,7 @@ function starteKap51Harmonie() {
   setTimeout(() => spieleKap51_1Klang(), 300);
 }
 // 51.2 Formen- & Tempo-Expedition – 8 Aufgaben (+180 ⭐)
-function starteKap51Formen() {
+function starteKap51Formen(skipIntro = false) { if (!skipIntro) { zeigeKap51Intro(2, () => starteKap51Formen(true)); return; }
   const fragen = Array.of(
     { frage: "1/8: Welches Bauprinzip steckt hinter der Rondo-Form?", opt: Array.of("Ein Hauptteil A kehrt immer wieder wie ein Refrain zurück (A – B – A – C – A)", "Zwei völlig gleiche Teile (A – A)", "Nur ein einziger langer Ton", "Ein Stück ohne Wiederholung"), richtig: 0 },
     { frage: "2/8: Was ist der kleinste sinnvolle musikalische Baustein (z. B. das «Ta-ta-ta-taaa» bei Beethoven)?", opt: Array.of("Eine Periode", "Ein Motiv", "Ein Rondo", "Eine Fermate"), richtig: 1 },
@@ -208,7 +309,7 @@ function starteKap51Formen() {
   render();
 }
 // 51.3 Grosses Meister-Gehör-Duell – 8 Hör-Aufgaben (+190 ⭐)
-function starteKap51Hoeren() {
+function starteKap51Hoeren(skipIntro = false) { if (!skipIntro) { zeigeKap51Intro(3, () => starteKap51Hoeren(true)); return; }
   const aufgaben = Array.of(
     {
       titel: "Hör-Duell 1/8: Erkenne den Dreiklang – strahlendes Dur oder sanftes Moll?",
@@ -324,7 +425,7 @@ function starteKap51Hoeren() {
   setTimeout(() => spieleKap51_3Hoeren(), 300);
 }
 // 51.4 Rhythmus-Krönung (Live-Tap: Off-Beats, Synkopen & Tri-o-le) – 5 Runden (+200 ⭐)
-function starteKap51Tap() {
+function starteKap51Tap(skipIntro = false) { if (!skipIntro) { zeigeKap51Intro(4, () => starteKap51Tap(true)); return; }
   const runden = Array.of(
     { titel: "Krönung 1/5: Off-Beat-Groove (4 Taps auf «und»)", anleitung: "Lass 1, 2, 3, 4 frei – tappe 4-mal genau auf jedes «und»!", bpm: 82, beats: Array.of(0.5, 1.5, 2.5, 3.5), silben: Array.of("1-und", "2-und", "3-und", "4-und") },
     { titel: "Krönung 2/5: Synkope vor Schlag 2 (4 Taps)", anleitung: "Tappe «1», dann «1-und» (klingt über 2 hinweg!), «2-und» und «3»!", bpm: 80, beats: Array.of(0, 0.5, 1.5, 2), silben: Array.of("1", "1-und (über 2)", "2-und", "3 (–4)") },
@@ -443,7 +544,7 @@ function starteKap51Tap() {
   render();
 }
 // 51.5 Meister-Löwen-Abschlussprüfung (3 Herzen) – 12 Fragen aus allen Stufen (+300 ⭐)
-function starteKap51Finale() {
+function starteKap51Finale(skipIntro = false) { if (!skipIntro) { zeigeKap51Intro(5, () => starteKap51Finale(true)); return; }
   const fragen = Array.of(
     { thema: "Harmonie", frage: "1/12: Welche Stufen bilden die klassische Hauptkadenz?", opt: Array.of("I – IV – V – I (Tonika, Subdominante, Dominante, Tonika)", "I – II – III – IV", "V – VI – VII – I", "I – III – V – VII"), richtig: 0 },
     { thema: "V7-Auflösung", frage: "2/12: Warum hat der Dominantseptakkord (V7) eine so starke Zugkraft zur Tonika?", opt: Array.of("Weil er nur aus zwei Tönen besteht", "Weil Leitton (aufwärts) und Septime (abwärts) sich wie Magnete in die Tonika auflösen", "Weil er immer leise gespielt wird", "Weil er keine Terz besitzt"), richtig: 1 },

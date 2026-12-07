@@ -43,9 +43,104 @@ function spieleKap37Groove(pattern, tempoBpm = 104) {
     osc.stop(t0 + 0.18);
   });
 }
+const KAP37_INTROS = {
+  1: {
+    titel: "37.1 Achtel-Bausteine: 8 Achtel im 4/4-Takt neu gruppieren",
+    icon: "🧱",
+    farbe: "#f59e0b",
+    text: "In einen <b>4/4-Takt</b> passen genau <b>8 Achtelnoten</b>. Statt immer nur <i>2 + 2 + 2 + 2</i> zu spielen, kannst du die 8 Achtel zu spannenden <b>Groove-Bausteinen</b> bündeln – wie <b>3 + 3 + 2</b>, <b>1 + 2 + 2 + 3</b> oder <b>3 + 2 + 1 + 2</b>!",
+    merksatz: "💡 <b>Goldene Rechen-Regel:</b> Egal wie du die Bausteine sortierst – zusammen ergeben sie im 4/4-Takt immer genau <b>8 Achtel</b>!",
+    bausteine: Array.of("1 – 2 – 3", "1 – 2 – 3", "1 – 2"),
+    klangText: "🔊 Groove 3 + 3 + 2 anhören",
+    pattern: Array.of("accent", "tick", "tick", "accent", "tick", "tick", "accent", "tick")
+  },
+  2: {
+    titel: "37.2 Achtel-Hör-Detektiv: Welches Muster erklingt?",
+    icon: "👂",
+    farbe: "#d97706",
+    text: "Hör genau auf die <b>lauten Anfangsschläge</b>: Bei <b>3 + 3 + 2</b> hörst du <i>lang – lang – kurz</i> (<b>1</b>-2-3 | <b>1</b>-2-3 | <b>1</b>-2), bei <b>1 + 2 + 2 + 3</b> dagegen <i>kurz – mittel – mittel – lang</i>!",
+    merksatz: "💡 <b>Zähl-Hilfe:</b> Zähle bei jedem neuen Gruppen-Start immer wieder laut bei <b>«1»</b> los!",
+    bausteine: Array.of("1", "1 – 2", "1 – 2", "1 – 2 – 3"),
+    klangText: "🔊 Groove 1 + 2 + 2 + 3 anhören",
+    pattern: Array.of("accent", "accent", "tick", "accent", "tick", "accent", "tick", "tick")
+  },
+  3: {
+    titel: "37.3 Live-Tap 1: 3 + 3 + 2 Achtel im Takt mitklatschen",
+    icon: "🔥",
+    farbe: "#ea580c",
+    text: "Jetzt wird geklatscht! Im laufenden 8er-Raster zählst du <b>1-2-3 · 1-2-3 · 1-2</b> und klatschst (oder drückst die <b>Leertaste</b>) immer genau auf jeder <b>«1»</b> (Schlag 1, 4 und 7)!",
+    merksatz: "💡 <b>Sprech-Silben:</b> Sprich mit: <b>«TA-ka-ta | TA-ka-ta | TA-ka»</b> – auf jedem <b>TA</b> wird geklatscht!",
+    bausteine: Array.of("1 – 2 – 3", "1 – 2 – 3", "1 – 2"),
+    klangText: "🔊 3 + 3 + 2 Vorlage anhören",
+    pattern: Array.of("accent", "tick", "tick", "accent", "tick", "tick", "accent", "tick")
+  },
+  4: {
+    titel: "37.4 Live-Tap 2: 1 + 2 + 2 + 3 Achtel im Takt mitklatschen",
+    icon: "⚡",
+    farbe: "#db2777",
+    text: "Jetzt drehen wir den Groove um: Zähle <b>1 · 1-2 · 1-2 · 1-2-3</b> und klatsche (oder tippe die <b>Leertaste</b>) auf jeder <b>«1»</b>! Achte direkt am Anfang auf den schnellen Doppelschlag <b>1 · 1-2</b>.",
+    merksatz: "💡 <b>Treffer-Positionen:</b> Bei <b>1 + 2 + 2 + 3</b> klatschst du auf Achtel Nr. <b>1, 2, 4 und 6</b>!",
+    bausteine: Array.of("1", "1 – 2", "1 – 2", "1 – 2 – 3"),
+    klangText: "🔊 1 + 2 + 2 + 3 Vorlage anhören",
+    pattern: Array.of("accent", "accent", "tick", "accent", "tick", "accent", "tick", "tick")
+  },
+  5: {
+    titel: "37.5 Live-Tap 3: 3 + 2 + 1 + 2 Achtel (Fuchs-Band-Tempo)",
+    icon: "🦊",
+    farbe: "#059669",
+    text: "Die Königs-Challenge der Groove-Werkstatt! Zähle <b>1-2-3 · 1-2 · 1 · 1-2</b> und klatsche genau auf jeder <b>«1»</b> im flotten Fuchs-Band-Tempo.",
+    merksatz: "💡 <b>Achtung hinten:</b> Nach der 2er-Gruppe kommt ein einzelnes <b>«1»</b> direkt vor der letzten 2er-Gruppe (<b>1-2 · 1 · 1-2</b>)!",
+    bausteine: Array.of("1 – 2 – 3", "1 – 2", "1", "1 – 2"),
+    klangText: "🔊 3 + 2 + 1 + 2 Vorlage anhören",
+    pattern: Array.of("accent", "tick", "tick", "accent", "tick", "accent", "accent", "tick")
+  },
+  6: {
+    titel: "37.6 Groove-Meisterprüfung (3 Herzen)",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Bestehe alle 5 Prüfungsfragen zu den <b>Achtel-Gruppen (3+3+2, 1+2+2+3 & 3+2+1+2)</b> mit deinen <b>3 Herzen ❤️❤️❤️</b> und schalte das grosse Stufe-6-Finale frei!",
+    merksatz: "💡 <b>Prüfungs-Tipp:</b> Im 4/4-Takt ergeben alle Bausteine zusammen immer <b>8 Achtel</b>!",
+    bausteine: Array.of("1 – 2 – 3", "1 – 2 – 3", "1 – 2"),
+    klangText: "🔊 Meister-Groove anhören",
+    pattern: Array.of("accent", "tick", "tick", "accent", "tick", "tick", "accent", "tick")
+  }
+};
+
+function zeigeKap37Intro(nr, startFn) {
+  const info = KAP37_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  const farben = Array.of("#f59e0b", "#db2777", "#0d9488", "#4f46e5");
+  const bloeckeHtml = info.bausteine.map((g, i) =>
+    `<div style="flex:${g.split("–").length}; background:${farben[i % farben.length]}; color:#fff; padding:10px 4px; border-radius:12px; font-weight:900; font-size:14px;">${g}</div>`
+  ).join("");
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(37)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div style="display:flex; gap:6px; max-width:460px; margin:10px auto;">${bloeckeHtml}</div>
+        <div style="margin:6px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap37-intro-sound">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#fffbeb; border:2px solid #fde68a; border-radius:14px; padding:12px 16px; font-size:14px; color:#78350f; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap37-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap37-intro-sound").onclick = () => spieleKap37Groove(info.pattern);
+  document.getElementById("btn-kap37-intro-start").onclick = () => startFn();
+}
 
 // 37.1 Achtel-Bausteine (ohne Tap): 8 Achtel im 4/4-Takt neu gruppieren!
-function starteKap37Zaehlen() {
+// 37.1 Achtel-Bausteine:
+function starteKap37Zaehlen(skipIntro = false) {
+  if (!skipIntro) { zeigeKap37Intro(1, () => starteKap37Zaehlen(true)); return; }
   const fragen = Array.of(
     {
       gruppen: Array.of("1 – 2 – 3", "1 – 2 – 3", "1 – 2"),
@@ -139,7 +234,9 @@ function starteKap37Zaehlen() {
   render();
 }
 // 37.2 Hör-Detektiv (ohne Tap): Welches Achtel-Muster erklingt hier?
-function starteKap37Offbeat() {
+// 37.2 Achtel-Hör-Detektiv:
+function starteKap37Offbeat(skipIntro = false) {
+  if (!skipIntro) { zeigeKap37Intro(2, () => starteKap37Offbeat(true)); return; }
   const runden = Array.of(
     {
       titel: "Muster 1: Lang – Lang – Kurz",
@@ -207,7 +304,9 @@ function starteKap37Offbeat() {
   setTimeout(spieleAkt, 250);
 }
 // 37.3 Live-Tap 1: 3 + 3 + 2 Achtel im laufenden Takt mitklatschen!
-function starteKap37Synkope() {
+// 37.3 Live-Tap 1 (3 + 3 + 2):
+function starteKap37Synkope(skipIntro = false) {
+  if (!skipIntro) { zeigeKap37Intro(3, () => starteKap37Synkope(true)); return; }
   // 8 Achtel aufgeteilt in: [1, 2, 3] + [1, 2, 3] + [1, 2]
   const labels = Array.of("1", "2", "3", "1", "2", "3", "1", "2");
   const ziele = Array.of(0, 3, 6); // Immer die "1" jeder Gruppe!
@@ -278,7 +377,9 @@ function starteKap37Synkope() {
   }, 600);
 }
 // 37.4 Live-Tap 2: 1 + 2 + 2 + 3 Achtel im laufenden Takt mitklatschen!
-function starteKap37Hoeren() {
+// 37.4 Live-Tap 2 (1 + 2 + 2 + 3):
+function starteKap37Hoeren(skipIntro = false) {
+  if (!skipIntro) { zeigeKap37Intro(4, () => starteKap37Hoeren(true)); return; }
   // 8 Achtel aufgeteilt in: [1] + [1, 2] + [1, 2] + [1, 2, 3]
   const labels = Array.of("1", "1", "2", "1", "2", "1", "2", "3");
   const ziele = Array.of(0, 1, 3, 5); // Immer die "1" jeder Gruppe!
@@ -349,7 +450,9 @@ function starteKap37Hoeren() {
   }, 620);
 }
 // 37.5 Live-Tap 3: 3 + 2 + 1 + 2 Achtel im Fuchs-Band-Tempo mitklatschen!
-function starteKap37Baukasten() {
+// 37.5 Live-Tap 3 (3 + 2 + 1 + 2):
+function starteKap37Baukasten(skipIntro = false) {
+  if (!skipIntro) { zeigeKap37Intro(5, () => starteKap37Baukasten(true)); return; }
   // 8 Achtel aufgeteilt in: [1, 2, 3] + [1, 2] + [1] + [1, 2]
   const labels = Array.of("1", "2", "3", "1", "2", "1", "1", "2");
   const ziele = Array.of(0, 3, 5, 6); // Immer die "1" jeder Gruppe!
@@ -435,7 +538,9 @@ if (!window._kap37SpaceAktiv) {
   });
 }
 // 37.6 Groove-Meisterprüfung (3 Herzen!)
-function starteKap37Finale() {
+// 37.6 Groove-Meisterprüfung:
+function starteKap37Finale(skipIntro = false) {
+  if (!skipIntro) { zeigeKap37Intro(6, () => starteKap37Finale(true)); return; }
   const fragen = Array.of(
     {
       frage: "Prüfung 1: Wie viele Achtel ergeben die Gruppe «3 + 3 + 2» zusammen?",
@@ -478,7 +583,7 @@ function starteKap37Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Groove-Prüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap37Finale()">Groove-Meisterprüfung neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Groove-Prüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap37Finale(true)">Groove-Meisterprüfung neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

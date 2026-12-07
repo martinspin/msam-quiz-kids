@@ -11,9 +11,82 @@ function spieleKap45Intervall(m1, m2) {
     klavierAudio.spieleMidi(m2, 0.75, 0.65);
   }, 820);
 }
+const KAP45_INTROS = {
+  1: {
+    titel: "45.1 Etappe 1: Intervall-Radar (Halbtonschritte 1 bis 12)",
+    icon: "📏",
+    farbe: "#dc2626",
+    text: "Auftakt zum grossen Drachen-Wolkenritt! In dieser ersten Etappe prüfst du dein Wissen über alle <b>Halbtonschritte von 1 bis 12</b> – von der kleinen Sekunde bis zur reinen Oktave.",
+    merksatz: "💡 <b>Halbton-Spickzettel:</b> kl.2=1 · gr.2=2 · kl.3=3 · gr.3=4 · r.4=5 · r.5=7 · kl.6=8 · gr.6=9 · kl.7=10 · gr.7=11 · r.8=12 HT!",
+    klangText: "🔊 Reine Quinte (C – G = 7 HT) anhören",
+    spieleFn: () => spieleKap45Intervall(60, 67)
+  },
+  2: {
+    titel: "45.2 Etappe 2: Akkord-Turm (Dur, Moll & Umkehrungen)",
+    icon: "🏰",
+    farbe: "#9333ea",
+    text: "In der zweiten Etappe kletterst du den <b>Akkord-Turm</b> hinauf! Unterscheide strahlende <b>Dur-Dreiklänge (4+3 HT)</b> von weichen <b>Moll-Dreiklängen (3+4 HT)</b> und erkenne Grundstellung, 1. und 2. Umkehrung am untersten Basston.",
+    merksatz: "💡 <b>Bass-Check:</b> Unten <b>Grundton</b> = Grundstellung • Unten <b>Terz</b> = 1. Umkehrung (Sextakkord) • Unten <b>Quinte</b> = 2. Umkehrung (Quartsextakkord)!",
+    klangText: "🔊 C-Dur Sextakkord (E – G – C) anhören",
+    spieleFn: () => spieleKap45Akkord(Array.of(64, 67, 72))
+  },
+  3: {
+    titel: "45.3 Etappe 3: Vier-Vorzeichen-Kompass (bis 6 ♯ & 6 ♭)",
+    icon: "🧭",
+    farbe: "#2563eb",
+    text: "Jetzt navigierst du durch alle <b>12 Stationen des Quintenzirkels</b> bis ganz hinunter zu <b>6 Uhr</b> – inklusive <b>E-Dur (4♯), H-Dur (5♯), Fis-Dur (6♯)</b> sowie <b>As-Dur (4♭), Des-Dur (5♭), Ges-Dur (6♭)</b> und ihren Moll-Parallelen!",
+    merksatz: "💡 <b>6-Uhr-Treffpunkt:</b> Ganz unten treffen sich <b>Fis-Dur (6♯)</b> und <b>Ges-Dur (6♭)</b> auf genau denselben Tasten!",
+    klangText: "🔊 E-Dur-Akkord (4 Kreuze) anhören",
+    spieleFn: () => spieleKap45Akkord(Array.of(64, 68, 71))
+  },
+  4: {
+    titel: "45.4 Etappe 4: Rhythmus-Feuer (Tri-o-le & lo-li im Live-Tap)",
+    icon: "🔥",
+    farbe: "#0d9488",
+    text: "Ab auf die Live-Rhythmusspur! Halte den ruhigen 4/4-Grundschlag stabil und tippe (oder drücke die <b>Leertaste</b>) im fliegenden Wechsel <b>Tri-o-le (3 gleichmässige Töne)</b>, <b>lo-li (2 Achtel)</b> und <b>da (1 Viertel)</b> punktgenau in der Zielzone!",
+    merksatz: "💡 <b>Silben-Trick:</b> Lies die Silben unter den Köpfen leise mit – bei der <b>Triole</b> steht immer die kleine <b>«3»</b> über dem Balken!",
+    klangText: "🔊 Drachen-Intervall vorhören",
+    spieleFn: () => spieleKap45Intervall(60, 72)
+  },
+  5: {
+    titel: "45.5 Drachen-Meisterprüfung: Stufe-7-Finale (10 Fragen · 3 Herzen)",
+    icon: "🏆",
+    farbe: "#b91c1c",
+    text: "Die letzte Prüfung vor dem <b>Stufe-7-Diplom</b>! Bestehe alle <b>10 Abschlussfragen</b> quer durch Intervalle, Dreiklänge, Quintenzirkel, Achtel-Gruppen und Triolen mit deinen <b>3 Herzen ❤️❤️❤️</b>!",
+    merksatz: "💡 <b>Wolkenritt-Motto:</b> Ruhig lesen, im Kopf kurz nachzählen und sicher einloggen – du hast alles drauf! 🐉👑",
+    klangText: "🔊 Sieger-Akkord (C-Dur) anhören",
+    spieleFn: () => spieleKap45Akkord(Array.of(60, 64, 67, 72))
+  }
+};
+
+function zeigeKap45Intro(nr, startFn) {
+  const info = KAP45_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(45)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:48px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div style="margin:8px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap45-intro-sound">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#fef2f2; border:2px solid #fecaca; border-radius:14px; padding:12px 16px; font-size:14px; color:#7f1d1d; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap45-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap45-intro-sound").onclick = () => info.spieleFn();
+  document.getElementById("btn-kap45-intro-start").onclick = () => startFn();
+}
 
 // 45.1 Intervall-Radar: Halbtonschritte & Feinbestimmung – 8 Übungen
-function starteKap45Intervalle() {
+function starteKap45Intervalle(skipIntro = false) {
+  if (!skipIntro) { zeigeKap45Intro(1, () => starteKap45Intervalle(true)); return; }
   const fragen = Array.of(
     { m1: 60, m2: 63, frage: "Radar 1: Von C nach Es sind es genau 3 Halbtonschritte – welches Intervall ist das?", opt: Array.of("Kleine Terz", "Grosse Terz", "Reine Quarte", "Grosse Sekunde"), richtig: 0 },
     { m1: 60, m2: 64, frage: "Radar 2: Von C nach E sind es genau 4 Halbtonschritte – wie heisst dieses Intervall?", opt: Array.of("Kleine Terz", "Grosse Terz", "Reine Quinte", "Kleine Sekunde"), richtig: 1 },
@@ -59,7 +132,8 @@ function spieleKap45Akkord(toene) {
 }
 
 // 45.2 Akkord-Turm: Dur, Moll & Umkehrungen – 8 Übungen
-function starteKap45Akkorde() {
+function starteKap45Akkorde(skipIntro = false) {
+  if (!skipIntro) { zeigeKap45Intro(2, () => starteKap45Akkorde(true)); return; }
   const fragen = Array.of(
     { toene: Array.of(60, 64, 67), frage: "Turm 1: C – E – G (unten grosse Terz, oben kleine Terz) – welcher Dreiklang ist das?", opt: Array.of("C-Dur in Grundstellung", "c-Moll in Grundstellung", "C-Dur 1. Umkehrung", "F-Dur in Grundstellung"), richtig: 0 },
     { toene: Array.of(60, 63, 67), frage: "Turm 2: C – Es – G (unten kleine Terz, oben grosse Terz) – wie heisst dieser Dreiklang?", opt: Array.of("C-Dur in Grundstellung", "c-Moll in Grundstellung", "c-Moll 2. Umkehrung", "G-Dur in Grundstellung"), richtig: 1 },
@@ -99,7 +173,8 @@ function starteKap45Akkorde() {
   setTimeout(() => spieleKap45Akkord(fragen.toene), 250);
 }
 // 45.3 Vier-Vorzeichen-Kompass: E-Dur, As-Dur & der ganze Kreis (bis 6 ♯ / 6 ♭) – 8 Übungen
-function starteKap45Kompass() {
+function starteKap45Kompass(skipIntro = false) {
+  if (!skipIntro) { zeigeKap45Intro(3, () => starteKap45Kompass(true)); return; }
   const fragen = Array.of(
     { kompass: "4 Uhr · 4 ♯", frage: "Kompass 1: Welche Dur-Tonart hat genau 4 Kreuze (fis, cis, gis, dis)?", opt: Array.of("E-Dur", "A-Dur", "H-Dur", "As-Dur"), richtig: 0 },
     { kompass: "8 Uhr · 4 ♭", frage: "Kompass 2: Welche Dur-Tonart hat genau 4 Bes (b, es, as, des)?", opt: Array.of("Es-Dur", "As-Dur", "Des-Dur", "E-Dur"), richtig: 1 },
@@ -142,7 +217,8 @@ function starteKap45Kompass() {
   render();
 }
 // 45.4 Rhythmus-Feuer: Triolen (Tri-o-le) & normale Achtel (lo-li) im Wechsel tappen (3 Runden)
-function starteKap45Rhythmus() {
+function starteKap45Rhythmus(skipIntro = false) {
+  if (!skipIntro) { zeigeKap45Intro(4, () => starteKap45Rhythmus(true)); return; }
   const songs = Array.of(
     { titel: "45.4 Runde 1: Drachen-Triolen (Tri-o-le & da)", bpm: 52, seq: Array.of("triole", "da", "triole", "da", "triole", "triole", "da", "da") },
     { titel: "45.4 Runde 2: Wechsel Tri-o-le & lo-li", bpm: 55, seq: Array.of("triole", "achtel", "triole", "achtel", "achtel", "triole", "achtel", "da") },
@@ -294,7 +370,8 @@ function starteKap45Rhythmus() {
   renderUI();
 }
 // 45.5 Drachen-Meisterprüfung (10 Übungen & 3 Herzen – Stufe-7-Finale!)
-function starteKap45Finale() {
+function starteKap45Finale(skipIntro = false) {
+  if (!skipIntro) { zeigeKap45Intro(5, () => starteKap45Finale(true)); return; }
   const fragen = Array.of(
     { badge: "📏 Intervalle", frage: "Drachen-Prüfung 1: Wie viele Halbtonschritte hat eine kleine Terz (z. B. C – Es)?", opt: Array.of("3 Halbtonschritte", "4 Halbtonschritte", "5 Halbtonschritte", "2 Halbtonschritte"), richtig: 0 },
     { badge: "📏 Intervalle", frage: "Drachen-Prüfung 2: Wie viele Halbtonschritte hat eine reine Quinte (z. B. C – G)?", opt: Array.of("5 Halbtonschritte", "7 Halbtonschritte", "8 Halbtonschritte", "6 Halbtonschritte"), richtig: 1 },
@@ -311,7 +388,7 @@ function starteKap45Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔🐉</div><h2>Drachen-Prüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Flug!</p><button type="button" class="btn-primary" style="background:#b91c1c;" onclick="starteKap45Finale()">Drachen-Meisterprüfung neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔🐉</div><h2>Drachen-Prüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Flug!</p><button type="button" class="btn-primary" style="background:#b91c1c;" onclick="starteKap45Finale(true)">Drachen-Meisterprüfung neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

@@ -23,10 +23,96 @@ function spieleKap40Intervall(m1, m2) {
     }
   }
 }
+const KAP40_INTROS = {
+  1: {
+    titel: "40.1 Reine Intervalle: Prime (0), Quarte (5), Quinte (7) & Oktave (12 HT)",
+    icon: "🏛️",
+    farbe: "#e11d48",
+    text: "Einige Intervalle heissen <b>REIN</b> (nicht gross und nicht klein), weil ihr Klang besonders klar und stabil verschmilzt: <b>Prime (1)</b>, <b>Quarte (4)</b>, <b>Quinte (5)</b> und <b>Oktave (8)</b>!",
+    merksatz: "💡 <b>Drachen-Rechentrick 5 – 7 – 12:</b> <b>r. 4</b> = 5 HT • <b>r. 5</b> = 7 HT • <b>r. 8</b> = 12 HT (und 5 + 7 = 12)!",
+    noten: Array.of({ stufe: -2, farbe: "#e11d48", mitHals: true }, { stufe: 2, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 Reine Quinte (c’ – g’ = 7 HT) anhören",
+    m1: 60,
+    m2: 67
+  },
+  2: {
+    titel: "40.2 Grosse & kleine Sexten und Septimen (8 – 9 – 10 – 11 HT)",
+    icon: "📐",
+    farbe: "#2563eb",
+    text: "Genau wie Sekunden und Terzen gibt es auch <b>Sexten (6)</b> und <b>Septimen (7)</b> in einer <b>kleinen</b> und einer <b>grossen</b> Variante – sie schliessen lückenlos zwischen der reinen Quinte (7 HT) und der reinen Oktave (12 HT) an!",
+    merksatz: "💡 <b>Zahlenreihe 8 – 9 – 10 – 11:</b> <b>kl. 6</b> = 8 HT • <b>gr. 6</b> = 9 HT • <b>kl. 7</b> = 10 HT • <b>gr. 7</b> = 11 HT!",
+    noten: Array.of({ stufe: -2, farbe: "#e11d48", mitHals: true }, { stufe: 3, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 Grosse Sexte (c’ – a’ = 9 HT) anhören",
+    m1: 60,
+    m2: 69
+  },
+  3: {
+    titel: "40.3 Noten-Detektiv: Intervalle mit Vorzeichen im Notenbild",
+    icon: "🎼",
+    farbe: "#7c3aed",
+    text: "Im Notenbild verengen <b>♭</b>-Vorzeichen weite Sprünge um 1 Halbton (z. B. wird aus der grossen Sexte <b>c’–a’</b> die kleine Sexte <b>c’–as’</b>), während <b>♯</b>-Vorzeichen sie um 1 Halbton weiten!",
+    merksatz: "💡 <b>Oktav-Rückwärts-Trick:</b> 1 HT unter der Oktave = <b>gr. 7 (11 HT)</b> • 2 HT unter der Oktave = <b>kl. 7 (10 HT)</b>!",
+    noten: Array.of({ stufe: -2, farbe: "#e11d48", mitHals: true }, { stufe: 4, be: true, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 Kleine Septime (c’ – b’ = 10 HT) anhören",
+    m1: 60,
+    m2: 70
+  },
+  4: {
+    titel: "40.4 Gehör-Check: Rein, Gross oder Klein heraushören",
+    icon: "🎧",
+    farbe: "#0284c7",
+    text: "Jetzt trainierst du dein Gehör für weite Sprünge: Die <b>reine Quarte</b> klingt wie das Tatütata der Feuerwehr, die <b>grosse Sexte</b> wie «My Bonnie» und die <b>grosse Septime (11 HT)</b> zieht extrem spannungsvoll direkt hinauf in die Oktave!",
+    merksatz: "💡 <b>Spannungs-Check:</b> Je näher ein Ton an der Oktave liegt (<b>11 HT</b>), desto stärker will er sich nach oben auflösen!",
+    noten: Array.of({ stufe: -2, farbe: "#e11d48", mitHals: true }, { stufe: 4, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 Grosse Septime (c’ – h’ = 11 HT) anhören",
+    m1: 60,
+    m2: 71
+  },
+  5: {
+    titel: "40.5 Drachen-Intervall-Meisterprüfung (3 Herzen)",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Bestehe alle 8 Prüfungsfragen zu den <b>reinen Intervallen, Sexten und Septimen</b> mit deinen <b>3 Herzen ❤️❤️❤️</b> und meistere die komplette Intervall-Feinbestimmung!",
+    merksatz: "💡 <b>Alle Zahlen im Überblick:</b> r.4 = 5 · r.5 = 7 · kl.6 = 8 · gr.6 = 9 · kl.7 = 10 · gr.7 = 11 · r.8 = 12 HT!",
+    noten: Array.of({ stufe: -2, farbe: "#e11d48", mitHals: true }, { stufe: 5, farbe: "#2563eb", mitHals: true }),
+    klangText: "🔊 Reine Oktave (c’ – c’’ = 12 HT) anhören",
+    m1: 60,
+    m2: 72
+  }
+};
+
+function zeigeKap40Intro(nr, startFn) {
+  const info = KAP40_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(40)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div id="kap40-intro-noten" style="max-width:460px; margin:6px auto;"></div>
+        <div style="margin:6px 0 12px;">
+          <button type="button" class="btn-ghost" onclick="spieleKap40Intervall(${info.m1}, ${info.m2})">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#fff1f2; border:2px solid #fecdd3; border-radius:14px; padding:12px 16px; font-size:14px; color:#881337; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap40-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  if (typeof renderNotenSystem === "function") {
+    renderNotenSystem("kap40-intro-noten", { schluessel: "violin", noten: info.noten });
+  }
+  document.getElementById("btn-kap40-intro-start").onclick = () => startFn();
+}
 
 
 // 40.1 Reine Intervalle: Prime (0), Quarte (5 HT), Quinte (7 HT) & Oktave (12 HT)
-function starteKap40Rein() {
+function starteKap40Rein(skipIntro = false) {
+  if (!skipIntro) { zeigeKap40Intro(1, () => starteKap40Rein(true)); return; }
   const fragen = Array.of(
     {
       titel: "Warum heissen Prime, Quarte, Quinte & Oktave «REIN»?",
@@ -151,7 +237,8 @@ function starteKap40Rein() {
   render();
 }
 // 40.2 Grosse & kleine Sexte (8 vs. 9 HT) und Septime (10 vs. 11 HT) – 8 Übungen
-function starteKap40SextSept() {
+function starteKap40SextSept(skipIntro = false) {
+  if (!skipIntro) { zeigeKap40Intro(2, () => starteKap40SextSept(true)); return; }
   const fragen = Array.of(
     {
       titel: "Kleine Sexte (kl. 6) = 8 Halbtonschritte",
@@ -271,7 +358,8 @@ function starteKap40SextSept() {
   render();
 }
 // 40.3 Noten-Detektiv: Alle Intervalle mit Vorzeichen im Notenbild lesen (8 Übungen)
-function starteKap40Noten() {
+function starteKap40Noten(skipIntro = false) {
+  if (!skipIntro) { zeigeKap40Intro(3, () => starteKap40Noten(true)); return; }
   const aufgaben = Array.of(
     {
       noten: Array.of(
@@ -403,7 +491,8 @@ function starteKap40Noten() {
   render();
 }
 // 40.4 Gehör-Check: Rein, Gross oder Klein? (8 Übungen)
-function starteKap40Hoeren() {
+function starteKap40Hoeren(skipIntro = false) {
+  if (!skipIntro) { zeigeKap40Intro(4, () => starteKap40Hoeren(true)); return; }
   const runden = Array.of(
     {
       frage: "Hör genau hin (c' → f'): Der typische Feuerwehr-Tatütata-Sprung (5 HT). Welches Intervall hörst du?",
@@ -503,7 +592,8 @@ function starteKap40Hoeren() {
   setTimeout(spieleAkt, 300);
 }
 // 40.5 Drachen-Intervall-Meisterprüfung (8 Übungen mit 3 Herzen!)
-function starteKap40Finale() {
+function starteKap40Finale(skipIntro = false) {
+  if (!skipIntro) { zeigeKap40Intro(5, () => starteKap40Finale(true)); return; }
   const fragen = Array.of(
     {
       frage: "Prüfung 1: Wie viele Halbtonschritte hat eine REINE Quarte (z. B. c' → f')?",
@@ -572,7 +662,7 @@ function starteKap40Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔🐉</div><h2>Drachen-Prüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap40Finale()">Intervall-Meisterprüfung neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔🐉</div><h2>Drachen-Prüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap40Finale(true)">Intervall-Meisterprüfung neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

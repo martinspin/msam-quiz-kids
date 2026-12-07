@@ -27,8 +27,91 @@ const SATZ47 = {
   TRIT:  Array.of(59, 65),
   TRIT_R:Array.of(60, 64)
 };
+// =========================================================
+// ERKLAERKARTEN / INTROS KAPITEL 47: Dominantseptakkord (V7)
+// =========================================================
+
+function spieleKap47Akkord(toene) {
+  if (typeof klavierAudio === "undefined" || !klavierAudio.spieleMidi) return;
+  toene.forEach((m, i) => setTimeout(() => klavierAudio.spieleMidi(m, 0.55, 0.68), i * 160));
+  setTimeout(() => toene.forEach((m) => klavierAudio.spieleMidi(m, 0.95, 0.56)), 680);
+}
+
+const KAP47_INTROS = {
+  1: {
+    titel: "47.1 Der 4. Ton: Vom Dreiklang (V) zum Septakkord (V7)",
+    icon: "🔢",
+    farbe: "#b45309",
+    text: "Setzen wir auf den Dominante-Dreiklang (V) noch eine <b>kleine Terz</b> oben drauf, entsteht ein Vierklang: der <b>Dominantseptakkord (V7)</b>! Die «7» steht für die Septime vom Grundton bis zum obersten Ton.",
+    merksatz: "💡 <b>Bauplan V7:</b> <b>Dur-Dreiklang + kleine Terz</b> oben drauf • Beispiel in C-Dur: <b>G7 = G – H – D – F</b>!",
+    klangText: "🔊 G7-Akkord (G – H – D – F) anhören",
+    spieleFn: () => spieleKap47Akkord(Array.of(67, 71, 74, 77))
+  },
+  2: {
+    titel: "47.2 Leitton & Septime: Wohin lösen sich die Spannungstöne auf?",
+    icon: "🧲",
+    farbe: "#b45309",
+    text: "Im <b>V7-Akkord</b> stecken zwei starke Magnet-Töne, die unbedingt nach Hause zur <b>Tonika (I)</b> wollen: Der <b>Leitton</b> (Terz von V7) steigt 1 Halbtonschritt <b>hinauf</b>, und die <b>Septime</b> sinkt 1 Schritt <b>abwärts</b>!",
+    merksatz: "💡 <b>Auflösungs-Regel (G7 → C):</b> <b>H (Leitton) → C</b> (hinauf) • <b>F (Septime) → E</b> (hinab)!",
+    klangText: "🔊 Auflösung G7 → C-Dur anhören",
+    spieleFn: () => {
+      spieleKap47Akkord(Array.of(67, 71, 74, 77));
+      setTimeout(() => spieleKap47Akkord(Array.of(60, 64, 67, 72)), 1200);
+    }
+  },
+  3: {
+    titel: "47.3 Gehör-Duell: Dreiklang oder spannender V7-Akkord?",
+    icon: "👂",
+    farbe: "#b45309",
+    text: "Ein normaler Dur-Dreiklang (V) klingt schon spannend, aber mit dem <b>4. Ton (der Septime)</b> entsteht eine richtig knackige Reibung, die sofort nach Erlösung ruft!",
+    merksatz: "💡 <b>Hör-Tipp:</b> Achte auf die feine Reibung oben im Akkord – klingt er besonders «hungrig» nach dem Schlussakkord, ist es <b>V7</b>!",
+    klangText: "🔊 Vergleich: G-Dur (V) vs. G7 (V7)",
+    spieleFn: () => {
+      spieleKap47Akkord(Array.of(67, 71, 74));
+      setTimeout(() => spieleKap47Akkord(Array.of(67, 71, 74, 77)), 1250);
+    }
+  },
+  4: {
+    titel: "47.4 V7-Meisterprüfung (Aufbau, Auflösung & Gehör)",
+    icon: "🏆",
+    farbe: "#b45309",
+    text: "Prüfe jetzt dein komplettes Wissen über den <b>Dominantseptakkord (V7)</b>, seine 4 Töne und die Auflösung von <b>Leitton</b> und <b>Septime</b>!",
+    merksatz: "💡 <b>Meister-Motto:</b> V7 = 4 Töne • Leitton steigt 1 HT auf • Septime sinkt 1 Schritt ab! ⚡",
+    klangText: "🔊 Sieger-Auflösung (D7 → G-Dur) anhören",
+    spieleFn: () => {
+      spieleKap47Akkord(Array.of(62, 66, 69, 72));
+      setTimeout(() => spieleKap47Akkord(Array.of(67, 71, 74, 79)), 1200);
+    }
+  }
+};
+
+function zeigeKap47Intro(nr, startFn) {
+  const info = KAP47_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(47)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:48px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div style="margin:8px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap47-intro-sound">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#fffbeb; border:2px solid #fde68a; border-radius:14px; padding:12px 16px; font-size:14px; color:#78350f; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap47-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap47-intro-sound").onclick = () => info.spieleFn();
+  document.getElementById("btn-kap47-intro-start").onclick = () => startFn();
+}
+
 // 47.1 Vom Dreiklang (V) zum Septakkord (V7) – 8 Übungen
-function starteKap47Aufbau() {
+function starteKap47Aufbau(skipIntro = false) { if (!skipIntro) { zeigeKap47Intro(1, () => starteKap47Aufbau(true)); return; }
   const fragen = Array.of(
     { toene: Array.of(SATZ47.C_V7), frage: "Aufbau 1: Aus wie vielen Tönen besteht ein Dominantseptakkord (V7)?", opt: Array.of("Aus 4 Tönen", "Aus 3 Tönen", "Aus 2 Tönen", "Aus 5 Tönen"), richtig: 0 },
     { toene: Array.of(SATZ47.C_V7), frage: "Aufbau 2: Welches Intervall kommt beim V7-Akkord über dem Grundton zum Dreiklang dazu?", opt: Array.of("Die Oktave", "Die kleine Septime", "Die reine Quarte", "Die grosse Sekunde"), richtig: 1 },
@@ -68,7 +151,7 @@ function starteKap47Aufbau() {
   setTimeout(() => spieleKap47V7(fragen.toene), 250);
 }
 // 47.2 Leitton & Septime: Wohin lösen sich die Spannungstöne auf? – 8 Übungen
-function starteKap47Aufloesung() {
+function starteKap47Aufloesung(skipIntro = false) { if (!skipIntro) { zeigeKap47Intro(2, () => starteKap47Aufloesung(true)); return; }
   const fragen = Array.of(
     { toene: Array.of(SATZ47.C_V7, SATZ47.C_I), frage: "Magnet 1: Wohin löst sich der Leitton H (aus G7) beim Schritt nach C-Dur auf?", opt: Array.of("Einen Halbton hinauf zum C", "Einen Ganzton hinab zum A", "Er bleibt auf H liegen", "Einen Halbton hinab zum B"), richtig: 0 },
     { toene: Array.of(SATZ47.C_V7, SATZ47.C_I), frage: "Magnet 2: Wohin löst sich die Septime F (aus G7) beim Schritt nach C-Dur auf?", opt: Array.of("Einen Ganzton hinauf zum G", "Einen Halbton hinab zum E", "Einen Ganzton hinab zum D", "Eine Quinte hinauf zum C"), richtig: 1 },
@@ -108,7 +191,7 @@ function starteKap47Aufloesung() {
   setTimeout(() => spieleKap47V7(fragen.toene), 250);
 }
 // 47.3 Gehör-Duell: Dreiklang oder spannender V7-Akkord? – 8 Übungen
-function starteKap47Hoeren() {
+function starteKap47Hoeren(skipIntro = false) { if (!skipIntro) { zeigeKap47Intro(3, () => starteKap47Hoeren(true)); return; }
   const fragen = Array.of(
     { toene: Array.of(SATZ47.C_V7), frage: "Hör-Duell 1: Klick auf «Anhören» – klingt hier ein ruhiger Dur-Dreiklang oder ein V7-Akkord?", opt: Array.of("Dominantseptakkord (V7)", "Ruhiger Dur-Dreiklang", "Moll-Dreiklang", "Leere Oktave"), richtig: 0 },
     { toene: Array.of(SATZ47.C_I), frage: "Hör-Duell 2: Klick auf «Anhören» – klingt dieser Akkord entspannt oder unruhig?", opt: Array.of("Unruhiger V7-Akkord", "Entspannter Dur-Dreiklang", "Moll-Sextakkord", "Verminderter Dreiklang"), richtig: 1 },
@@ -148,7 +231,7 @@ function starteKap47Hoeren() {
   render();
 }
 // 47.4 V7-Meisterprüfung (8 Übungen & 3 Herzen!)
-function starteKap47Finale() {
+function starteKap47Finale(skipIntro = false) { if (!skipIntro) { zeigeKap47Intro(4, () => starteKap47Finale(true)); return; }
   const fragen = Array.of(
     { frage: "Prüfung 1: Aus wie vielen Tönen besteht ein Dominantseptakkord (V7)?", opt: Array.of("Aus 4 Tönen", "Aus 3 Tönen", "Aus 2 Tönen", "Aus 5 Tönen"), richtig: 0 },
     { frage: "Prüfung 2: Welche 4 Töne bilden den G7-Akkord (V7 in C-Dur)?", opt: Array.of("C – E – G – H", "G – H – D – F", "F – A – C – E", "D – Fis – A – C"), richtig: 1 },

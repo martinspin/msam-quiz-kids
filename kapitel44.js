@@ -43,9 +43,98 @@ function spieleKap44Triole(typ = "triole", beatMs = 880) {
     }
   }
 }
+const KAP44_INTROS = {
+  1: {
+    titel: "44.1 Triolen-Uhr: Drei auf einen Streich («Tri-o-le»)",
+    icon: "⏱️",
+    farbe: "#0d9488",
+    text: "Normalerweise passen in einen Viertelschlag <b>2 Achtel</b> (<i>«lo-li»</i>). Bei einer <b>Triole</b> teilen sich aber <b>3 exakt gleichmässige Töne</b> diesen einen Schlag – wie ein runder 3er-Schwung!",
+    merksatz: "💡 <b>Zauberwort:</b> Sprich auf 1 Schlag rund <b>«Tri-o-le»</b> (oder <i>«A-na-nas»</i>) und achte auf die kleine <b>«3»</b> über dem Balken!",
+    typ: "triole",
+    silben: "Tri-o-le",
+    klangText: "🔊 Triole (Tri-o-le) anhören"
+  },
+  2: {
+    titel: "44.2 Notenbild- & Gehör-Check: Tri-o-le (3er) vs. lo-li (2er)",
+    icon: "🎼",
+    farbe: "#2563eb",
+    text: "Im Notenbild erkennst du normale Achtel an <b>2 Köpfen unter einem Balken</b> ohne Zahl – die <b>Triole</b> hat <b>3 Köpfe unter einem Balken plus die kleine «3»</b>. Wichtig: Beide dauern insgesamt genau <b>1 Viertelschlag</b>!",
+    merksatz: "💡 <b>Hör-Unterschied:</b> <b>lo-li</b> = 2 gerade Schritte (1 – 2) • <b>Tri-o-le</b> = 3 rollende Drittel (1 – 2 – 3)!",
+    typ: "achtel",
+    silben: "lo-li",
+    klangText: "🔊 Normale Achtel (lo-li) anhören"
+  },
+  3: {
+    titel: "44.3 Tap-Spiel 1: Tri-o-le & da im Takt mitklatschen",
+    icon: "🥁",
+    farbe: "#14b8a6",
+    text: "Jetzt geht’s auf die Live-Spur! Sprich die Silben über den Noten leise mit und tippe (oder drücke die <b>Leertaste</b>) jeden einzelnen Ton in der Zielzone: <b>1x</b> bei <i>«da»</i> und <b>3x</b> rollend bei <i>«Tri-o-le»</i>!",
+    merksatz: "💡 <b>Rhythmus-Tipp:</b> Lass bei <b>Tri-o-le</b> alle drei Taps gleichmässig fliessen – nicht zu hastig und nicht stocken!",
+    typ: "triole",
+    silben: "Tri-o-le",
+    klangText: "🔊 Tri-o-le Tempo vorhören"
+  },
+  4: {
+    titel: "44.4 Tap-Spiel 2: Tri-o-le (3er) & lo-li (2er) im direkten Wechsel",
+    icon: "⚡",
+    farbe: "#0284c7",
+    text: "Die Schaukel-Übung: Hier wechseln sich <b>lo-li (2 Taps pro Schlag)</b> und <b>Tri-o-le (3 Taps pro Schlag)</b> direkt ab! Bleib im ruhigen Viertelpuls und schalte sauber zwischen 2er- und 3er-Unterteilung um.",
+    merksatz: "💡 <b>Silben-Kompass:</b> Lies immer die Silben unter den Köpfen mit: <b>«lo-li | Tri-o-le | lo-li | Tri-o-le»</b>!",
+    typ: "triole",
+    silben: "A-na-nas",
+    klangText: "🔊 Triolen-Schwung vorhören"
+  },
+  5: {
+    titel: "44.5 Tap-Spiel 3: Drachen-Groove – da, lo-li & Tri-o-le im Mix",
+    icon: "🐉",
+    farbe: "#d97706",
+    text: "Alle drei Bausteine vereint: <b>da (1)</b>, <b>lo-li (2)</b> und <b>Tri-o-le (3)</b> fliegen nacheinander durch die Zielzone! Halte den Grundschlag stabil und meistere alle 3 Runden.",
+    merksatz: "💡 <b>Blick nach vorn:</b> Schau auf die Balken – ohne Zahl = 2 Taps (<b>lo-li</b>), mit kleiner <b>3</b> = 3 Taps (<b>Tri-o-le</b>)!",
+    typ: "triole",
+    silben: "Tri-o-le",
+    klangText: "🔊 Triole vorhören"
+  },
+  6: {
+    titel: "44.6 Triolen-Meisterprüfung (3 Herzen)",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Bestehe alle 8 Prüfungsfragen zu <b>Triolen («Drei auf einen Streich»)</b> mit deinen <b>3 Herzen ❤️❤️❤️</b> und schalte das grosse Drachen-Finale der Stufe 7 frei!",
+    merksatz: "💡 <b>Prüfungs-Tipp:</b> 1 Triole = 3 gleichmässige Töne auf 1 Schlag (mit kleiner «3») = genauso lang wie lo-li!",
+    typ: "triole",
+    silben: "Tri-o-le",
+    klangText: "🔊 Tri-o-le anhören"
+  }
+};
+
+function zeigeKap44Intro(nr, startFn) {
+  const info = KAP44_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(44)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        ${baueKap44TriolenSVG(info.typ, info.silben)}
+        <div style="margin:6px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap44-intro-sound">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#f0fdfa; border:2px solid #99f6e4; border-radius:14px; padding:12px 16px; font-size:14px; color:#115e59; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap44-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap44-intro-sound").onclick = () => spieleKap44Triole(info.typ);
+  document.getElementById("btn-kap44-intro-start").onclick = () => startFn();
+}
 
 // 44.1 Triolen-Uhr: Drei auf einen Streich (Tri-o-le) verstehen – 8 Übungen
-function starteKap44Uhr() {
+function starteKap44Uhr(skipIntro = false) {
+  if (!skipIntro) { zeigeKap44Intro(1, () => starteKap44Uhr(true)); return; }
   const fragen = Array.of(
     { typ: "triole", silben: "Tri-o-le", frage: "Schritt 1: Wie viele gleichmässige Töne passen bei einer Triole in EINEN einzigen Viertelschlag?", opt: Array.of("3 Töne (Tri-o-le)", "2 Töne (lo-li)", "4 Töne", "1 Ton"), richtig: 0 },
     { typ: "triole", silben: "Tri-o-le", frage: "Schritt 2: Welche kleine Zahl steht bei einer Triole immer über oder unter der 3er-Gruppe?", opt: Array.of("Eine 2", "Eine 3", "Eine 4", "Eine 6"), richtig: 1 },
@@ -84,7 +173,8 @@ function starteKap44Uhr() {
   render();
 }
 // 44.2 Theorie 2: Notenbild- & Gehör-Check (Tri-o-le vs. lo-li) – 8 Übungen
-function starteKap44Noten() {
+function starteKap44Noten(skipIntro = false) {
+  if (!skipIntro) { zeigeKap44Intro(2, () => starteKap44Noten(true)); return; }
   const fragen = Array.of(
     { typ: "triole", silben: "Tri-o-le", hoerTest: false, frage: "Check 1: Drei Noten unter einem Balken mit kleiner «3» darüber – wie heisst diese Figur?", opt: Array.of("Achtel-Triole (Tri-o-le)", "Zwei normale Achtel (lo-li)", "Viertelnote (da)", "Halbe Note (bon-bon)"), richtig: 0 },
     { typ: "achtel", silben: "lo-li", hoerTest: false, frage: "Check 2: Zwei Noten unter einem Balken OHNE kleine «3» – wie sprechen wir sie?", opt: Array.of("Tri-o-le", "lo-li (2 normale Achtel)", "gum-mi-bärch-en", "da-a-li"), richtig: 1 },
@@ -278,7 +368,8 @@ function starteKap44TapEngine(cfg) {
 
 
 // 44.3 Tap-Spiel 1: Tri-o-le & da im Takt mitklatschen (3 Runden)
-function starteKap44Tap1() {
+function starteKap44Tap1(skipIntro = false) {
+  if (!skipIntro) { zeigeKap44Intro(3, () => starteKap44Tap1(true)); return; }
   starteKap44TapEngine({
     svgId: "kap44-svg-3", msgId: "kap44-msg-3", padId: "kap44-pad-3", tapFnName: "tapKap44_3",
     zoneFill: "#ccfbf1", zoneStroke: "#0d9488", btnBorder: "#0f766e", btnBg: "linear-gradient(135deg,#14b8a6,#0f766e)", btnShadow: "#115e59",
@@ -291,7 +382,8 @@ function starteKap44Tap1() {
   });
 }
 // 44.4 Tap-Spiel 2: Tri-o-le (3er) & lo-li (2er) im direkten Wechsel (3 Runden)
-function starteKap44Tap2() {
+function starteKap44Tap2(skipIntro = false) {
+  if (!skipIntro) { zeigeKap44Intro(4, () => starteKap44Tap2(true)); return; }
   starteKap44TapEngine({
     svgId: "kap44-svg-4", msgId: "kap44-msg-4", padId: "kap44-pad-4", tapFnName: "tapKap44_4",
     zoneFill: "#e0f2fe", zoneStroke: "#0284c7", btnBorder: "#0369a1", btnBg: "linear-gradient(135deg,#0ea5e9,#0369a1)", btnShadow: "#0c4a6e",
@@ -305,7 +397,8 @@ function starteKap44Tap2() {
 }
 
 // 44.5 Tap-Spiel 3: Drachen-Groove – da, lo-li & Tri-o-le im Mix (3 Runden)
-function starteKap44Tap3() {
+function starteKap44Tap3(skipIntro = false) {
+  if (!skipIntro) { zeigeKap44Intro(5, () => starteKap44Tap3(true)); return; }
   starteKap44TapEngine({
     svgId: "kap44-svg-5", msgId: "kap44-msg-5", padId: "kap44-pad-5", tapFnName: "tapKap44_5",
     zoneFill: "#fef3c7", zoneStroke: "#d97706", btnBorder: "#b45309", btnBg: "linear-gradient(135deg,#f59e0b,#b45309)", btnShadow: "#78350f",
@@ -318,7 +411,8 @@ function starteKap44Tap3() {
   });
 }
 // 44.6 Triolen-Meisterprüfung (8 Übungen & 3 Herzen!)
-function starteKap44Finale() {
+function starteKap44Finale(skipIntro = false) {
+  if (!skipIntro) { zeigeKap44Intro(6, () => starteKap44Finale(true)); return; }
   const fragen = Array.of(
     { typ: "triole", silben: "Tri-o-le", frage: "Prüfung 1: Wie viele gleichmässige Töne stehen bei einer Achtel-Triole auf EINEM Schlag?", opt: Array.of("3 Töne", "2 Töne", "4 Töne", "6 Töne"), richtig: 0 },
     { typ: "triole", silben: "Tri-o-le", frage: "Prüfung 2: Welche kleine Zahl steht über oder unter dem Balken einer Triole?", opt: Array.of("Eine 2", "Eine 3", "Eine 4", "Eine 5"), richtig: 1 },
@@ -333,7 +427,7 @@ function starteKap44Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔⏱️</div><h2>Triolen-Prüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap44Finale()">Triolen-Meisterprüfung neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔⏱️</div><h2>Triolen-Prüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap44Finale(true)">Triolen-Meisterprüfung neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

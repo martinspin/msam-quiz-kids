@@ -103,9 +103,80 @@ function zeichneQuintenzirkelSVG(containerId, aktivTonart = "") {
       </svg>
     </div>`;
 }
+const KAP35_INTROS = {
+  1: {
+    titel: "35.1 Kompass-Uhr: C oben, rechts Kreuz-Seite, links Be-Seite",
+    icon: "🧭",
+    farbe: "#2563eb",
+    text: "Der <b>Quintenzirkel</b> ordnet alle 12 Dur-Tonarten wie eine Uhr an! Ganz oben auf <b>12 Uhr</b> steht <b>C-Dur</b> mit <b>0 Vorzeichen</b>. Nach <b>rechts</b> (im Uhrzeigersinn) wachsen die <b>Kreuze (♯)</b>, nach <b>links</b> (gegen den Uhrzeigersinn) wachsen die <b>Bes (♭)</b>.",
+    merksatz: "💡 <b>Kompass-Merkhilfe:</b> Rechts ↻ = <b>G</b>eh <b>D</b>u <b>A</b>lter <b>E</b>sel <b>H</b>ole <b>F</b>ische • Links ↺ = <b>F</b>rida, <b>B</b>erta, <b>Es</b>ther <b>as</strong>sen <b>Des</strong>sert <b>ges</strong>tern!",
+    aktiv: "C",
+    klangText: "🔊 C-Dur-Dreiklang (12 Uhr) anhören",
+    midis: Array.of(60, 64, 67)
+  },
+  2: {
+    titel: "35.2 Vorzeichen-Rechner: Wie viele ♯ oder ♭ gehören wohin?",
+    icon: "🧮",
+    farbe: "#d97706",
+    text: "Jede Station auf der Uhr verrät dir sofort ihre Vorzeichen-Anzahl: Bei <b>1 Uhr / 11 Uhr</b> steht jeweils <b>1 Vorzeichen</b> (G = 1♯, F = 1♭), bei <b>2 Uhr / 10 Uhr</b> stehen <b>2 Vorzeichen</b> (D = 2♯, B = 2♭) und bei <b>3 Uhr / 9 Uhr</b> stehen <b>3 Vorzeichen</b> (A = 3♯, Es = 3♭)!",
+    merksatz: "💡 <b>Quinten-Schritt:</b> Von Station zu Station springst du im Uhrzeigersinn immer genau <b>1 Quinte (5 Töne)</b> weiter!",
+    aktiv: "D",
+    klangText: "🔊 D-Dur (2 Uhr = 2♯) anhören",
+    midis: Array.of(62, 66, 69)
+  },
+  3: {
+    titel: "35.3 Leitton- & Gleitton-Detektiv (♯ & ♭ im Notenbild)",
+    icon: "🔍",
+    farbe: "#0d9488",
+    text: "Jetzt kombinierst du beide Welten im Notensystem! Schau direkt nach dem Violinschlüssel, ob <b>Kreuze (♯)</b> oder <b>Bes (♭)</b> stehen, und bestimme mit deinen beiden Tricks sofort die richtige Dur-Tonart.",
+    merksatz: "💡 <b>Doppel-Trick:</b> Bei <b>♯</b> ist das neue Vorzeichen der <b>Leitton (7. Ton)</b> • Bei <b>♭</b> ist das neue Vorzeichen der <b>Gleitton (4. Ton)</b>!",
+    aktiv: "Es",
+    klangText: "🔊 Es-Dur (9 Uhr = 3♭) anhören",
+    midis: Array.of(63, 67, 70)
+  },
+  4: {
+    titel: "35.4 Quintenzirkel-Finale (3 Herzen)",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Bestehe alle 4 Prüfungsfragen rund um den <b>Quintenzirkel-Kompass</b> mit deinen <b>3 Herzen ❤️❤️❤️</b> und schalte die Dur- & Moll-Parallelen frei!",
+    merksatz: "💡 <b>Prüfungs-Tipp:</b> 12 Uhr = C (0) · Rechts = ♯ (Leitton) · Links = ♭ (Gleitton)!",
+    aktiv: "A",
+    klangText: "🔊 A-Dur (3 Uhr = 3♯) anhören",
+    midis: Array.of(69, 73, 76)
+  }
+};
+
+function zeigeKap35Intro(nr, startFn) {
+  const info = KAP35_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(35)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div id="kap35-intro-kreis"></div>
+        <div style="margin:6px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap35-intro-sound">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#eff6ff; border:2px solid #bfdbfe; border-radius:14px; padding:12px 16px; font-size:14px; color:#1e3a8a; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap35-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  zeichneQuintenzirkelSVG("kap35-intro-kreis", info.aktiv);
+  document.getElementById("btn-kap35-intro-sound").onclick = () => spieleKap35Ton(info.midis, true);
+  document.getElementById("btn-kap35-intro-start").onclick = () => startFn();
+}
 
 // 35.1 Kompass-Uhr (C oben, rechts Kreuz-Seite, links Be-Seite)
-function starteKap35Uhr() {
+// 35.1 Kompass-Uhr:
+function starteKap35Uhr(skipIntro = false) {
+  if (!skipIntro) { zeigeKap35Intro(1, () => starteKap35Uhr(true)); return; }
   const fragen = Array.of(
     {
       aktiv: "C",
@@ -181,7 +252,9 @@ function starteKap35Uhr() {
   render();
 }
 // 35.2 Vorzeichen-Rechner (ebenfalls mit Quintenzirkel-Kreis!)
-function starteKap35Rechner() {
+// 35.2 Vorzeichen-Rechner:
+function starteKap35Rechner(skipIntro = false) {
+  if (!skipIntro) { zeigeKap35Intro(2, () => starteKap35Rechner(true)); return; }
   const aufgaben = Array.of(
     {
       aktiv: "D",
@@ -261,8 +334,10 @@ function starteKap35Rechner() {
   };
   render();
 }
-// 35.3 Leitton- & Gleitton-Detektiv (Notenbild mit echten Vorzeichen!)
-function starteKap35Detektiv() {
+// 35.3 Leitton- & Gleitton-Detektiv:
+function starteKap35Detektiv(skipIntro = false) {
+  if (!skipIntro) { zeigeKap35Intro(3, () => starteKap35Detektiv(true)); return; }
+  if (!skipIntro) { zeigeKap35Intro(3, () => starteKap35Detektiv(true)); return; }
   const faelle = Array.of(
     {
       tonartCode: "D",
@@ -378,7 +453,7 @@ function starteKap35Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔🧭</div><h2>Kompass-Finale gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap35Finale()">Quintenzirkel-Finale neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔🧭</div><h2>Kompass-Finale gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap35Finale(true)">Quintenzirkel-Finale neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

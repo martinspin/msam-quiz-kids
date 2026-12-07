@@ -24,9 +24,97 @@ function spieleKap38Ton(midis, alsAkkord = false) {
     osc.stop(t0 + 0.5);
   });
 }
+const KAP38_INTROS = {
+  1: {
+    titel: "38.1 Etappe 1: Leitton- & Gleitton-Radar (♯ & ♭)",
+    icon: "🎯",
+    farbe: "#ea580c",
+    text: "Auftakt zur grossen Fuchs-Fährtenjagd! Bei <b>Kreuz-Tonarten (♯)</b> ist jedes neu dazukommende Kreuz der <b>Leitton (7. Ton)</b>, der einen Halbton nach oben zieht – bei <b>Be-Tonarten (♭)</b> ist jedes neue Be der <b>Gleitton (4. Ton)</b>, der weich nach unten gleitet.",
+    merksatz: "💡 <b>Radar-Formel:</b> <b>♯</b> = Leitton (7. Ton, führt hoch) • <b>♭</b> = Gleitton (4. Ton, gleitet runter)!",
+    klangText: "🔊 Leitton-Schritt (cis’ → d’) anhören",
+    midis: Array.of(61, 62),
+    alsAkkord: false
+  },
+  2: {
+    titel: "38.2 Etappe 2: Kreuz- & Be-Spuren (Vorzeichen-Merksätze)",
+    icon: "♯",
+    farbe: "#0284c7",
+    text: "Jetzt prüfst du beide Merksprüche der Stufe 6: Mit <b>«Geh Du Alter Esel Hole Fische»</b> zählst du die <b>Kreuze (♯)</b> ab – mit <b>«Frida, Berta, Esther assen Dessert gestern»</b> zählst du die <b>Bes (♭)</b> ab!",
+    merksatz: "💡 <b>Blitz-Check:</b> <b>D-Dur</b> = 2♯ (fis, cis) · <b>A-Dur</b> = 3♯ (fis, cis, gis) · <b>B-Dur</b> = 2♭ (b, es) · <b>Es-Dur</b> = 3♭ (b, es, as)!",
+    klangText: "🔊 A-Dur-Dreiklang (3 Kreuze) anhören",
+    midis: Array.of(69, 73, 76),
+    alsAkkord: true
+  },
+  3: {
+    titel: "38.3 Etappe 3: Quintenzirkel-Kompass-Sprint",
+    icon: "🧭",
+    farbe: "#2563eb",
+    text: "Navigiere sicher über den <b>Quintenzirkel</b>: Ganz oben auf <b>12 Uhr</b> steht <b>C-Dur (0 Vorzeichen)</b>, rechts im Uhrzeigersinn wachsen die <b>Kreuze (♯)</b>, links gegen den Uhrzeigersinn die <b>Bes (♭)</b> – jeweils im Abstand einer <b>Quinte (5 Stammtöne)</b>!",
+    merksatz: "💡 <b>Kompass-Merkhilfe:</b> 12 Uhr = C-Dur (0) · Rechts ↻ = ♯ · Links ↺ = ♭!",
+    klangText: "🔊 Quintensprung (c’ → g’) anhören",
+    midis: Array.of(60, 67),
+    alsAkkord: false
+  },
+  4: {
+    titel: "38.4 Etappe 4: Dur- & Moll-Parallelen-Check",
+    icon: "🎭",
+    farbe: "#7c3aed",
+    text: "Jede Dur-Tonart hat eine <b>Moll-Schwester (Parallele)</b> mit <b>genau denselben Vorzeichen</b>! Geh vom Dur-Grundton immer <b>3 Halbtonschritte abwärts</b>, um sofort den Grundton der parallelen Moll-Tonart zu finden.",
+    merksatz: "💡 <b>Wichtigste Paare:</b> <b>C-Dur ↔ a-Moll</b> (0) • <b>G-Dur ↔ e-Moll</b> (1♯) • <b>F-Dur ↔ d-Moll</b> (1♭)!",
+    klangText: "🔊 e-Moll-Dreiklang (Parallele zu G-Dur) anhören",
+    midis: Array.of(64, 67, 71),
+    alsAkkord: true
+  },
+  5: {
+    titel: "38.5 Etappe 5: Achtel-Gruppen-Challenge (8 Achtel im 4/4-Takt)",
+    icon: "🥁",
+    farbe: "#db2777",
+    text: "Im <b>4/4-Takt</b> passen genau <b>8 Achtelnoten</b>, die sich zu spannenden Grooves wie <b>3 + 3 + 2</b>, <b>1 + 2 + 2 + 3</b> oder <b>3 + 2 + 1 + 2</b> bündeln lassen – betont wird dabei immer die <b>«1» jeder Gruppe</b>!",
+    merksatz: "💡 <b>Summen-Check:</b> Egal wie die Gruppen geschnitten sind – zusammen ergeben sie im 4/4-Takt immer <b>8 Achtel</b>!",
+    klangText: "🔊 C-Dur-Oktave (c’ – c’’) anhören",
+    midis: Array.of(60, 72),
+    alsAkkord: false
+  },
+  6: {
+    titel: "38.6 Fuchs-Meisterprüfung: Stufe-6-Finale (3 Herzen)",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Das grosse Finale der gesamten <b>Stufe 6</b>! Bestehe alle <b>6 Meisterfragen</b> quer durch Vorzeichen, Leitton/Gleitton, Moll-Parallelen und Achtel-Gruppen mit deinen <b>3 Herzen ❤️❤️❤️</b> und hol dir die goldene Fuchs-Krone! 🦊👑",
+    merksatz: "💡 <b>Fuchs-Motto:</b> Ruhig lesen, Merksprüche im Kopf durchgehen und sicher einloggen!",
+    klangText: "🔊 Sieger-Akkord (C-Dur) anhören",
+    midis: Array.of(60, 64, 67, 72),
+    alsAkkord: true
+  }
+};
+
+function zeigeKap38Intro(nr, startFn) {
+  const info = KAP38_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(38)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:48px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div style="margin:8px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap38-intro-sound">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#fff7ed; border:2px solid #fed7aa; border-radius:14px; padding:12px 16px; font-size:14px; color:#7c2d12; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap38-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap38-intro-sound").onclick = () => spieleKap38Ton(info.midis, info.alsAkkord);
+  document.getElementById("btn-kap38-intro-start").onclick = () => startFn();
+}
 
 // 38.1 Leitton- & Gleitton-Radar (ohne Intervalle!)
-function starteKap38Sprung() {
+function starteKap38Sprung(skipIntro = false) {
+  if (!skipIntro) { zeigeKap38Intro(1, () => starteKap38Sprung(true)); return; }
   const aufgaben = Array.of(
     {
       tonartCode: "D",
@@ -98,7 +186,8 @@ function starteKap38Sprung() {
   render();
 }
 // 38.2 Kreuz- & Be-Spuren (Geh Du Alter... & Frida, Berta, Esther...)
-function starteKap38Vorzeichen() {
+function starteKap38Vorzeichen(skipIntro = false) {
+  if (!skipIntro) { zeigeKap38Intro(2, () => starteKap38Vorzeichen(true)); return; }
   const aufgaben = Array.of(
     {
       tonartCode: "D",
@@ -169,7 +258,8 @@ function starteKap38Vorzeichen() {
   render();
 }
 // 38.3 Quintenzirkel-Kompass-Sprint (mit rundem Quintenzirkel!)
-function starteKap38Kompass() {
+function starteKap38Kompass(skipIntro = false) {
+  if (!skipIntro) { zeigeKap38Intro(3, () => starteKap38Kompass(true)); return; }
   const aufgaben = Array.of(
     {
       aktiv: "C",
@@ -240,7 +330,8 @@ function starteKap38Kompass() {
   render();
 }
 // 38.4 Dur- & Moll-Parallelen-Check
-function starteKap38Moll() {
+function starteKap38Moll(skipIntro = false) {
+  if (!skipIntro) { zeigeKap38Intro(4, () => starteKap38Moll(true)); return; }
   const aufgaben = Array.of(
     {
       frage: "Parallele 1: Wie viele Halbtonschritte gehst du vom Dur-Grundton abwärts zur parallelen Moll-Tonart?",
@@ -303,7 +394,8 @@ function starteKap38Moll() {
   render();
 }
 // 38.5 Achtel-Gruppen-Challenge (3+3+2, 1+2+2+3, 3+2+1+2)
-function starteKap38Groove() {
+function starteKap38Groove(skipIntro = false) {
+  if (!skipIntro) { zeigeKap38Intro(5, () => starteKap38Groove(true)); return; }
   const aufgaben = Array.of(
     {
       gruppen: Array.of("1 – 2 – 3", "1 – 2 – 3", "1 – 2"),
@@ -459,7 +551,8 @@ function starteKap38Groove() {
   render();
 }
 // 38.6 Fuchs-Meisterprüfung (Stufe-6-Gesamtprüfung mit 3 Herzen!)
-function starteKap38Finale() {
+function starteKap38Finale(skipIntro = false) {
+  if (!skipIntro) { zeigeKap38Intro(6, () => starteKap38Finale(true)); return; }
   const fragen = Array.of(
     {
       frage: "Meisterfrage 1: Wie lautet der Merkspruch für die Kreuz-Tonarten (1 ♯ bis 6 ♯)?",
@@ -508,7 +601,7 @@ function starteKap38Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔🦊</div><h2>Fuchs-Meisterprüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap38Finale()">Fuchs-Meisterprüfung neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔🦊</div><h2>Fuchs-Meisterprüfung gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap38Finale(true)">Fuchs-Meisterprüfung neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

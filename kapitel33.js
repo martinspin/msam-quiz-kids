@@ -48,10 +48,107 @@ function zeichneKap33Vorzeichen(containerId, anzahlKreuze = 2, hinweisText = "",
     noten: notenListe
   });
 }
+const KAP33_INTROS = {
+  1: {
+    titel: "33.1 Merkspruch-Karte: Geh Du Alter Esel Hole Fische!",
+    icon: "📜",
+    farbe: "#ea580c",
+    text: "Auf der <b>Kreuz-Fährte (♯)</b> wächst mit jedem Schritt eine Quinte höher ein neues Kreuz dazu! Unser Fuchs-Merkspruch verrät dir sofort, wie viele Vorzeichen jede Dur-Tonart hat: <b>G</b>eh (1♯) · <b>D</b>u (2♯) · <b>A</b>lter (3♯) · <b>E</b>sel (4♯) · <b>H</b>ole (5♯) · <b>F</b>ische (6♯).",
+    merksatz: "💡 <b>Leitton-Geheimnis:</b> Jedes neu dazukommende Kreuz ist immer der <b>Leitton</b> (7. Stufe = genau 1 Halbton unter dem Grundton)!",
+    kreuze: 1,
+    hinweis: "1. Wort: GEH → G-Dur hat 1 Vorzeichen (fis)",
+    klangText: "🔊 G-Dur-Dreiklang (g’ – h’ – d’’) anhören",
+    midis: Array.of(67, 71, 74)
+  },
+  2: {
+    titel: "33.2 D-Dur Spur: 2 Vorzeichen (fis & cis)",
+    icon: "🦊",
+    farbe: "#0284c7",
+    text: "«<b>G</b>eh (1) – <b>D</b>u (2)»: <b>D-Dur</b> hat vorne direkt nach dem Violinschlüssel <b>2 Kreuze</b>! Es übernimmt das <b>fis</b> von G-Dur und bekommt seinen eigenen Leitton <b>cis</b> (1 Halbton unter d) dazu.",
+    merksatz: "💡 <b>Generalvorzeichen-Regel:</b> <b>fis</b> und <b>cis</b> gelten ab sofort für alle F und C im ganzen Stück – in jeder Oktave!",
+    kreuze: 2,
+    hinweis: "D-Dur Vorzeichen: fis (5. Linie) & cis (3. Zwischenraum)",
+    klangText: "🔊 D-Dur-Dreiklang (d’ – fis’ – a’) anhören",
+    midis: Array.of(62, 66, 69)
+  },
+  3: {
+    titel: "33.3 A-Dur Gipfel: 3 Vorzeichen (fis, cis & gis)",
+    icon: "🏔️",
+    farbe: "#7c3aed",
+    text: "«<b>G</b>eh (1) – <b>D</b>u (2) – <b>A</b>lter (3)»: <b>A-Dur</b> trägt <b>3 Kreuze</b> vorne am Zeilenanfang! Zu <b>fis</b> und <b>cis</b> kommt jetzt der Leitton von A hinzu: <b>gis</b> (1 Halbton unter a).",
+    merksatz: "💡 <b>Fuchs-Trick zum Tonart-Erkennen:</b> Geh vom <b>letzten Kreuz</b> ganz rechts einfach <b>1 Halbton nach oben</b> → nach <b>gis</b> kommt <b>A</b> = <b>A-Dur</b>!",
+    kreuze: 3,
+    hinweis: "A-Dur Vorzeichen: fis, cis & gis (über der 5. Linie)",
+    klangText: "🔊 A-Dur-Dreiklang (a – cis’ – e’) anhören",
+    midis: Array.of(57, 61, 64)
+  },
+  4: {
+    titel: "33.4 Kreuz-Vorzeichen-Scanner: Tonart & Takt-Check",
+    icon: "🔍",
+    farbe: "#059669",
+    text: "Jetzt wirst du zum Noten-Detektiv! Bestimme zuerst an den Kreuzen vorne die Tonart (<b>G-, D- oder A-Dur</b>) und erkenne dann im Takt, welche Noten wegen der Vorzeichen erhöht gespielt werden.",
+    merksatz: "💡 <b>Blitz-Check:</b> <b>1 ♯</b> = G-Dur (fis) • <b>2 ♯</b> = D-Dur (fis, cis) • <b>3 ♯</b> = A-Dur (fis, cis, gis)!",
+    kreuze: 2,
+    hinweis: "D-Dur (fis & cis vorne) · Im Takt steht ein f’ (wird zu fis’!)",
+    note: { stufe: 1 },
+    klangText: "🔊 Erhöhtes fis’ anhören",
+    midis: Array.of(66)
+  },
+  5: {
+    titel: "33.5 D-Dur & A-Dur auf dem Klavier spielen",
+    icon: "🎹",
+    farbe: "#d97706",
+    text: "Übertrage die Kreuz-Tonarten auf die Tasten! Greife die Dreiklänge und Vorzeichen von <b>D-Dur</b> und <b>A-Dur</b> – denk dran: Ein <b>♯</b> schiebt den Ton immer eine schwarze Taste nach rechts.",
+    merksatz: "💡 <b>Tasten-Kompass:</b> <b>cis’</b> liegt rechts vom c’ • <b>fis’</b> liegt rechts vom f’ • <b>gis’</b> liegt rechts vom g’!",
+    kreuze: 3,
+    hinweis: "Die 3 Vorzeichen von A-Dur: fis – cis – gis",
+    klangText: "🔊 fis’ – cis’ – gis’ anhören",
+    midis: Array.of(66, 61, 68)
+  },
+  6: {
+    titel: "33.6 Kreuz-Fährten-Finale (3 Herzen)",
+    icon: "🏆",
+    farbe: "#e11d48",
+    text: "Bestehe alle 5 Prüfungsfragen zur <b>Kreuz-Fährte (G-, D- und A-Dur)</b> mit deinen <b>3 Herzen ❤️❤️❤️</b> und schalte die Be-Fährte frei!",
+    merksatz: "💡 <b>Prüfungs-Tipp:</b> «Geh Du Alter Esel Hole Fische» + letztes ♯ 1 Halbton hoch = Dur-Tonart!",
+    kreuze: 3,
+    hinweis: "G-Dur (1♯) · D-Dur (2♯) · A-Dur (3♯)",
+    klangText: "🔊 A-Dur-Dreiklang anhören",
+    midis: Array.of(69, 73, 76)
+  }
+};
+
+function zeigeKap33Intro(nr, startFn) {
+  const info = KAP33_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(33)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div id="kap33-intro-vz"></div>
+        <div style="margin:6px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap33-intro-sound">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#fffbeb; border:2px solid #fde68a; border-radius:14px; padding:12px 16px; font-size:14px; color:#78350f; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap33-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  zeichneKap33Vorzeichen("kap33-intro-vz", info.kreuze, info.hinweis, info.note || null);
+  document.getElementById("btn-kap33-intro-sound").onclick = () => spieleKap33Ton(info.midis, false);
+  document.getElementById("btn-kap33-intro-start").onclick = () => startFn();
+}
 
 
 // 33.1 Merkspruch-Karte: Geh Du Alter Esel Hole Fische!
-function starteKap33Merkspruch() {
+function starteKap33Merkspruch(skipIntro = false) {
+  if (!skipIntro) { zeigeKap33Intro(1, () => starteKap33Merkspruch(true)); return; }
   const fragen = Array.of(
     {
       kreuze: 1,
@@ -137,7 +234,8 @@ function starteKap33Merkspruch() {
   render();
 }
 // 33.2 D-Dur Spur: 2 Vorzeichen (fis von G-Dur + Leitton cis von D-Dur!)
-function starteKap33DDur() {
+function starteKap33Merkspruch(skipIntro = false) {
+  if (!skipIntro) { zeigeKap33Intro(1, () => starteKap33Merkspruch(true)); return; }
   const aufgaben = Array.of(
     {
       frage: "«Geh (1) – Du (2)»: Wie viele Vorzeichen stehen bei D-Dur vorne im System?",
@@ -207,7 +305,8 @@ function starteKap33DDur() {
   render();
 }
 // 33.3 A-Dur Gipfel: 3 Vorzeichen (fis, cis + Leitton gis von A-Dur!)
-function starteKap33ADur() {
+function starteKap33Merkspruch(skipIntro = false) {
+  if (!skipIntro) { zeigeKap33Intro(1, () => starteKap33Merkspruch(true)); return; }
   const aufgaben = Array.of(
     {
       frage: "«Geh (1) – Du (2) – Alter (3)»: Wie viele Vorzeichen stehen bei A-Dur vorne im System?",
@@ -300,8 +399,9 @@ function zeichneKap33Vorzeichen(containerId, anzahlKreuze = 2, hinweisText = "",
   });
 }
 
-// 33.4 Kreuz-Vorzeichen-Scanner: Vorzeichen + Note im Takt erkennen!
-function starteKap33Scanner() {
+// 33.4 Kreuz-Vorzeichen-Scanner:
+function starteKap33Scanner(skipIntro = false) {
+  if (!skipIntro) { zeigeKap33Intro(4, () => starteKap33Scanner(true)); return; }
   const scans = Array.of(
     {
       kreuze: 1,
@@ -388,7 +488,9 @@ function starteKap33Scanner() {
 }
 
 // 33.5 D-Dur & A-Dur auf dem Klavier spielen
-function starteKap33Klavier() {
+// 33.5 D-Dur & A-Dur auf dem Klavier:
+function starteKap33Klavier(skipIntro = false) {
+  if (!skipIntro) { zeigeKap33Intro(5, () => starteKap33Klavier(true)); return; }
   const missionen = Array.of(
     { titel: "Spiele den D-Dur-Dreiklang (d' – fis' – a')! Vergiss das Vorzeichen fis' nicht!", ziel: Array.of(62, 66, 69) },
     { titel: "Spiele die 3 Vorzeichen von A-Dur: fis' – cis' – gis'!", ziel: Array.of(66, 61, 68) },
@@ -441,8 +543,9 @@ function starteKap33Klavier() {
   };
   render();
 }
-// 33.6 Kreuz-Fährten-Finale (3 Herzen!)
-function starteKap33Finale() {
+// 33.6 Kreuz-Fährten-Finale:
+function starteKap33Finale(skipIntro = false) {
+  if (!skipIntro) { zeigeKap33Intro(6, () => starteKap33Finale(true)); return; }
   const fragen = Array.of(
     {
       kreuze: 1,
@@ -490,7 +593,7 @@ function starteKap33Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔♯</div><h2>Kreuz-Finale gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap33Finale()">Kreuz-Fährten-Finale neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔♯</div><h2>Kreuz-Finale gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap33Finale(true)">Kreuz-Fährten-Finale neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

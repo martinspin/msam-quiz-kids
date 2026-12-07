@@ -473,7 +473,7 @@ function starteKap31Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Gipfelsturm gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Gipfelflug!</p><button type="button" class="btn-primary" onclick="starteKap31Finale()">Adler-Meisterprüfung neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Gipfelsturm gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Gipfelflug!</p><button type="button" class="btn-primary" onclick="starteKap31Finale(true)">Adler-Meisterprüfung neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

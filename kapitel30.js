@@ -465,7 +465,7 @@ function starteKap30Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Party-Bühne gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich die nächste Zugabe!</p><button type="button" class="btn-primary" onclick="starteKap30Finale()">Gipfel-Party-Finale neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔</div><h2>Party-Bühne gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich die nächste Zugabe!</p><button type="button" class="btn-primary" onclick="starteKap30Finale(true)">Gipfel-Party-Finale neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {

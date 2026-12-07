@@ -156,8 +156,81 @@ const MELODIE48 = {
     { n: Array.of(48, 55, 60), d: 1.05, p: 1.15 }
   )
 };
+// =========================================================
+// ERKLAERKARTEN / INTROS KAPITEL 48: Musikalische Formenlehre
+// =========================================================
+
+function spieleKap48Motiv(toene) {
+  if (typeof klavierAudio === "undefined" || !klavierAudio.spieleMidi) return;
+  toene.forEach((m, i) => setTimeout(() => klavierAudio.spieleMidi(m, 0.36, 0.72), i * 240));
+}
+
+const KAP48_INTROS = {
+  1: {
+    titel: "48.1 Bauplan der Musik: Motiv, Phrase & Periode",
+    icon: "🧱",
+    farbe: "#ca8a04",
+    text: "Wie ein Haus aus Steinen besteht auch ein Musikstück aus Bausteinen: Das kleinste erkennbare Ton-Muster heisst <b>Motiv</b>. Mehrere Motive bilden eine <b>Phrase</b>, und zwei Phrasen zusammen ergeben eine <b>Periode</b> (Vordersatz als Frage + Nachsatz als Antwort)!",
+    merksatz: "💡 <b>Grössen-Leiter:</b> <b>Motiv</b> (kleinster Baustein) → <b>Phrase</b> (Halbsatz) → <b>Periode</b> (Vordersatz = Frage + Nachsatz = Antwort)!",
+    klangText: "🔊 Berühmtes 4-Ton-Motiv anhören",
+    spieleFn: () => spieleKap48Motiv(Array.of(67, 67, 67, 63))
+  },
+  2: {
+    titel: "48.2 Liedform (A–B–A) & Rondo (A–B–A–C–A) erkennen",
+    icon: "🏛️",
+    farbe: "#ca8a04",
+    text: "Grosse Formteile benennen wir mit Grossbuchstaben: Bei der <b>dreiteiligen Liedform (A – B – A)</b> kehrt der Anfangsteil A nach einem neuen Mittelteil B wieder zurück. Beim <b>Rondo (A – B – A – C – A)</b> wechselt sich der fröhliche Hauptteil A (Refrain) immer wieder mit neuen Zwischenteilen (B, C ...) ab!",
+    merksatz: "💡 <b>Form-Spickzettel:</b> <b>Liedform</b> = A – B – A • <b>Rondo</b> = A – B – A – C – A (A kommt immer wieder zurück!) • <b>Kanon</b> = zeitversetzter Einsatz!",
+    klangText: "🔊 Hauptteil A (C – E – G – C) anhören",
+    spieleFn: () => spieleKap48Motiv(Array.of(60, 64, 67, 72))
+  },
+  3: {
+    titel: "48.3 Gehör-Architekt: Welcher Formteil erklingt gerade?",
+    icon: "👂",
+    farbe: "#ca8a04",
+    text: "Achte beim Hören auf den Schluss und die Melodie: Endet der erste Teil offen auf der Spannung (Dominante), ist es der <b>Vordersatz (Frage)</b>. Kehrt dieselbe Melodie danach bekannt zurück, hörst du wieder <b>Teil A</b>!",
+    merksatz: "💡 <b>Hör-Tipp:</b> Bleibt die Melodie oben offen stehen = <b>Frage (Vordersatz)</b> • Kommt sie ruhig zum Grundton heim = <b>Antwort (Nachsatz)</b>!",
+    klangText: "🔊 Frage-Phrase (Vordersatz) anhören",
+    spieleFn: () => spieleKap48Motiv(Array.of(60, 62, 64, 62))
+  },
+  4: {
+    titel: "48.4 Formenlehre-Meisterprüfung (Motiv, Liedform & Rondo)",
+    icon: "🏆",
+    farbe: "#ca8a04",
+    text: "Beweise jetzt dein Können als Musik-Architekt:in über <b>Motiv, Phrase, Periode, dreiteilige Liedform (A–B–A) und Rondo (A–B–A–C–A)</b>!",
+    merksatz: "💡 <b>Architekten-Motto:</b> Vom kleinen Motiv über Frage & Antwort bis zum grossen Rondo-Bauwerk! 🏰",
+    klangText: "🔊 Sieger-Fanfare anhören",
+    spieleFn: () => spieleKap48Motiv(Array.of(60, 64, 67, 72))
+  }
+};
+
+function zeigeKap48Intro(nr, startFn) {
+  const info = KAP48_INTROS[nr];
+  if (!info) { startFn(); return; }
+
+  document.getElementById("main-content").innerHTML = `
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
+      <button type="button" class="btn-ghost" onclick="zeigeKapitel(48)">← Zurück zum Kapitel</button>
+    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
+      <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
+        <div style="font-size:48px; margin-bottom:6px;">${info.icon}</div>
+        <h2 style="margin-bottom:10px; color:#0f172a;">${info.titel}</h2>
+        <div style="margin:8px 0 12px;">
+          <button type="button" class="btn-ghost" id="btn-kap48-intro-sound">${info.klangText}</button>
+        </div>
+        <p style="font-size:16px; line-height:1.55; color:#334155; max-width:560px; margin:0 auto 14px;">${info.text}</p>
+        <div style="background:#fefce8; border:2px solid #fde047; border-radius:14px; padding:12px 16px; font-size:14px; color:#713f12; max-width:560px; margin:0 auto 16px;">${info.merksatz}</div>
+        <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap48-intro-start">Alles klar, los geht’s! ▶</button>
+      </div>
+    </div>`;
+
+  document.getElementById("btn-kap48-intro-sound").onclick = () => info.spieleFn();
+  document.getElementById("btn-kap48-intro-start").onclick = () => startFn();
+}
+
 // 48.1 Bauplan der Musik: Motiv, Phrase & Periode – Erklär-Kärtchen + 8 Übungen
-function starteKap48Bausteine() {
+function starteKap48Bausteine(skipIntro = false) { if (!skipIntro) { zeigeKap48Intro(1, () => starteKap48Bausteine(true)); return; }
   const fragen = Array.of(
     { toene: MELODIE48.MOTIV, frage: "Baustein 1: Wie nennt man den kleinsten erkennbaren musikalischen Baustein aus wenigen Tönen?", opt: Array.of("Motiv", "Sinfonie", "Rondo", "Kanon"), richtig: 0 },
     { toene: MELODIE48.SEQUENZ, frage: "Baustein 2: Wie heisst es, wenn ein Motiv direkt auf einer anderen Tonstufe wiederholt wird?", opt: Array.of("Fermate", "Sequenz", "Auftakt", "Kadenz"), richtig: 1 },
@@ -247,7 +320,7 @@ function starteKap48Bausteine() {
   zeigeMerkkarte();
 }
 // 48.2 Liedform (A–B–A), Rondo (A–B–A–C–A) & Kanon – Erklär-Kärtchen + 8 Übungen
-function starteKap48Formen() {
+function starteKap48Formen(skipIntro = false) { if (!skipIntro) { zeigeKap48Intro(2, () => starteKap48Formen(true)); return; }
   const fragen = Array.of(
     { toene: MELODIE48.ABA, frage: "Form 1: Ein Stück beginnt mit Teil A, bringt einen neuen Teil B und kehrt zu A zurück – wie heisst die Form?", opt: Array.of("Dreiteilige Liedform", "Zweiteilige Liedform", "Einteilige Liedform", "Durchkomponierte Form"), richtig: 0 },
     { toene: MELODIE48.ABA, frage: "Form 2: Welche Buchstabenfolge beschreibt die dreiteilige Liedform?", opt: Array.of("A – A – B", "A – B – A", "A – B – C", "B – A – B"), richtig: 1 },
@@ -340,7 +413,7 @@ function starteKap48Formen() {
   zeigeMerkkarte();
 }
 // 48.3 Gehör-Architekt: Welcher Formteil erklingt gerade? – Spickzettel + 8 Übungen
-function starteKap48Hoeren() {
+function starteKap48Hoeren(skipIntro = false) { if (!skipIntro) { zeigeKap48Intro(3, () => starteKap48Hoeren(true)); return; }
   const fragen = Array.of(
     { toene: MELODIE48.VORDER, frage: "Hör-Check 1: Diese Melodie bleibt am Ende offen stehen – welcher Teil einer Periode ist das?", opt: Array.of("Fragender Vordersatz", "Antwortender Nachsatz", "Schlussakkord", "Kanon-Einsatz"), richtig: 0 },
     { toene: MELODIE48.NACH, frage: "Hör-Check 2: Diese Melodie landet am Schluss ruhig auf dem Grundton – welcher Teil ist das?", opt: Array.of("Offener Vordersatz", "Schliessender Nachsatz", "Halbschluss", "Auftakt"), richtig: 1 },
@@ -414,7 +487,7 @@ function starteKap48Hoeren() {
 }
 
 // 48.4 Formenlehre-Meisterprüfung (8 Übungen & 3 Herzen!)
-function starteKap48Finale() {
+function starteKap48Finale(skipIntro = false) { if (!skipIntro) { zeigeKap48Intro(4, () => starteKap48Finale(true)); return; }
   stoppeKap48Form();
   const fragen = Array.of(
     { frage: "Prüfung 1: Wie heisst der kleinste erkennbare musikalische Baustein aus wenigen Tönen?", opt: Array.of("Motiv", "Periode", "Rondo", "Coda"), richtig: 0 },

@@ -442,7 +442,7 @@ function starteKap3Boss() {
           <div style="font-size:52px;">💔</div>
           <h2>Fast geschafft!</h2>
           <p class="quiz-hint" style="margin:10px 0 20px;">Alle 3 Herzen aufgebraucht – versuche es gleich noch einmal!</p>
-          <button class="btn-primary" onclick="starteKap3Boss()">Boss-Challenge neu starten</button>
+          <button class="btn-primary" onclick="starteKap3Boss(true)">Boss-Challenge neu starten</button>
         </div>`;
       return;
     }
