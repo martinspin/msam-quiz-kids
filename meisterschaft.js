@@ -116,10 +116,11 @@ function baueMsamStatusLeiste() {
       <button class="btn-ghost" onclick="zeigeMsamRangliste(false)">🏆 Rangliste</button>
       <button class="btn-ghost" onclick="zeigeMsamAnmeldung(true)">✏️ Name / Lehrperson</button>
       <button class="btn-ghost" onclick="zeigeMsamLehrpersonenLogin()">👩‍🏫 Cockpit</button>
-      ${appBtn}
       <button class="btn-ghost" onclick="abmeldenMsamKind()" style="border-color:#fca5a5; color:#b91c1c;">🚪 Abmelden</button>
+      ${appBtn}
     </div>`;
 }
+
 
 // === TEIL 2/4: CLOUD-SYNC & DATENBANK ===
 
