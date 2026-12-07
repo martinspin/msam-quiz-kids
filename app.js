@@ -1872,4 +1872,143 @@ window.installiereMsamPwa = async function () {
     alert("📲 So installierst du msam quiz kids in Chrome:\n\n• Am Computer: Klicke oben rechts in der Adressleiste auf das Installieren-Symbol (⬇️) oder auf die drei Punkte (⋮) → «Speichern und teilen» → «Seite als App installieren...».\n• Auf Android: Tippe oben rechts auf die drei Punkte (⋮) → «App installieren».");
   }
 };
+// =========================================================
+// ZENTRALER ANTI-DURCHKLICK-SCHUTZ & BOSS-STEIGERUNG (ALLE KAPITEL)
+// =========================================================
+(function initMsamFehlerSchutz() {
+  window._msamSpielFehler = 0;
+  window._msamAktuellesKapitelId = 0;
+  window._msamIstBossSpiel = false;
+
+  function maxHerzenAktuell() {
+    if (!window._msamIstBossSpiel) return 3;
+    const kap = typeof KAPITEL_DATEN !== "undefined"
+      ? KAPITEL_DATEN.find((k) => k.id === window._msamAktuellesKapitelId)
+      : null;
+    const stufe = kap ? (kap.stufe || 1) : 1;
+    return stufe >= 5 ? 1 : 2;
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const oncl = (btn.getAttribute("onclick") || "").trim();
+    if (oncl.includes("starteKap")) {
+      window._msamSpielFehler = 0;
+      const match = oncl.match(/starteKap(\d+)/);
+      if (match) window._msamAktuellesKapitelId = Number(match[1]);
+
+      window._msamIstBossSpiel = typeof KAPITEL_DATEN !== "undefined" && KAPITEL_DATEN.some((k) => {
+        const letztes = k.spiele && k.spiele[k.spiele.length - 1];
+        return letztes && letztes.startFn.trim() === oncl;
+      });
+    }
+  }, true);
+
+  function sperreAntwortButtonsKurz(ms) {
+    const main = document.getElementById("main-content");
+    if (!main) return;
+    const btns = main.querySelectorAll("button.answer-btn, button[onclick^='check'], button[onclick^='antwort']");
+    btns.forEach((b) => {
+      b.disabled = true;
+      b.style.opacity = "0.5";
+      b.style.pointerEvents = "none";
+    });
+    setTimeout(() => {
+      btns.forEach((b) => {
+        if (document.body.contains(b)) {
+          b.disabled = false;
+          b.style.opacity = "1";
+          b.style.pointerEvents = "auto";
+        }
+      });
+    }, ms);
+  }
+
+  function aktualisiereHerzenLeiste() {
+    const main = document.getElementById("main-content");
+    if (!main) return;
+    if ((main.innerHTML.includes("❤️") || main.innerHTML.includes("🤍")) && !document.getElementById("msam-auto-herzen")) return;
+
+    const meta = main.querySelector(".quiz-meta");
+    if (!meta) return;
+
+    let badge = document.getElementById("msam-auto-herzen");
+    if (!badge) {
+      badge = document.createElement("span");
+      badge.id = "msam-auto-herzen";
+      badge.style.fontWeight = "900";
+      meta.appendChild(badge);
+    }
+    const maxH = maxHerzenAktuell();
+    const rest = Math.max(0, maxH - window._msamSpielFehler);
+    const prefix = window._msamIstBossSpiel ? "🔥 BOSS · " : "";
+    badge.style.color = window._msamIstBossSpiel ? "#dc2626" : "inherit";
+    badge.textContent = prefix + "❤️".repeat(rest) + "🤍".repeat(maxH - rest);
+  }
+
+  if (typeof abschliessenSpiel === "function" && !abschliessenSpiel._msamBossWrapped) {
+    const origAbschliessen = abschliessenSpiel;
+    window.abschliessenSpiel = function (spielId, punkte, titel, text) {
+      let bonusText = text;
+      let gesamtPunkte = punkte;
+      if (window._msamIstBossSpiel && window._msamSpielFehler === 0) {
+        gesamtPunkte += 25;
+        bonusText = `${text} 🔥 Perfekt ohne Fehler (+25 Bonus-⭐)!`;
+      }
+      origAbschliessen(spielId, gesamtPunkte, titel, bonusText);
+    };
+    window.abschliessenSpiel._msamBossWrapped = true;
+  }
+
+  function bindeQuietschWaechter() {
+    if (typeof klavierAudio === "undefined" || !klavierAudio.spieleQuietsch || klavierAudio._msamWrapped) return;
+    const originalQuietsch = klavierAudio.spieleQuietsch.bind(klavierAudio);
+    klavierAudio._msamWrapped = true;
+
+    klavierAudio.spieleQuietsch = function (...args) {
+      originalQuietsch(...args);
+
+      const main = document.getElementById("main-content");
+      if (main && (main.innerHTML.includes("❤️") || main.innerHTML.includes("🤍")) && !document.getElementById("msam-auto-herzen")) {
+        return;
+      }
+
+      const maxH = maxHerzenAktuell();
+      window._msamSpielFehler++;
+      aktualisiereHerzenLeiste();
+
+      if (window._msamSpielFehler >= maxH) {
+        const kapId = window._msamAktuellesKapitelId;
+        const warBoss = window._msamIstBossSpiel;
+        window._msamSpielFehler = 0;
+        setTimeout(() => {
+          if (!main) return;
+          main.innerHTML = `
+            <div class="card" style="text-align:center; padding:30px; max-width:520px; margin:20px auto; border-top:6px solid #dc2626;">
+              <div style="font-size:52px; margin-bottom:8px;">${warBoss ? "🐉💔" : "💔🎶"}</div>
+              <h2 style="color:#0f172a;">${warBoss ? "Der Boss war diesmal stärker!" : "Alle 3 Herzen weg!"}</h2>
+              <p class="quiz-hint" style="margin:10px 0 20px; font-size:15.5px;">
+                ${warBoss
+                  ? `In dieser Boss-Challenge hast du nur ${maxH === 1 ? "1 Herz" : "2 Herzen"} – lies dir kurz den Tipp durch und fordere ihn gleich wieder heraus! ⚔️`
+                  : "Bei 3 Fehlern ist diese Runde beendet – lies dir kurz den Tipp durch und versuch es gleich noch einmal! 💪"}
+              </p>
+              <button type="button" class="btn-primary" style="background:#e11d48;" onclick="zeigeKapitel(${kapId})">
+                🔄 Zurück zum Kapitel & neu starten
+              </button>
+            </div>`;
+        }, 450);
+      } else {
+        sperreAntwortButtonsKurz(window._msamIstBossSpiel ? 2000 : 1400);
+      }
+    };
+  }
+
+  new MutationObserver(() => {
+    bindeQuietschWaechter();
+    aktualisiereHerzenLeiste();
+  }).observe(document.body, { childList: true, subtree: true });
+
+  bindeQuietschWaechter();
+})();
 
