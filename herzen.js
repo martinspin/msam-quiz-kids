@@ -1,5 +1,5 @@
 // =========================================================
-// HERZEN.JS – Direktes 3-Herzen-System (1 Herz bei Boss-Challenge)
+// HERZEN.JS – 3-Herzen-System (1 Herz beim letzten Spiel jedes Kapitels)
 // =========================================================
 
 (function () {
@@ -18,9 +18,15 @@
     letzterAbzug: 0
   };
 
-  // Erkennt automatisch, ob ein Spiel eine Boss-Challenge / Prüfung / Finale ist
-  function pruefeObBoss(onclickCode, spielTitel = "") {
-    const text = `${onclickCode} ${spielTitel}`.toLowerCase();
+  // Prüft, ob es das letzte Spiel eines Kapitels ist oder "Boss / Finale / Meister" heisst
+  function pruefeObBoss(onclickCode, gefSpiel, gefKapitel) {
+    if (gefKapitel && Array.isArray(gefKapitel.spiele) && gefKapitel.spiele.length > 0) {
+      const letztesSpiel = gefKapitel.spiele[gefKapitel.spiele.length - 1];
+      if (letztesSpiel && letztesSpiel.startFn === onclickCode) {
+        return true;
+      }
+    }
+    const text = `${onclickCode} ${gefSpiel ? gefSpiel.titel : ""}`.toLowerCase();
     return (
       text.includes("boss") ||
       text.includes("finale") ||
@@ -40,7 +46,6 @@
 
       const onclickCode = btn.getAttribute("onclick") || "";
 
-      // Wenn ein Spiel gestartet wird:
       if (onclickCode.startsWith("starteKap")) {
         let gefSpiel = null;
         let gefKapitel = null;
@@ -56,7 +61,7 @@
           }
         }
 
-        const bossModus = pruefeObBoss(onclickCode, gefSpiel ? gefSpiel.titel : "");
+        const bossModus = pruefeObBoss(onclickCode, gefSpiel, gefKapitel);
         const startLeben = bossModus ? BOSS_HERZEN : STANDARD_HERZEN;
 
         window._msamHerzen.aktiv = true;
@@ -120,7 +125,6 @@
     const main = document.getElementById("main-content");
     if (!main || !h.aktiv) return;
 
-    // Nicht auf Startseite oder Abschluss-Siegerbildschirm anzeigen
     if (main.querySelector(".hero-box")) {
       h.aktiv = false;
       return;
@@ -133,7 +137,6 @@
       return;
     }
 
-    // Falls das Spiel selbst schon 3 Herzen hat (z.B. Kapitel 45.5 / 51.5)
     const alterBar = document.getElementById("msam-herzen-bar");
     if (!alterBar && (main.innerHTML || "").includes("❤️❤️❤️")) {
       h.aktiv = false;
