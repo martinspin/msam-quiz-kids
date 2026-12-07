@@ -110,7 +110,7 @@ function baueMsamStatusLeiste() {
     <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:12px;">
       <button class="btn-ghost" onclick="zeigeMsamRangliste(false)">🏆 Rangliste</button>
       <button class="btn-ghost" onclick="zeigeMsamAnmeldung(true)">✏️ Name / Lehrperson</button>
-      <button class="btn-ghost" onclick="zeigeMsamLehrpersonenLogin()">👩‍🏫 Lehrpersonen</button>
+      <button class="btn-ghost" onclick="zeigeMsamLehrpersonenLogin()">👩‍🏫 Cockpit</button>
       <button class="btn-ghost" onclick="abmeldenMsamKind()" style="border-color:#fca5a5; color:#b91c1c;">🚪 Abmelden</button>
     </div>`;
 }
