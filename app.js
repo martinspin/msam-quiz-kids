@@ -1835,18 +1835,6 @@ const starteKap50Tap1 = () => starteKap50LiveTap1();
 const starteKap50Tap2 = () => starteKap50LiveTap2();
 const starteKap50Finale = () => starteKap50Pruefung();
 
-const bildPosStyle = document.createElement("style");
-bildPosStyle.textContent = `
-  .chapter-card,
-  button[onclick^="toggleMsamStufe"] {
-    background-position: right 47% !important;
-  }
-  button[onclick^="toggleMsamStufe"] {
-    min-height: 200px !important;
-    padding-top: 38px !important;
-    padding-bottom: 38px !important;
-  }
-`;
 document.head.appendChild(bildPosStyle);
 const bildPosStyle = document.createElement("style");
 bildPosStyle.textContent = `
