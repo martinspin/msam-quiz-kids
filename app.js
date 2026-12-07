@@ -1849,30 +1849,28 @@ bildPosStyle.textContent = `
 `;
 document.head.appendChild(bildPosStyle);
 // =========================================================
-// PWA INSTALL-BUTTON (Chrome 1-Klick & Safari-Anleitung)
+// PWA SERVICE WORKER & INSTALL-BUTTON (Desktop, Android & iOS)
 // =========================================================
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+
 (function initPwaInstallButton() {
   let deferredPrompt = null;
   const box = document.getElementById("pwa-install-box");
   const btn = document.getElementById("btn-pwa-install");
   if (!box || !btn) return;
 
-  // Prüfen, ob schon als App geöffnet:
   const istSchonApp = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   if (istSchonApp) return;
 
-  // Chrome / Edge / Android: Direktes Install-Prompt abfangen
+  // Button immer sichtbar anzeigen (ausser wenn schon als App geöffnet)
+  box.style.display = "block";
+
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredPrompt = e;
-    box.style.display = "block";
   });
-
-  // iPad / iPhone (Safari): Button ebenfalls zeigen
-  const istIos = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
-  if (istIos) {
-    box.style.display = "block";
-  }
 
   btn.addEventListener("click", async () => {
     if (deferredPrompt) {
@@ -1880,8 +1878,10 @@ document.head.appendChild(bildPosStyle);
       const { outcome } = await deferredPrompt.userChoice;
       if (outcome === "accepted") box.style.display = "none";
       deferredPrompt = null;
-    } else if (istIos) {
+    } else if (/iphone|ipad|ipod/i.test(window.navigator.userAgent)) {
       alert("📲 So speicherst du msam quiz kids auf deinem iPad/iPhone:\n\n1. Tippe im Safari-Browser auf das Teilen-Symbol (Viereck mit Pfeil nach oben ⬆️).\n2. Scrolle nach unten und tippe auf «Zum Home-Bildschirm».\n3. Tippe oben rechts auf «Hinzufügen».");
+    } else {
+      alert("📲 So installierst du msam quiz kids in Chrome:\n\n• Am Computer: Klicke oben rechts in der Adressleiste auf das Installieren-Symbol (⬇️) oder auf die drei Punkte (⋮) → «Speichern und teilen» → «Seite als App installieren...».\n• Auf Android: Tippe oben rechts auf die drei Punkte (⋮) → «App installieren».");
     }
   });
 })();
