@@ -1,256 +1,221 @@
 // =========================================================
-// HERZEN.JS – Zentrales 3-Herzen-System & Anti-Drücker-Schutz
+// HERZEN.JS – Direktes 3-Herzen-System (1 Herz bei Boss-Challenge)
 // =========================================================
 
 (function () {
-  const MAX_HERZEN = 3;
-  const KLICK_SPERRE_MS = 750; // 0,75 Sek. Sperre gegen wildes Durchklicken
+  const STANDARD_HERZEN = 3;
+  const BOSS_HERZEN = 1;
+  const KLICK_SPERRE_MS = 750;
 
-  const state = {
+  window._msamHerzen = {
     aktiv: false,
-    herzen: MAX_HERZEN,
-    letzteStartFn: null,
-    letztesKapitelId: null,
+    maxLeben: STANDARD_HERZEN,
+    leben: STANDARD_HERZEN,
+    istBoss: false,
+    startFn: "",
+    kapitelId: null,
     gesperrtBis: 0,
-    letzterFehlerZeitpunkt: 0
+    letzterAbzug: 0
   };
 
-  // 1. Spielstart erkennen & Anti-Drücker-Sperre
+  // Erkennt automatisch, ob ein Spiel eine Boss-Challenge / Prüfung / Finale ist
+  function pruefeObBoss(onclickCode, spielTitel = "") {
+    const text = `${onclickCode} ${spielTitel}`.toLowerCase();
+    return (
+      text.includes("boss") ||
+      text.includes("finale") ||
+      text.includes("pruefung") ||
+      text.includes("prüfung") ||
+      text.includes("meister") ||
+      text.includes("champion")
+    );
+  }
+
+  // 1. Spielstart erkennen & Klick-Sperre gegen wildes Durchklicken
   document.addEventListener(
     "click",
-    (e) => {
+    function (e) {
       const btn = e.target.closest("button");
       if (!btn) return;
 
-      const onclickAttr = btn.getAttribute("onclick") || "";
-      if (onclickAttr.startsWith("starteKap")) {
-        state.letzteStartFn = onclickAttr;
-        state.aktiv = true;
-        state.herzen = MAX_HERZEN;
-        state.gesperrtBis = 0;
-        state.letzterFehlerZeitpunkt = 0;
+      const onclickCode = btn.getAttribute("onclick") || "";
+
+      // Wenn ein Spiel gestartet wird:
+      if (onclickCode.startsWith("starteKap")) {
+        let gefSpiel = null;
+        let gefKapitel = null;
 
         if (typeof KAPITEL_DATEN !== "undefined") {
-          const gef = KAPITEL_DATEN.find((k) =>
-            k.spiele.some((s) => s.startFn === onclickAttr)
-          );
-          if (gef) state.letztesKapitelId = gef.id;
+          for (const k of KAPITEL_DATEN) {
+            const sp = k.spiele.find((s) => s.startFn === onclickCode);
+            if (sp) {
+              gefSpiel = sp;
+              gefKapitel = k;
+              break;
+            }
+          }
         }
-        setTimeout(aktualisiereHerzLeiste, 30);
+
+        const bossModus = pruefeObBoss(onclickCode, gefSpiel ? gefSpiel.titel : "");
+        const startLeben = bossModus ? BOSS_HERZEN : STANDARD_HERZEN;
+
+        window._msamHerzen.aktiv = true;
+        window._msamHerzen.istBoss = bossModus;
+        window._msamHerzen.maxLeben = startLeben;
+        window._msamHerzen.leben = startLeben;
+        window._msamHerzen.startFn = onclickCode;
+        window._msamHerzen.kapitelId = gefKapitel ? gefKapitel.id : null;
+        window._msamHerzen.gesperrtBis = 0;
+        window._msamHerzen.letzterAbzug = 0;
+
+        setTimeout(zeichneHerzLeiste, 20);
         return;
       }
 
-      // Anti-Drücker-Sperre bei Antwort-Buttons während eines laufenden Spiels
-      if (state.aktiv && state.herzen > 0) {
-        const istNavOderAudio =
-          onclickAttr.startsWith("zeige") ||
-          onclickAttr.startsWith("starteKap") ||
-          onclickAttr.startsWith("toggleMsam") ||
-          onclickAttr.startsWith("replay") ||
-          onclickAttr.includes("IntroPlay") ||
+      // Anti-Drücker-Sperre bei Antwort-Buttons
+      const h = window._msamHerzen;
+      if (h.aktiv && h.leben > 0) {
+        const istErlaubterButton =
+          onclickCode.startsWith("zeige") ||
+          onclickCode.startsWith("starteKap") ||
+          onclickCode.startsWith("toggleMsam") ||
+          onclickCode.startsWith("replay") ||
+          onclickCode.includes("IntroPlay") ||
           btn.classList.contains("btn-ghost");
 
-        if (!istNavOderAudio) {
+        if (!istErlaubterButton) {
           const jetzt = Date.now();
-          if (jetzt < state.gesperrtBis) {
+          if (jetzt < h.gesperrtBis) {
             e.stopImmediatePropagation();
             e.preventDefault();
             return;
           }
-          state.gesperrtBis = jetzt + KLICK_SPERRE_MS;
+          h.gesperrtBis = jetzt + KLICK_SPERRE_MS;
         }
       }
     },
     true
   );
 
-  // 2. Zentrale Funktion zum Abziehen eines Herzens
-  function zieheHerzAb() {
-    if (!state.aktiv || state.herzen <= 0) return;
+  // 2. Ein Herz abziehen
+  window.msamHerzAbziehen = function () {
+    const h = window._msamHerzen;
+    if (!h.aktiv || h.leben <= 0) return;
 
     const jetzt = Date.now();
-    if (jetzt - state.letzterFehlerZeitpunkt < 700) return;
+    if (jetzt - h.letzterAbzug < 500) return;
+    h.letzterAbzug = jetzt;
 
-    state.letzterFehlerZeitpunkt = jetzt;
-    state.herzen -= 1;
-    aktualisiereHerzLeiste();
+    h.leben = h.leben - 1;
+    zeichneHerzLeiste();
 
-    const bar = document.getElementById("msam-herzen-bar");
-    if (bar && bar.animate) {
-      bar.animate(
-        [
-          { transform: "translateX(0)" },
-          { transform: "translateX(-7px)" },
-          { transform: "translateX(7px)" },
-          { transform: "translateX(-4px)" },
-          { transform: "translateX(0)" }
-        ],
-        { duration: 320 }
-      );
+    if (h.leben <= 0) {
+      setTimeout(zeigeGameOver, 650);
     }
+  };
 
-    if (state.herzen <= 0) {
-      setTimeout(zeigeGameOverBildschirm, 650);
-    }
-  }
-
-  // 3. Direkt an klavierAudio.spieleQuietsch() andocken!
-  function verknuepfeQuietschSound() {
-    if (
-      typeof klavierAudio !== "undefined" &&
-      typeof klavierAudio.spieleQuietsch === "function" &&
-      !klavierAudio.spieleQuietsch._msamHerzenHooked
-    ) {
-      const originalQuietsch = klavierAudio.spieleQuietsch.bind(klavierAudio);
-      klavierAudio.spieleQuietsch = function (...args) {
-        zieheHerzAb();
-        return originalQuietsch(...args);
-      };
-      klavierAudio.spieleQuietsch._msamHerzenHooked = true;
-    }
-  }
-
-  // 4. Herz-Leiste oben im Spielbereich einfügen / aktuell halten
-  function aktualisiereHerzLeiste() {
+  // 3. Herzleiste oben in #main-content einbauen / aktualisieren
+  function zeichneHerzLeiste() {
+    const h = window._msamHerzen;
     const main = document.getElementById("main-content");
-    if (!main || !state.aktiv) return;
+    if (!main || !h.aktiv) return;
 
-    // Prüfen, ob wir wieder auf der Startseite, Kapitel-Übersicht oder beim Abschlussbildschirm sind
-    const istStartseite = !!main.querySelector(".hero-box");
-    const istAbschluss =
-      (main.innerText || "").includes("gesammelt!") &&
-      !!main.querySelector("button[onclick^='zeigeKapitel']");
-
-    if (istStartseite || istAbschluss) {
-      state.aktiv = false;
+    // Nicht auf Startseite oder Abschluss-Siegerbildschirm anzeigen
+    if (main.querySelector(".hero-box")) {
+      h.aktiv = false;
       return;
     }
-
-    // Spiele überspringen, die bereits ein eigenes 3-Herzen-System im Code haben
-    const textOhneBar = (main.innerText || "").replace(/❤️|🖤/g, "");
     if (
-      (main.innerHTML || "").includes("❤️❤️❤️") &&
-      !document.getElementById("msam-herzen-bar")
+      (main.innerText || "").includes("gesammelt!") &&
+      main.querySelector("button[onclick^='zeigeKapitel']")
     ) {
-      state.aktiv = false;
+      h.aktiv = false;
       return;
     }
 
-    let bar = document.getElementById("msam-herzen-bar");
+    // Falls das Spiel selbst schon 3 Herzen hat (z.B. Kapitel 45.5 / 51.5)
+    const alterBar = document.getElementById("msam-herzen-bar");
+    if (!alterBar && (main.innerHTML || "").includes("❤️❤️❤️")) {
+      h.aktiv = false;
+      return;
+    }
+
+    let bar = alterBar;
     if (!bar) {
       bar = document.createElement("div");
       bar.id = "msam-herzen-bar";
-      bar.style.cssText = `
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background: #ffffff;
-        border: 2px solid #fecdd3;
-        border-radius: 14px;
-        padding: 10px 16px;
-        margin-bottom: 14px;
-        box-shadow: 0 3px 10px rgba(225, 29, 72, 0.08);
-      `;
+      bar.style.cssText = h.istBoss
+        ? "display:flex; justify-content:space-between; align-items:center; background:#fffbeb; border:2px solid #f59e0b; border-radius:14px; padding:10px 16px; margin-bottom:14px; box-shadow:0 3px 10px rgba(245,158,11,0.14);"
+        : "display:flex; justify-content:space-between; align-items:center; background:#ffffff; border:2px solid #fecdd3; border-radius:14px; padding:10px 16px; margin-bottom:14px; box-shadow:0 3px 10px rgba(225,29,72,0.08);";
       main.insertBefore(bar, main.firstChild);
     }
 
-    const herzenAnzeige =
-      "❤️".repeat(Math.max(0, state.herzen)) +
-      "🖤".repeat(Math.max(0, MAX_HERZEN - state.herzen));
+    const volle = Math.max(0, h.leben);
+    const leere = Math.max(0, h.maxLeben - volle);
+    const label = h.istBoss
+      ? "🏆 Boss-Challenge (nur 1 Leben!)"
+      : "🛡️ Leben im Spiel";
 
     bar.innerHTML = `
-      <div style="font-size:14px; font-weight:800; color:#334155;">
-        🛡️ Leben im Spiel
-      </div>
-      <div style="font-size:22px; letter-spacing:3px;" title="Noch ${state.herzen} von ${MAX_HERZEN} Leben">
-        ${herzenAnzeige}
-      </div>
+      <div style="font-size:14px; font-weight:800; color:${h.istBoss ? "#b45309" : "#334155"};">${label}</div>
+      <div style="font-size:22px; letter-spacing:3px;">${"❤️".repeat(volle)}${"🖤".repeat(leere)}</div>
     `;
   }
 
-  // 5. Fallback für Kapitel, die rote Fehlertexte statt Quietsch-Ton nutzen
-  const FEHLER_TEXT_MUSTER =
-    /(^|\s|[^\wäöüÄÖÜß])(❌|✗|✖|leider falsch|nicht ganz|falsch|daneben|nicht richtig|nicht korrekt)/i;
-
-  function pruefeZusatzFehler(mutations) {
-    if (!state.aktiv || state.herzen <= 0) return;
-
-    for (const m of mutations) {
-      if (m.type === "attributes" && m.attributeName === "class") {
-        const cls = (m.target.className || "").toString().toLowerCase();
-        if (/\b(wrong|falsch|incorrect|error)\b/.test(cls)) {
-          zieheHerzAb();
-          return;
-        }
-      }
-      if (m.type === "childList" && m.addedNodes.length > 0) {
-        for (const node of m.addedNodes) {
-          if (node.nodeType !== 1 || node.id === "msam-herzen-bar") continue;
-          const txt = (node.innerText || "").trim();
-          if (txt.length > 0 && txt.length < 200 && FEHLER_TEXT_MUSTER.test(txt)) {
-            zieheHerzAb();
-            return;
-          }
-        }
-      }
-    }
-  }
-
-  // 6. Game-Over-Bildschirm bei 0 Herzen
-  function zeigeGameOverBildschirm() {
-    state.aktiv = false;
+  // 4. Game Over Bildschirm bei 0 Leben
+  function zeigeGameOver() {
+    const h = window._msamHerzen;
+    h.aktiv = false;
     const main = document.getElementById("main-content");
     if (!main) return;
 
-    const neustartBtn = state.letzteStartFn
-      ? `<button type="button" class="btn-primary" style="background:#e11d48;" onclick="${state.letzteStartFn}">🔄 Spiel neu starten</button>`
+    const neustart = h.startFn
+      ? `<button type="button" class="btn-primary" style="background:#e11d48;" onclick="${h.startFn}">🔄 Spiel neu starten</button>`
       : "";
-
-    const kapitelBtn =
-      state.letztesKapitelId !== null
-        ? `<button type="button" class="btn-ghost" onclick="zeigeKapitel(${state.letztesKapitelId})">← Zurück zum Kapitel</button>`
+    const zurueck =
+      h.kapitelId !== null
+        ? `<button type="button" class="btn-ghost" onclick="zeigeKapitel(${h.kapitelId})">← Zurück zum Kapitel</button>`
         : `<button type="button" class="btn-ghost" onclick="zeigeStartseite()">Zur Startseite</button>`;
+
+    const titel = h.istBoss
+      ? "Boss-Challenge nicht geschafft!"
+      : "Alle 3 Herzen verbraucht!";
+    const text = h.istBoss
+      ? "In der Boss-Challenge darf kein Fehler passieren – konzentriere dich gut und starte noch einmal von vorne!"
+      : "Schau dir die Aufgabe in Ruhe an – wildes Durchklicken klappt hier nicht. Starte das Spiel jetzt noch einmal neu!";
 
     main.innerHTML = `
       <div class="card" style="text-align:center; padding:36px 24px; border-top:6px solid #e11d48;">
-        <div style="font-size:48px; letter-spacing:4px; margin-bottom:10px;">🖤🖤🖤</div>
-        <h2 style="color:#0f172a; margin-bottom:8px;">Alle 3 Herzen verbraucht!</h2>
+        <div style="font-size:48px; letter-spacing:4px; margin-bottom:10px;">${"🖤".repeat(h.maxLeben)}</div>
+        <h2 style="color:#0f172a; margin-bottom:8px;">${titel}</h2>
         <p class="quiz-hint" style="max-width:440px; margin:0 auto 22px;">
-          Schau dir die Aufgabe in Ruhe an – wildes Durchklicken klappt hier nicht. Starte das Spiel jetzt noch einmal neu!
+          ${text}
         </p>
         <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-          ${neustartBtn}
-          ${kapitelBtn}
+          ${neustart}
+          ${zurueck}
         </div>
       </div>
     `;
   }
 
-  // 7. Initialisieren
-  function initialisiereWaechter() {
-    verknuepfeQuietschSound();
-    const main = document.getElementById("main-content");
-    if (!main) return;
+  // 5. Dauer-Wächter (alle 120ms)
+  setInterval(function () {
+    if (
+      typeof klavierAudio !== "undefined" &&
+      typeof klavierAudio.spieleQuietsch === "function" &&
+      !klavierAudio.spieleQuietsch._hatHerzHook
+    ) {
+      const orig = klavierAudio.spieleQuietsch.bind(klavierAudio);
+      klavierAudio.spieleQuietsch = function () {
+        window.msamHerzAbziehen();
+        return orig.apply(this, arguments);
+      };
+      klavierAudio.spieleQuietsch._hatHerzHook = true;
+    }
 
-    const observer = new MutationObserver((mutations) => {
-      verknuepfeQuietschSound();
-      if (state.aktiv && !document.getElementById("msam-herzen-bar")) {
-        aktualisiereHerzLeiste();
-      }
-      pruefeZusatzFehler(mutations);
-    });
-
-    observer.observe(main, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["class"]
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initialisiereWaechter);
-  } else {
-    initialisiereWaechter();
-  }
+    if (window._msamHerzen.aktiv && !document.getElementById("msam-herzen-bar")) {
+      zeichneHerzLeiste();
+    }
+  }, 120);
 })();
