@@ -1829,13 +1829,13 @@ function vergroessereVorzeichen() {
 new MutationObserver(vergroessereVorzeichen).observe(document.body, { childList: true, subtree: true });
 vergroessereVorzeichen();
 // Verknüpfung zu den Funktionsnamen in app.js
+// Verknüpfung zu den Funktionsnamen in app.js
 const starteKap50Theorie = () => starteKap50Notenbild();
 const starteKap50Hoeren = () => starteKap50Gehoer();
 const starteKap50Tap1 = () => starteKap50LiveTap1();
 const starteKap50Tap2 = () => starteKap50LiveTap2();
 const starteKap50Finale = () => starteKap50Pruefung();
 
-document.head.appendChild(bildPosStyle);
 const bildPosStyle = document.createElement("style");
 bildPosStyle.textContent = `
   .chapter-card,
@@ -1849,3 +1849,25 @@ bildPosStyle.textContent = `
   }
 `;
 document.head.appendChild(bildPosStyle);
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+
+window._msamPwaPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  window._msamPwaPrompt = e;
+});
+
+window.installiereMsamPwa = async function () {
+  if (window._msamPwaPrompt) {
+    window._msamPwaPrompt.prompt();
+    await window._msamPwaPrompt.userChoice;
+    window._msamPwaPrompt = null;
+  } else if (/iphone|ipad|ipod/i.test(window.navigator.userAgent)) {
+    alert("📲 So speicherst du msam quiz kids auf deinem iPad/iPhone:\n\n1. Tippe im Safari-Browser auf das Teilen-Symbol (Viereck mit Pfeil nach oben ⬆️).\n2. Scrolle nach unten und tippe auf «Zum Home-Bildschirm».\n3. Tippe oben rechts auf «Hinzufügen».");
+  } else {
+    alert("📲 So installierst du msam quiz kids in Chrome:\n\n• Am Computer: Klicke oben rechts in der Adressleiste auf das Installieren-Symbol (⬇️) oder auf die drei Punkte (⋮) → «Speichern und teilen» → «Seite als App installieren...».\n• Auf Android: Tippe oben rechts auf die drei Punkte (⋮) → «App installieren».");
+  }
+};
