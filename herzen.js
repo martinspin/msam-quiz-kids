@@ -15,13 +15,7 @@
     letzterFehlerZeitpunkt: 0
   };
 
-  const FEHLER_MUSTER =
-    /(^|\s|[^\wäöüÄÖÜß])(❌|✗|✖|leider falsch|nicht ganz|falsch|daneben|ups|versuch es|nicht richtig|nicht korrekt|knapp daneben|das war nichts)/i;
-
-  const ROT_MUSTER =
-    /(#dc2626|#ef4444|#e11d48|#b91c1c|#fee2e2|#fecaca|#fda4af|rgb\(\s*220\s*,\s*38|rgb\(\s*239\s*,\s*68|rgb\(\s*225\s*,\s*29|rgb\(\s*254\s*,\s*226|red)/i;
-
-  // 1. Startfunktion & Kapitel merken + Anti-Drücker-Sperre
+  // 1. Spielstart erkennen & Anti-Drücker-Sperre
   document.addEventListener(
     "click",
     (e) => {
@@ -42,19 +36,21 @@
           );
           if (gef) state.letztesKapitelId = gef.id;
         }
-        setTimeout(aktualisiereHerzLeiste, 40);
+        setTimeout(aktualisiereHerzLeiste, 30);
         return;
       }
 
-      // Anti-Drücker-Sperre bei Quiz-Antworten innerhalb eines laufenden Spiels
+      // Anti-Drücker-Sperre bei Antwort-Buttons während eines laufenden Spiels
       if (state.aktiv && state.herzen > 0) {
-        const istNav =
+        const istNavOderAudio =
           onclickAttr.startsWith("zeige") ||
           onclickAttr.startsWith("starteKap") ||
           onclickAttr.startsWith("toggleMsam") ||
+          onclickAttr.startsWith("replay") ||
+          onclickAttr.includes("IntroPlay") ||
           btn.classList.contains("btn-ghost");
 
-        if (!istNav) {
+        if (!istNavOderAudio) {
           const jetzt = Date.now();
           if (jetzt < state.gesperrtBis) {
             e.stopImmediatePropagation();
@@ -68,69 +64,74 @@
     true
   );
 
-  // 2. Zentrale Funktion zum Abziehen eines Herzens (mit Schutz vor Doppelabzug)
+  // 2. Zentrale Funktion zum Abziehen eines Herzens
   function zieheHerzAb() {
     if (!state.aktiv || state.herzen <= 0) return;
 
     const jetzt = Date.now();
-    if (jetzt - state.letzterFehlerZeitpunkt < 1100) return;
+    if (jetzt - state.letzterFehlerZeitpunkt < 700) return;
 
     state.letzterFehlerZeitpunkt = jetzt;
     state.herzen -= 1;
     aktualisiereHerzLeiste();
 
-    // Kurzes Wackeln der Herzleiste als visuelles Signal
     const bar = document.getElementById("msam-herzen-bar");
     if (bar && bar.animate) {
       bar.animate(
         [
           { transform: "translateX(0)" },
-          { transform: "translateX(-6px)" },
-          { transform: "translateX(6px)" },
+          { transform: "translateX(-7px)" },
+          { transform: "translateX(7px)" },
           { transform: "translateX(-4px)" },
           { transform: "translateX(0)" }
         ],
-        { duration: 300 }
+        { duration: 320 }
       );
     }
 
     if (state.herzen <= 0) {
-      setTimeout(zeigeGameOverBildschirm, 750);
+      setTimeout(zeigeGameOverBildschirm, 650);
     }
   }
 
-  // 3. Auch direkt an Fehler-Sounds in audio.js andocken (falls vorhanden)
-  function hookAudioFehler() {
-    const kandidaten = ["playFehler", "spieleFehler", "playWrong", "playError", "soundFehler"];
-    kandidaten.forEach((fnName) => {
-      if (typeof window[fnName] === "function" && !window[fnName]._msamHooked) {
-        const orig = window[fnName];
-        window[fnName] = function (...args) {
-          zieheHerzAb();
-          return orig.apply(this, args);
-        };
-        window[fnName]._msamHooked = true;
-      }
-    });
+  // 3. Direkt an klavierAudio.spieleQuietsch() andocken!
+  function verknuepfeQuietschSound() {
+    if (
+      typeof klavierAudio !== "undefined" &&
+      typeof klavierAudio.spieleQuietsch === "function" &&
+      !klavierAudio.spieleQuietsch._msamHerzenHooked
+    ) {
+      const originalQuietsch = klavierAudio.spieleQuietsch.bind(klavierAudio);
+      klavierAudio.spieleQuietsch = function (...args) {
+        zieheHerzAb();
+        return originalQuietsch(...args);
+      };
+      klavierAudio.spieleQuietsch._msamHerzenHooked = true;
+    }
   }
 
-  // 4. Herz-Leiste oben im Spielbereich einfügen oder aktualisieren
+  // 4. Herz-Leiste oben im Spielbereich einfügen / aktuell halten
   function aktualisiereHerzLeiste() {
     const main = document.getElementById("main-content");
     if (!main || !state.aktiv) return;
 
-    const text = main.innerText || "";
-    if (
-      text.includes("Wähle eine Stufe und ein Kapitel aus") ||
-      text.includes("Thema & Profi-Tipps") ||
-      text.includes("gesammelt!")
-    ) {
+    // Prüfen, ob wir wieder auf der Startseite, Kapitel-Übersicht oder beim Abschlussbildschirm sind
+    const istStartseite = !!main.querySelector(".hero-box");
+    const istAbschluss =
+      (main.innerText || "").includes("gesammelt!") &&
+      !!main.querySelector("button[onclick^='zeigeKapitel']");
+
+    if (istStartseite || istAbschluss) {
       state.aktiv = false;
       return;
     }
 
-    // Spiele überspringen, die bereits ein eigenes 3-Herzen-System haben
-    if (text.includes("❤️❤️❤️") && !document.getElementById("msam-herzen-bar")) {
+    // Spiele überspringen, die bereits ein eigenes 3-Herzen-System im Code haben
+    const textOhneBar = (main.innerText || "").replace(/❤️|🖤/g, "");
+    if (
+      (main.innerHTML || "").includes("❤️❤️❤️") &&
+      !document.getElementById("msam-herzen-bar")
+    ) {
       state.aktiv = false;
       return;
     }
@@ -167,12 +168,14 @@
     `;
   }
 
-  // 5. Erkennt Fehler über DOM-Änderungen (Text, Klassen, rote Styles)
-  function pruefeAufFehler(mutations) {
+  // 5. Fallback für Kapitel, die rote Fehlertexte statt Quietsch-Ton nutzen
+  const FEHLER_TEXT_MUSTER =
+    /(^|\s|[^\wäöüÄÖÜß])(❌|✗|✖|leider falsch|nicht ganz|falsch|daneben|nicht richtig|nicht korrekt)/i;
+
+  function pruefeZusatzFehler(mutations) {
     if (!state.aktiv || state.herzen <= 0) return;
 
     for (const m of mutations) {
-      // A) Klassen-Änderung (.wrong, .falsch, .incorrect, .error)
       if (m.type === "attributes" && m.attributeName === "class") {
         const cls = (m.target.className || "").toString().toLowerCase();
         if (/\b(wrong|falsch|incorrect|error)\b/.test(cls)) {
@@ -180,54 +183,13 @@
           return;
         }
       }
-
-      // B) Inline-Style-Änderung (z. B. Button wird rot gefärbt)
-      if (m.type === "attributes" && m.attributeName === "style") {
-        if (m.target.id === "msam-herzen-bar") continue;
-        const st = (m.target.getAttribute("style") || "").toLowerCase();
-        if (ROT_MUSTER.test(st)) {
-          zieheHerzAb();
-          return;
-        }
-      }
-
-      // C) Text-Änderung in bestehender Feedback-Box
-      if (m.type === "characterData") {
-        const el = m.target.parentElement;
-        if (!el || el.closest("#msam-herzen-bar")) continue;
-        const txt = (el.innerText || m.target.nodeValue || "").trim();
-        if (txt.length > 0 && txt.length < 220 && FEHLER_MUSTER.test(txt)) {
-          zieheHerzAb();
-          return;
-        }
-      }
-
-      // D) Neu eingefügte Elemente mit Fehlertext oder rotem Stil
       if (m.type === "childList" && m.addedNodes.length > 0) {
         for (const node of m.addedNodes) {
-          if (node.nodeType === 3) {
-            const txt = (node.nodeValue || "").trim();
-            if (txt.length > 0 && txt.length < 220 && FEHLER_MUSTER.test(txt)) {
-              zieheHerzAb();
-              return;
-            }
-            continue;
-          }
           if (node.nodeType !== 1 || node.id === "msam-herzen-bar") continue;
-
           const txt = (node.innerText || "").trim();
-          const st = (node.getAttribute("style") || "").toLowerCase();
-          const cls = (node.className || "").toString().toLowerCase();
-
-          if (/\b(wrong|falsch|incorrect|error)\b/.test(cls)) {
+          if (txt.length > 0 && txt.length < 200 && FEHLER_TEXT_MUSTER.test(txt)) {
             zieheHerzAb();
             return;
-          }
-          if (txt.length > 0 && txt.length < 220 && !txt.includes("❤️")) {
-            if (FEHLER_MUSTER.test(txt) || ROT_MUSTER.test(st)) {
-              zieheHerzAb();
-              return;
-            }
           }
         }
       }
@@ -264,25 +226,25 @@
     `;
   }
 
-  // 7. Beobachter starten
+  // 7. Initialisieren
   function initialisiereWaechter() {
-    hookAudioFehler();
+    verknuepfeQuietschSound();
     const main = document.getElementById("main-content");
     if (!main) return;
 
     const observer = new MutationObserver((mutations) => {
+      verknuepfeQuietschSound();
       if (state.aktiv && !document.getElementById("msam-herzen-bar")) {
         aktualisiereHerzLeiste();
       }
-      pruefeAufFehler(mutations);
+      pruefeZusatzFehler(mutations);
     });
 
     observer.observe(main, {
       childList: true,
       subtree: true,
-      characterData: true,
       attributes: true,
-      attributeFilter: ["class", "style"]
+      attributeFilter: ["class"]
     });
   }
 
