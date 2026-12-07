@@ -15,55 +15,110 @@
     letzterFehlerZeitpunkt: 0
   };
 
-  // Startfunktion & Kapitel automatisch merken, wenn ein Spiel gestartet wird
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("button");
-    if (!btn) return;
+  const FEHLER_MUSTER =
+    /(^|\s|[^\wäöüÄÖÜß])(❌|✗|✖|leider falsch|nicht ganz|falsch|daneben|ups|versuch es|nicht richtig|nicht korrekt|knapp daneben|das war nichts)/i;
 
-    const onclickAttr = btn.getAttribute("onclick") || "";
-    if (onclickAttr.startsWith("starteKap")) {
-      state.letzteStartFn = onclickAttr;
-      state.aktiv = true;
-      state.herzen = MAX_HERZEN;
-      state.gesperrtBis = 0;
+  const ROT_MUSTER =
+    /(#dc2626|#ef4444|#e11d48|#b91c1c|#fee2e2|#fecaca|#fda4af|rgb\(\s*220\s*,\s*38|rgb\(\s*239\s*,\s*68|rgb\(\s*225\s*,\s*29|rgb\(\s*254\s*,\s*226|red)/i;
 
-      // Passendes Kapitel heraussuchen für den Zurück-Button
-      if (typeof KAPITEL_DATEN !== "undefined") {
-        const gef = KAPITEL_DATEN.find((k) =>
-          k.spiele.some((s) => s.startFn === onclickAttr)
-        );
-        if (gef) state.letztesKapitelId = gef.id;
-      }
-      setTimeout(aktualisiereHerzLeiste, 40);
-    }
+  // 1. Startfunktion & Kapitel merken + Anti-Drücker-Sperre
+  document.addEventListener(
+    "click",
+    (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
 
-    // Anti-Drücker-Sperre bei Quiz-Antworten innerhalb eines laufenden Spiels
-    if (state.aktiv && state.herzen > 0) {
-      const istNav =
-        onclickAttr.startsWith("zeige") ||
-        onclickAttr.startsWith("starteKap") ||
-        onclickAttr.startsWith("toggleMsam") ||
-        btn.classList.contains("btn-ghost");
+      const onclickAttr = btn.getAttribute("onclick") || "";
+      if (onclickAttr.startsWith("starteKap")) {
+        state.letzteStartFn = onclickAttr;
+        state.aktiv = true;
+        state.herzen = MAX_HERZEN;
+        state.gesperrtBis = 0;
+        state.letzterFehlerZeitpunkt = 0;
 
-      if (!istNav) {
-        const jetzt = Date.now();
-        if (jetzt < state.gesperrtBis) {
-          e.stopImmediatePropagation();
-          e.preventDefault();
-          return;
+        if (typeof KAPITEL_DATEN !== "undefined") {
+          const gef = KAPITEL_DATEN.find((k) =>
+            k.spiele.some((s) => s.startFn === onclickAttr)
+          );
+          if (gef) state.letztesKapitelId = gef.id;
         }
-        // Kurze Abkühlzeit nach jedem Antwortversuch
-        state.gesperrtBis = jetzt + KLICK_SPERRE_MS;
+        setTimeout(aktualisiereHerzLeiste, 40);
+        return;
       }
-    }
-  }, true);
 
-  // Herz-Leiste oben im Spielbereich einfügen oder aktualisieren
+      // Anti-Drücker-Sperre bei Quiz-Antworten innerhalb eines laufenden Spiels
+      if (state.aktiv && state.herzen > 0) {
+        const istNav =
+          onclickAttr.startsWith("zeige") ||
+          onclickAttr.startsWith("starteKap") ||
+          onclickAttr.startsWith("toggleMsam") ||
+          btn.classList.contains("btn-ghost");
+
+        if (!istNav) {
+          const jetzt = Date.now();
+          if (jetzt < state.gesperrtBis) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            return;
+          }
+          state.gesperrtBis = jetzt + KLICK_SPERRE_MS;
+        }
+      }
+    },
+    true
+  );
+
+  // 2. Zentrale Funktion zum Abziehen eines Herzens (mit Schutz vor Doppelabzug)
+  function zieheHerzAb() {
+    if (!state.aktiv || state.herzen <= 0) return;
+
+    const jetzt = Date.now();
+    if (jetzt - state.letzterFehlerZeitpunkt < 1100) return;
+
+    state.letzterFehlerZeitpunkt = jetzt;
+    state.herzen -= 1;
+    aktualisiereHerzLeiste();
+
+    // Kurzes Wackeln der Herzleiste als visuelles Signal
+    const bar = document.getElementById("msam-herzen-bar");
+    if (bar && bar.animate) {
+      bar.animate(
+        [
+          { transform: "translateX(0)" },
+          { transform: "translateX(-6px)" },
+          { transform: "translateX(6px)" },
+          { transform: "translateX(-4px)" },
+          { transform: "translateX(0)" }
+        ],
+        { duration: 300 }
+      );
+    }
+
+    if (state.herzen <= 0) {
+      setTimeout(zeigeGameOverBildschirm, 750);
+    }
+  }
+
+  // 3. Auch direkt an Fehler-Sounds in audio.js andocken (falls vorhanden)
+  function hookAudioFehler() {
+    const kandidaten = ["playFehler", "spieleFehler", "playWrong", "playError", "soundFehler"];
+    kandidaten.forEach((fnName) => {
+      if (typeof window[fnName] === "function" && !window[fnName]._msamHooked) {
+        const orig = window[fnName];
+        window[fnName] = function (...args) {
+          zieheHerzAb();
+          return orig.apply(this, args);
+        };
+        window[fnName]._msamHooked = true;
+      }
+    });
+  }
+
+  // 4. Herz-Leiste oben im Spielbereich einfügen oder aktualisieren
   function aktualisiereHerzLeiste() {
     const main = document.getElementById("main-content");
     if (!main || !state.aktiv) return;
 
-    // Nicht anzeigen auf Startseite, Kapitelübersicht oder Abschlussbildschirm
     const text = main.innerText || "";
     if (
       text.includes("Wähle eine Stufe und ein Kapitel aus") ||
@@ -112,64 +167,74 @@
     `;
   }
 
-  // Prüft auf rote Fehlermeldungen oder falsche Antwort-Klassen im DOM
+  // 5. Erkennt Fehler über DOM-Änderungen (Text, Klassen, rote Styles)
   function pruefeAufFehler(mutations) {
     if (!state.aktiv || state.herzen <= 0) return;
 
-    const jetzt = Date.now();
-    // Verhindert doppelten Herzabzug bei derselben Fehlermeldung
-    if (jetzt - state.letzterFehlerZeitpunkt < 900) return;
-
-    let fehlerGefunden = false;
-
     for (const m of mutations) {
-      // 1. Prüfung auf typische Fehler-Klassen (.wrong, .falsch, .error)
+      // A) Klassen-Änderung (.wrong, .falsch, .incorrect, .error)
       if (m.type === "attributes" && m.attributeName === "class") {
         const cls = (m.target.className || "").toString().toLowerCase();
         if (/\b(wrong|falsch|incorrect|error)\b/.test(cls)) {
-          fehlerGefunden = true;
-          break;
+          zieheHerzAb();
+          return;
         }
       }
 
-      // 2. Prüfung auf neu eingeblendete rote Feedback-Texte
+      // B) Inline-Style-Änderung (z. B. Button wird rot gefärbt)
+      if (m.type === "attributes" && m.attributeName === "style") {
+        if (m.target.id === "msam-herzen-bar") continue;
+        const st = (m.target.getAttribute("style") || "").toLowerCase();
+        if (ROT_MUSTER.test(st)) {
+          zieheHerzAb();
+          return;
+        }
+      }
+
+      // C) Text-Änderung in bestehender Feedback-Box
+      if (m.type === "characterData") {
+        const el = m.target.parentElement;
+        if (!el || el.closest("#msam-herzen-bar")) continue;
+        const txt = (el.innerText || m.target.nodeValue || "").trim();
+        if (txt.length > 0 && txt.length < 220 && FEHLER_MUSTER.test(txt)) {
+          zieheHerzAb();
+          return;
+        }
+      }
+
+      // D) Neu eingefügte Elemente mit Fehlertext oder rotem Stil
       if (m.type === "childList" && m.addedNodes.length > 0) {
         for (const node of m.addedNodes) {
-          if (node.nodeType !== 1) continue;
+          if (node.nodeType === 3) {
+            const txt = (node.nodeValue || "").trim();
+            if (txt.length > 0 && txt.length < 220 && FEHLER_MUSTER.test(txt)) {
+              zieheHerzAb();
+              return;
+            }
+            continue;
+          }
+          if (node.nodeType !== 1 || node.id === "msam-herzen-bar") continue;
+
           const txt = (node.innerText || "").trim();
-          const styleAttr = (node.getAttribute("style") || "").toLowerCase();
-          const hatRotTon =
-            styleAttr.includes("#dc2626") ||
-            styleAttr.includes("#ef4444") ||
-            styleAttr.includes("#e11d48") ||
-            styleAttr.includes("#b91c1c") ||
-            styleAttr.includes("red");
+          const st = (node.getAttribute("style") || "").toLowerCase();
+          const cls = (node.className || "").toString().toLowerCase();
 
-          const istFehlerText =
-            /^(❌|✗|leider falsch|nicht ganz|falsch|daneben|ups|versuch es nochmal)/i.test(txt) ||
-            (hatRotTon && txt.length > 0 && txt.length < 180 && !txt.includes("❤️"));
-
-          if (istFehlerText) {
-            fehlerGefunden = true;
-            break;
+          if (/\b(wrong|falsch|incorrect|error)\b/.test(cls)) {
+            zieheHerzAb();
+            return;
+          }
+          if (txt.length > 0 && txt.length < 220 && !txt.includes("❤️")) {
+            if (FEHLER_MUSTER.test(txt) || ROT_MUSTER.test(st)) {
+              zieheHerzAb();
+              return;
+            }
           }
         }
-      }
-      if (fehlerGefunden) break;
-    }
-
-    if (fehlerGefunden) {
-      state.letzterFehlerZeitpunkt = jetzt;
-      state.herzen -= 1;
-      aktualisiereHerzLeiste();
-
-      if (state.herzen <= 0) {
-        setTimeout(zeigeGameOverBildschirm, 650);
       }
     }
   }
 
-  // Game-Over-Bildschirm bei 0 Herzen
+  // 6. Game-Over-Bildschirm bei 0 Herzen
   function zeigeGameOverBildschirm() {
     state.aktiv = false;
     const main = document.getElementById("main-content");
@@ -199,8 +264,9 @@
     `;
   }
 
-  // Beobachtet den Hauptbereich auf Spielwechsel und Fehleranzeigen
+  // 7. Beobachter starten
   function initialisiereWaechter() {
+    hookAudioFehler();
     const main = document.getElementById("main-content");
     if (!main) return;
 
@@ -214,8 +280,9 @@
     observer.observe(main, {
       childList: true,
       subtree: true,
+      characterData: true,
       attributes: true,
-      attributeFilter: ["class"]
+      attributeFilter: ["class", "style"]
     });
   }
 
