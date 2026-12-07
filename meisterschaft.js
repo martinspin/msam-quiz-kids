@@ -106,14 +106,21 @@ function abmeldenMsamKind() {
 
 function baueMsamStatusLeiste() {
   if (!ladeMsamProfil()) return "";
+  const istSchonApp = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const appBtn = istSchonApp
+    ? ""
+    : `<button type="button" class="btn-ghost" onclick="installiereMsamPwa()" style="border-color:#e11d48; color:#be123c; font-weight:800;">📲 Als App speichern</button>`;
+
   return `
     <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:12px;">
       <button class="btn-ghost" onclick="zeigeMsamRangliste(false)">🏆 Rangliste</button>
       <button class="btn-ghost" onclick="zeigeMsamAnmeldung(true)">✏️ Name / Lehrperson</button>
       <button class="btn-ghost" onclick="zeigeMsamLehrpersonenLogin()">👩‍🏫 Cockpit</button>
+      ${appBtn}
       <button class="btn-ghost" onclick="abmeldenMsamKind()" style="border-color:#fca5a5; color:#b91c1c;">🚪 Abmelden</button>
     </div>`;
 }
+
 // === TEIL 2/4: CLOUD-SYNC & DATENBANK ===
 
 async function msamSafeFirestorePatch(profil, body) {
