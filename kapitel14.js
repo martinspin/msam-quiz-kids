@@ -367,8 +367,9 @@ function starteKap14BassMelodien() {
 
     setTimeout(() => {
       const box = document.getElementById("kap14-noten-box");
-      if (!box) return;
-      const ellipsen = box.querySelectorAll("ellipse");
+      const svg = box && box.querySelector("svg");
+      if (!svg) return;
+      const ellipsen = svg.querySelectorAll("ellipse");
       notenObjs.forEach((n, i) => {
         if (n.schlaege === 2 && ellipsen[i]) {
           const stroke = ellipsen[i].getAttribute("fill") || n.farbe;
@@ -377,7 +378,15 @@ function starteKap14BassMelodien() {
           ellipsen[i].setAttribute("stroke-width", "3");
         }
       });
+      // Alle waagerechten Noten- & Hilfslinien über die weissen Notenköpfe legen
+      svg.querySelectorAll("line").forEach((l) => {
+        if (l.getAttribute("y1") === l.getAttribute("y2")) {
+          svg.appendChild(l);
+        }
+      });
     }, 0);
+
+
   };
 
   window.checkKap14_5 = (ton, midi) => {

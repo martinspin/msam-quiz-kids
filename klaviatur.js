@@ -56,7 +56,7 @@ function baueKlaviatur(containerId, optionen = {}) {
 
   if (aktiveStartFn.startsWith("starteKap14")) {
     startMidi = 48; // kleines c
-    endMidi = 62;   // eingestrichenes d'
+    endMidi = 64;   // eingestrichenes d'
   } else if (!brauchtGrossenUmfang && (!hatHighlights || (minHighlight >= 60 && maxHighlight <= 72))) {
     startMidi = 60; // c'
     endMidi = 72;   // c''
