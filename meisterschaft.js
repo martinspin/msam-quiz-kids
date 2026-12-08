@@ -237,31 +237,41 @@ async function ladeAlleMsamSchuelerAusCloud() {
 
 async function zeigeMsamAnmeldung(alsModal = false) {
   const p = ladeMsamProfil();
-  const lps = await holeAlleLPs();
-  const gruppen = { [MSAM_SCHULE]: [] };
-  lps.forEach((lp) => { (gruppen[lp.schule || MSAM_SCHULE] ||= []).push(lp); });
-  const opts = Object.entries(gruppen).map(([schule, liste]) =>
-    `<optgroup label="${schule}">${liste.map((lp) => `<option value="${lp.id}" ${p?.lehrpersonId === lp.id ? "selected" : ""}>${lp.name}</option>`).join("")}</optgroup>`
-  ).join("");
 
-  document.getElementById("main-content").innerHTML = `
-    <div class="card" style="max-width:480px; margin:20px auto; text-align:center; border-top:6px solid #e11d48;">
-      <div style="font-size:48px;">🏆🎶</div>
-      <h2 style="margin:6px 0;"><span style="text-transform:lowercase;">msam quiz kids</span></h2>
-      <p class="quiz-hint">Gib deinen Namen ein und wähle deine Lehrperson aus!</p>
-      <div style="text-align:left; margin-top:14px; display:flex; flex-direction:column; gap:10px;">
-        <input id="msam-vorname" type="text" placeholder="Vorname (z. B. Mia)" value="${p?.vorname || ""}" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px;" />
-        <input id="msam-nachname" type="text" placeholder="Nachname (z. B. Muster)" value="${p?.nachname || ""}" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px;" />
-        <select id="msam-lehrperson" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px; background:#fff;">${opts}</select>
-      </div>
-      <p id="msam-login-fehler" style="color:#dc2626; font-weight:700; margin-top:8px;"></p>
-      <div style="margin-top:14px; display:flex; gap:10px; justify-content:center;">
-        <button class="btn-primary" onclick="speichereMsamLogin()">Mitspielen ▶</button>
-        ${alsModal ? `<button class="btn-ghost" onclick="zeigeStartseite()">Abbrechen</button>` : ""}
-      </div>
-      <button class="btn-ghost" style="margin-top:14px; font-size:13px;" onclick="zeigeLpRegistrierung()">➕ Neue Lehrperson / Musikschule eintragen</button>
-    </div>`;
+  const baueFormular = (lps) => {
+    const gruppen = { [MSAM_SCHULE]: [] };
+    lps.forEach((lp) => { (gruppen[lp.schule || MSAM_SCHULE] ||= []).push(lp); });
+    const opts = Object.entries(gruppen).map(([schule, liste]) =>
+      `<optgroup label="${schule}">${liste.map((lp) => `<option value="${lp.id}" ${p?.lehrpersonId === lp.id ? "selected" : ""}>${lp.name}</option>`).join("")}</optgroup>`
+    ).join("");
+
+    document.getElementById("main-content").innerHTML = `
+      <div class="card" style="max-width:480px; margin:20px auto; text-align:center; border-top:6px solid #e11d48;">
+        <div style="font-size:48px;">🏆🎶</div>
+        <h2 style="margin:6px 0;"><span style="text-transform:lowercase;">msam quiz kids</span></h2>
+        <p class="quiz-hint">Gib deinen Namen ein und wähle deine Lehrperson aus!</p>
+        <div style="text-align:left; margin-top:14px; display:flex; flex-direction:column; gap:10px;">
+          <input id="msam-vorname" type="text" placeholder="Vorname (z. B. Mia)" value="${p?.vorname || ""}" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px;" />
+          <input id="msam-nachname" type="text" placeholder="Nachname (z. B. Muster)" value="${p?.nachname || ""}" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px;" />
+          <select id="msam-lehrperson" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px; background:#fff;">${opts}</select>
+        </div>
+        <p id="msam-login-fehler" style="color:#dc2626; font-weight:700; margin-top:8px;"></p>
+        <div style="margin-top:14px; display:flex; gap:10px; justify-content:center;">
+          <button class="btn-primary" onclick="speichereMsamLogin()">Mitspielen ▶</button>
+          ${alsModal ? `<button class="btn-ghost" onclick="zeigeStartseite()">Abbrechen</button>` : ""}
+        </div>
+        <button class="btn-ghost" style="margin-top:14px; font-size:13px;" onclick="zeigeLpRegistrierung()">➕ Neue Lehrperson / Musikschule eintragen</button>
+      </div>`;
+  };
+
+  baueFormular(MSAM_LEHRPERSONEN);
+  holeAlleLPs().then((alle) => {
+    if (document.getElementById("msam-lehrperson") && alle.length > MSAM_LEHRPERSONEN.length) {
+      baueFormular(alle);
+    }
+  });
 }
+
 
 window.speichereMsamLogin = async () => {
   const vorname = document.getElementById("msam-vorname").value.trim();

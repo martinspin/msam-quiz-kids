@@ -3,11 +3,11 @@
 // =========================================================
 
 const KAP15_SCHWARZE = Array.of(
-  { name: "des", stamm: "D", kreuz: "cis", midi: 61, gruppe: "2er-Gruppe (links)", farbe: "#0d9488", xIdx: 0 },
-  { name: "es",  stamm: "E", kreuz: "dis", midi: 63, gruppe: "2er-Gruppe (rechts)", farbe: "#0284c7", xIdx: 1 },
-  { name: "ges", stamm: "G", kreuz: "fis", midi: 66, gruppe: "3er-Gruppe (links)", farbe: "#7c3aed", xIdx: 3 },
-  { name: "as",  stamm: "A", kreuz: "gis", midi: 68, gruppe: "3er-Gruppe (Mitte)", farbe: "#db2777", xIdx: 4 },
-  { name: "b",   stamm: "H", kreuz: "ais", midi: 70, gruppe: "3er-Gruppe (rechts)", farbe: "#ea580c", xIdx: 5 }
+  { name: "des", stamm: "D", stammMidi: 62, kreuz: "cis", midi: 61, gruppe: "2er-Gruppe (links)", farbe: "#0d9488", xIdx: 0 },
+  { name: "es",  stamm: "E", stammMidi: 64, kreuz: "dis", midi: 63, gruppe: "2er-Gruppe (rechts)", farbe: "#0284c7", xIdx: 1 },
+  { name: "ges", stamm: "G", stammMidi: 67, kreuz: "fis", midi: 66, gruppe: "3er-Gruppe (links)", farbe: "#7c3aed", xIdx: 3 },
+  { name: "as",  stamm: "A", stammMidi: 69, kreuz: "gis", midi: 68, gruppe: "3er-Gruppe (Mitte)", farbe: "#db2777", xIdx: 4 },
+  { name: "b",   stamm: "H", stammMidi: 71, kreuz: "ais", midi: 70, gruppe: "3er-Gruppe (rechts)", farbe: "#ea580c", xIdx: 5 }
 );
 
 function mischeZufallKap15(liste) {
@@ -19,15 +19,50 @@ function mischeZufallKap15(liste) {
   return kopie;
 }
 
-function baueKap15KlangKlaviatur(opts = {}) {
+function setzeKap15SchwarzLabels(containerId, labelsByMidi = {}) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const schwarzeTasten = Array.from(container.querySelectorAll(".msam-klaviatur-wrapper > div")).filter(
+    (el) => el.style.position === "absolute"
+  );
+  KAP15_SCHWARZE.forEach((s, idx) => {
+    const taste = schwarzeTasten.at(idx);
+    const text = labelsByMidi[s.midi];
+    if (!taste || !text) return;
+    taste.style.display = "flex";
+    taste.style.alignItems = "flex-end";
+    taste.style.justifyContent = "center";
+    taste.style.paddingBottom = "8px";
+    taste.innerHTML = `<span style="font-size:12px; font-weight:900; color:#ffffff; pointer-events:none;">${text}</span>`;
+  });
+}
+
+function renderKap15Klaviatur(containerId, opts = {}) {
   const {
-    onSchwarzClick = "",
-    markierteWeisse = "",
-    markierteSchwarze = Array.of(),
-    labelsAufSchwarz = {},
-    dropModus = false
+    highlightMidis = Array.of(),
+    zeigeNotennamen = false,
+    labelsByMidi = {},
+    onSchwarzClick = null
   } = opts;
 
+  baueKlaviatur(containerId, {
+    startMidi: 60,
+    endMidi: 72,
+    highlightMidis,
+    zeigeNotennamen,
+    onKeyClick: (midi) => {
+      const schwarz = KAP15_SCHWARZE.find((s) => s.midi === midi);
+      if (schwarz && onSchwarzClick) {
+        onSchwarzClick(schwarz.name, midi);
+      } else if (typeof klavierAudio !== "undefined") {
+        klavierAudio.spieleMidi(midi, 0.5);
+      }
+    }
+  });
+  setzeKap15SchwarzLabels(containerId, labelsByMidi);
+}
+
+function baueKap15DropKlaviatur(markierteSchwarze = Array.of(), labelsAufSchwarz = {}) {
   const weisse = Array.of(
     { ton: "C", midi: 60 }, { ton: "D", midi: 62 }, { ton: "E", midi: 64 },
     { ton: "F", midi: 65 }, { ton: "G", midi: 67 }, { ton: "A", midi: 69 },
@@ -35,43 +70,34 @@ function baueKap15KlangKlaviatur(opts = {}) {
   );
   const wBreite = 58, wHoehe = 175, gesamtBreite = weisse.length * wBreite;
 
-  const wSVG = weisse.map((w, i) => {
-    const aktiv = markierteWeisse === w.ton;
-    return `
-      <rect x="${i * wBreite}" y="0" width="${wBreite}" height="${wHoehe}" rx="0" ry="7"
-            fill="${aktiv ? "#fef08a" : "#ffffff"}" stroke="#1e293b" stroke-width="2"
-            style="cursor:pointer;" onclick="klavierAudio.spieleMidi(${w.midi}, 0.5)" />
-      <text x="${i * wBreite + wBreite / 2}" y="${wHoehe - 14}" text-anchor="middle"
-            font-size="16" font-weight="800" fill="${aktiv ? "#b45309" : "#475569"}" pointer-events="none">${w.ton}</text>`;
-  }).join("");
+  const wSVG = weisse.map((w, i) => `
+    <rect x="${i * wBreite}" y="0" width="${wBreite}" height="${wHoehe}" rx="0" ry="7"
+          fill="#ffffff" stroke="#1e293b" stroke-width="2"
+          style="cursor:pointer;" onclick="klavierAudio.spieleMidi(${w.midi}, 0.5)" />
+    <text x="${i * wBreite + wBreite / 2}" y="${wHoehe - 14}" text-anchor="middle"
+          font-size="16" font-weight="800" fill="#475569" pointer-events="none">${w.ton}</text>`).join("");
 
   const sSVG = KAP15_SCHWARZE.map((s) => {
     const sx = (s.xIdx + 1) * wBreite - 18;
     const istMarkiert = markierteSchwarze.includes(s.name);
     const label = labelsAufSchwarz[s.name] || "";
-    const klick = onSchwarzClick ? `${onSchwarzClick}('${s.name}', ${s.midi})` : `klavierAudio.spieleMidi(${s.midi}, 0.5)`;
-    const dropAttr = dropModus
-      ? `ondragover="event.preventDefault()"
-         ondragenter="this.setAttribute('x', ${sx - 6}); this.setAttribute('width', '48'); this.setAttribute('height', '122'); this.setAttribute('stroke', '#facc15'); this.setAttribute('stroke-width', '4');"
-         ondragleave="this.setAttribute('x', ${sx}); this.setAttribute('width', '36'); this.setAttribute('height', '108'); this.setAttribute('stroke', '${istMarkiert ? "#ffffff" : "#020617"}'); this.setAttribute('stroke-width', '2');"
-         ondrop="this.setAttribute('x', ${sx}); this.setAttribute('width', '36'); this.setAttribute('height', '108'); kap15DropAufTaste(event, '${s.name}', ${s.midi});"`
-      : "";
-
     return `
       <rect x="${sx}" y="0" width="36" height="108" rx="0" ry="6"
             fill="${istMarkiert ? s.farbe : "#0f172a"}" stroke="${istMarkiert ? "#ffffff" : "#020617"}" stroke-width="2"
-            style="cursor:pointer; transition:all 0.12s ease;" onclick="${klick}" ${dropAttr} />
+            style="cursor:pointer; transition:all 0.12s ease;"
+            onclick="kap15KlickAufDropTaste('${s.name}', ${s.midi})"
+            ondragover="event.preventDefault()"
+            ondragenter="this.setAttribute('x', ${sx - 6}); this.setAttribute('width', '48'); this.setAttribute('height', '122'); this.setAttribute('stroke', '#facc15'); this.setAttribute('stroke-width', '4');"
+            ondragleave="this.setAttribute('x', ${sx}); this.setAttribute('width', '36'); this.setAttribute('height', '108'); this.setAttribute('stroke', '${istMarkiert ? "#ffffff" : "#020617"}'); this.setAttribute('stroke-width', '2');"
+            ondrop="this.setAttribute('x', ${sx}); this.setAttribute('width', '36'); this.setAttribute('height', '108'); kap15DropAufTaste(event, '${s.name}', ${s.midi});" />
       ${label ? `<text x="${sx + 18}" y="88" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff" pointer-events="none">${label}</text>` : ""}`;
   }).join("");
 
-
   return `
     <svg viewBox="0 0 ${gesamtBreite} ${wHoehe}" style="width:100%; max-width:480px; height:auto; display:block; margin:12px auto; border-radius:10px; box-shadow:0 4px 12px rgba(15,23,42,0.12); user-select:none;">
-      ${wSVG}
-      ${sSVG}
+      ${wSVG}${sSVG}
     </svg>`;
 }
-
 function zeigeKap15Erklaerung(onWeiter) {
   document.getElementById("main-content").innerHTML = `
     <div class="card" style="text-align:center;">
@@ -85,69 +111,33 @@ function zeigeKap15Erklaerung(onWeiter) {
           <div>👑 <strong>Königs-Ausnahme H:</strong> Aus <strong>H + ♭</strong> wird kein Hes, sondern einfach <strong>B</strong>!</div>
         </div>
       </div>
-      ${baueKap15KlangKlaviatur({
-        markierteSchwarze: Array.of("des", "es", "ges", "as", "b"),
-        labelsAufSchwarz: { des: "des", es: "es", ges: "ges", as: "as", b: "b" }
-      })}
+      <div id="kap15-merk-klaviatur" style="max-width:480px; margin:12px auto;"></div>
       <p style="font-size:13px; color:#64748b; margin:2px 0 8px;">Tippe die Tasten oben ruhig einmal zum Anhören an!</p>
       <button type="button" class="btn-primary" style="background:#0d9488;" id="kap15-ok">Verstanden, los geht's! 🚀</button>
     </div>`;
+
+  renderKap15Klaviatur("kap15-merk-klaviatur", {
+    highlightMidis: Array.of(61, 63, 66, 68, 70),
+    zeigeNotennamen: true,
+    labelsByMidi: { 61: "des", 63: "es", 66: "ges", 68: "as", 70: "b" }
+  });
   document.getElementById("kap15-ok").onclick = onWeiter;
 }
 
 const KAP15_INTROS = {
-  1: {
-    titel: "15.1 Das Be (♭) entdecken",
-    icon: "♭",
-    farbe: "#0d9488",
-    text: "Ein <b>Be (♭)</b> vor einer Note funktioniert genau umgekehrt zum Kreuz: Es schiebt den Stammton um einen <b>Halbton nach links (tiefer)</b> auf die schwarze Taste!",
-    merksatz: "💡 <b>Richtungs-Merkhilfe:</b> <b>♭</b> sieht aus wie ein kleiner Bauch nach links → immer <b>einen Schritt nach links (tiefer)</b>!"
-  },
-  2: {
-    titel: "15.2 Die ♭-Wort-Fabrik",
-    icon: "🏭",
-    farbe: "#0f766e",
-    text: "Mit einem <b>♭</b> bekommen die Stammtöne die Endung <b>«-es»</b> (oder nur <b>«-s»</b> bei Vokalen): Aus D wird <b>Des</b>, aus G wird <b>Ges</b>, aus E wird <b>Es</b> und aus A wird <b>As</b>.",
-    merksatz: "💡 <b>Achtung Spezial-Ausnahme:</b> Aus <b>H + ♭</b> wird nicht «Hes», sondern einfach nur <b>B</b>!"
-  },
-  3: {
-    titel: "15.3 Halbton-Fahrstuhl &amp; ♭-Schatzsuche",
-    icon: "💎",
-    farbe: "#0284c7",
-    text: "Gehe auf der Klaviatur immer von der weissen Stamm-Taste einen halben Ton nach links: Links neben D liegt <b>des</b>, links neben E liegt <b>es</b>, und vor G, A, H liegen <b>ges, as, b</b>!",
-    merksatz: "💡 <b>Gruppen-Trick:</b> Zwillinge = <b>des, es</b> • Drillinge = <b>ges, as, b</b>!"
-  },
-  4: {
-    titel: "15.4 ♭-Kärtchen auf Tasten ziehen",
-    icon: "🏷️",
-    farbe: "#7c3aed",
-    text: "Ziehe jedes bunte <b>♭-Kärtchen</b> auf die genau passende schwarze Taste (oder tippe zuerst das Kärtchen und danach die Taste an).",
-    merksatz: "💡 <b>Schnell-Check:</b> Schau immer auf die weisse Taste <b>rechts</b> neben der schwarzen Taste – von ihr hat sie ihren Namen!"
-  },
-  5: {
-    titel: "15.5 Geheime Zwillinge (♯ = ♭)",
-    icon: "👯",
-    farbe: "#d97706",
-    text: "Jede schwarze Taste hat <b>zwei Geheimnamen</b>: Von links erhöht trägt sie ein <b>♯</b>, von rechts erniedrigt trägt sie ein <b>♭</b>!",
-    merksatz: "💡 <b>Alle 5 Zwillingspaare:</b> <b>cis = des</b> • <b>dis = es</b> • <b>fis = ges</b> • <b>gis = as</b> • <b>ais = b</b>!"
-  },
-  6: {
-    titel: "15.6 Boss-Challenge: ♭-Tasten-Meister",
-    icon: "🏆",
-    farbe: "#e11d48",
-    text: "Im grossen ♭-Finale löst du <b>10 gemischte Detektiv-Rätsel und Schnell-Checks</b> rund um <b>des, es, ges, as</b> und <b>b</b>!",
-    merksatz: "💡 <b>Meister-Regel:</b> Alle 5 ♭-Namen auswendig: <b>Des – Es – Ges – As – B</b>!"
-  }
+  1: { titel: "15.1 Das Be (♭) entdecken", icon: "♭", farbe: "#0d9488", text: "Ein <b>Be (♭)</b> vor einer Note funktioniert genau umgekehrt zum Kreuz: Es schiebt den Stammton um einen <b>Halbton nach links (tiefer)</b> auf die schwarze Taste!", merksatz: "💡 <b>Richtungs-Merkhilfe:</b> <b>♭</b> sieht aus wie ein kleiner Bauch nach links → immer <b>einen Schritt nach links (tiefer)</b>!" },
+  2: { titel: "15.2 Die ♭-Wort-Fabrik", icon: "🏭", farbe: "#0f766e", text: "Mit einem <b>♭</b> bekommen die Stammtöne die Endung <b>«-es»</b> (oder nur <b>«-s»</b> bei Vokalen): Aus D wird <b>Des</b>, aus G wird <b>Ges</b>, aus E wird <b>Es</b> und aus A wird <b>As</b>.", merksatz: "💡 <b>Achtung Spezial-Ausnahme:</b> Aus <b>H + ♭</b> wird nicht «Hes», sondern einfach nur <b>B</b>!" },
+  3: { titel: "15.3 Halbton-Fahrstuhl &amp; ♭-Schatzsuche", icon: "💎", farbe: "#0284c7", text: "Gehe auf der Klaviatur immer von der weissen Stamm-Taste einen halben Ton nach links: Links neben D liegt <b>des</b>, links neben E liegt <b>es</b>, und vor G, A, H liegen <b>ges, as, b</b>!", merksatz: "💡 <b>Gruppen-Trick:</b> Zwillinge = <b>des, es</b> • Drillinge = <b>ges, as, b</b>!" },
+  4: { titel: "15.4 ♭-Kärtchen auf Tasten ziehen", icon: "🏷️", farbe: "#7c3aed", text: "Ziehe jedes bunte <b>♭-Kärtchen</b> auf die genau passende schwarze Taste (oder tippe zuerst das Kärtchen und danach die Taste an).", merksatz: "💡 <b>Schnell-Check:</b> Schau immer auf die weisse Taste <b>rechts</b> neben der schwarzen Taste – von ihr hat sie ihren Namen!" },
+  5: { titel: "15.5 Geheime Zwillinge (♯ = ♭)", icon: "👯", farbe: "#d97706", text: "Jede schwarze Taste hat <b>zwei Geheimnamen</b>: Von links erhöht trägt sie ein <b>♯</b>, von rechts erniedrigt trägt sie ein <b>♭</b>!", merksatz: "💡 <b>Alle 5 Zwillingspaare:</b> <b>cis = des</b> • <b>dis = es</b> • <b>fis = ges</b> • <b>gis = as</b> • <b>ais = b</b>!" },
+  6: { titel: "15.6 Boss-Challenge: ♭-Tasten-Meister", icon: "🏆", farbe: "#e11d48", text: "Im grossen ♭-Finale löst du <b>10 gemischte Detektiv-Rätsel und Schnell-Checks</b> rund um <b>des, es, ges, as</b> und <b>b</b>!", merksatz: "💡 <b>Meister-Regel:</b> Alle 5 ♭-Namen auswendig: <b>Des – Es – Ges – As – B</b>!" }
 };
 
 function zeigeKap15Intro(nr, startFn) {
   const info = KAP15_INTROS[nr];
   if (!info) { startFn(); return; }
-
   document.getElementById("main-content").innerHTML = `
-    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;">
-      <button type="button" class="btn-ghost" onclick="zeigeKapitel(15)">← Zurück zum Kapitel</button>
-    </div>
+    <div style="max-width:780px; margin:0 auto; padding:14px 14px 0;"><button type="button" class="btn-ghost" onclick="zeigeKapitel(15)">← Zurück zum Kapitel</button></div>
     <div style="max-width:780px; margin:0 auto; padding:14px; text-align:center;">
       <div class="card" style="border-top:6px solid ${info.farbe}; padding:26px 22px;">
         <div style="font-size:46px; margin-bottom:6px;">${info.icon}</div>
@@ -157,7 +147,6 @@ function zeigeKap15Intro(nr, startFn) {
         <button type="button" class="btn-primary" style="background:${info.farbe}; font-size:17px; padding:12px 28px;" id="btn-kap15-intro-start">Alles klar, los geht’s! ▶</button>
       </div>
     </div>`;
-
   document.getElementById("btn-kap15-intro-start").onclick = () => startFn();
 }
 
@@ -171,7 +160,6 @@ function starteKap15Spiel(nummer) {
   if (nummer === 6) starteKap15Boss();
 }
 
-// 15.1 Die Zauber-Endung "-es" & H -> B (8 Runden)
 function starteKap15Regeln() {
   const fragen = mischeZufallKap15(Array.of(
     { f: "In welche Richtung schiebt das ♭ einen Ton auf dem Klavier?", ok: "links", opt: Array.of("links|⬅️ Einen halben Ton nach links (tiefer)", "rechts|➡️ Einen halben Ton nach rechts (höher)") },
@@ -211,7 +199,7 @@ function starteKap15Regeln() {
   };
   render();
 }
-// 15.2 Die ♭-Wort-Fabrik (Buchstaben + ♭ verwandeln, 10 Runden)
+// 15.2 Die ♭-Wort-Fabrik
 function starteKap15WortFabrik() {
   const runden = mischeZufallKap15(Array.of(
     { start: "D", ok: "Des", opt: Array.of("Des", "Dis", "D", "Es") },
@@ -260,14 +248,14 @@ function starteKap15WortFabrik() {
   render();
 }
 
-// 15.3 Halbton-Fahrstuhl nach unten & ♭-Schatzsuche (10 Runden)
+// 15.3 Halbton-Fahrstuhl nach unten & ♭-Schatzsuche
 function starteKap15FahrstuhlUndSchatz() {
   const runden = mischeZufallKap15(Array.of(
-    { modus: "zauber", stamm: "D", ziel: "des", frage: "♭-Zauber auf D! Tippe die schwarze Taste einen halben Ton tiefer (links) an!" },
-    { modus: "zauber", stamm: "E", ziel: "es",  frage: "♭-Zauber auf E! Welche schwarze Taste liegt direkt links neben E?" },
-    { modus: "zauber", stamm: "G", ziel: "ges", frage: "♭-Zauber auf G! Tippe G + ♭ (= ges) links daneben an!" },
-    { modus: "zauber", stamm: "A", ziel: "as",  frage: "♭-Zauber auf A! Tippe A + ♭ (= as) links daneben an!" },
-    { modus: "zauber", stamm: "H", ziel: "b",   frage: "♭-Zauber auf H! Tippe H + ♭ (= b) links daneben an!" },
+    { modus: "zauber", stammMidi: 62, ziel: "des", frage: "♭-Zauber auf D! Tippe die schwarze Taste einen halben Ton tiefer (links) an!" },
+    { modus: "zauber", stammMidi: 64, ziel: "es",  frage: "♭-Zauber auf E! Welche schwarze Taste liegt direkt links neben E?" },
+    { modus: "zauber", stammMidi: 67, ziel: "ges", frage: "♭-Zauber auf G! Tippe G + ♭ (= ges) links daneben an!" },
+    { modus: "zauber", stammMidi: 69, ziel: "as",  frage: "♭-Zauber auf A! Tippe A + ♭ (= as) links daneben an!" },
+    { modus: "zauber", stammMidi: 71, ziel: "b",   frage: "♭-Zauber auf H! Tippe H + ♭ (= b) links daneben an!" },
     { modus: "schatz", ziel: "des", frage: "💎 Schatzsuche: Wo versteckt sich das «des»?" },
     { modus: "schatz", ziel: "es",  frage: "💎 Schatzsuche: Wo versteckt sich das «es»?" },
     { modus: "schatz", ziel: "ges", frage: "💎 Schatzsuche: Wo versteckt sich das «ges»?" },
@@ -283,7 +271,10 @@ function starteKap15FahrstuhlUndSchatz() {
     }
     const r = runden.at(idx);
     const edelsteine = runden.map((_, i) => i < idx ? "💎" : "▫️").join(" ");
-    const labels = letzterFund ? { [letzterFund]: "💎 " + letzterFund } : {};
+    const fundInfo = KAP15_SCHWARZE.find((s) => s.name === letzterFund);
+    const highlights = Array.of();
+    if (r.modus === "zauber") highlights.push(r.stammMidi);
+    if (fundInfo) highlights.push(fundInfo.midi);
 
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
@@ -291,40 +282,36 @@ function starteKap15FahrstuhlUndSchatz() {
         <div style="font-size:22px; letter-spacing:2px; margin:6px 0; background:#f8fafc; border-radius:12px; padding:6px;">${edelsteine}</div>
         ${hinweis ? `<div style="font-weight:800; color:#0d9488; margin-top:4px;">${hinweis}</div>` : ""}
         <p class="quiz-hint" style="font-size:19px; margin-top:4px;">${r.frage}</p>
-        ${baueKap15KlangKlaviatur({
-          onSchwarzClick: "checkKap15_3Schwarz",
-          markierteWeisse: r.modus === "zauber" ? r.stamm : "",
-          markierteSchwarze: letzterFund ? Array.of(letzterFund) : Array.of(),
-          labelsAufSchwarz: labels
-        })}
+        <div id="kap15-3-klaviatur" style="max-width:480px; margin:12px auto;"></div>
       </div>`;
-  };
 
-  window.checkKap15_3Schwarz = (tonName, midi) => {
-    if (gesperrt) return;
-    const r = runden.at(idx);
-    klavierAudio.spieleMidi(midi, 0.55);
-    if (tonName === r.ziel) {
-      gesperrt = true;
-      letzterFund = tonName;
-      render(`💎 Gefunden! Das ist ${tonName}!`);
-      setTimeout(() => { letzterFund = ""; gesperrt = false; idx++; render(); }, 1300);
-    } else {
-      klavierAudio.spieleQuietsch();
-      const info = KAP15_SCHWARZE.find((s) => s.name === r.ziel);
-      render(`❌ Das war ${tonName}. Gesucht ist ${r.ziel} (links neben ${info.stamm}, ${info.gruppe})!`);
-    }
+    renderKap15Klaviatur("kap15-3-klaviatur", {
+      highlightMidis: highlights,
+      zeigeNotennamen: true,
+      labelsByMidi: fundInfo ? { [fundInfo.midi]: "💎 " + fundInfo.name } : {},
+      onSchwarzClick: (tonName, midi) => {
+        if (gesperrt) return;
+        klavierAudio.spieleMidi(midi, 0.55);
+        if (tonName === r.ziel) {
+          gesperrt = true;
+          letzterFund = tonName;
+          render(`💎 Gefunden! Das ist ${tonName}!`);
+          setTimeout(() => { letzterFund = ""; gesperrt = false; idx++; render(); }, 1300);
+        } else {
+          klavierAudio.spieleQuietsch();
+          const info = KAP15_SCHWARZE.find((s) => s.name === r.ziel);
+          render(`❌ Das war ${tonName}. Gesucht ist ${r.ziel} (links neben ${info.stamm}, ${info.gruppe})!`);
+        }
+      }
+    });
   };
   render();
 }
-
-// 15.4 ♭-Kärtchen auf die schwarzen Tasten ziehen (Drag & Drop + Touch)
+// 15.4 ♭-Kärtchen auf die schwarzen Tasten ziehen
 function starteKap15KaertchenZiehen() {
   const aufgaben = mischeZufallKap15(Array.of(
-    Array.of("des", "ges"),
-    Array.of("es", "as"),
-    Array.of("des", "es", "b"),
-    Array.of("ges", "as", "b"),
+    Array.of("des", "ges"), Array.of("es", "as"),
+    Array.of("des", "es", "b"), Array.of("ges", "as", "b"),
     Array.of("des", "es", "ges", "as", "b")
   ));
   let rundeIdx = 0, geloest = {}, ausgewaehlt = "";
@@ -334,9 +321,7 @@ function starteKap15KaertchenZiehen() {
       abschliessenSpiel("kap15_4", 160, "♭-Beschrifter-Profi! 🏷️", "Alle 5 ♭-Töne sitzen exakt auf der richtigen schwarzen Taste!");
       return;
     }
-    const zielListe = aufgaben.at(rundeIdx);
-    const offene = zielListe.filter((t) => !geloest[t]);
-
+    const offene = aufgaben.at(rundeIdx).filter((t) => !geloest[t]);
     const kaertchenHTML = mischeZufallKap15(offene).map((t) => {
       const info = KAP15_SCHWARZE.find((s) => s.name === t);
       const istAktiv = ausgewaehlt === t;
@@ -347,9 +332,7 @@ function starteKap15KaertchenZiehen() {
              style="padding:12px 22px; border-radius:14px; background:${info.farbe}; color:#ffffff;
                     font-weight:900; font-size:22px; cursor:grab; user-select:none;
                     border:3px solid ${istAktiv ? "#0f172a" : "#ffffff"};
-                    transform:${istAktiv ? "scale(1.1)" : "scale(1)"};">
-          🏷️ ${t}
-        </div>`;
+                    transform:${istAktiv ? "scale(1.1)" : "scale(1)"};">🏷️ ${t}</div>`;
     }).join("");
 
     document.getElementById("main-content").innerHTML = `
@@ -357,12 +340,7 @@ function starteKap15KaertchenZiehen() {
         <div class="quiz-meta"><span>15.4 ♭-Kärtchen auf Tasten ziehen</span><span>Runde ${rundeIdx + 1} / ${aufgaben.length}</span></div>
         <p class="quiz-hint">${hinweis}</p>
         <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; min-height:62px; margin:10px 0;">${kaertchenHTML}</div>
-        ${baueKap15KlangKlaviatur({
-          onSchwarzClick: "kap15KlickAufDropTaste",
-          markierteSchwarze: Object.keys(geloest),
-          labelsAufSchwarz: geloest,
-          dropModus: true
-        })}
+        ${baueKap15DropKlaviatur(Object.keys(geloest), geloest)}
       </div>`;
   };
 
@@ -388,7 +366,8 @@ function starteKap15KaertchenZiehen() {
   window.kap15KlickAufDropTaste = (tasteName, midi) => pruefeZuordnung(ausgewaehlt, tasteName, midi);
   render();
 }
-// 15.5 Geheime Zwillinge (♯ = ♭ auf derselben schwarzen Taste, 10 Runden)
+
+// 15.5 Geheime Zwillinge (♯ = ♭)
 function starteKap15Zwillinge() {
   const runden = mischeZufallKap15(Array.of(
     { kreuz: "cis", be: "des", midi: 61 }, { kreuz: "dis", be: "es",  midi: 63 },
@@ -413,10 +392,16 @@ function starteKap15Zwillinge() {
       <div class="card" style="text-align:center;">
         <div class="quiz-meta"><span>15.5 Geheime Zwillinge (♯ = ♭)</span><span>${idx + 1} / ${runden.length}</span></div>
         <h2 style="color:#0f766e; margin:6px 0;">${r.kreuz} (♯) = ? (♭)</h2>
-        ${baueKap15KlangKlaviatur({ markierteSchwarze: Array.of(r.be), labelsAufSchwarz: { [r.be]: r.kreuz } })}
+        <div id="kap15-5-klaviatur" style="max-width:480px; margin:12px auto;"></div>
         <p class="quiz-hint">${hinweis}</p>
         <div class="answer-grid" style="grid-template-columns:repeat(5, 1fr); margin-top:14px;">${btns}</div>
       </div>`;
+
+    renderKap15Klaviatur("kap15-5-klaviatur", {
+      highlightMidis: Array.of(r.midi),
+      zeigeNotennamen: true,
+      labelsByMidi: { [r.midi]: r.kreuz }
+    });
   };
 
   window.checkKap15_5 = (wahl, midi) => {
@@ -428,7 +413,7 @@ function starteKap15Zwillinge() {
   render();
 }
 
-// 15.6 Boss-Challenge: ♭-Tasten-Meister (10 gemischte Runden)
+// 15.6 Boss-Challenge: ♭-Tasten-Meister
 function starteKap15Boss() {
   const aufgaben = mischeZufallKap15(Array.of(
     { typ: "fehlt", fehlend: "ges", frage: "🕵️ Detektiv-Rätsel: Welcher ♭-Name fehlt beim «?»?" },
@@ -451,8 +436,8 @@ function starteKap15Boss() {
     }
     const akt = aufgaben.at(idx);
     const istFehlt = akt.typ === "fehlt";
-    const labels = {};
-    if (istFehlt) KAP15_SCHWARZE.forEach((s) => { labels[s.name] = s.name === akt.fehlend ? "?" : s.name; });
+    const labelsByMidi = {};
+    if (istFehlt) KAP15_SCHWARZE.forEach((s) => { labelsByMidi[s.midi] = s.name === akt.fehlend ? "?" : s.name; });
 
     const btns = istFehlt ? `<div class="answer-grid" style="grid-template-columns:repeat(5, 1fr); margin-top:14px;">` +
       mischeZufallKap15(KAP15_SCHWARZE).map((s) =>
@@ -464,9 +449,15 @@ function starteKap15Boss() {
         <div class="quiz-meta"><span>15.6 Boss-Challenge: ♭-Tasten-Meister</span><span>${idx + 1} / ${aufgaben.length}</span></div>
         ${hinweis ? `<div style="font-weight:800; color:#0d9488; margin:4px 0;">${hinweis}</div>` : ""}
         <p class="quiz-hint">${akt.frage}</p>
-        ${baueKap15KlangKlaviatur({ labelsAufSchwarz: labels, onSchwarzClick: "checkKap15Boss" })}
+        <div id="kap15-boss-klaviatur" style="max-width:480px; margin:12px auto;"></div>
         ${btns}
       </div>`;
+
+    renderKap15Klaviatur("kap15-boss-klaviatur", {
+      zeigeNotennamen: true,
+      labelsByMidi,
+      onSchwarzClick: (tonName, midi) => window.checkKap15Boss(tonName, midi)
+    });
   };
 
   window.checkKap15Boss = (tonName, midi) => {
