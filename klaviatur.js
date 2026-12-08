@@ -1,5 +1,5 @@
 // =========================================================
-// KLAVIATUR.JS – Interaktive Klaviatur (ohne Spicker bei Such-Aufgaben)
+// KLAVIATUR.JS – Interaktive Klaviatur (für alle 50 Kapitel)
 // =========================================================
 
 function istTastenSuchAufgabe() {
@@ -62,7 +62,6 @@ function baueKlaviatur(containerId, optionen = {}) {
     endMidi = 72;   // c''
   }
 
-  // Bei Such-Aufgaben ("Tippe das C", "Welche Taste leuchtet?") kein c'-Anker verraten!
   const verbergeCAnker =
     aktiveStartFn.startsWith("starteKap2Spiel") || istTastenSuchAufgabe();
 
@@ -75,7 +74,6 @@ function baueKlaviatur(containerId, optionen = {}) {
       weisseMidis.push(m);
     }
   }
-
   const anzahlWeiss = weisseMidis.length;
   const wrapper = document.createElement("div");
   wrapper.className = "msam-klaviatur-wrapper";
@@ -126,7 +124,6 @@ function baueKlaviatur(containerId, optionen = {}) {
     taste.onclick = () => onKeyClick(midi);
     wrapper.appendChild(taste);
 
-    // Schwarze Taste oberhalb der weissen Tasten
     const naechsteMidi = midi + 1;
     if (naechsteMidi <= endMidi && schwarzeReste.includes(naechsteMidi % 12)) {
       const bLeuchtet = highlightMidis.includes(naechsteMidi);
@@ -161,46 +158,63 @@ function baueKlaviatur(containerId, optionen = {}) {
   container.innerHTML = "";
   container.appendChild(wrapper);
 }
-
 // =========================================================
-// Markiert c' NUR auf weissen SVG-Klaviatur-Tasten (wenn kein Such-Spiel)
+// Automatischer Umwandler: Ersetzt alte SVG-Klaviaturen durch baueKlaviatur()
 // =========================================================
 (function () {
-  function markiereNurSvgKlaviaturC() {
+  function ersetzeAlteSvgKlaviaturen() {
     const main = document.getElementById("main-content");
     if (!main) return;
 
-    const aktiveStartFn =
-      (typeof window !== "undefined" && window._msamHerzen && window._msamHerzen.startFn) || "";
-    if (aktiveStartFn.startsWith("starteKap2Spiel") || istTastenSuchAufgabe()) return;
-
     main.querySelectorAll("svg").forEach((svg) => {
-      if (svg.dataset.cSvgMarkiert === "1") return;
-      const weisseTaste60 = svg.querySelector('rect[fill="#ffffff"][onclick*="60"]');
-      if (!weisseTaste60) return;
+      if (svg.dataset.msamErsetzt === "1") return;
+      if (svg.querySelector("[ondrop]")) return;
 
-      svg.dataset.cSvgMarkiert = "1";
-      const x = parseFloat(weisseTaste60.getAttribute("x") || "0");
-      const y = parseFloat(weisseTaste60.getAttribute("y") || "0");
-      const w = parseFloat(weisseTaste60.getAttribute("width") || "40");
-      const h = parseFloat(weisseTaste60.getAttribute("height") || "150");
+      const weisseRects = Array.from(svg.querySelectorAll('rect[fill="#ffffff"], rect[fill="#fef08a"]'));
+      if (weisseRects.length < 5) return;
 
-      const text = document.createElementNS("http://w3.org", "text");
-      text.setAttribute("x", String(x + w / 2));
-      text.setAttribute("y", String(y + h - 10));
-      text.setAttribute("text-anchor", "middle");
-      text.setAttribute("font-size", "13");
-      text.setAttribute("font-weight", "900");
-      text.setAttribute("fill", "#e11d48");
-      text.setAttribute("pointer-events", "none");
-      text.textContent = "c'";
-      svg.appendChild(text);
+      const alleRects = Array.from(svg.querySelectorAll("rect[onclick]"));
+      const midis = alleRects
+        .map((r) => {
+          const m = (r.getAttribute("onclick") || "").match(/\b(4[89]|5\d|6\d|7[0-9]|8[0-4])\b/);
+          return m ? parseInt(m[1], 10) : null;
+        })
+        .filter((n) => n !== null);
+
+      if (midis.length < 5) return;
+
+      svg.dataset.msamErsetzt = "1";
+      const startMidi = Math.min(...midis);
+      const endMidi = Math.max(...midis);
+
+      const handlerMap = new Map();
+      alleRects.forEach((r) => {
+        const oc = r.getAttribute("onclick") || "";
+        const m = oc.match(/\b(4[89]|5\d|6\d|7[0-9]|8[0-4])\b/);
+        if (m) handlerMap.set(parseInt(m[1], 10), () => r.dispatchEvent(new MouseEvent("click")));
+      });
+
+      const box = document.createElement("div");
+      box.id = "auto-klaviatur-" + Math.random().toString(36).slice(2, 8);
+      box.style.margin = "12px auto";
+      svg.style.display = "none";
+      svg.parentNode.insertBefore(box, svg);
+
+      baueKlaviatur(box.id, {
+        startMidi,
+        endMidi,
+        onKeyClick: (midi) => {
+          const fn = handlerMap.get(midi);
+          if (fn) fn();
+          else if (typeof klavierAudio !== "undefined") klavierAudio.spieleMidi(midi, 0.5);
+        }
+      });
     });
   }
 
-  new MutationObserver(markiereNurSvgKlaviaturC).observe(document.body, {
+  new MutationObserver(ersetzeAlteSvgKlaviaturen).observe(document.body, {
     childList: true,
     subtree: true
   });
-  setInterval(markiereNurSvgKlaviaturC, 200);
+  setInterval(ersetzeAlteSvgKlaviaturen, 200);
 })();
