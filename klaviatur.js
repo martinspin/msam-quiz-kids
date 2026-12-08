@@ -134,64 +134,95 @@ function baueKlaviatur(containerId, optionen = {}) {
   container.appendChild(wrapper);
 }
 // =========================================================
-// Universeller c'-Anker-Wächter für alle eigenen Kapitel-Klaviaturen
+// Universeller Klaviatur-Umwandler & c'-Anker für alle 51 Kapitel
 // =========================================================
 (function () {
-  function markiereSchlossCAlleKlaviaturen() {
-    const aktiveStartFn =
-      (typeof window !== "undefined" && window._msamHerzen && window._msamHerzen.startFn) || "";
+  const NOTEN_NAMEN = ["C", "Cis", "D", "Dis", "E", "F", "Fis", "G", "Gis", "A", "Ais", "H"];
 
-    // In Kapitel 3 (Klaviatur-Entdecker: "Wo liegt C?") kein c' verraten!
-    if (aktiveStartFn.startsWith("starteKap2Spiel")) return;
-
+  function pruefeUndErsetzeKapitelKlaviaturen() {
     const main = document.getElementById("main-content");
     if (!main) return;
 
-    // Alle Tasten-Elemente suchen, die MIDI 60 (c') auslösen
-    const kandidaten = main.querySelectorAll(
-      '[data-midi="60"], [onclick*="spieleMidi(60"], [onclick*="pruefeTaste(60"], [onclick*="klickTaste(60"]'
-    );
+    const aktiveStartFn =
+      (typeof window !== "undefined" && window._msamHerzen && window._msamHerzen.startFn) || "";
 
-    kandidaten.forEach((el) => {
-      if (el.dataset.cMarkiert === "1") return;
-      el.dataset.cMarkiert = "1";
+    // Kapitel, die echte 2 Oktaven brauchen (Bassschlüssel, hohe Lagen, grosse Intervalle)
+    const brauchtZweiOktaven =
+      aktiveStartFn.startsWith("starteKap14") ||
+      aktiveStartFn.startsWith("starteKap18") ||
+      aktiveStartFn.startsWith("starteKap20") ||
+      aktiveStartFn.startsWith("starteKap24") ||
+      aktiveStartFn.startsWith("starteKap29") ||
+      aktiveStartFn.startsWith("starteKap31") ||
+      aktiveStartFn.startsWith("starteKap32") ||
+      aktiveStartFn.startsWith("starteKap38") ||
+      aktiveStartFn.startsWith("starteKap39") ||
+      aktiveStartFn.startsWith("starteKap40") ||
+      aktiveStartFn.startsWith("starteKap41") ||
+      aktiveStartFn.startsWith("starteKap45") ||
+      aktiveStartFn.startsWith("starteKap46") ||
+      aktiveStartFn.startsWith("starteKap51");
 
-      // Nicht doppelt beschriften, falls schon "c'" oder "C" drinsteht
-      const txt = (el.innerText || "").trim();
-      if (txt === "c'" || txt === "C") return;
+    // 1. Selbstgebaute SVG-Klaviaturen in Kapiteln (z. B. Kap. 6) erkennen und ersetzen
+    main.querySelectorAll("svg").forEach((svg) => {
+      if (svg.dataset.msamKlaviaturErsetzt === "1") return;
+      const ersteTaste = svg.querySelector('rect[onclick*="("]');
+      if (!ersteTaste) return;
 
-      // Positionierung sicherstellen, damit das Badge sauber unten sitzt
-      const pos = window.getComputedStyle(el).position;
-      if (pos === "static") {
-        el.style.position = "relative";
+      const onclickText = ersteTaste.getAttribute("onclick") || "";
+      // Nur echte Klaviatur-SVGs (keine Notensysteme)
+      if (!svg.querySelector('rect[fill="#ffffff"]') || !svg.querySelector('rect[fill="#0f172a"]')) {
+        return;
       }
 
-      const badge = document.createElement("span");
-      badge.textContent = "c'";
-      badge.title = "Mittleres c'";
-      badge.style.cssText = `
-        position: absolute;
-        bottom: 6px;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 11px;
-        font-weight: 900;
-        color: #e11d48;
-        background: #ffe4e6;
-        border: 1px solid #fda4af;
-        border-radius: 999px;
-        padding: 1px 6px;
-        line-height: 1.2;
-        pointer-events: none;
-        z-index: 5;
-      `;
-      el.appendChild(badge);
+      const match = onclickText.match(/^([a-zA-Z0-9_]+)\(/);
+      if (!match) return;
+      const callbackName = match[1];
+
+      svg.dataset.msamKlaviaturErsetzt = "1";
+      const container = document.createElement("div");
+      container.id = "auto-klaviatur-" + Math.random().toString(36).slice(2, 7);
+      svg.parentElement.replaceChild(container, svg);
+
+      if (typeof baueKlaviatur === "function") {
+        baueKlaviatur(container.id, {
+          startMidi: brauchtZweiOktaven ? 48 : 60,
+          endMidi: 72,
+          onKeyClick: (midi) => {
+            const tonName = NOTEN_NAMEN[midi % 12];
+            if (typeof window[callbackName] === "function") {
+              window[callbackName](tonName, midi);
+            }
+          }
+        });
+      }
     });
+
+    // 2. Falls ein Kapitel eigene HTML-Buttons mit MIDI 60 hat: c'-Badge ergänzen (ausser Kap. 3)
+    if (!aktiveStartFn.startsWith("starteKap2Spiel")) {
+      main
+        .querySelectorAll('[data-midi="60"], [onclick*="spieleMidi(60"], [onclick*="Taste(60"]')
+        .forEach((el) => {
+          if (el.dataset.cMarkiert === "1") return;
+          el.dataset.cMarkiert = "1";
+          const txt = (el.innerText || "").trim();
+          if (txt === "c'" || txt === "C") return;
+
+          if (window.getComputedStyle(el).position === "static") {
+            el.style.position = "relative";
+          }
+          const badge = document.createElement("span");
+          badge.textContent = "c'";
+          badge.style.cssText =
+            "position:absolute; bottom:6px; left:50%; transform:translateX(-50%); font-size:11px; font-weight:900; color:#e11d48; background:#ffe4e6; border:1px solid #fda4af; border-radius:999px; padding:1px 6px; line-height:1.2; pointer-events:none; z-index:5;";
+          el.appendChild(badge);
+        });
+    }
   }
 
-  new MutationObserver(markiereSchlossCAlleKlaviaturen).observe(document.body, {
+  new MutationObserver(pruefeUndErsetzeKapitelKlaviaturen).observe(document.body, {
     childList: true,
     subtree: true
   });
-  setInterval(markiereSchlossCAlleKlaviaturen, 250);
+  setInterval(pruefeUndErsetzeKapitelKlaviaturen, 180);
 })();
