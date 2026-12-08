@@ -1502,121 +1502,86 @@ function druckeMsamDiplom(name, sterne, stufeNr = 1) {
     month: "2-digit",
     year: "numeric"
   });
-  const fenster = window.open("", "_blank", "width=900,height=680");
-  if (!fenster) {
-    window.print();
-    return;
+
+  const altesOverlay = document.getElementById("msam-diplom-overlay");
+  if (altesOverlay) altesOverlay.remove();
+
+  if (!document.getElementById("msam-diplom-print-style")) {
+    const printStyle = document.createElement("style");
+    printStyle.id = "msam-diplom-print-style";
+    printStyle.textContent = `
+      @media print {
+        body > *:not(#msam-diplom-overlay) { display: none !important; }
+        #msam-diplom-overlay {
+          position: static !important;
+          background: #ffffff !important;
+          padding: 0 !important;
+        }
+        #msam-diplom-toolbar { display: none !important; }
+      }
+    `;
+    document.head.appendChild(printStyle);
   }
-  fenster.document.write(`<!DOCTYPE html>
-<html lang="de">
-<head>
-  <meta charset="UTF-8" />
-  <title>Musik-Diplom Stufe ${nr} – ${name}</title>
-  <style>
-    @page { size: A4 landscape; margin: 14mm; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #fffbeb;
-      color: #0f172a;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 20px;
-    }
-    .urkunde {
-      width: 100%;
-      max-width: 980px;
-      background: ${info.bgUrkunde};
-      border: 8px double ${info.farbe};
-      border-radius: 24px;
-      padding: 44px 48px;
-      text-align: center;
-      box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
-    }
-    .schule {
-      font-size: 16px;
-      font-weight: 800;
-      color: #e11d48;
-      letter-spacing: 0.6px;
-      margin-bottom: 10px;
-    }
-    .emoji { font-size: 58px; margin: 8px 0; }
-    h1 {
-      font-size: 40px;
-      font-weight: 900;
-      color: ${info.farbe};
-      margin: 6px 0 18px;
-    }
-    .sub { font-size: 18px; color: #475569; }
-    .name {
-      font-size: 38px;
-      font-weight: 900;
-      color: #0f172a;
-      margin: 14px auto;
-      padding: 8px 28px;
-      border-bottom: 3px solid ${info.farbe};
-      display: inline-block;
-    }
-    .text {
-      font-size: 19px;
-      line-height: 1.6;
-      color: #334155;
-      max-width: 680px;
-      margin: 14px auto 28px;
-    }
-    .footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-top: 36px;
-      padding-top: 18px;
-      border-top: 1px solid ${info.linie};
-      font-size: 15px;
-      color: #64748b;
-    }
-    .sig { text-align: center; min-width: 220px; }
-    .sig-line { border-top: 1.5px solid #94a3b8; margin-bottom: 6px; }
-  </style>
-</head>
-<body>
-  <div class="urkunde">
-    <div class="schule">🎶 musikschule appenzeller mittelland · msam quiz kids</div>
-    <div class="emoji">${info.emoji}</div>
-    <h1>Offizielles Musik-Diplom</h1>
-    <div class="sub">Hiermit wird feierlich bestätigt, dass</div>
-    <div class="name">${name}</div>
-    <div class="text">
-      die <strong>${info.titel}</strong> in ${info.fach} erfolgreich gemeistert und dabei stolze
-      <strong>${sterne} ⭐</strong> gesammelt hat!
+
+  const overlay = document.createElement("div");
+  overlay.id = "msam-diplom-overlay";
+  overlay.style.cssText = `
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(15, 23, 42, 0.85);
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  `;
+
+  overlay.innerHTML = `
+    <div id="msam-diplom-toolbar" style="width:100%; max-width:900px; display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+      <button type="button" id="btn-diplom-schliessen" class="btn-primary" style="background:#334155; font-size:16px; padding:12px 20px;">
+        ← Zurück zur App
+      </button>
+      <button type="button" id="btn-diplom-drucken" class="btn-primary" style="background:${info.farbe}; font-size:16px; padding:12px 20px;">
+        🖨️ Jetzt drucken / als PDF sichern
+      </button>
     </div>
-    <div class="footer">
-      <div class="sig">
-        <div style="font-weight:700; color:#0f172a; margin-bottom:4px;">${datum}</div>
-        <div class="sig-line"></div>
-        <div>Datum</div>
+
+    <div style="width:100%; max-width:900px; background:${info.bgUrkunde}; border:8px double ${info.farbe}; border-radius:24px; padding:36px 28px; text-align:center; color:#0f172a; box-shadow:0 16px 40px rgba(0,0,0,0.3);">
+      <div style="font-size:15px; font-weight:800; color:#e11d48; letter-spacing:0.6px; margin-bottom:10px;">
+        🎶 musikschule appenzeller mittelland · msam quiz kids
       </div>
-      <div style="font-size:36px;">🌟</div>
-      <div class="sig">
-        <div style="font-weight:700; color:#e11d48; margin-bottom:4px;">msam quiz kids</div>
-        <div class="sig-line"></div>
-        <div>musikschule appenzeller mittelland</div>
+      <div style="font-size:54px; margin:8px 0;">${info.emoji}</div>
+      <h1 style="font-size:34px; font-weight:900; color:${info.farbe}; margin:6px 0 16px;">Offizielles Musik-Diplom</h1>
+      <div style="font-size:17px; color:#475569;">Hiermit wird feierlich bestätigt, dass</div>
+      <div style="font-size:32px; font-weight:900; color:#0f172a; margin:14px auto; padding:8px 24px; border-bottom:3px solid ${info.farbe}; display:inline-block;">
+        ${name}
+      </div>
+      <div style="font-size:18px; line-height:1.6; color:#334155; max-width:660px; margin:14px auto 26px;">
+        die <strong>${info.titel}</strong> in ${info.fach} erfolgreich gemeistert und dabei stolze
+        <strong>${sterne} ⭐</strong> gesammelt hat!
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-top:32px; padding-top:16px; border-top:1px solid ${info.linie}; font-size:14px; color:#64748b; gap:12px;">
+        <div style="text-align:center; min-width:140px;">
+          <div style="font-weight:700; color:#0f172a; margin-bottom:4px;">${datum}</div>
+          <div style="border-top:1.5px solid #94a3b8; margin-bottom:6px;"></div>
+          <div>Datum</div>
+        </div>
+        <div style="font-size:32px;">🌟</div>
+        <div style="text-align:center; min-width:160px;">
+          <div style="font-weight:700; color:#e11d48; margin-bottom:4px;">msam quiz kids</div>
+          <div style="border-top:1.5px solid #94a3b8; margin-bottom:6px;"></div>
+          <div>musikschule appenzeller mittelland</div>
+        </div>
       </div>
     </div>
-  </div>
-  <script>
-    window.onload = function() {
-      setTimeout(function() { window.print(); }, 250);
-    };
-  </script>
-</body>
-</html>`);
-  fenster.document.close();
+  `;
+
+  document.body.appendChild(overlay);
+
+  document.getElementById("btn-diplom-schliessen").onclick = () => overlay.remove();
+  document.getElementById("btn-diplom-drucken").onclick = () => window.print();
 }
-// =========================================================
-// APP.JS (TEIL 6 VON 6): Diplom-Box, Kapitelansicht & Abschluss
-// =========================================================
 
 function baueMsamDiplomBox(daten, profil) {
   const name = profil ? `${profil.vorname} ${profil.nachname || ""}`.trim() : "Klavier-Entdecker/in";
@@ -1676,7 +1641,6 @@ function baueMsamDiplomBox(daten, profil) {
     </details>`;
 }
 
-
 function zeigeKapitel(kapitelId) {
   const kap = KAPITEL_DATEN.find((k) => k.id === kapitelId);
   if (!kap) {
@@ -1730,7 +1694,6 @@ function zeigeKapitel(kapitelId) {
     ${infoBoxHTML}
     ${spieleHTML}`;
 }
-
 function starteKapitelKonfetti() {
   const farben = Array.of("#f59e0b", "#10b981", "#3b82f6", "#ec4899", "#8b5cf6", "#ef4444");
   for (let i = 0; i < 42; i++) {
@@ -1780,14 +1743,13 @@ function abschliessenSpiel(spielId, punkte, titel, text) {
     }
   });
 
-    if (kapitelKomplett) {
+  if (kapitelKomplett) {
     if (typeof starteFanfareUndKonfetti === "function") {
       starteFanfareUndKonfetti(true);
     } else if (typeof starteKapitelKonfetti === "function") {
       starteKapitelKonfetti();
     }
   }
-
 
   document.getElementById("main-content").innerHTML = `
     <div class="card" style="text-align:center; padding:34px;">
@@ -1811,6 +1773,7 @@ if (document.readyState === "loading") {
 } else {
   zeigeStartseite();
 }
+
 function vergroessereVorzeichen() {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const knoten = [];
@@ -1828,8 +1791,7 @@ function vergroessereVorzeichen() {
 }
 new MutationObserver(vergroessereVorzeichen).observe(document.body, { childList: true, subtree: true });
 vergroessereVorzeichen();
-// Verknüpfung zu den Funktionsnamen in app.js
-// Verknüpfung zu den Funktionsnamen in app.js
+
 const starteKap50Theorie = () => starteKap50Notenbild();
 const starteKap50Hoeren = () => starteKap50Gehoer();
 const starteKap50Tap1 = () => starteKap50LiveTap1();
