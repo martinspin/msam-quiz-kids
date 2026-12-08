@@ -1,5 +1,5 @@
 // =========================================================
-// KLAVIATUR.JS – Interaktive Klaviatur (1 oder 2 Oktaven + c'-Anker)
+// KLAVIATUR.JS – Interaktive Klaviatur (dynamischer Umfang + c'-Anker)
 // =========================================================
 
 function baueKlaviatur(containerId, optionen = {}) {
@@ -24,7 +24,6 @@ function baueKlaviatur(containerId, optionen = {}) {
     (typeof window !== "undefined" && window._msamHerzen && window._msamHerzen.startFn) || "";
 
   const brauchtGrossenUmfang =
-    aktiveStartFn.startsWith("starteKap14") ||
     aktiveStartFn.startsWith("starteKap18") ||
     aktiveStartFn.startsWith("starteKap20") ||
     aktiveStartFn.startsWith("starteKap24") ||
@@ -39,7 +38,10 @@ function baueKlaviatur(containerId, optionen = {}) {
     aktiveStartFn.startsWith("starteKap46") ||
     aktiveStartFn.startsWith("starteKap51");
 
-  if (!brauchtGrossenUmfang && (!hatHighlights || (minHighlight >= 60 && maxHighlight <= 72))) {
+  if (aktiveStartFn.startsWith("starteKap14")) {
+    startMidi = 48; // kleines c
+    endMidi = 62;   // eingestrichenes d' (Bassschlüssel f bis d')
+  } else if (!brauchtGrossenUmfang && (!hatHighlights || (minHighlight >= 60 && maxHighlight <= 72))) {
     startMidi = 60; // c'
     endMidi = 72;   // c''
   }
@@ -153,7 +155,6 @@ function baueKlaviatur(containerId, optionen = {}) {
       (typeof window !== "undefined" && window._msamHerzen && window._msamHerzen.startFn) || "";
 
     const brauchtZweiOktaven =
-      aktiveStartFn.startsWith("starteKap14") ||
       aktiveStartFn.startsWith("starteKap18") ||
       aktiveStartFn.startsWith("starteKap20") ||
       aktiveStartFn.startsWith("starteKap24") ||
@@ -168,7 +169,7 @@ function baueKlaviatur(containerId, optionen = {}) {
       aktiveStartFn.startsWith("starteKap46") ||
       aktiveStartFn.startsWith("starteKap51");
 
-    // 1. Selbstgebaute SVG-Klaviaturen in Kapiteln (z. B. Kap. 6) erkennen und ersetzen
+    // 1. Selbstgebaute SVG-Klaviaturen in Kapiteln erkennen und ersetzen
     main.querySelectorAll("svg").forEach((svg) => {
       if (svg.dataset.msamKlaviaturErsetzt === "1") return;
       const ersteTaste = svg.querySelector('rect[onclick*="("]');
@@ -195,10 +196,17 @@ function baueKlaviatur(containerId, optionen = {}) {
         parent.replaceChild(container, svg);
       }
 
+      let autoStart = brauchtZweiOktaven ? 48 : 60;
+      let autoEnd = 72;
+      if (aktiveStartFn.startsWith("starteKap14")) {
+        autoStart = 48; // kleines c
+        autoEnd = 62;   // d'
+      }
+
       if (typeof baueKlaviatur === "function") {
         baueKlaviatur(container.id, {
-          startMidi: brauchtZweiOktaven ? 48 : 60,
-          endMidi: 72,
+          startMidi: autoStart,
+          endMidi: autoEnd,
           onKeyClick: (midi) => {
             const tonName = NOTEN_NAMEN[midi % 12];
             if (typeof window[callbackName] === "function") {
