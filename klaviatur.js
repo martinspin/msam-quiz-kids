@@ -1,8 +1,13 @@
-// Gestochen scharfe interaktive Klaviatur (automatisch 1 oder 2 Oktaven + c'-Markierung)
+// =========================================================
+// KLAVIATUR.JS – Interaktive Klaviatur (1 oder 2 Oktaven + c'-Anker)
+// =========================================================
 
 function baueKlaviatur(containerId, optionen = {}) {
   const container = document.getElementById(containerId);
   if (!container) return;
+
+  container.style.width = "100%";
+  container.style.display = "block";
 
   const highlightMidis = optionen.highlightMidis || Array.of();
   const zeigeNotennamen = Boolean(optionen.zeigeNotennamen);
@@ -17,6 +22,7 @@ function baueKlaviatur(containerId, optionen = {}) {
 
   const aktiveStartFn =
     (typeof window !== "undefined" && window._msamHerzen && window._msamHerzen.startFn) || "";
+
   const brauchtGrossenUmfang =
     aktiveStartFn.startsWith("starteKap14") ||
     aktiveStartFn.startsWith("starteKap18") ||
@@ -65,7 +71,7 @@ function baueKlaviatur(containerId, optionen = {}) {
 
   weisseMidis.forEach((midi, index) => {
     const leuchtet = highlightMidis.includes(midi);
-    const istSchlossC = midi === 60; // c' (mittleres C)
+    const istSchlossC = midi === 60;
 
     const taste = document.createElement("div");
     taste.style.cssText = `
@@ -87,7 +93,6 @@ function baueKlaviatur(containerId, optionen = {}) {
       z-index: 1;
     `;
 
-    // Dezente c'-Markierung (Ankerpunkt) + optionale Notennamen
     if (zeigeNotennamen) {
       const label = istSchlossC ? "c'" : notenNamen.at(midi % 12);
       taste.innerHTML = `<span style="font-size:13px; font-weight:800; color:${istSchlossC ? "#e11d48" : "#475569"};">${label}</span>`;
@@ -133,6 +138,7 @@ function baueKlaviatur(containerId, optionen = {}) {
   container.innerHTML = "";
   container.appendChild(wrapper);
 }
+
 // =========================================================
 // Universeller Klaviatur-Umwandler & c'-Anker für alle 51 Kapitel
 // =========================================================
@@ -146,7 +152,6 @@ function baueKlaviatur(containerId, optionen = {}) {
     const aktiveStartFn =
       (typeof window !== "undefined" && window._msamHerzen && window._msamHerzen.startFn) || "";
 
-    // Kapitel, die echte 2 Oktaven brauchen (Bassschlüssel, hohe Lagen, grosse Intervalle)
     const brauchtZweiOktaven =
       aktiveStartFn.startsWith("starteKap14") ||
       aktiveStartFn.startsWith("starteKap18") ||
@@ -170,7 +175,6 @@ function baueKlaviatur(containerId, optionen = {}) {
       if (!ersteTaste) return;
 
       const onclickText = ersteTaste.getAttribute("onclick") || "";
-      // Nur echte Klaviatur-SVGs (keine Notensysteme)
       if (!svg.querySelector('rect[fill="#ffffff"]') || !svg.querySelector('rect[fill="#0f172a"]')) {
         return;
       }
@@ -182,7 +186,14 @@ function baueKlaviatur(containerId, optionen = {}) {
       svg.dataset.msamKlaviaturErsetzt = "1";
       const container = document.createElement("div");
       container.id = "auto-klaviatur-" + Math.random().toString(36).slice(2, 7);
-      svg.parentElement.replaceChild(container, svg);
+      container.style.cssText = "width: 100%; max-width: 560px; margin: 8px auto; display: block;";
+
+      const parent = svg.parentElement;
+      if (parent) {
+        parent.style.display = "block";
+        parent.style.width = "100%";
+        parent.replaceChild(container, svg);
+      }
 
       if (typeof baueKlaviatur === "function") {
         baueKlaviatur(container.id, {
