@@ -4,8 +4,19 @@ function baueKlaviatur(containerId, optionen = {}) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  const startMidi = optionen.startMidi || 48;
-  const endMidi = optionen.endMidi || 72;
+  // Aktives Spiel erkennen, um in Einsteiger-Kapiteln (z. B. Kapitel 6) eine breite 1-Oktav-Klaviatur zu zeigen
+  const aktiveStartFn =
+    (typeof window !== "undefined" && window._msamHerzen && window._msamHerzen.startFn) || "";
+  const istNurEineOktave =
+    aktiveStartFn.startsWith("starteKap2Spiel") ||
+    aktiveStartFn.startsWith("starteKap6Spiel") ||
+    aktiveStartFn.startsWith("starteKap9Spiel");
+
+  const defaultStart = istNurEineOktave ? 60 : 48; // 60 = c' (1 Oktave), 48 = c (2 Oktaven)
+  const defaultEnd = 72; // 72 = c''
+
+  const startMidi = optionen.startMidi !== undefined ? optionen.startMidi : defaultStart;
+  const endMidi = optionen.endMidi !== undefined ? optionen.endMidi : defaultEnd;
   const highlightMidis = optionen.highlightMidis || Array.of();
   const zeigeNotennamen = Boolean(optionen.zeigeNotennamen);
   const onKeyClick = optionen.onKeyClick || function () {};
@@ -26,7 +37,7 @@ function baueKlaviatur(containerId, optionen = {}) {
     position: relative;
     display: flex;
     width: 100%;
-    height: 155px;
+    height: 165px;
     background: #1e293b;
     padding: 5px;
     border-radius: 12px;
@@ -57,7 +68,7 @@ function baueKlaviatur(containerId, optionen = {}) {
     `;
 
     if (zeigeNotennamen) {
-      taste.innerHTML = `<span style="font-size:12px; font-weight:800; color:#475569;">${notenNamen.at(midi % 12)}</span>`;
+      taste.innerHTML = `<span style="font-size:13px; font-weight:800; color:#475569;">${notenNamen.at(midi % 12)}</span>`;
     }
 
     taste.onclick = () => onKeyClick(midi);
