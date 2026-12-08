@@ -180,9 +180,11 @@ function baueKlaviatur(containerId, optionen = {}) {
         return;
       }
 
-      const match = onclickText.match(/^([a-zA-Z0-9_]+)\(/);
+      const match = onclickText.match(/^([a-zA-Z0-9_]+)\(([^)]*)\)/);
       if (!match) return;
       const callbackName = match[1];
+      const ersterArg = (match[2] || "").split(",")[0].trim();
+      const erwartetNurMidi = /^\d+$/.test(ersterArg);
 
       svg.dataset.msamKlaviaturErsetzt = "1";
       const container = document.createElement("div");
@@ -210,7 +212,11 @@ function baueKlaviatur(containerId, optionen = {}) {
           onKeyClick: (midi) => {
             const tonName = NOTEN_NAMEN[midi % 12];
             if (typeof window[callbackName] === "function") {
-              window[callbackName](tonName, midi);
+              if (erwartetNurMidi) {
+                window[callbackName](midi);
+              } else {
+                window[callbackName](tonName, midi);
+              }
             }
           }
         });
