@@ -1,25 +1,42 @@
-// Gestochen scharfe interaktive Klaviatur (weisse & schwarze Tasten mit deutlichem Leucht-Effekt)
+// Gestochen scharfe interaktive Klaviatur (automatisch 1 oder 2 Oktaven + c'-Markierung)
 
 function baueKlaviatur(containerId, optionen = {}) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  // Aktives Spiel erkennen, um in Einsteiger-Kapiteln (z. B. Kapitel 6) eine breite 1-Oktav-Klaviatur zu zeigen
-  const aktiveStartFn =
-    (typeof window !== "undefined" && window._msamHerzen && window._msamHerzen.startFn) || "";
-  const istNurEineOktave =
-    aktiveStartFn.startsWith("starteKap2Spiel") ||
-    aktiveStartFn.startsWith("starteKap6Spiel") ||
-    aktiveStartFn.startsWith("starteKap9Spiel");
-
-  const defaultStart = istNurEineOktave ? 60 : 48; // 60 = c' (1 Oktave), 48 = c (2 Oktaven)
-  const defaultEnd = 72; // 72 = c''
-
-  const startMidi = optionen.startMidi !== undefined ? optionen.startMidi : defaultStart;
-  const endMidi = optionen.endMidi !== undefined ? optionen.endMidi : defaultEnd;
   const highlightMidis = optionen.highlightMidis || Array.of();
   const zeigeNotennamen = Boolean(optionen.zeigeNotennamen);
   const onKeyClick = optionen.onKeyClick || function () {};
+
+  let startMidi = optionen.startMidi !== undefined ? optionen.startMidi : 48;
+  let endMidi = optionen.endMidi !== undefined ? optionen.endMidi : 72;
+
+  const hatHighlights = highlightMidis.length > 0;
+  const minHighlight = hatHighlights ? Math.min(...highlightMidis) : 60;
+  const maxHighlight = hatHighlights ? Math.max(...highlightMidis) : 72;
+
+  const aktiveStartFn =
+    (typeof window !== "undefined" && window._msamHerzen && window._msamHerzen.startFn) || "";
+  const brauchtGrossenUmfang =
+    aktiveStartFn.startsWith("starteKap14") ||
+    aktiveStartFn.startsWith("starteKap18") ||
+    aktiveStartFn.startsWith("starteKap20") ||
+    aktiveStartFn.startsWith("starteKap24") ||
+    aktiveStartFn.startsWith("starteKap29") ||
+    aktiveStartFn.startsWith("starteKap31") ||
+    aktiveStartFn.startsWith("starteKap32") ||
+    aktiveStartFn.startsWith("starteKap38") ||
+    aktiveStartFn.startsWith("starteKap39") ||
+    aktiveStartFn.startsWith("starteKap40") ||
+    aktiveStartFn.startsWith("starteKap41") ||
+    aktiveStartFn.startsWith("starteKap45") ||
+    aktiveStartFn.startsWith("starteKap46") ||
+    aktiveStartFn.startsWith("starteKap51");
+
+  if (!brauchtGrossenUmfang && (!hatHighlights || (minHighlight >= 60 && maxHighlight <= 72))) {
+    startMidi = 60; // c'
+    endMidi = 72;   // c''
+  }
 
   const schwarzeReste = Array.of(1, 3, 6, 8, 10);
   const notenNamen = Array.of("C", "Cis", "D", "Dis", "E", "F", "Fis", "G", "Gis", "A", "Ais", "H");
@@ -48,6 +65,8 @@ function baueKlaviatur(containerId, optionen = {}) {
 
   weisseMidis.forEach((midi, index) => {
     const leuchtet = highlightMidis.includes(midi);
+    const istSchlossC = midi === 60; // c' (mittleres C)
+
     const taste = document.createElement("div");
     taste.style.cssText = `
       flex: 1;
@@ -57,9 +76,10 @@ function baueKlaviatur(containerId, optionen = {}) {
       border-radius: 0 0 8px 8px;
       margin: 0 1px;
       display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding-bottom: 10px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 8px;
       box-shadow: ${leuchtet ? "0 0 16px rgba(245, 158, 11, 0.95)" : "none"};
       cursor: pointer;
       box-sizing: border-box;
@@ -67,8 +87,12 @@ function baueKlaviatur(containerId, optionen = {}) {
       z-index: 1;
     `;
 
+    // Dezente c'-Markierung (Ankerpunkt) + optionale Notennamen
     if (zeigeNotennamen) {
-      taste.innerHTML = `<span style="font-size:13px; font-weight:800; color:#475569;">${notenNamen.at(midi % 12)}</span>`;
+      const label = istSchlossC ? "c'" : notenNamen.at(midi % 12);
+      taste.innerHTML = `<span style="font-size:13px; font-weight:800; color:${istSchlossC ? "#e11d48" : "#475569"};">${label}</span>`;
+    } else if (istSchlossC) {
+      taste.innerHTML = `<span style="font-size:11px; font-weight:900; color:#e11d48; background:#ffe4e6; border:1px solid #fda4af; border-radius:999px; padding:1px 6px; line-height:1.2;" title="Mittleres c'">c'</span>`;
     }
 
     taste.onclick = () => onKeyClick(midi);
