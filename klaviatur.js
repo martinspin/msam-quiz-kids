@@ -1,6 +1,22 @@
 // =========================================================
-// KLAVIATUR.JS – Saubere Klaviatur + c'-Markierung nur auf Taste 60
+// KLAVIATUR.JS – Interaktive Klaviatur (ohne Spicker bei Such-Aufgaben)
 // =========================================================
+
+function istTastenSuchAufgabe() {
+  const main = document.getElementById("main-content");
+  if (!main) return false;
+  const text = (main.innerText || "").toLowerCase();
+  return (
+    text.includes("welche taste") ||
+    text.includes("wo liegt") ||
+    text.includes("finde ") ||
+    text.includes("tippe ") ||
+    text.includes("drücke ") ||
+    text.includes("spiele ") ||
+    text.includes("anklicken") ||
+    text.includes("auf dem klavier")
+  );
+}
 
 function baueKlaviatur(containerId, optionen = {}) {
   const container = document.getElementById(containerId);
@@ -45,6 +61,10 @@ function baueKlaviatur(containerId, optionen = {}) {
     startMidi = 60; // c'
     endMidi = 72;   // c''
   }
+
+  // Bei Such-Aufgaben ("Tippe das C", "Welche Taste leuchtet?") kein c'-Anker verraten!
+  const verbergeCAnker =
+    aktiveStartFn.startsWith("starteKap2Spiel") || istTastenSuchAufgabe();
 
   const schwarzeReste = Array.of(1, 3, 6, 8, 10);
   const notenNamen = Array.of("C", "Cis", "D", "Dis", "E", "F", "Fis", "G", "Gis", "A", "Ais", "H");
@@ -99,13 +119,14 @@ function baueKlaviatur(containerId, optionen = {}) {
     if (zeigeNotennamen) {
       const label = istSchlossC ? "c'" : notenNamen.at(midi % 12);
       taste.innerHTML = `<span style="font-size:13px; font-weight:800; color:${istSchlossC ? "#e11d48" : "#475569"};">${label}</span>`;
-    } else if (istSchlossC) {
+    } else if (istSchlossC && !verbergeCAnker) {
       taste.innerHTML = `<span style="font-size:11px; font-weight:900; color:#e11d48; background:#ffe4e6; border:1px solid #fda4af; border-radius:999px; padding:1px 6px; line-height:1.2; pointer-events:none;">c'</span>`;
     }
 
     taste.onclick = () => onKeyClick(midi);
     wrapper.appendChild(taste);
 
+    // Schwarze Taste oberhalb der weissen Tasten
     const naechsteMidi = midi + 1;
     if (naechsteMidi <= endMidi && schwarzeReste.includes(naechsteMidi % 12)) {
       const bLeuchtet = highlightMidis.includes(naechsteMidi);
@@ -142,7 +163,7 @@ function baueKlaviatur(containerId, optionen = {}) {
 }
 
 // =========================================================
-// Markiert c' NUR auf weissen SVG-Klaviatur-Tasten (MIDI 60)
+// Markiert c' NUR auf weissen SVG-Klaviatur-Tasten (wenn kein Such-Spiel)
 // =========================================================
 (function () {
   function markiereNurSvgKlaviaturC() {
@@ -151,7 +172,7 @@ function baueKlaviatur(containerId, optionen = {}) {
 
     const aktiveStartFn =
       (typeof window !== "undefined" && window._msamHerzen && window._msamHerzen.startFn) || "";
-    if (aktiveStartFn.startsWith("starteKap2Spiel")) return;
+    if (aktiveStartFn.startsWith("starteKap2Spiel") || istTastenSuchAufgabe()) return;
 
     main.querySelectorAll("svg").forEach((svg) => {
       if (svg.dataset.cSvgMarkiert === "1") return;
