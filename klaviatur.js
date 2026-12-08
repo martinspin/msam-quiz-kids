@@ -133,3 +133,65 @@ function baueKlaviatur(containerId, optionen = {}) {
   container.innerHTML = "";
   container.appendChild(wrapper);
 }
+// =========================================================
+// Universeller c'-Anker-Wächter für alle eigenen Kapitel-Klaviaturen
+// =========================================================
+(function () {
+  function markiereSchlossCAlleKlaviaturen() {
+    const aktiveStartFn =
+      (typeof window !== "undefined" && window._msamHerzen && window._msamHerzen.startFn) || "";
+
+    // In Kapitel 3 (Klaviatur-Entdecker: "Wo liegt C?") kein c' verraten!
+    if (aktiveStartFn.startsWith("starteKap2Spiel")) return;
+
+    const main = document.getElementById("main-content");
+    if (!main) return;
+
+    // Alle Tasten-Elemente suchen, die MIDI 60 (c') auslösen
+    const kandidaten = main.querySelectorAll(
+      '[data-midi="60"], [onclick*="spieleMidi(60"], [onclick*="pruefeTaste(60"], [onclick*="klickTaste(60"]'
+    );
+
+    kandidaten.forEach((el) => {
+      if (el.dataset.cMarkiert === "1") return;
+      el.dataset.cMarkiert = "1";
+
+      // Nicht doppelt beschriften, falls schon "c'" oder "C" drinsteht
+      const txt = (el.innerText || "").trim();
+      if (txt === "c'" || txt === "C") return;
+
+      // Positionierung sicherstellen, damit das Badge sauber unten sitzt
+      const pos = window.getComputedStyle(el).position;
+      if (pos === "static") {
+        el.style.position = "relative";
+      }
+
+      const badge = document.createElement("span");
+      badge.textContent = "c'";
+      badge.title = "Mittleres c'";
+      badge.style.cssText = `
+        position: absolute;
+        bottom: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 11px;
+        font-weight: 900;
+        color: #e11d48;
+        background: #ffe4e6;
+        border: 1px solid #fda4af;
+        border-radius: 999px;
+        padding: 1px 6px;
+        line-height: 1.2;
+        pointer-events: none;
+        z-index: 5;
+      `;
+      el.appendChild(badge);
+    });
+  }
+
+  new MutationObserver(markiereSchlossCAlleKlaviaturen).observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+  setInterval(markiereSchlossCAlleKlaviaturen, 250);
+})();
