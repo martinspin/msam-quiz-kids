@@ -1503,6 +1503,10 @@ function druckeMsamDiplom(name, sterne, stufeNr = 1) {
     year: "numeric"
   });
 
+  const istIPadOderIPhone =
+    /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
   const altesOverlay = document.getElementById("msam-diplom-overlay");
   if (altesOverlay) altesOverlay.remove();
 
@@ -1517,7 +1521,7 @@ function druckeMsamDiplom(name, sterne, stufeNr = 1) {
           background: #ffffff !important;
           padding: 0 !important;
         }
-        #msam-diplom-toolbar { display: none !important; }
+        #msam-diplom-toolbar, #msam-ipad-hinweis { display: none !important; }
       }
     `;
     document.head.appendChild(printStyle);
@@ -1529,7 +1533,7 @@ function druckeMsamDiplom(name, sterne, stufeNr = 1) {
     position: fixed;
     inset: 0;
     z-index: 99999;
-    background: rgba(15, 23, 42, 0.85);
+    background: rgba(15, 23, 42, 0.88);
     overflow-y: auto;
     padding: 16px;
     display: flex;
@@ -1537,15 +1541,26 @@ function druckeMsamDiplom(name, sterne, stufeNr = 1) {
     align-items: center;
   `;
 
+  const aktionBtnText = istIPadOderIPhone
+    ? "📤 Teilen / Drucken / Sichern"
+    : "🖨️ Jetzt drucken / als PDF sichern";
+
+  const ipadHinweis = istIPadOderIPhone
+    ? `<div id="msam-ipad-hinweis" style="width:100%; max-width:900px; background:#fef3c7; color:#78350f; border:1.5px solid #f59e0b; border-radius:12px; padding:10px 14px; font-size:13px; margin-bottom:12px; text-align:center;">
+        💡 <strong>iPad-Tipp:</strong> Tippe oben rechts im Browser auf <strong>Teilen (⬆️) → Drucken</strong> oder mache direkt einen Screenshot der Urkunde.
+      </div>`
+    : "";
+
   overlay.innerHTML = `
-    <div id="msam-diplom-toolbar" style="width:100%; max-width:900px; display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px; flex-wrap:wrap;">
+    <div id="msam-diplom-toolbar" style="width:100%; max-width:900px; display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px; flex-wrap:wrap;">
       <button type="button" id="btn-diplom-schliessen" class="btn-primary" style="background:#334155; font-size:16px; padding:12px 20px;">
         ← Zurück zur App
       </button>
       <button type="button" id="btn-diplom-drucken" class="btn-primary" style="background:${info.farbe}; font-size:16px; padding:12px 20px;">
-        🖨️ Jetzt drucken / als PDF sichern
+        ${aktionBtnText}
       </button>
     </div>
+    ${ipadHinweis}
 
     <div style="width:100%; max-width:900px; background:${info.bgUrkunde}; border:8px double ${info.farbe}; border-radius:24px; padding:36px 28px; text-align:center; color:#0f172a; box-shadow:0 16px 40px rgba(0,0,0,0.3);">
       <div style="font-size:15px; font-weight:800; color:#e11d48; letter-spacing:0.6px; margin-bottom:10px;">
@@ -1580,8 +1595,25 @@ function druckeMsamDiplom(name, sterne, stufeNr = 1) {
   document.body.appendChild(overlay);
 
   document.getElementById("btn-diplom-schliessen").onclick = () => overlay.remove();
-  document.getElementById("btn-diplom-drucken").onclick = () => window.print();
+
+  document.getElementById("btn-diplom-drucken").onclick = async () => {
+    if (istIPadOderIPhone) {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `Musik-Diplom Stufe ${nr} – ${name}`,
+            text: `🎉 ${name} hat bei msam quiz kids die ${info.titel} mit ${sterne} ⭐ gemeistert!`
+          });
+          return;
+        } catch (e) {}
+      }
+      alert("💡 Auf dem iPad: Tippe oben in der Chrome-Leiste auf das Teilen-Symbol (⬆️) und wähle «Drucken» oder «In Dateien sichern» – oder mache einen Screenshot der Urkunde.");
+    } else {
+      window.print();
+    }
+  };
 }
+
 
 function baueMsamDiplomBox(daten, profil) {
   const name = profil ? `${profil.vorname} ${profil.nachname || ""}`.trim() : "Klavier-Entdecker/in";
