@@ -18,7 +18,6 @@
     letzterAbzug: 0
   };
 
-  // Prüft, ob es das letzte Spiel eines Kapitels ist oder "Boss / Finale / Meister" heisst
   function pruefeObBoss(onclickCode, gefSpiel, gefKapitel) {
     if (gefKapitel && Array.isArray(gefKapitel.spiele) && gefKapitel.spiele.length > 0) {
       const letztesSpiel = gefKapitel.spiele[gefKapitel.spiele.length - 1];
@@ -37,20 +36,16 @@
     );
   }
 
-  // Entfernt verräterische Erklärungen in Klammern aus Antwort-Buttons und strafft Hinweise
   function bereinigeSpickerImSpiel() {
     const main = document.getElementById("main-content");
     if (!main || !window._msamHerzen.aktiv) return;
 
-    // Nicht auf der Intro-Karte eingreifen (dort stehen die Erklärungen absichtlich)
     const istIntro = !!main.querySelector('button[onclick*="IntroGo"]');
     if (istIntro) return;
 
-    // 1. Antwort-Buttons von erklärenden Klammern befreien: z.B. "Staccato (kurz & hüpfend)" -> "Staccato"
     main.querySelectorAll(".answer-btn").forEach((btn) => {
       if (btn.dataset.msamBereinigt === "1") return;
       const orig = btn.innerHTML;
-      // Klammerzusätze am Ende wie " (kurz & hüpfend)" oder " (Treppe rauf)" entfernen
       const ohneKlammer = orig.replace(/\s*\([^)]{4,}\)\s*$/g, "").trim();
       if (ohneKlammer && ohneKlammer !== orig) {
         btn.innerHTML = ohneKlammer;
@@ -58,11 +53,9 @@
       btn.dataset.msamBereinigt = "1";
     });
 
-    // 2. Verräterische Fragetexte neutralisieren, wenn sie die Lösungswörter schon verraten
     main.querySelectorAll(".quiz-hint").forEach((hint) => {
       if (hint.dataset.msamBereinigt === "1") return;
       const txt = (hint.innerText || "").trim();
-      // Wenn es kein Fehler-Tipp nach einer falschen Antwort ist, sondern die eigentliche Frage mit Erklärung:
       const istFehlerTipp = /^(tipp:|hör nochmal|hör auf|schau dir|leider|nicht ganz|falsch)/i.test(txt);
       if (!istFehlerTipp && (txt.includes("(") || txt.length > 75)) {
         hint.innerText = "Wähle die richtige Antwort:";
@@ -71,7 +64,6 @@
     });
   }
 
-  // 1. Spielstart erkennen & Klick-Sperre gegen wildes Durchklicken
   document.addEventListener(
     "click",
     function (e) {
@@ -114,7 +106,6 @@
         return;
       }
 
-      // Anti-Drücker-Sperre bei Antwort-Buttons
       const h = window._msamHerzen;
       if (h.aktiv && h.leben > 0) {
         const istErlaubterButton =
@@ -138,8 +129,6 @@
     },
     true
   );
-
-  // 2. Ein Herz abziehen
   window.msamHerzAbziehen = function () {
     const h = window._msamHerzen;
     if (!h.aktiv || h.leben <= 0) return;
@@ -156,7 +145,6 @@
     }
   };
 
-  // 3. Herzleiste oben in #main-content einbauen / aktualisieren
   function zeichneHerzLeiste() {
     const h = window._msamHerzen;
     const main = document.getElementById("main-content");
@@ -202,7 +190,6 @@
     `;
   }
 
-  // 4. Game Over Bildschirm bei 0 Leben
   function zeigeGameOver() {
     const h = window._msamHerzen;
     h.aktiv = false;
@@ -239,19 +226,31 @@
     `;
   }
 
-  // 5. Dauer-Wächter (alle 120ms)
   setInterval(function () {
-    if (
-      typeof klavierAudio !== "undefined" &&
-      typeof klavierAudio.spieleQuietsch === "function" &&
-      !klavierAudio.spieleQuietsch._hatHerzHook
-    ) {
-      const orig = klavierAudio.spieleQuietsch.bind(klavierAudio);
-      klavierAudio.spieleQuietsch = function () {
-        window.msamHerzAbziehen();
-        return orig.apply(this, arguments);
-      };
-      klavierAudio.spieleQuietsch._hatHerzHook = true;
+    if (typeof klavierAudio !== "undefined") {
+      if (
+        typeof klavierAudio.spieleQuietsch === "function" &&
+        !klavierAudio.spieleQuietsch._hatHerzHook
+      ) {
+        const origQ = klavierAudio.spieleQuietsch.bind(klavierAudio);
+        klavierAudio.spieleQuietsch = function () {
+          window.msamHerzAbziehen();
+          return origQ.apply(this, arguments);
+        };
+        klavierAudio.spieleQuietsch._hatHerzHook = true;
+      }
+
+      if (
+        typeof klavierAudio.spieleFehler === "function" &&
+        !klavierAudio.spieleFehler._hatHerzHook
+      ) {
+        const origF = klavierAudio.spieleFehler.bind(klavierAudio);
+        klavierAudio.spieleFehler = function () {
+          window.msamHerzAbziehen();
+          return origF.apply(this, arguments);
+        };
+        klavierAudio.spieleFehler._hatHerzHook = true;
+      }
     }
 
     if (window._msamHerzen.aktiv) {
