@@ -64,7 +64,7 @@ const KAP4_INTROS = {
     titel: "4.5 Boss-Challenge: Noten-Detektiv",
     icon: "👑",
     farbe: "#e11d48",
-    text: "Im Finale kommen alle 4 Disziplinen gemischt dran: <b>Linie/Zwischenraum</b>, <b>höher/tiefer</b>, <b>Schritte/Sprünge</b> und <b>Melodie-Verläufe</b>. Du hast <b>3 Herzen</b>!",
+        text: "Im Finale kommen alle 4 Disziplinen gemischt dran: <b>Linie/Zwischenraum</b>, <b>höher/tiefer</b>, <b>Schritte/Sprünge</b> und <b>Melodie-Verläufe</b>. In der Boss-Challenge zählt jeder Treffer!",
     merksatz: "💡 <b>Boss-Tipp:</b> Genau hinschauen lohnt sich – checke erst Linie vs. Zwischenraum, dann die Richtung!",
     noten: Array.of(
       { stufe: 3, farbe: "#4f46e5", border: "#312e81" },
@@ -376,7 +376,7 @@ function starteKap4MelodienSpielen() {
   render();
 }
 
-// 4.5 Boss-Challenge: Relatives Notenlesen (10 gemischte Runden für alle Instrumente)
+// 4.5 Boss-Challenge: Relatives Notenlesen (1 Herz über herzen.js)
 function starteKap4Boss() {
   const fragen = mischeZufallKap4(Array.of(
     { typ: "lz", stufe: 4, istLinie: true },
@@ -391,19 +391,8 @@ function starteKap4Boss() {
     { typ: "mel", stufen: Array.of(8, 6, 4), antwort: "tief" }
   ));
   let idx = 0;
-  let leben = 3;
 
   const render = (hinweis = "") => {
-    if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `
-        <div class="card" style="text-align:center; padding:32px;">
-          <div style="font-size:52px;">💔</div>
-          <h2>Fast geschafft!</h2>
-          <p class="quiz-hint" style="margin:10px 0 20px;">Alle 3 Herzen aufgebraucht – versuche es gleich noch einmal!</p>
-          <button class="btn-primary" onclick="starteKap4Boss(true)">Boss-Challenge neu starten</button>
-        </div>`;
-      return;
-    }
     if (idx >= fragen.length) {
       if (typeof starteFanfareUndKonfetti === "function") starteFanfareUndKonfetti(true);
       abschliessenSpiel("kap4_5", 250, "🎉 NOTENLESE-ENTDECKER! 🎉", "Du meisterst Linien, Zwischenräume, Schritte, Sprünge und Melodieverläufe wie ein Profi!");
@@ -411,12 +400,11 @@ function starteKap4Boss() {
     }
 
     const akt = fragen.at(idx);
-    const herzen = "❤️".repeat(leben) + "🤍".repeat(3 - leben);
 
     if (akt.typ === "lz") {
       document.getElementById("main-content").innerHTML = `
         <div class="card" style="text-align:center;">
-          <div class="quiz-meta"><span>👑 Boss-Challenge ${idx + 1} / ${fragen.length}</span><span>${herzen}</span></div>
+          <div class="quiz-meta"><span>👑 Boss-Challenge</span><span>${idx + 1} / ${fragen.length}</span></div>
           ${baueNotensystemSVG(Array.of({ stufe: akt.stufe, farbe: "#4f46e5", border: "#312e81" }))}
           <p class="quiz-hint">${hinweis || "Linie oder Zwischenraum?"}</p>
           <div class="answer-grid" style="grid-template-columns:1fr 1fr; margin-top:16px;">
@@ -431,7 +419,7 @@ function starteKap4Boss() {
       );
       document.getElementById("main-content").innerHTML = `
         <div class="card" style="text-align:center;">
-          <div class="quiz-meta"><span>👑 Boss-Challenge ${idx + 1} / ${fragen.length}</span><span>${herzen}</span></div>
+          <div class="quiz-meta"><span>👑 Boss-Challenge</span><span>${idx + 1} / ${fragen.length}</span></div>
           ${baueNotensystemSVG(noten)}
           <p class="quiz-hint">${hinweis || "Schritt oder Doppelschritt?"}</p>
           <div class="answer-grid" style="grid-template-columns:1fr 1fr; margin-top:16px;">
@@ -446,7 +434,7 @@ function starteKap4Boss() {
       );
       document.getElementById("main-content").innerHTML = `
         <div class="card" style="text-align:center;">
-          <div class="quiz-meta"><span>👑 Boss-Challenge ${idx + 1} / ${fragen.length}</span><span>${herzen}</span></div>
+          <div class="quiz-meta"><span>👑 Boss-Challenge</span><span>${idx + 1} / ${fragen.length}</span></div>
           ${baueNotensystemSVG(noten)}
           <p class="quiz-hint">${hinweis || "Ist die 2. Note höher, tiefer oder gleich?"}</p>
           <div class="answer-grid" style="grid-template-columns:repeat(3, 1fr); margin-top:16px;">
@@ -463,7 +451,7 @@ function starteKap4Boss() {
       }));
       document.getElementById("main-content").innerHTML = `
         <div class="card" style="text-align:center;">
-          <div class="quiz-meta"><span>👑 Boss-Challenge ${idx + 1} / ${fragen.length}</span><span>${herzen}</span></div>
+          <div class="quiz-meta"><span>👑 Boss-Challenge</span><span>${idx + 1} / ${fragen.length}</span></div>
           ${baueNotensystemSVG(noten)}
           <p class="quiz-hint">${hinweis || "Wohin bewegt sich diese Melodie?"}</p>
           <div class="answer-grid" style="grid-template-columns:repeat(3, 1fr); margin-top:16px;">
@@ -478,57 +466,31 @@ function starteKap4Boss() {
   window.checkKap4BossLZ = (wahl) => {
     const akt = fragen.at(idx);
     klavierAudio.spieleMidi(NOTEN_STUFEN[akt.stufe].midi);
-    if (wahl === akt.istLinie) {
-      idx++;
-      render("Volltreffer! ✅");
-    } else {
-      leben--;
-      klavierAudio.spieleQuietsch();
-      render("Daneben – 1 Herz verloren!");
-    }
+    if (wahl === akt.istLinie) { idx++; render("Volltreffer! ✅"); }
+    else { klavierAudio.spieleQuietsch(); }
   };
 
   window.checkKap4BossSD = (wahl) => {
     const akt = fragen.at(idx);
     klavierAudio.spieleMidi(NOTEN_STUFEN[akt.n1].midi, 0.4);
     setTimeout(() => klavierAudio.spieleMidi(NOTEN_STUFEN[akt.n2].midi, 0.7), 220);
-    if (wahl === akt.antwort) {
-      idx++;
-      render("Volltreffer! ✅");
-    } else {
-      leben--;
-      klavierAudio.spieleQuietsch();
-      render("Daneben – 1 Herz verloren!");
-    }
+    if (wahl === akt.antwort) { idx++; render("Volltreffer! ✅"); }
+    else { klavierAudio.spieleQuietsch(); }
   };
 
   window.checkKap4BossGHT = (wahl) => {
     const akt = fragen.at(idx);
     klavierAudio.spieleMidi(NOTEN_STUFEN[akt.n1].midi, 0.4);
     setTimeout(() => klavierAudio.spieleMidi(NOTEN_STUFEN[akt.n2].midi, 0.7), 220);
-    if (wahl === akt.antwort) {
-      idx++;
-      render("Volltreffer! ✅");
-    } else {
-      leben--;
-      klavierAudio.spieleQuietsch();
-      render("Daneben – 1 Herz verloren!");
-    }
+    if (wahl === akt.antwort) { idx++; render("Volltreffer! ✅"); }
+    else { klavierAudio.spieleQuietsch(); }
   };
 
   window.checkKap4BossMel = (wahl) => {
     const akt = fragen.at(idx);
-    akt.stufen.forEach((st, i) => {
-      setTimeout(() => klavierAudio.spieleMidi(NOTEN_STUFEN[st].midi, 0.4), i * 200);
-    });
-    if (wahl === akt.antwort) {
-      idx++;
-      render("Volltreffer! ✅");
-    } else {
-      leben--;
-      klavierAudio.spieleQuietsch();
-      render("Daneben – 1 Herz verloren!");
-    }
+    akt.stufen.forEach((st, i) => setTimeout(() => klavierAudio.spieleMidi(NOTEN_STUFEN[st].midi, 0.4), i * 200));
+    if (wahl === akt.antwort) { idx++; render("Volltreffer! ✅"); }
+    else { klavierAudio.spieleQuietsch(); }
   };
   render();
 }
