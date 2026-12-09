@@ -2,34 +2,34 @@
 // HERZEN.JS – 3-Herzen-System, Anti-Drücker & Anti-Spicker
 // =========================================================
 // iPad-Touch-Schutz: verhindert Kopieren-Menü, Lupe & Text-Markierung beim Drücken & Halten
-  if (!document.getElementById("msam-ipad-touch-fix")) {
-    const st = document.createElement("style");
-    st.id = "msam-ipad-touch-fix";
-    st.textContent = `
-      button, .answer-btn, .stamm-card, .msam-klaviatur-wrapper, [onclick], [onpointerdown] {
-        -webkit-user-select: none !important;
-        user-select: none !important;
-        -webkit-touch-callout: none !important;
-        touch-action: manipulation !important;
-      }
-      button[onpointerdown] {
-        touch-action: none !important;
-      }
-    `;
-    document.head.appendChild(st);
+if (!document.getElementById("msam-ipad-touch-fix")) {
+  const st = document.createElement("style");
+  st.id = "msam-ipad-touch-fix";
+  st.textContent = `
+    button, .answer-btn, .stamm-card, .msam-klaviatur-wrapper, [onclick], [onpointerdown] {
+      -webkit-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+      touch-action: manipulation !important;
+    }
+    button[onpointerdown] {
+      touch-action: none !important;
+    }
+  `;
+  document.head.appendChild(st);
 
-    document.addEventListener("contextmenu", function (e) {
-      if (e.target.closest("button, .msam-klaviatur-wrapper, [onpointerdown]")) {
-        e.preventDefault();
-      }
-    }, { passive: false });
+  document.addEventListener("contextmenu", function (e) {
+    if (e.target.closest("button, .msam-klaviatur-wrapper, [onpointerdown]")) {
+      e.preventDefault();
+    }
+  }, { passive: false });
 
-    document.addEventListener("selectstart", function (e) {
-      if (e.target.closest("button, .msam-klaviatur-wrapper, [onpointerdown]")) {
-        e.preventDefault();
-      }
-    }, { passive: false });
-  }
+  document.addEventListener("selectstart", function (e) {
+    if (e.target.closest("button, .msam-klaviatur-wrapper, [onpointerdown]")) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+}
 
 (function () {
   const STANDARD_HERZEN = 3;
@@ -41,11 +41,28 @@
     maxLeben: STANDARD_HERZEN,
     leben: STANDARD_HERZEN,
     istBoss: false,
+    istMemory: false,
     startFn: "",
     kapitelId: null,
     gesperrtBis: 0,
     letzterAbzug: 0
   };
+
+  function pruefeObMemory(onclickCode, gefSpiel, btnText) {
+    const titel = gefSpiel && gefSpiel.titel ? gefSpiel.titel : "";
+    const text = `${onclickCode} ${titel} ${btnText || ""}`.toLowerCase();
+    return text.includes("memory");
+  }
+
+  function istMemoryImDOM() {
+    const main = document.getElementById("main-content");
+    if (!main) return false;
+    const kopf = main.querySelector("h1, h2, .k8-badge, .badge, .quiz-meta");
+    if (kopf && (kopf.innerText || "").toLowerCase().includes("memory")) {
+      return true;
+    }
+    return false;
+  }
 
   function pruefeObBoss(onclickCode, gefSpiel, gefKapitel) {
     if (gefKapitel && Array.isArray(gefKapitel.spiele) && gefKapitel.spiele.length > 0) {
@@ -92,7 +109,6 @@
       hint.dataset.msamBereinigt = "1";
     });
   }
-
   document.addEventListener(
     "click",
     function (e) {
@@ -116,10 +132,20 @@
           }
         }
 
+        // Memory-Spiele von der 3-Herzen-Regel ausnehmen
+        if (pruefeObMemory(onclickCode, gefSpiel, btn.innerText)) {
+          window._msamHerzen.aktiv = false;
+          window._msamHerzen.istMemory = true;
+          const alteBar = document.getElementById("msam-herzen-bar");
+          if (alteBar) alteBar.remove();
+          return;
+        }
+
         const bossModus = pruefeObBoss(onclickCode, gefSpiel, gefKapitel);
         const startLeben = bossModus ? BOSS_HERZEN : STANDARD_HERZEN;
 
         window._msamHerzen.aktiv = true;
+        window._msamHerzen.istMemory = false;
         window._msamHerzen.istBoss = bossModus;
         window._msamHerzen.maxLeben = startLeben;
         window._msamHerzen.leben = startLeben;
@@ -136,7 +162,7 @@
       }
 
       const h = window._msamHerzen;
-      if (h.aktiv && h.leben > 0) {
+      if (h.aktiv && !h.istMemory && h.leben > 0) {
         const istErlaubterButton =
           onclickCode.startsWith("zeige") ||
           onclickCode.startsWith("starteKap") ||
@@ -158,9 +184,10 @@
     },
     true
   );
+
   window.msamHerzAbziehen = function () {
     const h = window._msamHerzen;
-    if (!h.aktiv || h.leben <= 0) return;
+    if (!h.aktiv || h.istMemory || istMemoryImDOM() || h.leben <= 0) return;
 
     const jetzt = Date.now();
     if (jetzt - h.letzterAbzug < 500) return;
@@ -178,6 +205,15 @@
     const h = window._msamHerzen;
     const main = document.getElementById("main-content");
     if (!main || !h.aktiv) return;
+
+    // Falls ein Memory im DOM erkannt wird, Herzen sofort deaktivieren & entfernen
+    if (h.istMemory || istMemoryImDOM()) {
+      h.aktiv = false;
+      h.istMemory = true;
+      const alteBar = document.getElementById("msam-herzen-bar");
+      if (alteBar) alteBar.remove();
+      return;
+    }
 
     if (main.querySelector(".hero-box")) {
       h.aktiv = false;
@@ -220,9 +256,9 @@
     `;
   }
 
-
   function zeigeGameOver() {
     const h = window._msamHerzen;
+    if (h.istMemory || istMemoryImDOM()) return;
     h.aktiv = false;
     const main = document.getElementById("main-content");
     if (!main) return;
@@ -285,6 +321,14 @@
     }
 
     if (window._msamHerzen.aktiv) {
+      if (window._msamHerzen.istMemory || istMemoryImDOM()) {
+        window._msamHerzen.aktiv = false;
+        window._msamHerzen.istMemory = true;
+        const alteBar = document.getElementById("msam-herzen-bar");
+        if (alteBar) alteBar.remove();
+        return;
+      }
+
       if (!document.getElementById("msam-herzen-bar")) {
         zeichneHerzLeiste();
       }
