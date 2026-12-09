@@ -1,6 +1,35 @@
 // =========================================================
 // HERZEN.JS – 3-Herzen-System, Anti-Drücker & Anti-Spicker
 // =========================================================
+// iPad-Touch-Schutz: verhindert Kopieren-Menü, Lupe & Text-Markierung beim Drücken & Halten
+  if (!document.getElementById("msam-ipad-touch-fix")) {
+    const st = document.createElement("style");
+    st.id = "msam-ipad-touch-fix";
+    st.textContent = `
+      button, .answer-btn, .stamm-card, .msam-klaviatur-wrapper, [onclick], [onpointerdown] {
+        -webkit-user-select: none !important;
+        user-select: none !important;
+        -webkit-touch-callout: none !important;
+        touch-action: manipulation !important;
+      }
+      button[onpointerdown] {
+        touch-action: none !important;
+      }
+    `;
+    document.head.appendChild(st);
+
+    document.addEventListener("contextmenu", function (e) {
+      if (e.target.closest("button, .msam-klaviatur-wrapper, [onpointerdown]")) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    document.addEventListener("selectstart", function (e) {
+      if (e.target.closest("button, .msam-klaviatur-wrapper, [onpointerdown]")) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+  }
 
 (function () {
   const STANDARD_HERZEN = 3;
