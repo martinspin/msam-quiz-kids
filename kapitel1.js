@@ -191,7 +191,7 @@ function starteKap1StammOderNicht() {
   window.checkStamm = (wahl) => {
     const akt = karten[idx];
     if (wahl === akt.istStamm) {
-      if (akt.istStamm) klavierAudio.spieleMidi(STAMM_KAERTCHEN[akt.buchstabe].midi); else klavierAudio.spieleQuietsch();
+      if (akt.istStamm) klavierAudio.spieleMidi(STAMM_KAERTCHEN[akt.buchstabe].midi); else klavierAudio.spieleErfolg();
       idx++; render("Richtig erkannt! Weiter geht’s:");
     } else { klavierAudio.spieleFehler(); render(`Nicht ganz – Tipp: ${akt.tipp}`); }
   };
