@@ -50,7 +50,7 @@ const KAP2_INTROS = {
     titel: "3.6 Boss-Challenge: Klaviertasten-Meister",
     icon: "👑",
     farbe: "#e11d48",
-    text: "Im Finale treten <b>alle 7 weissen Tasten</b> und <b>Nachbar-Pfeile (⬅️ / ➡️)</b> gemischt an. Du hast <b>3 Herzen</b> – nutze die Zwillinge und Drillinge zur Orientierung!",
+    text: "Im Finale treten <b>alle 7 weissen Tasten</b> und <b>Nachbar-Pfeile (⬅️ / ➡️)</b> gemischt an. In der Boss-Challenge zählt jeder Treffer – nutze die Zwillinge und Drillinge zur Orientierung!",
     merksatz: "💡 <b>Boss-Tipp:</b> Nicht raten! Checke kurz: Zwilling (C-D-E) oder Drilling (F-G-A-H)? Dann sitzt jeder Treffer.",
     highlight: Array.of(),
     zeigeNamen: true
@@ -112,7 +112,6 @@ function starteKap2Spiel(nummer) {
   if (nummer === 5) zeigeKap2Intro(5, starteKap2Nachbarn);
   if (nummer === 6) zeigeKap2Intro(6, starteKap2Boss);
 }
-
 // 3.1 Zwillinge (2 schwarze Tasten) und Drillinge (3 schwarze Tasten) – 10 zufällige Runden
 function starteKap2ZwillingeDrillinge() {
   const runden = mischeZufallKap2(Array.of(
@@ -407,7 +406,7 @@ function starteKap2Nachbarn() {
   render();
 }
 
-// 3.6 Boss-Challenge: Klaviertasten – 12 zufällige Runden (mit buntem Kärtchen & Nachbar-Pfeil)
+// 3.6 Boss-Challenge: Klaviertasten – 12 zufällige Runden (1 Herz über herzen.js)
 function starteKap2Boss() {
   const fragen = mischeZufallKap2(Array.of(
     { modus: "taste",   ton: "D", highlight: Array.of(),   zielMidis: Array.of(50, 62) },
@@ -424,19 +423,8 @@ function starteKap2Boss() {
     { modus: "nachbar", richtung: "rechts", highlight: Array.of(60), zielMidi: 62, zielName: "D" }
   ));
   let idx = 0;
-  let leben = 3;
 
   const render = (hinweis = "") => {
-    if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `
-        <div class="card" style="text-align:center; padding:32px;">
-          <div style="font-size:52px;">💔</div>
-          <h2>Fast geschafft!</h2>
-          <p class="quiz-hint" style="margin:10px 0 20px;">Alle 3 Herzen aufgebraucht – versuche es gleich noch einmal!</p>
-          <button class="btn-primary" onclick="starteKap2Boss(true)">Boss-Challenge neu starten</button>
-        </div>`;
-      return;
-    }
     if (idx >= fragen.length) {
       if (typeof starteFanfareUndKonfetti === "function") starteFanfareUndKonfetti();
       abschliessenSpiel("kap2_6", 250, "🎉 KLAVIERTASTEN-MEISTER! 🎉", "Du kennst jede einzelne Taste blind – geniesse die Fanfare!");
@@ -444,7 +432,6 @@ function starteKap2Boss() {
     }
 
     const akt = fragen.at(idx);
-    const herzen = "❤️".repeat(leben) + "🤍".repeat(3 - leben);
 
     if (akt.modus === "nachbar") {
       const pfeilBox = akt.richtung === "rechts"
@@ -454,7 +441,7 @@ function starteKap2Boss() {
 
       document.getElementById("main-content").innerHTML = `
         <div class="card" style="text-align:center;">
-          <div class="quiz-meta"><span>👑 Boss-Challenge ${idx + 1} / ${fragen.length}</span><span>${herzen}</span></div>
+          <div class="quiz-meta"><span>👑 Boss-Challenge</span><span>${idx + 1} / ${fragen.length}</span></div>
           <div style="margin:6px 0 8px;">${pfeilBox}</div>
           <p class="quiz-hint">${text}</p>
           <div id="kb-kap2-6" style="margin:14px 0;"></div>
@@ -472,7 +459,7 @@ function starteKap2Boss() {
       const text = hinweis || "Drücke diese Taste auf dem Klavier!";
       document.getElementById("main-content").innerHTML = `
         <div class="card" style="text-align:center;">
-          <div class="quiz-meta"><span>👑 Boss-Challenge ${idx + 1} / ${fragen.length}</span><span>${herzen}</span></div>
+          <div class="quiz-meta"><span>👑 Boss-Challenge</span><span>${idx + 1} / ${fragen.length}</span></div>
           <div style="display:flex; justify-content:center; margin:6px 0 8px;">
             ${baueKaertchenHTML(akt.ton)}
           </div>
@@ -491,9 +478,7 @@ function starteKap2Boss() {
             idx++;
             render("Volltreffer! ✅");
           } else {
-            leben--;
             klavierAudio.spieleQuietsch();
-            render("Daneben – 1 Herz verloren! Schau auf Zwillinge und Drillinge!");
           }
         }
       });
@@ -507,9 +492,7 @@ function starteKap2Boss() {
       idx++;
       render("Volltreffer! ✅");
     } else {
-      leben--;
       klavierAudio.spieleQuietsch();
-      render("Daneben – 1 Herz verloren! Schau genau auf den Pfeil neben der gelben Taste!");
     }
   };
   render();
