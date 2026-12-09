@@ -162,13 +162,14 @@
       return;
     }
 
-    const alterBar = document.getElementById("msam-herzen-bar");
-    if (!alterBar && (main.innerHTML || "").includes("❤️❤️❤️")) {
-      h.aktiv = false;
-      return;
-    }
+    // Alte eigene 3-Herzen-Anzeige aus frühen Kapiteln automatisch ausblenden
+    main.querySelectorAll(".quiz-meta span").forEach((sp) => {
+      if ((sp.textContent || "").includes("❤️") || (sp.textContent || "").includes("🤍")) {
+        sp.style.display = "none";
+      }
+    });
 
-    let bar = alterBar;
+    let bar = document.getElementById("msam-herzen-bar");
     if (!bar) {
       bar = document.createElement("div");
       bar.id = "msam-herzen-bar";
@@ -189,6 +190,7 @@
       <div style="font-size:22px; letter-spacing:3px;">${"❤️".repeat(volle)}${"🖤".repeat(leere)}</div>
     `;
   }
+
 
   function zeigeGameOver() {
     const h = window._msamHerzen;
