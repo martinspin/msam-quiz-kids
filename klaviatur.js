@@ -89,7 +89,6 @@ function baueKlaviatur(containerId, optionen = {}) {
     user-select: none;
     box-sizing: border-box;
   `;
-
   weisseMidis.forEach((midi, index) => {
     const leuchtet = highlightMidis.includes(midi);
     const istSchlossC = midi === 60;
@@ -114,9 +113,12 @@ function baueKlaviatur(containerId, optionen = {}) {
       z-index: 1;
     `;
 
-    if (zeigeNotennamen) {
+    if (zeigeNotennamen && !verbergeCAnker) {
       const label = istSchlossC ? "c'" : notenNamen.at(midi % 12);
       taste.innerHTML = `<span style="font-size:13px; font-weight:800; color:${istSchlossC ? "#e11d48" : "#475569"};">${label}</span>`;
+    } else if (zeigeNotennamen && verbergeCAnker) {
+      const label = notenNamen.at(midi % 12);
+      taste.innerHTML = `<span style="font-size:13px; font-weight:800; color:#475569;">${label}</span>`;
     } else if (istSchlossC && !verbergeCAnker) {
       taste.innerHTML = `<span style="font-size:11px; font-weight:900; color:#e11d48; background:#ffe4e6; border:1px solid #fda4af; border-radius:999px; padding:1px 6px; line-height:1.2; pointer-events:none;">c'</span>`;
     }
@@ -158,6 +160,7 @@ function baueKlaviatur(containerId, optionen = {}) {
   container.innerHTML = "";
   container.appendChild(wrapper);
 }
+
 // =========================================================
 // Automatischer Umwandler: Ersetzt alte SVG-Klaviaturen durch baueKlaviatur()
 // =========================================================
