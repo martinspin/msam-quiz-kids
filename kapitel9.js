@@ -547,12 +547,11 @@ function starteKap9OhrwurmMelodien() {
         <button type="button" class="answer-btn" style="background:#e0f2fe; border-color:#0284c7; color:#0c4a6e; font-size:15px; padding:8px 16px;"
                 onclick="kap9MelodieVorspielen()">🔊 Melodie anhören</button>
         <p class="quiz-hint">${hinweis || mel.tipp}</p>
-        ${baueKap9KlangKlaviatur({
-          onSchwarzClick: "kap9MelodieTaste",
-          onWeissClick: "kap9MelodieTaste",
-          markierteWeisse: !zielTon.endsWith("is") ? zielTon : "",
-          markierteSchwarze: zielTon.endsWith("is") ? Array.of(zielTon) : Array.of()
-        })}
+     ${baueKap9KlangKlaviatur({
+       onSchwarzClick: "kap9MelodieTaste",
+       onWeissClick: "kap9MelodieTaste"
+     })}
+
       </div>`;
   };
 
