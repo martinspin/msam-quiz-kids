@@ -198,24 +198,24 @@
     titel: "Kapitel 9: Schwarze Tasten & Kreuz",
     icon: "🎹",
     farbe: "#3b82f6",
-    beschreibung: "Tastatur: Cis, Dis, Fis, Gis und Ais auf dem Klavier finden",
+    beschreibung: "Tastatur: cis, dis, fis, gis und ais auf dem Klavier finden & spielen",
     intro: {
       text: "Jetzt findest du die <strong>5 Kreuz-Töne</strong> direkt auf den schwarzen Tasten des Klaviers:",
       punkte: Array.of(
-        "<strong>👯 Bei den Zwillingen:</strong> Links liegt <strong>Cis</strong> (rechts über C), rechts liegt <strong>Dis</strong> (rechts über D).",
-        "<strong>☘️ Bei den Drillingen:</strong> Links liegt <strong>Fis</strong> (über F), in der Mitte <strong>Gis</strong> (über G), rechts <strong>Ais</strong> (über A).",
+        "<strong>👯 Bei den Zwillingen:</strong> Links liegt <strong>cis</strong> (rechts über C), rechts liegt <strong>dis</strong> (rechts über D).",
+        "<strong>☘️ Bei den Drillingen:</strong> Links liegt <strong>fis</strong> (über F), in der Mitte <strong>gis</strong> (über G), rechts <strong>ais</strong> (über A).",
         "<strong>💡 Tipp:</strong> Geh von der weissen Taste einfach einen Halbtonschritt nach <strong>rechts oben</strong> zur schwarzen Taste!"
       )
     },
     spiele: Array.of(
-      { id: "kap9_1", titel: "9.1 Zwillinge & Drillinge", punkte: 100, startFn: "starteKap9Spiel(1)" },
-      { id: "kap9_2", titel: "9.2 Schwarze Tasten finden", punkte: 120, startFn: "starteKap9Spiel(2)" },
-      { id: "kap9_3", titel: "9.3 Halbton hoch zum Kreuz", punkte: 130, startFn: "starteKap9Spiel(3)" },
-      { id: "kap9_4", titel: "9.4 Tasten-Detektiv", punkte: 150, startFn: "starteKap9Spiel(4)" },
-      { id: "kap9_5", titel: "9.5 Kreuztöne spielen", punkte: 150, startFn: "starteKap9Spiel(5)" },
-      { id: "kap9_6", titel: "9.6 Tasten-Meister", punkte: 200, startFn: "starteKap9Spiel(6)" }
+      { id: "kap9_1", titel: "9.1 Das Zauber-Kreuz (♯) & Halbton-Fahrstuhl", punkte: 150, startFn: "starteKap9Spiel(1)" },
+      { id: "kap9_2", titel: "9.2 Zauber-Kreuz (+ ♯) & Edelstein-Schatzsuche", punkte: 180, startFn: "starteKap9Spiel(2)" },
+      { id: "kap9_3", titel: "9.3 Kärtchen auf schwarze Tasten ziehen", punkte: 210, startFn: "starteKap9Spiel(3)" },
+      { id: "kap9_4", titel: "9.4 Ohrwurm-Melodien mit schwarzen Tasten", punkte: 230, startFn: "starteKap9Spiel(4)" },
+      { id: "kap9_5", titel: "9.5 Boss-Challenge: Tasten-Meister", punkte: 250, startFn: "starteKap9Spiel(5)" }
     )
   },
+
   {
     id: 10,
     stufe: 2,
@@ -1865,3 +1865,47 @@ window.installiereMsamPwa = async function () {
     alert("📲 So installierst du msam quiz kids in Chrome:\n\n• Am Computer: Klicke oben rechts in der Adressleiste auf das Installieren-Symbol (⬇️) oder auf die drei Punkte (⋮) → «Speichern und teilen» → «Seite als App installieren...».\n• Auf Android: Tippe oben rechts auf die drei Punkte (⋮) → «App installieren».");
   }
 };
+// =========================================================
+// GLOBALER ZURÜCK-BUTTON IN ALLEN SPIELEN
+// =========================================================
+window._aktivesKapitelId = null;
+
+const _origZeigeKapitel = zeigeKapitel;
+zeigeKapitel = function (kapitelId) {
+  window._aktivesKapitelId = kapitelId;
+  _origZeigeKapitel(kapitelId);
+};
+
+function ergaenzeGlobalenSpielZurueckButton() {
+  const main = document.getElementById("main-content");
+  if (!main) return;
+
+  // Nicht auf Startseite, Kapitel-Übersicht oder Abschluss-Bildschirm anzeigen
+  const istStartOderUebersicht = main.querySelector(".hero-box") || main.querySelector(".chapters-grid");
+  const hatSchonZurueck = main.querySelector("[data-global-zurueck]") ||
+    Array.from(main.querySelectorAll("button")).some((b) => b.textContent.includes("← Zurück"));
+
+  if (istStartOderUebersicht || hatSchonZurueck) return;
+
+  // Nur anzeigen, wenn ein Spiel läuft (erkennbar an .quiz-meta oder .card)
+  if (!main.querySelector(".quiz-meta") && !main.querySelector(".card")) return;
+
+  const leiste = document.createElement("div");
+  leiste.setAttribute("data-global-zurueck", "1");
+  leiste.style.cssText = "margin-bottom: 12px; text-align: left;";
+
+  const zielKap = window._aktivesKapitelId;
+  leiste.innerHTML = zielKap !== null
+    ? `<button type="button" class="btn-ghost" onclick="zeigeKapitel(${zielKap})">← Zurück zum Kapitel</button>`
+    : `<button type="button" class="btn-ghost" onclick="zeigeStartseite()">← Zurück zur Übersicht</button>`;
+
+  main.insertBefore(leiste, main.firstChild);
+}
+
+const _zurueckObserver = new MutationObserver(() => {
+  ergaenzeGlobalenSpielZurueckButton();
+});
+const _mainEl = document.getElementById("main-content");
+if (_mainEl) {
+  _zurueckObserver.observe(_mainEl, { childList: true });
+}
