@@ -4,8 +4,8 @@ const AUDIO_PEGEL = {
   klavier: 0.95,       // Spieltöne beim Antippen (klar & deutlich)
   songMp3: 0.32,       // Suno-Song-Tracks in Rhythmus-Spielen (angenehm im Hintergrund)
   sprachMp3: 0.42,     // Sprachausgabe-MP3s (nicht zu laut)
-  hintergrund: 0.25,   // Menü-Hintergrundmusik
-  fanfare: 0.06        // Abschluss-Fanfare
+  hintergrund: 0.08,   // Menü-Hintergrundmusik
+  fanfare: 0.16        // Abschluss-Fanfare
 };
 
 // Passt auch Browser-Vorlesestimme (speechSynthesis) automatisch auf angenehme Lautstärke an
