@@ -321,7 +321,7 @@ function starteKap9ZauberUndSchatz() {
   render();
 }
 
-// 9.3 Kärtchen auf die schwarzen Tasten ziehen (echtes Finger-Ziehen auf iPad + Klick-Alternative)
+// 9.3 Kärtchen auf die schwarzen Tasten ziehen (stabil über alle 5 Runden auf dem iPad)
 function starteKap9KaertchenZiehen() {
   const aufgaben = mischeZufallKap9(Array.of(
     Array.of("cis", "fis"),
@@ -346,8 +346,8 @@ function starteKap9KaertchenZiehen() {
       const info = KAP9_SCHWARZE.find((s) => s.name === t);
       const istAktiv = ausgewaehltesKaertchen === t;
       return `
-        <div onpointerdown="kap9StartFingerZiehen(event, '${t}', '${info.farbe}')"
-             onclick="kap9WaehleKaertchen('${t}', true)"
+        <div ontouchstart="event.preventDefault()"
+             onpointerdown="kap9StartFingerZiehen(event, '${t}', '${info.farbe}')"
              style="padding:12px 22px; border-radius:14px; background:${info.farbe}; color:#ffffff;
                     font-weight:900; font-size:22px; cursor:grab; touch-action:none;
                     -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
@@ -375,7 +375,6 @@ function starteKap9KaertchenZiehen() {
         </div>
       </div>`;
 
-    // Tasten-Buttons mit data-ton & data-midi versehen für treffsicheres Loslassen per Finger
     const wrap = document.getElementById("kap9-drop-kb-wrap");
     if (wrap) {
       wrap.querySelectorAll("button").forEach((btn) => {
@@ -420,7 +419,17 @@ function starteKap9KaertchenZiehen() {
   window.kap9StartFingerZiehen = (ev, ton, farbe) => {
     if (ev.button && ev.button !== 0) return;
     ev.preventDefault();
+    ev.stopPropagation();
+
+    // Alte schwebende Kärtchen sicher aufräumen
+    document.querySelectorAll(".kap9-drag-geist").forEach((el) => el.remove());
+
     ausgewaehltesKaertchen = ton;
+    const quellEl = ev.currentTarget;
+    const pointerId = ev.pointerId;
+    if (quellEl && quellEl.setPointerCapture) {
+      try { quellEl.setPointerCapture(pointerId); } catch (e) {}
+    }
 
     const startX = ev.clientX;
     const startY = ev.clientY;
@@ -428,11 +437,13 @@ function starteKap9KaertchenZiehen() {
     let geist = null;
 
     const onMove = (moveEv) => {
+      if (moveEv.pointerId !== pointerId) return;
       const dx = moveEv.clientX - startX;
       const dy = moveEv.clientY - startY;
       if (!bewegt && Math.hypot(dx, dy) > 6) {
         bewegt = true;
         geist = document.createElement("div");
+        geist.className = "kap9-drag-geist";
         geist.textContent = "🏷️ " + ton;
         geist.style.cssText = `
           position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none;
@@ -449,6 +460,7 @@ function starteKap9KaertchenZiehen() {
     };
 
     const onEnd = (upEv) => {
+      if (upEv.pointerId !== pointerId) return;
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", onEnd);
       window.removeEventListener("pointercancel", onEnd);
@@ -487,6 +499,7 @@ function starteKap9KaertchenZiehen() {
   };
   render();
 }
+
 
 // 9.4 Ohrwurm-Melodien mit schwarzen Tasten spielen (8 Melodien)
 function starteKap9OhrwurmMelodien() {
