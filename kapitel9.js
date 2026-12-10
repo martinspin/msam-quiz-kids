@@ -99,7 +99,7 @@ function starteKap9Spiel(nummer) {
   if (nummer === 2) zeigeKap9Intro(2, starteKap9ZauberUndSchatz);
   if (nummer === 3) zeigeKap9Intro(3, starteKap9KaertchenZiehen);
   if (nummer === 4) zeigeKap9Intro(4, starteKap9OhrwurmMelodien);
-  if (nummer === 5 || nummer === 6) zeigeKap9Intro(5, () => starteKap9Boss(nummer));
+  if (nummer === 5) zeigeKap9Intro(5, starteKap9Boss);
 }
 
 
@@ -578,7 +578,7 @@ function starteKap9OhrwurmMelodien() {
 }
 
 // 9.5 Boss-Challenge: Schwarze-Tasten-Detektiv (10 gemischte Runden)
-function starteKap9Boss(spielNr = 5) {
+function starteKap9Boss() {
   const aufgaben = mischeZufallKap9(Array.of(
     { typ: "fehlt", fehlend: "fis", frage: "🕵️ Detektiv-Rätsel: Vier schwarze Tasten sind beschriftet – welcher Name fehlt beim «?»?" },
     { typ: "fehlt", fehlend: "cis", frage: "🕵️ Detektiv-Rätsel: Welche Zwillings-Taste trägt noch das «?»?" },
@@ -595,7 +595,7 @@ function starteKap9Boss(spielNr = 5) {
 
   const render = (hinweis = "") => {
     if (idx >= aufgaben.length) {
-    abschliessenSpiel("kap9_" + spielNr, 250, "Schwarze-Tasten-Profi! 🏆", "Du beherrschst alle 5 schwarzen Tasten und das Kreuz (♯) meisterhaft!");
+   abschliessenSpiel("kap9_5", 250, "Schwarze-Tasten-Profi! 🏆", "Du beherrschst alle 5 schwarzen Tasten und das Kreuz (♯) meisterhaft!");
       return;
     }
     const akt = aufgaben.at(idx);
