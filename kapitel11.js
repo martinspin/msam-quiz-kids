@@ -668,9 +668,20 @@
     );
     var aufgaben = zieheZehn11(musterPool), runde = 0, fb = "", fbOk = true, sperre = false;
 
+   var letztePos = -1;
     function baueOptionen(ziel) {
       var andere = mischen11(musterPool.filter(function (m) { return m.join("") !== ziel.join(""); })).slice(0, 2);
-      return mischen11(Array.of(ziel).concat(andere));
+      var gemischt = mischen11(Array.of(ziel).concat(andere));
+      var pos = gemischt.findIndex(function (m) { return m.join("") === ziel.join(""); });
+      if (pos === letztePos) {
+        var neuPos = (pos + 1) % 3;
+        var tmp = gemischt[neuPos];
+        gemischt[neuPos] = gemischt[pos];
+        gemischt[pos] = tmp;
+        pos = neuPos;
+      }
+      letztePos = pos;
+      return gemischt;
     }
     var optionen = baueOptionen(aufgaben.at(0));
 
