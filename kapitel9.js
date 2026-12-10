@@ -321,7 +321,7 @@ function starteKap9ZauberUndSchatz() {
   render();
 }
 
-// 9.3 Kärtchen auf die schwarzen Tasten ziehen (Drag & Drop + Touch-Unterstützung)
+// 9.3 Kärtchen auf die schwarzen Tasten ziehen (echtes Finger-Ziehen auf iPad + Klick-Alternative)
 function starteKap9KaertchenZiehen() {
   const aufgaben = mischeZufallKap9(Array.of(
     Array.of("cis", "fis"),
@@ -334,7 +334,7 @@ function starteKap9KaertchenZiehen() {
   let geloest = {};
   let ausgewaehltesKaertchen = "";
 
-  const render = (hinweis = "Ziehe ein Namenskärtchen auf die passende schwarze Taste (oder tippe erst Kärtchen, dann Taste)!") => {
+  const render = (hinweis = "Ziehe ein Kärtchen mit dem Finger auf die schwarze Taste (oder tippe Kärtchen & Taste nacheinander an)!") => {
     if (rundeIdx >= aufgaben.length) {
       abschliessenSpiel("kap9_3", 210, "Tasten-Beschrifter-Profi! 🏷️", "Alle 5 schwarzen Tasten sitzen wie angegossen!");
       return;
@@ -346,11 +346,11 @@ function starteKap9KaertchenZiehen() {
       const info = KAP9_SCHWARZE.find((s) => s.name === t);
       const istAktiv = ausgewaehltesKaertchen === t;
       return `
-        <div draggable="true"
-             ondragstart="event.dataTransfer.setData('text/plain', '${t}'); kap9WaehleKaertchen('${t}', false);"
+        <div onpointerdown="kap9StartFingerZiehen(event, '${t}', '${info.farbe}')"
              onclick="kap9WaehleKaertchen('${t}', true)"
              style="padding:12px 22px; border-radius:14px; background:${info.farbe}; color:#ffffff;
-                    font-weight:900; font-size:22px; cursor:grab; user-select:none;
+                    font-weight:900; font-size:22px; cursor:grab; touch-action:none;
+                    -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
                     border:3px solid ${istAktiv ? "#0f172a" : "#ffffff"};
                     transform:${istAktiv ? "scale(1.1)" : "scale(1)"};
                     box-shadow:0 4px 10px rgba(0,0,0,0.2);">
@@ -365,13 +365,28 @@ function starteKap9KaertchenZiehen() {
         <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; min-height:62px; margin:10px 0;">
           ${kaertchenHTML}
         </div>
-        ${baueKap9KlangKlaviatur({
-          onSchwarzClick: "kap9KlickAufDropTaste",
-          markierteSchwarze: Object.keys(geloest),
-          labelsAufSchwarz: geloest,
-          dropModus: true
-        })}
+        <div id="kap9-drop-kb-wrap">
+          ${baueKap9KlangKlaviatur({
+            onSchwarzClick: "kap9KlickAufDropTaste",
+            markierteSchwarze: Object.keys(geloest),
+            labelsAufSchwarz: geloest,
+            dropModus: true
+          })}
+        </div>
       </div>`;
+
+    // Tasten-Buttons mit data-ton & data-midi versehen für treffsicheres Loslassen per Finger
+    const wrap = document.getElementById("kap9-drop-kb-wrap");
+    if (wrap) {
+      wrap.querySelectorAll("button").forEach((btn) => {
+        const oc = btn.getAttribute("onclick") || "";
+        const m = oc.match(/kap9KlickAufDropTaste\('([^']+)',\s*(\d+)\)/);
+        if (m) {
+          btn.dataset.kap9Ton = m[1];
+          btn.dataset.kap9Midi = m[2];
+        }
+      });
+    }
   };
 
   const pruefeZuordnung = (kaertchen, tasteName, midi) => {
@@ -402,6 +417,62 @@ function starteKap9KaertchenZiehen() {
     }
   };
 
+  window.kap9StartFingerZiehen = (ev, ton, farbe) => {
+    if (ev.button && ev.button !== 0) return;
+    ev.preventDefault();
+    ausgewaehltesKaertchen = ton;
+
+    const startX = ev.clientX;
+    const startY = ev.clientY;
+    let bewegt = false;
+    let geist = null;
+
+    const onMove = (moveEv) => {
+      const dx = moveEv.clientX - startX;
+      const dy = moveEv.clientY - startY;
+      if (!bewegt && Math.hypot(dx, dy) > 6) {
+        bewegt = true;
+        geist = document.createElement("div");
+        geist.textContent = "🏷️ " + ton;
+        geist.style.cssText = `
+          position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none;
+          padding: 12px 22px; border-radius: 14px; background: ${farbe}; color: #fff;
+          font-weight: 900; font-size: 22px; border: 3px solid #0f172a;
+          box-shadow: 0 10px 24px rgba(0,0,0,0.35); transform: translate(-50%, -50%) scale(1.08);
+        `;
+        document.body.appendChild(geist);
+      }
+      if (geist) {
+        geist.style.left = moveEv.clientX + "px";
+        geist.style.top = moveEv.clientY + "px";
+      }
+    };
+
+    const onEnd = (upEv) => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onEnd);
+      window.removeEventListener("pointercancel", onEnd);
+      if (geist) geist.remove();
+
+      if (!bewegt) {
+        render(`Kärtchen «${ton}» gewählt – tippe jetzt die passende schwarze Taste an!`);
+        return;
+      }
+
+      const zielEl = document.elementFromPoint(upEv.clientX, upEv.clientY);
+      const tasteBtn = zielEl && zielEl.closest("button[data-kap9-ton]");
+      if (tasteBtn) {
+        pruefeZuordnung(ton, tasteBtn.dataset.kap9Ton, parseInt(tasteBtn.dataset.kap9Midi, 10));
+      } else {
+        render(`Kärtchen «${ton}» direkt über einer schwarzen Taste loslassen!`);
+      }
+    };
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onEnd);
+    window.addEventListener("pointercancel", onEnd);
+  };
+
   window.kap9WaehleKaertchen = (ton, neuZeichnen) => {
     ausgewaehltesKaertchen = ton;
     if (neuZeichnen) render(`Kärtchen «${ton}» gewählt – tippe jetzt die passende schwarze Taste an!`);
@@ -416,6 +487,7 @@ function starteKap9KaertchenZiehen() {
   };
   render();
 }
+
 // 9.4 Ohrwurm-Melodien mit schwarzen Tasten spielen (8 Melodien)
 function starteKap9OhrwurmMelodien() {
   const melodien = Array.of(
