@@ -144,6 +144,25 @@
       "</style>"
     );
   }
+    function zeichneNoten10(boxId, opts) {
+    var kopie = Object.assign({}, opts);
+    if (Array.isArray(opts.noten)) {
+      kopie.noten = opts.noten.map(function (n) {
+        var neu = Object.assign({}, n);
+        if (neu.kreuz) {
+          neu.vorzeichen = kreuzSymbol;
+          if (neu.kreuzStufe !== undefined) {
+            neu.vorzeichenStufe = neu.kreuzStufe;
+          }
+        }
+        return neu;
+      });
+    }
+    if (typeof renderNotenSystem === "function") {
+      renderNotenSystem(boxId, kopie);
+    }
+  }
+
   // 10.1 Das Kreuz vor der Note (5 Lernkarten: cis', dis', fis', gis', ais')
   function starteKap10Spiel1() {
     var idx = 0, aktiv = false;
@@ -174,7 +193,7 @@
           '</div>' +
         '</div>';
 
-      renderNotenSystem("k10-notenbox", {
+      zeichneNoten10("k10-notenbox", {
         schluessel: "violin",
         noten: Array.of({ stufe: n.stufe, farbe: aktiv ? "#7c3aed" : "#1e293b", label: aktiv ? n.kreuzName : n.name, kreuz: aktiv, mitHals: true })
       });
@@ -219,7 +238,7 @@
           '</div>' +
         '</div>';
 
-      renderNotenSystem("k10-notenbox", {
+      zeichneNoten10("k10-notenbox", {
         schluessel: "violin",
         noten: Array.of({ stufe: ziel.stufe, farbe: "#1e293b", kreuz: true, kreuzStufe: kreuzStufe, mitHals: true })
       });
@@ -303,7 +322,7 @@
           '</div>' +
         '</div>';
 
-      renderNotenSystem("k10-notenbox", { schluessel: "violin", noten: exp.noten, taktstrichNach: exp.taktstrichNach });
+      zeichneNoten10("k10-notenbox", { schluessel: "violin", noten: exp.noten, taktstrichNach: exp.taktstrichNach });
 
       document.getElementById("k10-hear").onclick = function () {
         gehoert.splice(idx, 1, true);
@@ -353,7 +372,7 @@
           '</div>' +
         '</div>';
 
-      renderNotenSystem("k10-notenbox", { schluessel: "violin", noten: anzeigeNoten, taktstrichNach: akt.taktstrichNach });
+      zeichneNoten10("k10-notenbox", { schluessel: "violin", noten: anzeigeNoten, taktstrichNach: akt.taktstrichNach });
 
       container.querySelectorAll(".nr-note-item").forEach(function (el) {
         el.onclick = function () {
@@ -431,7 +450,7 @@
           '</div>' +
         '</div>';
 
-      renderNotenSystem("k10-notenbox", { schluessel: "violin", noten: Array.of({ stufe: ziel.stufe, kreuz: true, farbe: "#7c3aed", mitHals: true }) });
+      zeichneNoten10("k10-notenbox", { schluessel: "violin", noten: Array.of({ stufe: ziel.stufe, kreuz: true, farbe: "#7c3aed", mitHals: true }) });
 
       container.querySelectorAll(".k10-key").forEach(function (btn) {
         btn.onclick = function () {
@@ -491,7 +510,7 @@
           '</div>' +
         '</div>';
 
-      renderNotenSystem("k10-notenbox", { schluessel: "violin", noten: anzeige, taktstrichNach: mel.taktstrichNach });
+      zeichneNoten10("k10-notenbox", { schluessel: "violin", noten: anzeige, taktstrichNach: mel.taktstrichNach });
 
       container.querySelectorAll(".k10-key").forEach(function (btn) {
         btn.onclick = function () {
@@ -542,7 +561,7 @@
       '</div>';
 
     if (typeof renderNotenSystem === "function") {
-      renderNotenSystem("k10-intro-notenbox", {
+      zeichneNoten10("k10-intro-notenbox", {
         schluessel: "violin",
         noten: info.noten,
         taktstrichNach: info.taktstrichNach !== undefined ? info.taktstrichNach : null
