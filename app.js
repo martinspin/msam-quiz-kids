@@ -1909,3 +1909,44 @@ const _mainEl = document.getElementById("main-content");
 if (_mainEl) {
   _zurueckObserver.observe(_mainEl, { childList: true });
 }
+// =========================================================
+// GLOBALER VORZEICHEN-FIX (sharp.svg / flat.svg / natural.svg)
+// =========================================================
+function ersetzeVorzeichenBilderGlobal() {
+  const main = document.getElementById("main-content");
+  if (!main) return;
+
+  const map = {
+    "sharp.svg": { zeichen: "♯", dx: 9, dy: 39 },
+    "flat.svg": { zeichen: "♭", dx: 12, dy: 43 },
+    "natural.svg": { zeichen: "♮", dx: 9, dy: 39 }
+  };
+
+  main.querySelectorAll("svg image").forEach((img) => {
+    const href = img.getAttribute("href") || img.getAttribute("xlink:href") || "";
+    const datei = href.split("/").pop();
+    const info = map[datei];
+    if (!info) return;
+
+    const x = parseFloat(img.getAttribute("x") || "0") + info.dx;
+    const y = parseFloat(img.getAttribute("y") || "0") + info.dy;
+
+    const txt = document.createElementNS("http://w3.org", "text");
+    txt.setAttribute("x", x.toFixed(1));
+    txt.setAttribute("y", y.toFixed(1));
+    txt.setAttribute("text-anchor", "middle");
+    txt.setAttribute("font-size", "34");
+    txt.setAttribute("font-weight", "900");
+    txt.setAttribute("fill", "#1e293b");
+    txt.textContent = info.zeichen;
+
+    img.replaceWith(txt);
+  });
+}
+
+if (typeof _zurueckObserver !== "undefined" && _mainEl) {
+  const _vorzeichenObserver = new MutationObserver(() => {
+    ersetzeVorzeichenBilderGlobal();
+  });
+  _vorzeichenObserver.observe(_mainEl, { childList: true, subtree: true });
+}
