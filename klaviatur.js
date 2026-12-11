@@ -63,7 +63,9 @@ function baueKlaviatur(containerId, optionen = {}) {
   }
 
   const verbergeCAnker =
-    aktiveStartFn.startsWith("starteKap2Spiel") || istTastenSuchAufgabe();
+    aktiveStartFn.startsWith("starteKap2Spiel") ||
+    aktiveStartFn.startsWith("starteKap14") ||
+    istTastenSuchAufgabe();
 
   const schwarzeReste = Array.of(1, 3, 6, 8, 10);
   const notenNamen = Array.of("C", "Cis", "D", "Dis", "E", "F", "Fis", "G", "Gis", "A", "Ais", "H");

@@ -20,7 +20,8 @@ function mischeZufallKap14(liste) {
   return kopie;
 }
 
-function baueKap14Klaviatur(callbackName) {
+function baueKap14Klaviatur(callbackName, zeigeAnker = false) {
+
   const weisseToene = Array.of(
     { ton: "c",  midi: 48 }, { ton: "d",  midi: 50 }, { ton: "e",  midi: 52 },
     { ton: "f",  midi: 53 }, { ton: "g",  midi: 55 }, { ton: "a",  midi: 57 },
@@ -37,7 +38,7 @@ function baueKap14Klaviatur(callbackName) {
     <rect x="${i * wBreite}" y="0" width="${wBreite}" height="${wHoehe}" rx="0" ry="6"
           fill="#ffffff" stroke="#1e293b" stroke-width="2" style="cursor:pointer;"
           onclick="${callbackName}('${t.ton.replace("'", "\\'")}', ${t.midi})" />
-    ${t.ton === "c'" ? `<text x="${i * wBreite + wBreite / 2}" y="${wHoehe - 12}" text-anchor="middle" font-size="15" font-weight="900" fill="#e11d48" pointer-events="none">c'</text>` : ""}
+        ${zeigeAnker && t.ton === "c'" ? `<text x="${i * wBreite + wBreite / 2}" y="${wHoehe - 12}" text-anchor="middle" font-size="15" font-weight="900" fill="#e11d48" pointer-events="none">c'</text>` : ""}
   `).join("");
 
   const schwarzeSVG = schwarzePositionen.map((s) => `
@@ -134,7 +135,8 @@ const KAP14_INTROS = {
     titel: "14.5 Linke-Hand-Melodien spielen",
     icon: "🎶",
     farbe: "#0d9488",
-    text: "Spiele <b>8 bekannte Melodien</b> im Bassschlüssel! Die Note, die gerade dran ist, leuchtet immer <b>blau</b> auf – bereits gespielte Noten werden <b>grün</b>. Weisse (leere) Notenköpfe sind Halbe Noten (2 Schläge)!",
+       text: "Spiele <b>8 bekannte Melodien</b> im Bassschlüssel! Die Note, die gerade dran ist, leuchtet immer <b>blau</b> auf – bereits gespielte Noten werden <b>grün</b>.",
+    merksatz: "💡 <b>Spiel-Tipp:</b> Orientiere dich an der <b>f-Linie</b> (zwischen den zwei Punkten) und der <b>c'-Hilfslinie</b>!",
     merksatz: "💡 <b>Spiel-Tipp:</b> Achte auf schwarze Viertelnoten (1 Schlag) und weisse Halbe Noten (2 Schläge)!",
     mitSchneemann: false
   },
@@ -324,17 +326,18 @@ function starteKap14NoteAufKlavier() {
   };
   render();
 }
-// 14.5 Linke-Hand-Melodien spielen (mit weissen Halben Noten)
+// 14.5 Linke-Hand-Melodien spielen
+// 14.5 Linke-Hand-Melodien spielen
 function starteKap14BassMelodien() {
   const melodien = Array.of(
-    { titel: "1. Der Bass-Schneemann", noten: Array.of({ ton: "f", schlaege: 1 }, { ton: "a", schlaege: 1 }, { ton: "c'", schlaege: 1 }, { ton: "a", schlaege: 1 }, { ton: "f", schlaege: 2 }) },
-    { titel: "2. Schneemann mit Hut", noten: Array.of({ ton: "f", schlaege: 1 }, { ton: "a", schlaege: 1 }, { ton: "c'", schlaege: 1 }, { ton: "d'", schlaege: 1 }, { ton: "c'", schlaege: 2 }) },
+    { titel: "1. Der Bass-Schneemann", noten: Array.of({ ton: "f", schlaege: 1 }, { ton: "a", schlaege: 1 }, { ton: "c'", schlaege: 1 }, { ton: "a", schlaege: 1 }, { ton: "f", schlaege: 1 }) },
+    { titel: "2. Schneemann mit Hut", noten: Array.of({ ton: "f", schlaege: 1 }, { ton: "a", schlaege: 1 }, { ton: "c'", schlaege: 1 }, { ton: "d'", schlaege: 1 }, { ton: "c'", schlaege: 1 }) },
     { titel: "3. Alle meine Entchen (ab g)", noten: Array.of({ ton: "g", schlaege: 1 }, { ton: "a", schlaege: 1 }, { ton: "h", schlaege: 1 }, { ton: "c'", schlaege: 1 }, { ton: "d'", schlaege: 2 }, { ton: "d'", schlaege: 2 }) },
     { titel: "4. Hänschen klein (ab d')", noten: Array.of({ ton: "d'", schlaege: 1 }, { ton: "h", schlaege: 1 }, { ton: "h", schlaege: 2 }, { ton: "c'", schlaege: 1 }, { ton: "a", schlaege: 1 }, { ton: "a", schlaege: 2 }) },
     { titel: "5. Morgen kommt der Weihnachtsmann (ab f)", noten: Array.of({ ton: "f", schlaege: 1 }, { ton: "f", schlaege: 1 }, { ton: "c'", schlaege: 1 }, { ton: "c'", schlaege: 1 }, { ton: "d'", schlaege: 1 }, { ton: "d'", schlaege: 1 }, { ton: "c'", schlaege: 2 }) },
-    { titel: "6. Auf und ab von f bis d'", noten: Array.of({ ton: "f", schlaege: 1 }, { ton: "g", schlaege: 1 }, { ton: "a", schlaege: 1 }, { ton: "h", schlaege: 1 }, { ton: "c'", schlaege: 1 }, { ton: "d'", schlaege: 2 }) },
+    { titel: "6. Auf und ab von f bis d'", noten: Array.of({ ton: "f", schlaege: 1 }, { ton: "g", schlaege: 1 }, { ton: "a", schlaege: 1 }, { ton: "h", schlaege: 1 }, { ton: "c'", schlaege: 1 }, { ton: "d'", schlaege: 1 }) },
     { titel: "7. Kuckuck ruft im Bass", noten: Array.of({ ton: "c'", schlaege: 1 }, { ton: "a", schlaege: 2 }, { ton: "c'", schlaege: 1 }, { ton: "a", schlaege: 2 }) },
-    { titel: "8. Grosses Linke-Hand-Finale", noten: Array.of({ ton: "d'", schlaege: 1 }, { ton: "c'", schlaege: 1 }, { ton: "h", schlaege: 1 }, { ton: "a", schlaege: 1 }, { ton: "g", schlaege: 1 }, { ton: "f", schlaege: 2 }) }
+    { titel: "8. Grosses Linke-Hand-Finale", noten: Array.of({ ton: "d'", schlaege: 1 }, { ton: "c'", schlaege: 1 }, { ton: "h", schlaege: 1 }, { ton: "a", schlaege: 1 }, { ton: "g", schlaege: 1 }, { ton: "f", schlaege: 1 }) }
   );
 
   let mIdx = 0, schritt = 0;
@@ -372,21 +375,13 @@ function starteKap14BassMelodien() {
       const ellipsen = svg.querySelectorAll("ellipse");
       notenObjs.forEach((n, i) => {
         if (n.schlaege === 2 && ellipsen[i]) {
-          const stroke = ellipsen[i].getAttribute("fill") || n.farbe;
-          ellipsen[i].setAttribute("fill", "#ffffff");
-          ellipsen[i].setAttribute("stroke", stroke);
-          ellipsen[i].setAttribute("stroke-width", "3");
+          ellipsen[i].setAttribute("fill", "none");
+          ellipsen[i].setAttribute("stroke", n.farbe);
+          ellipsen[i].setAttribute("stroke-width", "3.2");
         }
       });
-      // Alle waagerechten Noten- & Hilfslinien über die weissen Notenköpfe legen
-      svg.querySelectorAll("line").forEach((l) => {
-        if (l.getAttribute("y1") === l.getAttribute("y2")) {
-          svg.appendChild(l);
-        }
-      });
+
     }, 0);
-
-
   };
 
   window.checkKap14_5 = (ton, midi) => {
@@ -405,6 +400,8 @@ function starteKap14BassMelodien() {
   };
   render();
 }
+
+
 
 // 14.6 Boss-Challenge: Bassschlüssel-Meister (f bis d')
 function starteKap14Boss() {

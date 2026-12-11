@@ -97,9 +97,13 @@
     }
 
     // Echtes Kreuz (sharp.svg) wie in noten-renderer.js
-    if (noteObj.kreuz) {
-      svg += '<image href="sharp.svg" x="' + (nx - 36) + '" y="' + (y - 28.5) + '" width="18" height="57" preserveAspectRatio="xMidYMid meet" />';
-    }
+if (noteObj.kreuz) {
+  svg += '<image href="sharp.svg" x="' + (nx - 36) + '" y="' + (y - 28.5) + '" width="18" height="57" preserveAspectRatio="xMidYMid meet" />';
+}
+
+
+
+
 
     // Notenhals nach oben (alle Stufen c' bis ais' liegen unter h'=4)
     svg += '<line x1="' + (nx + 12.5) + '" y1="' + y + '" x2="' + (nx + 12.5) + '" y2="' + (y - 48) + '" stroke="#1e293b" stroke-width="3" />';
