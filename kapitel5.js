@@ -591,9 +591,16 @@ function starteKap5SongTrackEngine(cfg) {
     if (pad) pad.style.transform = "translateY(4px)";
     klavierAudio.spieleMidi(72, 3.6, 1.0);
     if (!aktiv) return;
-    const beatMs = cfg.songs.at(songIdx).bpm ? 60000 / cfg.songs.at(songIdx).bpm : (cfg.beatMs || 880);
+        const songAkt = cfg.songs.at(songIdx);
+    const beatMs = songAkt.bpm ? 60000 / songAkt.bpm : (cfg.beatMs || 880);
+    const vorlauf = songAkt.vorlauf ?? songAkt.takt;
     const aktBeat = (performance.now() - startZeit) / beatMs;
-    const k = notenListe.find((n) => n.status === "offen" && Math.abs(aktBeat - n.beat) <= 0.58);
+    const k = notenListe.find((n) => {
+      if (n.status !== "offen") return false;
+      const toleranz = n.beat === vorlauf ? 0.80 : 0.58;
+      return Math.abs(aktBeat - n.beat) <= toleranz;
+    });
+
     const msgEl = document.getElementById(cfg.msgId);
     if (!k) return;
     if (k.t === "vp") { k.status = "verpasst"; klavierAudio.spieleQuietsch(); if (msgEl) msgEl.textContent = "🤫 Bei «sch» ist Pause – nicht drücken!"; }

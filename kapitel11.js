@@ -511,11 +511,13 @@
       plan.ziele.forEach(function (z, idx) {
         if (treffer.indexOf(idx) === -1) {
           var d = Math.abs(diff - z.zeit);
-          if (d < minAbstand) { minAbstand = d; besterIdx = idx; }
+          var toleranz = z.zeit === 0 ? 380 : 320;
+          if (d <= toleranz && d < minAbstand) { minAbstand = d; besterIdx = idx; }
         }
       });
 
-      if (besterIdx !== -1 && minAbstand <= 320) {
+      if (besterIdx !== -1) {
+
         var tz = plan.ziele.at(besterIdx);
         spieleKlavierTon11(tz.midi, tz.klangSek, 0.96);
         aktivesHalten = { idx: besterIdx, ziel: tz };
@@ -618,8 +620,10 @@
       });
 
       var losMs = 4 * BEAT_MS_11;
+      startZeit = Date.now() + losMs;
       timers.push(setTimeout(function () {
-        startZeit = Date.now(); zaehlerText = "JETZT SPIELEN & AUSHALTEN!";
+        startZeit = Math.min(startZeit, Date.now()); zaehlerText = "JETZT SPIELEN & AUSHALTEN!";
+
         var cEl = document.getElementById("k11-count"); if (cEl) cEl.textContent = zaehlerText;
         for (var s = 0; s < gesamtSchlaege; s++) {
           (function (schlag) { timers.push(setTimeout(function () { spieleBandSchlag11(schlag); }, schlag * BEAT_MS_11)); })(s);
