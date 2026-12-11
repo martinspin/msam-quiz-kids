@@ -379,8 +379,9 @@
 
 
   function holeStyles11() {
-    return "<style>.k11-wrap{max-width:760px;margin:0 auto;padding:14px;text-align:center}.k11-head{display:flex;justify-content:space-between;align-items:center;background:#fff7ed;border:2px solid #f97316;border-radius:16px;padding:10px 16px;margin-bottom:12px}.k11-badge{background:#f97316;color:#fff;font-weight:800;padding:5px 12px;border-radius:999px}.k11-card{background:#fff;border:3px solid #fed7aa;border-radius:22px;padding:20px;box-shadow:0 8px 22px rgba(0,0,0,0.07)}.k11-btn{background:#f97316;color:#fff;border:none;border-radius:14px;padding:11px 20px;font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #c2410c}.k11-btn-sec{background:#ffedd5;color:#9a3412;box-shadow:0 4px 0 #fdba74}.k11-btn:disabled{opacity:0.45;cursor:not-allowed}.k11-tap{background:#ea580c;color:#fff;border:none;border-radius:999px;padding:18px 40px;font-size:1.25rem;font-weight:800;cursor:pointer;box-shadow:0 6px 0 #9a3412;user-select:none}.k11-tap.held{background:#16a34a;transform:translateY(3px);box-shadow:0 3px 0 #15803d}.k11-fb{min-height:28px;font-weight:700;font-size:1.1rem;margin-top:10px}.k11-ok{color:#059669}.k11-err{color:#dc2626}</style>";
+    return "<style>.k11-wrap{max-width:760px;margin:0 auto;padding:14px;text-align:center}.k11-head{display:flex;justify-content:space-between;align-items:center;background:#fff7ed;border:2px solid #f97316;border-radius:16px;padding:10px 16px;margin-bottom:12px}.k11-badge{background:#f97316;color:#fff;font-weight:800;padding:5px 12px;border-radius:999px}.k11-card{background:#fff;border:3px solid #fed7aa;border-radius:22px;padding:20px;box-shadow:0 8px 22px rgba(0,0,0,0.07)}.k11-btn{background:#f97316;color:#fff;border:none;border-radius:14px;padding:11px 20px;font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #c2410c}.k11-btn-sec{background:#ffedd5;color:#9a3412;box-shadow:0 4px 0 #fdba74}.k11-btn:disabled{opacity:0.45;cursor:not-allowed}.k11-tap{background:#ea580c;color:#fff;border:none;border-radius:999px;padding:18px 40px;font-size:1.25rem;font-weight:800;cursor:pointer;box-shadow:0 6px 0 #9a3412;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}.k11-tap.held{background:#16a34a;transform:translateY(3px);box-shadow:0 3px 0 #15803d}.k11-fb{min-height:28px;font-weight:700;font-size:1.1rem;margin-top:10px}.k11-ok{color:#059669}.k11-err{color:#dc2626}</style>";
   }
+
   // 11.1 Süssigkeiten-Notenwerte: lo-li & da (4 Lernkarten)
   function starteKap11Spiel1() {
     var karten = Array.of(
@@ -575,7 +576,9 @@
       pad.onpointerdown = function (e) { e.preventDefault(); this.blur(); drueckeDown(); };
       pad.onpointerup = function (e) { e.preventDefault(); lasseLos(); };
       pad.onpointerleave = function () { lasseLos(); };
+      pad.onpointercancel = function () { lasseLos(); };
     }
+
 
     window.onkeydown = function (e) {
       if ((e.code === "Space" || e.key === " ") && document.getElementById("k11-tappad")) { e.preventDefault(); if (!e.repeat) drueckeDown(); }
