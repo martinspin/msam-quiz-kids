@@ -1928,25 +1928,17 @@ function ersetzeVorzeichenBilderGlobal() {
     const info = map[datei];
     if (!info) return;
 
-    const x = parseFloat(img.getAttribute("x") || "0") + info.dx;
-    const y = parseFloat(img.getAttribute("y") || "0") + info.dy;
+    const x = (parseFloat(img.getAttribute("x") || "0") + info.dx).toFixed(1);
+    const y = (parseFloat(img.getAttribute("y") || "0") + info.dy).toFixed(1);
 
-    const txt = document.createElementNS("http://w3.org", "text");
-    txt.setAttribute("x", x.toFixed(1));
-    txt.setAttribute("y", y.toFixed(1));
-    txt.setAttribute("text-anchor", "middle");
-    txt.setAttribute("font-size", "34");
-    txt.setAttribute("font-weight", "900");
-    txt.setAttribute("fill", "#1e293b");
-    txt.textContent = info.zeichen;
-
-    img.replaceWith(txt);
+    img.outerHTML = `<text x="${x}" y="${y}" text-anchor="middle" font-size="34" font-weight="900" fill="#1e293b">${info.zeichen}</text>`;
   });
 }
 
-if (typeof _zurueckObserver !== "undefined" && _mainEl) {
-  const _vorzeichenObserver = new MutationObserver(() => {
-    ersetzeVorzeichenBilderGlobal();
-  });
-  _vorzeichenObserver.observe(_mainEl, { childList: true, subtree: true });
+const _vorzeichenObserver = new MutationObserver(() => {
+  ersetzeVorzeichenBilderGlobal();
+});
+const _vzMain = document.getElementById("main-content");
+if (_vzMain) {
+  _vorzeichenObserver.observe(_vzMain, { childList: true, subtree: true });
 }
