@@ -1909,3 +1909,50 @@ const _mainEl = document.getElementById("main-content");
 if (_mainEl) {
   _zurueckObserver.observe(_mainEl, { childList: true });
 }
+// =========================================================
+// GLOBALER SVG-VORZEICHEN-FIX (lädt echte sharp/flat/natural.svg als Data-URI)
+// =========================================================
+(function () {
+  const dateien = ["sharp.svg", "flat.svg", "natural.svg"];
+  const cache = {};
+
+  dateien.forEach((datei) => {
+    fetch(datei)
+      .then((r) => (r.ok ? r.text() : ""))
+      .then((svgText) => {
+        if (!svgText) return;
+        cache[datei] = "data:image/svg+xml;utf8," + encodeURIComponent(svgText);
+        aktualisiereSvgImages();
+      })
+      .catch(() => {});
+  });
+
+  function aktualisiereSvgImages() {
+    const main = document.getElementById("main-content");
+    if (!main) return;
+    main.querySelectorAll("svg image").forEach((img) => {
+      if (img.dataset.dataUriOk === "1") return;
+      const href = img.getAttribute("href") || img.getAttribute("xlink:href") || "";
+      const datei = href.split("/").pop();
+      if (cache[datei]) {
+        img.setAttribute("href", cache[datei]);
+        img.setAttributeNS("http://w3.org", "xlink:href", cache[datei]);
+        img.dataset.dataUriOk = "1";
+      }
+    });
+  }
+
+  const startObserver = () => {
+    const main = document.getElementById("main-content");
+    if (!main) return;
+    aktualisiereSvgImages();
+    new MutationObserver(aktualisiereSvgImages).observe(main, { childList: true, subtree: true });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startObserver);
+  } else {
+    startObserver();
+  }
+})();
+
