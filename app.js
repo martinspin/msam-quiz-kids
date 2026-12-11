@@ -1935,10 +1935,18 @@ function ersetzeVorzeichenBilderGlobal() {
   });
 }
 
-const _vorzeichenObserver = new MutationObserver(() => {
+function starteVorzeichenObserver() {
+  const vzMain = document.getElementById("main-content");
+  if (!vzMain) return;
   ersetzeVorzeichenBilderGlobal();
-});
-const _vzMain = document.getElementById("main-content");
-if (_vzMain) {
-  _vorzeichenObserver.observe(_vzMain, { childList: true, subtree: true });
+  const vorzeichenObserver = new MutationObserver(() => {
+    ersetzeVorzeichenBilderGlobal();
+  });
+  vorzeichenObserver.observe(vzMain, { childList: true, subtree: true });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", starteVorzeichenObserver);
+} else {
+  starteVorzeichenObserver();
 }
