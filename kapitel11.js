@@ -567,17 +567,36 @@
         '<div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px;">' +
         '<button id="k11-demo" type="button" class="k11-btn k11-btn-sec"' + (laeuft ? " disabled" : "") + '>Klavier &amp; Pop-Band anhören</button>' +
         '<button id="k11-go" type="button" class="k11-btn"' + (laeuft ? " disabled" : "") + '>Groove starten!</button></div>' +
-        '<div style="margin-top:14px;"><button id="k11-tappad" type="button" class="k11-tap">KLAVIER TAP &amp; HALTEN! (Leertaste)</button></div>' +
+        '<div style="margin-top:14px;"><div id="k11-tappad" role="button" tabindex="0" class="k11-tap" style="display:inline-block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">KLAVIER TAP &amp; HALTEN! (Leertaste)</div></div>' +
         '<div id="k11-fb" class="k11-fb ' + (fbOk ? "k11-ok" : "k11-err") + '">' + fb + '</div></div></div>';
 
       document.getElementById("k11-demo").onclick = function () { this.blur(); if (!laeuft) spieleMuster11(muster, null, null, true); };
       document.getElementById("k11-go").onclick = function () { this.blur(); if (!laeuft) starteGroove(muster); };
+
       var pad = document.getElementById("k11-tappad");
-      pad.onpointerdown = function (e) { e.preventDefault(); this.blur(); drueckeDown(); };
-      pad.onpointerup = function (e) { e.preventDefault(); lasseLos(); };
-      pad.onpointerleave = function () { lasseLos(); };
-      pad.onpointercancel = function () { lasseLos(); };
+      var padIstUnten = false;
+      var padDown = function (e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        if (padIstUnten) return;
+        padIstUnten = true;
+        drueckeDown();
+      };
+      var padUp = function (e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        if (!padIstUnten) return;
+        padIstUnten = false;
+        lasseLos();
+      };
+
+      pad.addEventListener("touchstart", padDown, { passive: false });
+      pad.addEventListener("touchend", padUp, { passive: false });
+      pad.addEventListener("touchcancel", padUp, { passive: false });
+      pad.addEventListener("pointerdown", padDown);
+      pad.addEventListener("pointerup", padUp);
+      pad.addEventListener("pointercancel", padUp);
+      pad.addEventListener("pointerleave", padUp);
     }
+
 
 
     window.onkeydown = function (e) {
