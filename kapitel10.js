@@ -144,24 +144,12 @@
       "</style>"
     );
   }
-    function zeichneNoten10(boxId, opts) {
-    var kopie = Object.assign({}, opts);
-    if (Array.isArray(opts.noten)) {
-      kopie.noten = opts.noten.map(function (n) {
-        var neu = Object.assign({}, n);
-        if (neu.kreuz) {
-          neu.vorzeichen = kreuzSymbol;
-          if (neu.kreuzStufe !== undefined) {
-            neu.vorzeichenStufe = neu.kreuzStufe;
-          }
-        }
-        return neu;
-      });
-    }
+      function zeichneNoten10(boxId, opts) {
     if (typeof renderNotenSystem === "function") {
-      renderNotenSystem(boxId, kopie);
+      renderNotenSystem(boxId, opts);
     }
   }
+
 
   // 10.1 Das Kreuz vor der Note (5 Lernkarten: cis', dis', fis', gis', ais')
   function starteKap10Spiel1() {
