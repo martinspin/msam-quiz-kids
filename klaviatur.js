@@ -64,6 +64,7 @@ function baueKlaviatur(containerId, optionen = {}) {
 
   const verbergeCAnker =
     aktiveStartFn.startsWith("starteKap2Spiel") ||
+    aktiveStartFn.startsWith("starteKap6") ||
     aktiveStartFn.startsWith("starteKap14") ||
     istTastenSuchAufgabe();
 

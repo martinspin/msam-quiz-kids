@@ -410,23 +410,22 @@ function starteKap6KinderliederNoten() {
       titel: "🐦 Kuckuck, ruft’s aus dem Wald (Anfang)",
       startTipp: "Starte hoch auf G und springe zum E!",
       noten: Array.of(
-        { stufe: 4, ton: "G", midi: 67, schlaege: 2 },
-        { stufe: 2, ton: "E", midi: 64, schlaege: 1 },
-        { stufe: 4, ton: "G", midi: 67, schlaege: 2 },
-        { stufe: 2, ton: "E", midi: 64, schlaege: 1 }
+        { stufe: 4, ton: "G", midi: 67, schlaege: 1 },
+        { stufe: 2, ton: "E", midi: 64, schlaege: 2 },
+        { stufe: 4, ton: "G", midi: 67, schlaege: 1 },
+        { stufe: 2, ton: "E", midi: 64, schlaege: 2 }
       )
     },
-    {
+  {
       titel: "🎂 Backe, backe Kuchen (Anfang)",
-      startTipp: "Starte auf C und hüpfe hoch!",
+      startTipp: "Starte auf G (2. Linie) und hüpfe hoch zum A!",
       noten: Array.of(
-        { stufe: 0, ton: "C", midi: 60, schlaege: 1 },
-        { stufe: 0, ton: "C", midi: 60, schlaege: 1 },
-        { stufe: 2, ton: "E", midi: 64, schlaege: 1 },
-        { stufe: 2, ton: "E", midi: 64, schlaege: 1 },
         { stufe: 4, ton: "G", midi: 67, schlaege: 1 },
         { stufe: 4, ton: "G", midi: 67, schlaege: 1 },
-        { stufe: 5, ton: "A", midi: 69, schlaege: 2 }
+        { stufe: 5, ton: "A", midi: 69, schlaege: 1 },
+        { stufe: 5, ton: "A", midi: 69, schlaege: 1 },
+        { stufe: 4, ton: "G", midi: 67, schlaege: 2 },
+        { stufe: 2, ton: "E", midi: 64, schlaege: 1 }
       )
     }
   );

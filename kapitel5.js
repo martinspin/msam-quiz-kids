@@ -655,7 +655,7 @@ function starteKap5SongTrackLangeNoten() {
   });
 }
 
-// 5.5 Boss-Challenge: Rhythmus-Entdecker (8 Fragen mit 3 Herzen + finaler Boss-Song!)
+// 5.5 Boss-Challenge: Rhythmus-Entdecker (8 Fragen mit nur einem Herz + finaler Boss-Song!)
 function starteKap5Boss() {
   const fragen = mischeZufallKap5(Array.of(
     { bild: Array.of({ typ: "ph", dauer: 3, wort: "" }), frage: "Welches Süssigkeiten-Wort hat 3 Schläge?", antwort: "kau-gum-mi", opt: Array.of("kau-gum-mi|3️⃣ kau-gum-mi", "bon-bon|2️⃣ bon-bon", "gum-mi-bärch-en|4️⃣ gum-mi-bärch-en") },
