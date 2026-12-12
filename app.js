@@ -1844,8 +1844,13 @@ bildPosStyle.textContent = `
 `;
 document.head.appendChild(bildPosStyle);
 
+// =========================================================
+// SERVICE WORKER: Automatisch aktualisieren & alten Cache leeren
+// =========================================================
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+  navigator.serviceWorker.register("./sw.js").then((reg) => {
+    reg.update();
+  }).catch(() => {});
 }
 
 window._msamPwaPrompt = null;
@@ -1865,6 +1870,7 @@ window.installiereMsamPwa = async function () {
     alert("📲 So installierst du msam quiz kids in Chrome:\n\n• Am Computer: Klicke oben rechts in der Adressleiste auf das Installieren-Symbol (⬇️) oder auf die drei Punkte (⋮) → «Speichern und teilen» → «Seite als App installieren...».\n• Auf Android: Tippe oben rechts auf die drei Punkte (⋮) → «App installieren».");
   }
 };
+
 // =========================================================
 // GLOBALER ZURÜCK-BUTTON IN ALLEN SPIELEN
 // =========================================================
@@ -1880,14 +1886,11 @@ function ergaenzeGlobalenSpielZurueckButton() {
   const main = document.getElementById("main-content");
   if (!main) return;
 
-  // Nicht auf Startseite, Kapitel-Übersicht oder Abschluss-Bildschirm anzeigen
   const istStartOderUebersicht = main.querySelector(".hero-box") || main.querySelector(".chapters-grid");
   const hatSchonZurueck = main.querySelector("[data-global-zurueck]") ||
     Array.from(main.querySelectorAll("button")).some((b) => b.textContent.includes("← Zurück"));
 
   if (istStartOderUebersicht || hatSchonZurueck) return;
-
-  // Nur anzeigen, wenn ein Spiel läuft (erkennbar an .quiz-meta oder .card)
   if (!main.querySelector(".quiz-meta") && !main.querySelector(".card")) return;
 
   const leiste = document.createElement("div");
@@ -1909,50 +1912,35 @@ const _mainEl = document.getElementById("main-content");
 if (_mainEl) {
   _zurueckObserver.observe(_mainEl, { childList: true });
 }
+
 // =========================================================
-// GLOBALER SVG-VORZEICHEN-FIX (lädt echte sharp/flat/natural.svg als Data-URI)
+// IPAD-CHROME SVG-IMAGE FIX (ohne fetch & ohne kaputte URL)
 // =========================================================
 (function () {
-  const dateien = ["sharp.svg", "flat.svg", "natural.svg"];
-  const cache = {};
-
-  dateien.forEach((datei) => {
-    fetch(datei)
-      .then((r) => (r.ok ? r.text() : ""))
-      .then((svgText) => {
-        if (!svgText) return;
-        cache[datei] = "data:image/svg+xml;utf8," + encodeURIComponent(svgText);
-        aktualisiereSvgImages();
-      })
-      .catch(() => {});
-  });
-
-  function aktualisiereSvgImages() {
+  function fixSvgImages() {
     const main = document.getElementById("main-content");
     if (!main) return;
     main.querySelectorAll("svg image").forEach((img) => {
-      if (img.dataset.dataUriOk === "1") return;
+      if (img.dataset.iosFixed === "1") return;
       const href = img.getAttribute("href") || img.getAttribute("xlink:href") || "";
-      const datei = href.split("/").pop();
-      if (cache[datei]) {
-        img.setAttribute("href", cache[datei]);
-        img.setAttributeNS("http://w3.org", "xlink:href", cache[datei]);
-        img.dataset.dataUriOk = "1";
-      }
+      if (!href || href.startsWith("data:")) return;
+      const neuHref = href.includes("?") ? href : href + "?v=3";
+      img.setAttribute("href", neuHref);
+      img.setAttribute("xlink:href", neuHref);
+      img.dataset.iosFixed = "1";
     });
   }
 
-  const startObserver = () => {
+  const start = () => {
     const main = document.getElementById("main-content");
     if (!main) return;
-    aktualisiereSvgImages();
-    new MutationObserver(aktualisiereSvgImages).observe(main, { childList: true, subtree: true });
+    fixSvgImages();
+    new MutationObserver(fixSvgImages).observe(main, { childList: true, subtree: true });
   };
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", startObserver);
+    document.addEventListener("DOMContentLoaded", start);
   } else {
-    startObserver();
+    start();
   }
 })();
-
