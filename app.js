@@ -1924,9 +1924,8 @@ if (_mainEl) {
       if (img.dataset.iosFixed === "1") return;
       const href = img.getAttribute("href") || img.getAttribute("xlink:href") || "";
       if (!href || href.startsWith("data:")) return;
-      const neuHref = href.includes("?") ? href : href + "?v=3";
-      img.setAttribute("href", neuHref);
-      img.setAttribute("xlink:href", neuHref);
+      img.setAttribute("href", href);
+      img.setAttribute("xlink:href", href);
       img.dataset.iosFixed = "1";
     });
   }
