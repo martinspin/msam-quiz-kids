@@ -163,7 +163,7 @@ function mischeZufallKap23(liste) {
 // =========================================================
 // Linksbündige SVG-Notenköpfe mit exakter Silben-Zuordnung
 // =========================================================
-function baueKap23RhythmusSVG(symbole, taktArt = "") {
+function baueKap23RhythmusSVG(symbole, taktArt = "", zeigeSilben = true) {
   const pxProEinheit = 200;
   const einheitenMap = {
     da: 1, loli: 1, schoko: 1, nuss: 1, marzi: 1, praline: 1,
@@ -223,7 +223,11 @@ function baueKap23RhythmusSVG(symbole, taktArt = "") {
     curNoteX += w;
   });
 
+    if (!zeigeSilben) {
+    innerSvg = innerSvg.replace(/<text[^>]*y="152"[^>]*>.*?<\/text>/g, "");
+  }
   const taktEndeX = curNoteX;
+
   const gesamtBreite = Math.max(880, taktEndeX + 10);
   const svg = `<svg viewBox="0 0 ${gesamtBreite} 166" style="width:100% !important; min-width:100% !important; height:auto !important; display:block !important; margin:0 !important;">${innerSvg}</svg>`;
   return { svg, ersteNoteX, taktEndeX, gesamtBreite };
@@ -319,8 +323,8 @@ function zeigeKap23Intro(nr, startFn) {
     band23.stop();
     let t = 0;
     info.muster.forEach((d, k) => {
-      band23.timers.push(setTimeout(() => band23.tapSound(d * 0.45, k === 0), t));
-      t += Math.round(d * 536);
+      band23.timers.push(setTimeout(() => band23.tapSound(d * 0.9, k === 0), t));
+      t += Math.round(d * 1072);
     });
   };
   document.getElementById("btn-kap23-intro-start").onclick = () => { band23.stop(); startFn(); };
@@ -514,6 +518,7 @@ function starteKap23LiveTapRunde(cfg) {
             stopHalteTon();
             window.removeEventListener("keydown", onKeyDown);
             window.removeEventListener("keyup", onKeyUp);
+            klavierAudio?.spieleErfolg?.();
             cfg.onErfolg();
             return;
           }
@@ -564,11 +569,11 @@ function starteKap23Schokolade(skipIntro = false) {
   };
 
   const aufg = Array.of(
-    { sym: Array.of("schoko"), frage: "Wie viele Sechzehntelnoten passen zusammen in 1 Viertelschlag?", ok: "4", opts: Array.of("4|4 Sechzehntel (Scho-ko-la-de)", "2|2 Sechzehntel (lo-li)", "3|3 Sechzehntel") },
+    { sym: Array.of("schoko"), frage: "Wie viele Sechzehntelnoten passen zusammen in 1 Viertelschlag?", ok: "4", opts: Array.of("4|4 Sechzehntel", "2|2 Sechzehntel", "3|3 Sechzehntel") },
     { sym: Array.of("schoko"), frage: "Woran erkennst du sofort eine Sechzehntel-Gruppe?", ok: "2", opts: Array.of("2|An zwei dicken Querbalken oben", "1|An einem einzelnen Querbalken", "0|An einem weissen Notenkopf") },
     { sym: Array.of("schoko", "da", "schoko", "da"), frage: "Wie spricht man diesen 4/4-Takt rhythmisch aus?", ok: "a", opts: Array.of("a|Scho-ko-la-de – da – Scho-ko-la-de – da", "b|lo-li – da – lo-li – da", "c|da – Scho-ko-la-de – da – Scho-ko-la-de") },
     { sym: Array.of("da", "loli", "schoko", "da"), frage: "Auf welchem Schlag (1, 2, 3 oder 4) steht hier «Scho-ko-la-de»?", ok: "3", opts: Array.of("3|Auf Schlag 3", "2|Auf Schlag 2", "4|Auf Schlag 4") },
-    { sym: Array.of("schoko", "schoko", "loli", "da"), frage: "Wie viele Töne erklingen in diesem ganzen 4/4-Takt insgesamt?", ok: "11", opts: Array.of("11|11 Töne (4 + 4 + 2 + 1)", "8|8 Töne (2 + 2 + 2 + 2)", "4|4 Töne (1 + 1 + 1 + 1)") }
+    { sym: Array.of("schoko", "schoko", "loli", "da"), frage: "Wie viele Töne erklingen in diesem ganzen 4/4-Takt insgesamt?", ok: "11", opts: Array.of("11|11 Töne", "8|8 Töne", "4|4 Töne") }
   );
   let idx = -1;
 
@@ -595,7 +600,7 @@ function starteKap23Schokolade(skipIntro = false) {
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
         <div class="quiz-meta"><span>23.1 Scho-ko-la-de (Sechzehntel)</span><span>${idx + 1} / ${aufg.length}</span></div>
-        <div style="width:100%; margin:6px 0; padding:10px 14px; background:#ecfeff; border:3px solid #0891b2; border-radius:16px; box-sizing:border-box;">${baueKap23RhythmusSVG(q.sym, q.sym.length > 1 ? "4/4" : "").svg}</div>
+        <div style="width:100%; margin:6px 0; padding:10px 14px; background:#ecfeff; border:3px solid #0891b2; border-radius:16px; box-sizing:border-box;">${baueKap23RhythmusSVG(q.sym, q.sym.length > 1 ? "4/4" : "", false).svg}</div>
         <div><button type="button" class="btn-primary" style="background:#0891b2; margin:6px 0;" onclick="k23H1()">🔊 Rhythmus vorspielen</button></div>
         <h3 style="margin:6px 0;">${q.frage}</h3>
         ${fb ? `<div style="font-weight:800; color:#dc2626; margin:4px 0;">${fb}</div>` : ""}
@@ -605,8 +610,8 @@ function starteKap23Schokolade(skipIntro = false) {
   };
   window.k23Go1 = () => { idx = 0; render(); };
   window.k23A1 = (w) => {
-    if (w === aufg.at(idx).ok) { band23.tapSound(0.25, true); idx++; render(); }
-    else { klavierAudio?.spieleQuietsch?.(); render("Schau genau auf die Balken und Silben unter jedem Notenkopf!"); }
+    if (w === aufg.at(idx).ok) { klavierAudio?.spieleErfolg?.(); idx++; render(); }
+    else { klavierAudio?.spieleQuietsch?.(); render("Schau genau auf die Balken!"); }
   };
   render();
 }
@@ -622,9 +627,9 @@ function starteKap23Kombis(skipIntro = false) {
   };
 
   const aufg = Array.of(
-    { sym: Array.of("nuss"), frage: "Welches Wort passt zu «lang – kurz – kurz» (Achtel + 2 Sechzehntel)?", ok: "nuss", opts: Array.of("nuss|🥐 Nuss-gip-fel (lang – kurz – kurz)", "marzi|🍯 Mar-zi-pan (kurz – kurz – lang)", "praline|🎁 Pra-li-ne (kurz – LANG – kurz)") },
-    { sym: Array.of("marzi"), frage: "Welches Wort passt zu «kurz – kurz – lang» (2 Sechzehntel + Achtel)?", ok: "marzi", opts: Array.of("marzi|🍯 Mar-zi-pan (kurz – kurz – lang)", "nuss|🥐 Nuss-gip-fel (lang – kurz – kurz)", "schoko|🍫 Scho-ko-la-de (4 Sechzehntel)") },
-    { sym: Array.of("praline"), frage: "Welches Wort passt zu «kurz – LANG – kurz» (Sechzehntel – Achtel – Sechzehntel)?", ok: "praline", opts: Array.of("praline|🎁 Pra-li-ne (kurz – LANG – kurz)", "nuss|🥐 Nuss-gip-fel (lang – kurz – kurz)", "marzi|🍯 Mar-zi-pan (kurz – kurz – lang)") },
+    { sym: Array.of("nuss"), frage: "Welches Wort passt zu diesem Rhythmus?", ok: "nuss", opts: Array.of("nuss|🥐 Nuss-gip-fel", "marzi|🍯 Mar-zi-pan", "praline|🎁 Pra-li-ne") },
+    { sym: Array.of("marzi"), frage: "Welches Wort passt zu diesem Rhythmus?", ok: "marzi", opts: Array.of("marzi|🍯 Mar-zi-pan", "nuss|🥐 Nuss-gip-fel", "schoko|🍫 Scho-ko-la-de") },
+    { sym: Array.of("praline"), frage: "Welches Wort passt zu diesem Rhythmus?", ok: "praline", opts: Array.of("praline|🎁 Pra-li-ne", "nuss|🥐 Nuss-gip-fel", "marzi|🍯 Mar-zi-pan") },
     { sym: Array.of("nuss", "da", "marzi", "da"), frage: "Lies diesen 4/4-Takt von links nach rechts:", ok: "a", opts: Array.of("a|🥐 Nuss-gip-fel – da – 🍯 Mar-zi-pan – da", "b|🍯 Mar-zi-pan – da – 🥐 Nuss-gip-fel – da", "c|🎁 Pra-li-ne – da – 🍫 Scho-ko-la-de – da") },
     { sym: Array.of("praline", "schoko", "bonbon"), frage: "Welche zwei Süssigkeiten stehen am Anfang dieses Taktes?", ok: "a", opts: Array.of("a|🎁 Pra-li-ne + 🍫 Scho-ko-la-de", "b|🥐 Nuss-gip-fel + 🍯 Mar-zi-pan", "c|🍫 Scho-ko-la-de + 🎁 Pra-li-ne") }
   );
@@ -653,7 +658,8 @@ function starteKap23Kombis(skipIntro = false) {
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
         <div class="quiz-meta"><span>23.2 Nuss-gip-fel, Mar-zi-pan &amp; Pra-li-ne</span><span>${idx + 1} / ${aufg.length}</span></div>
-        <div style="width:100%; margin:6px 0; padding:10px 14px; background:#ecfeff; border:3px solid #0891b2; border-radius:16px; box-sizing:border-box;">${baueKap23RhythmusSVG(q.sym, q.sym.length > 1 ? "4/4" : "").svg}</div>
+        <div style="width:100%; margin:6px 0; padding:10px 14px; background:#ecfeff; border:3px solid #0891b2; border-radius:16px; box-sizing:border-box;">${baueKap23RhythmusSVG(q.sym, q.sym.length > 1 ? "4/4" : "", false).svg}</div>
+
         <div><button type="button" class="btn-primary" style="background:#0891b2; margin:6px 0;" onclick="k23H2()">🔊 Süssigkeit vorspielen</button></div>
         <h3 style="margin:6px 0;">${q.frage}</h3>
         ${fb ? `<div style="font-weight:800; color:#dc2626; margin:4px 0;">${fb}</div>` : ""}
@@ -663,7 +669,7 @@ function starteKap23Kombis(skipIntro = false) {
   };
   window.k23Go2 = () => { idx = 0; render(); };
   window.k23A2 = (w) => {
-    if (w === aufg.at(idx).ok) { band23.tapSound(0.25, true); idx++; render(); }
+    if (w === aufg.at(idx).ok) { klavierAudio?.spieleErfolg?.(); idx++; render(); }
     else { klavierAudio?.spieleQuietsch?.(); render("Hör dir den Rhythmus nochmal an – wo sitzt der doppelte Balken?"); }
   };
   render();
@@ -751,12 +757,12 @@ function starteKap23Schlusstakt(skipIntro = false) {
   if (!skipIntro) { zeigeKap23Intro(5, () => starteKap23Schlusstakt(true)); return; }
 
   const aufg = Array.of(
-    { takt: "4/4", auftakt: Array.of("da"), schluss: Array.of("kaugummi"), opts: Array.of("kau|Kau-gum-mi (3 Schläge)", "bon|Bon-bon (2 Schläge)", "da|da (1 Schlag)"), ok: "kau", e: "1 (da) + 3 (Kau-gum-mi) = 4 Schläge!" },
-    { takt: "3/4", auftakt: Array.of("da"), schluss: Array.of("bonbon"), opts: Array.of("bon|Bon-bon (2 Schläge)", "da|da (1 Schlag)", "kau|Kau-gum-mi (3 Schläge)"), ok: "bon", e: "1 (da) + 2 (Bon-bon) = 3 Schläge!" },
-    { takt: "4/4", auftakt: Array.of("bonbon"), schluss: Array.of("bonbon"), opts: Array.of("bon|Bon-bon (2 Schläge)", "da|da (1 Schlag)", "kau|Kau-gum-mi (3 Schläge)"), ok: "bon", e: "2 (Bon-bon) + 2 (Bon-bon) = 4 Schläge!" },
-    { takt: "2/4", auftakt: Array.of("da"), schluss: Array.of("da"), opts: Array.of("da|da (1 Schlag)", "bon|Bon-bon (2 Schläge)", "li|li (½ Schlag)"), ok: "da", e: "1 (da) + 1 (da) = 2 Schläge!" },
-    { takt: "3/4", auftakt: Array.of("einzelAchtel"), schluss: Array.of("bonbon", "einzelAchtel"), opts: Array.of("25|Bon-bon + li (2½ Schläge)", "bon|Bon-bon (2 Schläge)", "kau|Kau-gum-mi (3 Schläge)"), ok: "25", e: "½ (li) + 2½ = 3 Schläge!" },
-    { takt: "4/4", auftakt: Array.of("schoko"), schluss: Array.of("kaugummi"), opts: Array.of("kau|Kau-gum-mi (3 Schläge)", "bon|Bon-bon (2 Schläge)", "da|da (1 Schlag)"), ok: "kau", e: "1 (Scho-ko-la-de) + 3 (Kau-gum-mi) = 4 Schläge!" }
+    { takt: "4/4", auftakt: Array.of("da"), schluss: Array.of("kaugummi"), opts: Array.of("kau|Kau-gum-mi", "bon|Bon-bon", "da|da"), ok: "kau", e: "1 (da) + 3 (Kau-gum-mi) = 4 Schläge!" },
+    { takt: "3/4", auftakt: Array.of("da"), schluss: Array.of("bonbon"), opts: Array.of("bon|Bon-bon", "da|da", "kau|Kau-gum-mi"), ok: "bon", e: "1 (da) + 2 (Bon-bon) = 3 Schläge!" },
+    { takt: "4/4", auftakt: Array.of("bonbon"), schluss: Array.of("bonbon"), opts: Array.of("bon|Bon-bon", "da|da", "kau|Kau-gum-mi"), ok: "bon", e: "2 (Bon-bon) + 2 (Bon-bon) = 4 Schläge!" },
+    { takt: "2/4", auftakt: Array.of("da"), schluss: Array.of("da"), opts: Array.of("da|da", "bon|Bon-bon", "li|li"), ok: "da", e: "1 (da) + 1 (da) = 2 Schläge!" },
+    { takt: "3/4", auftakt: Array.of("einzelAchtel"), schluss: Array.of("bonbon", "einzelAchtel"), opts: Array.of("25|Bon-bon + li", "bon|Bon-bon", "kau|Kau-gum-mi"), ok: "25", e: "½ (li) + 2½ = 3 Schläge!" },
+    { takt: "4/4", auftakt: Array.of("schoko"), schluss: Array.of("kaugummi"), opts: Array.of("kau|Kau-gum-mi", "bon|Bon-bon", "da|da"), ok: "kau", e: "1 (Scho-ko-la-de) + 3 (Kau-gum-mi) = 4 Schläge!" }
   );
   let i = -1, geloest = false;
 
@@ -792,7 +798,7 @@ function starteKap23Schlusstakt(skipIntro = false) {
         <h2>Taktart ${q.takt}: Was fehlt im Schlusstakt?</h2>
         <div style="display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap; background:#f8fafc; border:2px solid #cbd5e1; border-radius:14px; padding:8px; margin:8px 0;">
           <strong style="font-size:24px; color:#0e7490;">${q.takt}</strong>
-          <div>${baueKap23RhythmusSVG(q.auftakt, "").svg}<br><small style="color:#64748b; font-weight:800;">Auftakt</small></div>
+          <div>${baueKap23RhythmusSVG(q.auftakt, "", false).svg}<br><small style="color:#64748b; font-weight:800;">Auftakt</small></div>
           <strong style="font-size:24px; color:#475569;">+</strong>
           <div>${schlussBox}<br><small style="color:#64748b; font-weight:800;">Schlusstakt</small></div>
         </div>
@@ -805,7 +811,7 @@ function starteKap23Schlusstakt(skipIntro = false) {
   window.k23Next5 = () => { i++; geloest = false; show(); };
   window.k23A5 = (w) => {
     const q = aufg.at(i);
-    if (w === q.ok) { band23.tapSound(0.25, true); geloest = true; show(q.e + " ✅"); }
+    if (w === q.ok) { klavierAudio?.spieleErfolg?.(); geloest = true; show(q.e + " ✅"); }
     else { klavierAudio?.spieleQuietsch?.(); show("Nicht ganz: " + q.e + " ❌"); }
   };
   show();
