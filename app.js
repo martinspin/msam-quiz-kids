@@ -1763,7 +1763,7 @@ function abschliessenSpiel(spielId, punkte, titel, text) {
   let kapId = 0;
   let kapStufe = 1;
   let kapitelKomplett = false;
-  let istLetztesKapitelDerStufe = false;
+  let stufeKomplett = false;
 
   KAPITEL_DATEN.forEach((k) => {
     if (k.spiele.some((s) => s.id === spielId)) {
@@ -1771,7 +1771,7 @@ function abschliessenSpiel(spielId, punkte, titel, text) {
       kapStufe = k.stufe;
       kapitelKomplett = k.spiele.every((s) => daten.erledigt.includes(s.id));
       const stufenKapitel = KAPITEL_DATEN.filter((x) => x.stufe === k.stufe);
-      istLetztesKapitelDerStufe = stufenKapitel.length >= 6 && stufenKapitel[stufenKapitel.length - 1].id === k.id;
+      stufeKomplett = stufenKapitel.length > 0 && stufenKapitel.every((x) => x.spiele.every((s) => daten.erledigt.includes(s.id)));
     }
   });
 
@@ -1783,17 +1783,26 @@ function abschliessenSpiel(spielId, punkte, titel, text) {
     }
   }
 
+  const profilDiplom = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
+  const diplomName = (profilDiplom ? `${profilDiplom.vorname} ${profilDiplom.nachname || ""}`.trim() : "Klavier-Entdecker/in").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+  const diplomBtnHTML = stufeKomplett
+    ? (kapStufe >= 3
+        ? `<button class="btn-primary" style="background:#0d9488;" onclick="zeigeStufe${kapStufe}Diplom()">📜 Diplom Stufe ${kapStufe} öffnen!</button>`
+        : `<button class="btn-primary" style="background:#0d9488;" onclick="druckeMsamDiplom('${diplomName}', ${daten.sterne}, ${kapStufe})">📜 Diplom Stufe ${kapStufe} öffnen!</button>`)
+    : "";
+
   document.getElementById("main-content").innerHTML = `
     <div class="card" style="text-align:center; padding:34px;">
       <div style="font-size:56px; margin-bottom:8px;">${kapitelKomplett ? "🎉🏆🎉" : "🏆"}</div>
       <h2>${titel}</h2>
       <p class="quiz-hint" style="margin:10px 0 18px;">${text}</p>
-      ${kapitelKomplett ? `<div style="font-size:18px; font-weight:800; color:#16a34a; margin-bottom:10px;">🌟 Kapitel komplett geschafft! 🌟</div>` : ""}
+      ${stufeKomplett ? `<div style="font-size:20px; font-weight:900; color:#2563eb; margin-bottom:8px;">🎓 Ganze Stufe ${kapStufe} gemeistert! 🎓</div>` : (kapitelKomplett ? `<div style="font-size:18px; font-weight:800; color:#16a34a; margin-bottom:10px;">🌟 Kapitel komplett geschafft! 🌟</div>` : "")}
       <div style="font-size:20px; font-weight:900; color:#d97706; margin-bottom:22px;">
         +${neu ? punkte : Math.round(punkte / 4)} ⭐ gesammelt!
       </div>
       <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-        ${kapitelKomplett && istLetztesKapitelDerStufe ? `<button class="btn-primary" style="background:#7c3aed;" onclick="starteStufenDuell(${kapStufe})">⚔️ Stufen-Duell gegen Computer!</button>` : ""}
+        ${diplomBtnHTML}
+        ${stufeKomplett ? `<button class="btn-primary" style="background:#7c3aed;" onclick="starteStufenDuell(${kapStufe})">⚔️ Freiwilliges Stufen-Duell!</button>` : ""}
         <button class="btn-primary" onclick="zeigeKapitel(${kapId})">Weiter im Kapitel</button>
         <button class="btn-ghost" onclick="zeigeStartseite()">Zur Startseite</button>
       </div>

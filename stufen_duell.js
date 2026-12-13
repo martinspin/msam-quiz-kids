@@ -248,7 +248,7 @@ function starteRundenDuell(stufeNr) {
       };
     });
   }
-  function beendeRundenDuell() {
+    function beendeRundenDuell() {
     const gewonnen = spielerPunkte > botPunkte;
     const unentschieden = spielerPunkte === botPunkte;
     if (gewonnen || unentschieden) {
@@ -264,13 +264,6 @@ function starteRundenDuell(stufeNr) {
           <p class="quiz-hint" style="margin:10px 0 18px;">${gewonnen ? `Stark gemacht! Du hast ${spielerPunkte} zu ${botPunkte} gegen ${cfg.gegner} gewonnen!` : `Spannendes Kopf-an-Kopf-Rennen (${spielerPunkte} zu ${botPunkte}) – der Bonus gehört dir!`}</p>
           <div style="font-size:22px; font-weight:900; color:#d97706; margin-bottom:22px;">+15 Bonus-⭐ gewonnen!</div>
           <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-            ${stufeNr === 3 ? `<button class="btn-primary" style="background:#0d9488;" onclick="zeigeStufe3Diplom()">📜 Diplom Stufe 3 öffnen!</button>` : ""}
-            ${stufeNr === 4 ? `<button class="btn-primary" style="background:#2563eb;" onclick="zeigeStufe4Diplom()">📜 Diplom Stufe 4 öffnen!</button>` : ""}
-            ${stufeNr === 5 ? `<button class="btn-primary" style="background:#7c3aed;" onclick="zeigeStufe5Diplom()">📜 Diplom Stufe 5 öffnen!</button>` : ""}
-            ${stufeNr === 6 ? `<button class="btn-primary" style="background:#ea580c;" onclick="zeigeStufe6Diplom()">📜 Diplom Stufe 6 öffnen!</button>` : ""}
-            ${stufeNr === 7 ? `<button class="btn-primary" style="background:#dc2626;" onclick="zeigeStufe7Diplom()">📜 Diplom Stufe 7 öffnen!</button>` : ""}
-            ${stufeNr === 8 ? `<button class="btn-primary" style="background:#d97706;" onclick="zeigeStufe8Diplom()">📜 Diplom Stufe 8 öffnen!</button>` : ""}
-
             <button class="btn-primary" onclick="starteRundenDuell(${stufeNr})">Nochmal spielen ${cfg.spielerIcon}</button>
             <button class="btn-ghost" onclick="zeigeStartseite()">Zur Startseite</button>
           </div>
@@ -292,10 +285,9 @@ function starteRundenDuell(stufeNr) {
 }
 
 function zeigeStufe3Diplom() {
+  const daten = typeof ladeFortschritt === "function" ? ladeFortschritt() : { sterne: 0 };
   const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
-  const vorname = profil
-    ? `${profil.vorname} ${profil.nachname || ""}`.trim()
-    : (localStorage.getItem("klavier_spieler_name") || "");
+  const vorname = profil ? `${profil.vorname} ${profil.nachname || ""}`.trim() : (localStorage.getItem("klavier_spieler_name") || "");
 
   document.getElementById("main-content").innerHTML = `
     <div id="msam-diplom-karte" class="card" style="text-align:center; padding:32px 20px; border:4px solid #0d9488; background:linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);">
@@ -303,18 +295,13 @@ function zeigeStufe3Diplom() {
       <div style="font-size:14px; font-weight:900; letter-spacing:2px; color:#0d9488; text-transform:uppercase;">Offizielles Musikschul-Zertifikat</div>
       <h1 style="margin:8px 0; color:#1e1b4b;">MSAM Musik-Kids Diplom · Stufe 3</h1>
       <div style="font-size:16px; font-weight:800; color:#0f766e;">Bass-, Dynamik- &amp; Vorzeichen-Entdecker</div>
-
       <div style="margin:14px auto; max-width:340px;">
         <input id="diplom-name-input" type="text" value="${vorname}" placeholder="Dein Vorname hier eintippen..."
                oninput="document.getElementById('diplom-name-anzeige').textContent = this.value.trim() || 'Super-Musiker/in'"
                style="width:100%; padding:10px 14px; font-size:18px; font-weight:700; text-align:center; border:2px solid #0d9488; border-radius:12px; background:#ffffff; color:#1e1b4b;" />
       </div>
-
       <div style="font-size:15px; color:#64748b; margin-top:6px;">Verliehen an</div>
-      <div id="diplom-name-anzeige" style="font-size:30px; font-weight:900; color:#0d9488; margin:4px 0 14px; font-family:Georgia, serif;">
-        ${vorname || "Super-Musiker/in"}
-      </div>
-
+      <div id="diplom-name-anzeige" style="font-size:30px; font-weight:900; color:#0d9488; margin:4px 0 14px; font-family:Georgia, serif;">${vorname || "Super-Musiker/in"}</div>
       <p style="font-size:17px; color:#334155; max-width:480px; margin:0 auto 16px;">
         Herzlichen Glückwunsch! Du hast alle Kapitel der Stufe 3 gemeistert: Bassschlüssel (f–d’), Dynamik (p–f, crescendo/decrescendo), Be (♭), Relatives Lesen, punktierte Noten &amp; 3/8- / 6/8-Takt!
       </p>
@@ -325,12 +312,10 @@ function zeigeStufe3Diplom() {
       </div>
     </div>`;
 }
-
 function zeigeStufe4Diplom() {
-   const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
-  const vorname = profil
-    ? `${profil.vorname} ${profil.nachname || ""}`.trim()
-    : (localStorage.getItem("klavier_spieler_name") || "");
+  const daten = typeof ladeFortschritt === "function" ? ladeFortschritt() : { sterne: 0 };
+  const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
+  const vorname = profil ? `${profil.vorname} ${profil.nachname || ""}`.trim() : (localStorage.getItem("klavier_spieler_name") || "");
 
   document.getElementById("main-content").innerHTML = `
     <div id="msam-diplom-karte" class="card" style="text-align:center; padding:32px 20px; border:4px solid #2563eb; background:linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);">
@@ -338,18 +323,13 @@ function zeigeStufe4Diplom() {
       <div style="font-size:14px; font-weight:900; letter-spacing:2px; color:#2563eb; text-transform:uppercase;">Offizielles Musikschul-Zertifikat</div>
       <h1 style="margin:8px 0; color:#1e1b4b;">MSAM Musik-Kids Diplom · Stufe 4</h1>
       <div style="font-size:16px; font-weight:800; color:#1d4ed8;">Tonleiter-, Intervall- &amp; Sechzehntel-Champion</div>
-
       <div style="margin:14px auto; max-width:340px;">
         <input id="diplom-name-input" type="text" value="${vorname}" placeholder="Dein Vorname hier eintippen..."
                oninput="document.getElementById('diplom-name-anzeige').textContent = this.value.trim() || 'Super-Musiker/in'"
                style="width:100%; padding:10px 14px; font-size:18px; font-weight:700; text-align:center; border:2px solid #2563eb; border-radius:12px; background:#ffffff; color:#1e1b4b;" />
       </div>
-
       <div style="font-size:15px; color:#64748b; margin-top:6px;">Verliehen an</div>
-      <div id="diplom-name-anzeige" style="font-size:30px; font-weight:900; color:#2563eb; margin:4px 0 14px; font-family:Georgia, serif;">
-        ${vorname || "Super-Musiker/in"}
-      </div>
-
+      <div id="diplom-name-anzeige" style="font-size:30px; font-weight:900; color:#2563eb; margin:4px 0 14px; font-family:Georgia, serif;">${vorname || "Super-Musiker/in"}</div>
       <p style="font-size:17px; color:#334155; max-width:480px; margin:0 auto 16px;">
         Herzlichen Glückwunsch! Du hast alle Kapitel der Stufe 4 gemeistert: Artikulation (legato, staccato, tenuto), hohe Töne bis g’’, C-Dur &amp; G-Dur, Intervalle (Prime–Oktave), Sechzehntelnoten &amp; Auftakt!
       </p>
@@ -360,11 +340,11 @@ function zeigeStufe4Diplom() {
       </div>
     </div>`;
 }
+
 function zeigeStufe5Diplom() {
-   const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
-  const vorname = profil
-    ? `${profil.vorname} ${profil.nachname || ""}`.trim()
-    : (localStorage.getItem("klavier_spieler_name") || "");
+  const daten = typeof ladeFortschritt === "function" ? ladeFortschritt() : { sterne: 0 };
+  const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
+  const vorname = profil ? `${profil.vorname} ${profil.nachname || ""}`.trim() : (localStorage.getItem("klavier_spieler_name") || "");
 
   document.getElementById("main-content").innerHTML = `
     <div id="msam-diplom-karte" class="card" style="text-align:center; padding:32px 20px; border:4px solid #7c3aed; background:linear-gradient(180deg, #f5f3ff 0%, #ffffff 100%);">
@@ -372,18 +352,13 @@ function zeigeStufe5Diplom() {
       <div style="font-size:14px; font-weight:900; letter-spacing:2px; color:#7c3aed; text-transform:uppercase;">Offizielles Musikschul-Zertifikat</div>
       <h1 style="margin:8px 0; color:#1e1b4b;">MSAM Musik-Kids Diplom · Stufe 5</h1>
       <div style="font-size:16px; font-weight:800; color:#6d28d9;">Adler-Gipfelflug · Meister:in der Stufe 5</div>
-
       <div style="margin:14px auto; max-width:340px;">
         <input id="diplom-name-input" type="text" value="${vorname}" placeholder="Dein Vorname hier eintippen..."
                oninput="document.getElementById('diplom-name-anzeige').textContent = this.value.trim() || 'Super-Musiker/in'"
                style="width:100%; padding:10px 14px; font-size:18px; font-weight:700; text-align:center; border:2px solid #7c3aed; border-radius:12px; background:#ffffff; color:#1e1b4b;" />
       </div>
-
       <div style="font-size:15px; color:#64748b; margin-top:6px;">Verliehen an</div>
-      <div id="diplom-name-anzeige" style="font-size:30px; font-weight:900; color:#7c3aed; margin:4px 0 14px; font-family:Georgia, serif;">
-        ${vorname || "Super-Musiker/in"}
-      </div>
-
+      <div id="diplom-name-anzeige" style="font-size:30px; font-weight:900; color:#7c3aed; margin:4px 0 14px; font-family:Georgia, serif;">${vorname || "Super-Musiker/in"}</div>
       <p style="font-size:17px; color:#334155; max-width:480px; margin:0 auto 16px;">
         Herzlichen Glückwunsch! Du hast alle Kapitel der Stufe 5 gemeistert: Akzente (&gt;), alle Geheimagenten (eis, his, ces, fes), C-/F-/G-Dur, erweiterter Bassschlüssel (F–d’) sowie Back-Beats &amp; Off-Beats!
       </p>
@@ -397,9 +372,7 @@ function zeigeStufe5Diplom() {
 function zeigeStufe6Diplom() {
   const daten = typeof ladeFortschritt === "function" ? ladeFortschritt() : { sterne: 0 };
   const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
-  const vorname = profil
-    ? `${profil.vorname} ${profil.nachname || ""}`.trim()
-    : (localStorage.getItem("klavier_spieler_name") || "");
+  const vorname = profil ? `${profil.vorname} ${profil.nachname || ""}`.trim() : (localStorage.getItem("klavier_spieler_name") || "");
 
   document.getElementById("main-content").innerHTML = `
     <div id="msam-diplom-karte" class="card" style="text-align:center; padding:32px 20px; border:4px solid #ea580c; background:linear-gradient(180deg, #fff7ed 0%, #ffffff 100%);">
@@ -407,18 +380,13 @@ function zeigeStufe6Diplom() {
       <div style="font-size:14px; font-weight:900; letter-spacing:2px; color:#ea580c; text-transform:uppercase;">Offizielles Musikschul-Zertifikat</div>
       <h1 style="margin:8px 0; color:#1e1b4b;">MSAM Musik-Kids Diplom · Stufe 6</h1>
       <div style="font-size:16px; font-weight:800; color:#c2410c;">Fuchs-Fährtenjagd · Kompass- &amp; Harmonie-Meister:in</div>
-
       <div style="margin:14px auto; max-width:340px;">
         <input id="diplom-name-input" type="text" value="${vorname}" placeholder="Dein Vorname hier eintippen..."
                oninput="document.getElementById('diplom-name-anzeige').textContent = this.value.trim() || 'Super-Musiker/in'"
                style="width:100%; padding:10px 14px; font-size:18px; font-weight:700; text-align:center; border:2px solid #ea580c; border-radius:12px; background:#ffffff; color:#1e1b4b;" />
       </div>
-
       <div style="font-size:15px; color:#64748b; margin-top:6px;">Verliehen an</div>
-      <div id="diplom-name-anzeige" style="font-size:30px; font-weight:900; color:#ea580c; margin:4px 0 14px; font-family:Georgia, serif;">
-        ${vorname || "Super-Musiker/in"}
-      </div>
-
+      <div id="diplom-name-anzeige" style="font-size:30px; font-weight:900; color:#ea580c; margin:4px 0 14px; font-family:Georgia, serif;">${vorname || "Super-Musiker/in"}</div>
       <p style="font-size:17px; color:#334155; max-width:480px; margin:0 auto 16px;">
         Herzlichen Glückwunsch! Du hast alle Kapitel der Stufe 6 gemeistert: Dur- &amp; Moll-Dreiklänge, D-Dur &amp; A-Dur (♯), B-Dur &amp; Es-Dur (♭), Quintenzirkel-Kompass, Moll-Parallelen sowie Off-Beats &amp; Synkopen!
       </p>
@@ -429,12 +397,11 @@ function zeigeStufe6Diplom() {
       </div>
     </div>`;
 }
+
 function zeigeStufe7Diplom() {
   const daten = typeof ladeFortschritt === "function" ? ladeFortschritt() : { sterne: 0 };
   const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
-  const vorname = profil
-    ? `${profil.vorname} ${profil.nachname || ""}`.trim()
-    : (localStorage.getItem("klavier_spieler_name") || "");
+  const vorname = profil ? `${profil.vorname} ${profil.nachname || ""}`.trim() : (localStorage.getItem("klavier_spieler_name") || "");
 
   document.getElementById("main-content").innerHTML = `
     <div id="msam-diplom-karte" class="card" style="text-align:center; padding:32px 20px; border:4px solid #dc2626; background:linear-gradient(180deg, #fef2f2 0%, #ffffff 100%);">
@@ -442,18 +409,13 @@ function zeigeStufe7Diplom() {
       <div style="font-size:14px; font-weight:900; letter-spacing:2px; color:#dc2626; text-transform:uppercase;">Offizielles Musikschul-Zertifikat</div>
       <h1 style="margin:8px 0; color:#1e1b4b;">MSAM Musik-Kids Diplom · Stufe 7</h1>
       <div style="font-size:16px; font-weight:800; color:#b91c1c;">Drachen-Wolkenritt · Akkord- &amp; Rhythmus-Meister:in</div>
-
       <div style="margin:14px auto; max-width:340px;">
         <input id="diplom-name-input" type="text" value="${vorname}" placeholder="Dein Vorname hier eintippen..."
                oninput="document.getElementById('diplom-name-anzeige').textContent = this.value.trim() || 'Super-Musiker/in'"
                style="width:100%; padding:10px 14px; font-size:18px; font-weight:700; text-align:center; border:2px solid #dc2626; border-radius:12px; background:#ffffff; color:#1e1b4b;" />
       </div>
-
       <div style="font-size:15px; color:#64748b; margin-top:6px;">Verliehen an</div>
-      <div id="diplom-name-anzeige" style="font-size:30px; font-weight:900; color:#dc2626; margin:4px 0 14px; font-family:Georgia, serif;">
-        ${vorname || "Super-Musiker/in"}
-      </div>
-
+      <div id="diplom-name-anzeige" style="font-size:30px; font-weight:900; color:#dc2626; margin:4px 0 14px; font-family:Georgia, serif;">${vorname || "Super-Musiker/in"}</div>
       <p style="font-size:17px; color:#334155; max-width:480px; margin:0 auto 16px;">
         Herzlichen Glückwunsch! Du hast alle Kapitel der Stufe 7 gemeistert: Intervall-Feinbestimmung, Dur- &amp; Moll-Dreiklänge samt Umkehrungen, den ganzen Quintenzirkel (bis 6 ♯ &amp; 6 ♭), Achtel-Gruppen in Notation &amp; Triolen!
       </p>
@@ -464,12 +426,11 @@ function zeigeStufe7Diplom() {
       </div>
     </div>`;
 }
+
 function zeigeStufe8Diplom() {
   const daten = typeof ladeFortschritt === "function" ? ladeFortschritt() : { sterne: 0 };
   const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
-  const vorname = profil
-    ? `${profil.vorname} ${profil.nachname || ""}`.trim()
-    : (localStorage.getItem("klavier_spieler_name") || "");
+  const vorname = profil ? `${profil.vorname} ${profil.nachname || ""}`.trim() : (localStorage.getItem("klavier_spieler_name") || "");
 
   document.getElementById("main-content").innerHTML = `
     <div id="msam-diplom-karte" class="card" style="text-align:center; padding:32px 20px; border:4px solid #d97706; background:linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);">
@@ -477,18 +438,13 @@ function zeigeStufe8Diplom() {
       <div style="font-size:14px; font-weight:900; letter-spacing:2px; color:#d97706; text-transform:uppercase;">Offizielles Musikschul-Zertifikat</div>
       <h1 style="margin:8px 0; color:#1e1b4b;">MSAM Musik-Kids Diplom · Stufe 8</h1>
       <div style="font-size:16px; font-weight:800; color:#b45309;">Meister-Löwen-Thron · Musik-Meister:in aller 8 Stufen</div>
-
       <div style="margin:14px auto; max-width:340px;">
         <input id="diplom-name-input" type="text" value="${vorname}" placeholder="Dein Vorname hier eintippen..."
                oninput="document.getElementById('diplom-name-anzeige').textContent = this.value.trim() || 'Super-Musiker/in'"
                style="width:100%; padding:10px 14px; font-size:18px; font-weight:700; text-align:center; border:2px solid #d97706; border-radius:12px; background:#ffffff; color:#1e1b4b;" />
       </div>
-
       <div style="font-size:15px; color:#64748b; margin-top:6px;">Verliehen an</div>
-      <div id="diplom-name-anzeige" style="font-size:30px; font-weight:900; color:#d97706; margin:4px 0 14px; font-family:Georgia, serif;">
-        ${vorname || "Super-Musiker/in"}
-      </div>
-
+      <div id="diplom-name-anzeige" style="font-size:30px; font-weight:900; color:#d97706; margin:4px 0 14px; font-family:Georgia, serif;">${vorname || "Super-Musiker/in"}</div>
       <p style="font-size:17px; color:#334155; max-width:480px; margin:0 auto 16px;">
         Herzlichen Glückwunsch! Du hast alle 8 Stufen und damit die gesamte MSAM-Musiklehre gemeistert: Kadenzen (I–IV–V7–I), Formenlehre, Vortrags- &amp; Tempozeichen, Off-Beats, Synkopen &amp; Triolen!
       </p>
