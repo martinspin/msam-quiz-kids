@@ -507,17 +507,18 @@ window.checkKap17_1 = (w) => {
 // =========================================================
 // 17.2 Schläge zählen & Takte füllen
 // =========================================================
-function starteKap17Zaehlen() {
+function starteKap17Notenwerte() {
   const runden = mischeZufallKap17(Array.of(
-    { f: "Wie viele Viertelschläge ergeben «da-a-li» (2) + «da» (1) + «sch» (1)?", svg: Array.of("daali", "da", "sch"), takt: "4/4", ok: "4", opt: Array.of("4|4 Schläge (voller 4/4-Takt)", "3|3 Schläge", "5|5 Schläge") },
-    { f: "Wie viele Viertelschläge ergeben «da-a-li» (2) + «bon-bon» (2)?", svg: Array.of("daali", "bonbon"), takt: "4/4", ok: "4", opt: Array.of("4|4 Schläge (2 + 2 = 4)", "3|3 Schläge", "2|2 Schläge") },
-    { f: "Wie viele Viertelschläge dauert «punktierte Viertelpause» (1½) + «lo-li» (1)?", svg: Array.of("punktViertelPause", "loli"), ok: "2.5", opt: Array.of("2.5|2½ Schläge (1½ + 1 = 2½)", "2|2 Schläge", "3|3 Schläge") },
-    { f: "Was fehlt im 3/4-Takt nach «da-a-li» (2 Schläge)?", svg: Array.of("daali"), takt: "3/4", ok: "da", opt: Array.of("da|♩ Ein da (1 Schlag → 2 + 1 = 3)", "bonbon|🍬 Ein bon-bon (2 Schläge)", "daali|🦘 Noch ein da-a-li") },
-    { f: "Wie viele Achtelschläge sind «scho-ko-la» (3) + «ko-ko-na» (3)?", svg: Array.of("schokola", "kokona"), takt: "6/8", ok: "6", opt: Array.of("6|6 Achtelschläge (voller 6/8-Takt)", "4|4 Achtelschläge", "8|8 Achtelschläge") },
-    { f: "Im 6/8-Takt steht schon «scho-ko-la» (3 Achtel). Was passt in die zweite Takthälfte?", svg: Array.of("schokola"), takt: "6/8", ok: "pvp", opt: Array.of("pvp|🤫 Punktierte Viertelpause (= 3 Achtel Pause!)", "sch|🤫 Normale Viertelpause (= 2 Achtel)", "gummi|🟪 gum-mi-bär-chen") },
-    { f: "Wie viele Viertelschläge ergeben «da-a-li» (2) + «da-a-li» (2)?", svg: Array.of("daali", "daali"), takt: "4/4", ok: "4", opt: Array.of("4|4 Schläge (2 + 2 = 4)", "3|3 Schläge", "5|5 Schläge") },
-    { f: "Wie viele Viertelschläge dauert «punktierte Viertelpause» (1½) + «da» (1) + «da» (1)?", svg: Array.of("punktViertelPause", "da", "da"), ok: "3.5", opt: Array.of("3.5|3½ Schläge (1½ + 1 + 1 = 3½)", "3|3 Schläge", "4|4 Schläge") }
+    { f: "Wie sprechen wir diese punktierte Viertel + Achtel?", svg: Array.of("daali"), ok: "daali", opt: Array.of("daali|🦘 da-a-li", "schokola|🍫 scho-ko-la", "bonbon|🍬 bon-bon") },
+    { f: "Wie viele Schläge dauert «da-a-li» insgesamt?", svg: Array.of("daali"), ok: "2", opt: Array.of("2|2 Schläge", "3|3 Schläge", "1|1 Schlag") },
+    { f: "Was bedeutet dieses Pausenzeichen mit dem Punkt?", svg: Array.of("punktViertelPause"), ok: "1.5", opt: Array.of("1.5|🤫 Punktierte Viertelpause (1½ Schläge)", "1|🤫 Normale Viertelpause (1 Schlag)", "2|🤫 Halbe Pause (2 Schläge)") },
+    { f: "Wie sprechen wir diese 3 Achtel im 3/8-Takt?", svg: Array.of("schokola"), takt: "3/8", ok: "schokola", opt: Array.of("schokola|🍫 scho-ko-la", "kokona|🥥 scho-ko-la ko-ko-na", "loli|🍬 lo-li") },
+    { f: "Und wie sprechen wir beide Dreierpakete im 6/8-Takt?", svg: Array.of("schokola", "kokona"), takt: "6/8", ok: "beide", opt: Array.of("beide|🍫🥥 scho-ko-la ko-ko-na", "eins|🍫 Nur scho-ko-la", "gummi|🟪 gum-mi-bär-chen") },
+    { f: "Wie viele Achtelschläge passen in einen 6/8-Takt?", svg: Array.of("schokola", "kokona"), takt: "6/8", ok: "6", opt: Array.of("6|6 Achtelschläge", "3|3 Achtelschläge", "4|4 Achtelschläge") },
+    { f: "Welche Note ist allein genauso lang wie eine punktierte Viertelpause?", svg: Array.of("punktViertelPause"), ok: "pv", opt: Array.of("pv|♩. Eine punktierte Viertelnote", "da|♩ Eine Viertelnote", "bon|𝅗𝅥 Eine Halbe Note") },
+    { f: "Welches Wort passt zu einem einzelnen 3/8-Takt?", svg: Array.of("schokola"), takt: "3/8", ok: "schokola", opt: Array.of("schokola|🍫 scho-ko-la", "dali|🦘 da-a-li", "kaugummi|🟣 kau-gum-mi") }
   ));
+
   let idx = 0;
 
   const render = (hinweis = "") => {
