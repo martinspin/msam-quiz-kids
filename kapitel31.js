@@ -185,12 +185,12 @@ function starteKap31Agenten() {
 // 31.3 Tasten-Labyrinth: Drücke die gesuchte Taste (inkl. fis, b, eis, his, ces, fes) auf der Klaviatur!
 function starteKap31Tasten() {
   const ziele = Array.of(
-    { name: "eis (= f)", rest: 5, hinweis: "1 Halbton über e!" },
+    { name: "eis", rest: 5, hinweis: "1 Halbton über e!" },
     { name: "b", rest: 10, hinweis: "1 Halbton unter h!" },
-    { name: "ces (= h)", rest: 11, hinweis: "1 Halbton unter c!" },
+    { name: "ces", rest: 11, hinweis: "1 Halbton unter c!" },
     { name: "fis", rest: 6, hinweis: "1 Halbton über f!" },
-    { name: "his (= c)", rest: 0, hinweis: "1 Halbton über h!" },
-    { name: "fes (= e)", rest: 4, hinweis: "1 Halbton unter f!" },
+    { name: "his", rest: 0, hinweis: "1 Halbton über h!" },
+    { name: "fes", rest: 4, hinweis: "1 Halbton unter f!" },
     { name: "es", rest: 3, hinweis: "1 Halbton unter e!" }
   );
   let idx = 0;
@@ -207,7 +207,7 @@ function starteKap31Tasten() {
         <div style="font-size:38px; margin:2px 0;">🎹🧭</div>
         <h2>Drücke die Taste: <span style="color:#6d28d9; font-weight:900;">${akt.name}</span></h2>
         <div id="kap31-3-klavier" style="max-width:440px; margin:12px auto;"></div>
-        <p class="quiz-hint" style="font-weight:700; min-height:24px;">${fb || `Tipp: ${akt.hinweis}`}</p>
+        <p class="quiz-hint" style="font-weight:700; min-height:24px;">${fb || "Tippe direkt auf die gesuchte Taste!"}</p>
       </div>`;
 
     baueKlaviatur("kap31-3-klavier", {
