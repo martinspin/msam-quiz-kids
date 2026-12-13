@@ -269,7 +269,7 @@ function starteKap24WellenSprint(skipIntro = false) {
 
   window.k24A1 = (w) => {
     if (w === aufgaben.at(idx).ok) {
-      spieleKap24Toene(Array.of(79), 200, 0.35);
+      klavierAudio?.spieleErfolg?.();
       idx++;
       render();
     } else {
@@ -357,7 +357,7 @@ function starteKap24TonleiterRiff(skipIntro = false) {
 
   window.k24A2 = (w) => {
     if (w === aufgaben.at(idx).ok) {
-      spieleKap24Toene(Array.of(79), 200, 0.35);
+      klavierAudio?.spieleErfolg?.();
       idx++;
       render();
     } else {
@@ -441,7 +441,7 @@ function starteKap24SonarRadar(skipIntro = false) {
   window.k24A3 = (w) => {
     const q = aufgaben.at(idx);
     if (w === q.ok) {
-      spieleKap24Toene(q.midi, 280, 0.45);
+      klavierAudio?.spieleErfolg?.();
       idx++;
       aufgedeckt = false;
       render();
@@ -524,7 +524,7 @@ function starteKap24KonditoreiExpress(skipIntro = false) {
 
   window.k24A4 = (w) => {
     if (w === aufgaben.at(idx).ok) {
-      spieleKap24Toene(Array.of(76, 79), 180, 0.3);
+      klavierAudio?.spieleErfolg?.();
       idx++;
       render();
     } else {
@@ -602,7 +602,7 @@ function starteKap24DelfinSlalom(skipIntro = false) {
 
   window.k24A5 = (w) => {
     if (w === aufgaben.at(idx).ok) {
-      spieleKap24Toene(Array.of(72, 76, 79), 150, 0.3);
+      klavierAudio?.spieleErfolg?.();
       idx++;
       render();
     } else {
@@ -723,7 +723,7 @@ function starteKap24Meisterpruefung(skipIntro = false) {
 
   window.k24A6 = (w) => {
     if (w === pruefung.at(idx).ok) {
-      spieleKap24Toene(Array.of(72, 79), 150, 0.3);
+      klavierAudio?.spieleErfolg?.();
       idx++;
       render();
     } else {
