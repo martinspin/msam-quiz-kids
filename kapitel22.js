@@ -185,6 +185,7 @@ function starteKap22Hoeren(skipIntro = false) {
   };
   show();
 }
+
 // 22.2 Intervalle zählen (1 bis 5) mit sichtbarer Schritt-Spur!
 function starteKap22Zaehlen(skipIntro = false) {
   if (!skipIntro) { zeigeKap22Intro(2, () => starteKap22Zaehlen(true)); return; }
@@ -283,7 +284,8 @@ function starteKap22Trick(skipIntro = false) {
   };
   show();
 }
-    // 22.4 Intervall-Klangdetektiv (Terz, Quarte, Quinte & 9 Lieder)
+
+// 22.4 Intervall-Klangdetektiv (Terz, Quarte, Quinte & 9 Lieder)
 function starteKap22Detektiv(skipIntro = false) {
   if (!skipIntro) { zeigeKap22Intro(4, () => starteKap22Detektiv(true)); return; }
 
@@ -364,84 +366,104 @@ function starteKap22Detektiv(skipIntro = false) {
   };
   show();
 }
-// 22.4 Intervall-Klangdetektiv (Terz, Quarte, Quinte & 9 Lieder)
-function starteKap22Detektiv(skipIntro = false) {
-  if (!skipIntro) { zeigeKap22Intro(4, () => starteKap22Detektiv(true)); return; }
+// 22.5 Intervall-Klavier: Melodie-Baumeister
+function starteKap22Klavier(skipIntro = false) {
+  if (!skipIntro) { zeigeKap22Intro(5, () => starteKap22Klavier(true)); return; }
 
-  const runden = Array.of(
-    { toene: Array.of(60, 60, 67, 67, 69, 69, 67), zeiten: Array.of(1, 1, 1, 1, 1, 1, 2), z: 5, lied: "Morgen kommt der Weihnachtsmann", t: "Quinte (c’–g’): Weit und offen – als ob sich der Himmel öffnet!" },
-    { toene: Array.of(67, 64, 67, 64), zeiten: Array.of(1, 2, 1, 2), z: 3, lied: "Kuckuck, Kuckuck", t: "Terz (g’–e’): Weich, warm und vertraut!" },
-    { toene: Array.of(60, 65, 65, 65), zeiten: Array.of(4, 3, 1, 6), tempo: 125, z: 4, lied: "O Tannenbaum", t: "Quarte (c’–f’): Zielt gespannt auf den oberen Ton!" },
-    { toene: Array.of(67, 64, 64), zeiten: Array.of(1, 1, 2), z: 3, lied: "Hänschen klein", t: "Terz (g’–e’–e’): Sanft und weich!" },
-    { toene: Array.of(67, 72, 67, 72), zeiten: Array.of(1, 1, 1, 2), z: 4, lied: "Tatütata (Feuerwehr)", t: "Quarte (g’–c’’): Zielt aktiv nach oben!" },
-    { toene: Array.of(65, 65, 72, 72, 74, 74, 72), zeiten: Array.of(1, 1, 1, 1, 1, 1, 2), z: 5, lied: "Funkel, funkel, kleiner Stern", t: "Quinte (f’–c’’): Der Himmel öffnet sich weit!" },
-    { toene: Array.of(60, 64, 67, 72, 69, 72, 69, 67), zeiten: Array.of(3, 1, 2, 2, 2, 1, 1, 4), tempo: 300, z: 3, lied: "Alle Vögel sind schon da", t: "Terz (c’–e’): Warm und fröhlich!" },
-    { toene: Array.of(60, 65, 67, 69, 70, 72, 74), zeiten: Array.of(1, 1, 1, 1, 1, 2, 1), tempo: 280, z: 4, lied: "Ein Männlein steht im Walde", t: "Quarte (c’–f’): Zielt direkt auf den oberen Ton!" },
-    { toene: Array.of(60, 67, 65, 64, 62, 72, 67), zeiten: Array.of(3, 3, 1, 1, 1, 3, 3), tempo: 260, z: 5, lied: "Star Wars", t: "Quinte (c’–g’): Weit und strahlend offen!" }
+  const aufgaben = Array.of(
+    { start: 0, schritte: 2, dir: 1, ziel: 2, label: "Terz (3) höher", info: "1 (c’) – 2 (d’) – 3 (e’) = Terz höher!" },
+    { start: 0, schritte: 4, dir: 1, ziel: 4, label: "Quinte (5) höher", info: "1 (c’) – 2 (d’) – 3 (e’) – 4 (f’) – 5 (g’) = Quinte höher!" },
+    { start: 4, schritte: -2, dir: -1, ziel: 2, label: "Terz (3) tiefer", info: "1 (g’) – 2 (f’) – 3 (e’) = Terz tiefer (Kuckuck)!" },
+    { start: 0, schritte: 3, dir: 1, ziel: 3, label: "Quarte (4) höher", info: "1 (c’) – 2 (d’) – 3 (e’) – 4 (f’) = Quarte höher!" },
+    { start: 2, schritte: 1, dir: 1, ziel: 3, label: "Sekunde (2) höher", info: "1 (e’) – 2 (f’) = Sekunde höher!" },
+    { start: 4, schritte: 3, dir: 1, ziel: 7, label: "Quarte (4) höher", info: "1 (g’) – 2 (a’) – 3 (h’) – 4 (c’’) = Quarte höher!" },
+    { start: 7, schritte: -3, dir: -1, ziel: 4, label: "Quarte (4) tiefer", info: "1 (c’’) – 2 (h’) – 3 (a’) – 4 (g’) = Quarte tiefer!" },
+    { start: 2, schritte: 0, dir: 0, ziel: 2, label: "Prime (1) – gleicher Ton", info: "1 (e’) bleibt auf e’ = Prime (1)!" }
   );
-  let i = -1;
+  let i = 0;
 
   const show = (fb = "") => {
-    if (i === -1) {
-      document.getElementById("main-content").innerHTML = `
-        <div class="card" style="text-align:center;">
-          <div class="quiz-meta"><span>22.4 Lieder-Vorschau</span><span>Alle 9 Lieder anhören</span></div>
-          <h2>Hör dir die 9 Lied-Anfänge kurz an! 🎧🎵</h2>
-          <div style="background:#f8fafc; border:2px solid #cbd5e1; border-radius:12px; padding:10px; margin:8px 0; text-align:left; font-size:13px; line-height:1.5;">
-            <div style="margin-bottom:8px;">
-              😊 <strong>Terz (3) – weich &amp; warm:</strong><br>
-              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
-                <button type="button" class="answer-btn" style="padding:5px 9px; font-size:12px;" onclick="spieleMelodieK22(Array.of(67,64,67,64), Array.of(1,2,1,2))">🔊 Kuckuck, Kuckuck</button>
-                <button type="button" class="answer-btn" style="padding:5px 9px; font-size:12px;" onclick="spieleMelodieK22(Array.of(67,64,64), Array.of(1,1,2))">🔊 Hänschen klein</button>
-                <button type="button" class="answer-btn" style="padding:5px 9px; font-size:12px;" onclick="spieleMelodieK22(Array.of(60,64,67,72,69,72,69,67), Array.of(3,1,2,2,2,1,1,4), 300)">🔊 Alle Vögel sind schon da</button>
-              </div>
-            </div>
-            <div style="margin-bottom:8px;">
-              🎯 <strong>Quarte (4) – zielt aktiv auf den oberen Ton:</strong><br>
-              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
-                <button type="button" class="answer-btn" style="padding:5px 9px; font-size:12px;" onclick="spieleMelodieK22(Array.of(60,65,65,65), Array.of(4,3,1,6), 125)">🔊 O Tannenbaum</button>
-                <button type="button" class="answer-btn" style="padding:5px 9px; font-size:12px;" onclick="spieleMelodieK22(Array.of(67,72,67,72), Array.of(1,1,1,2))">🔊 Tatütata</button>
-                <button type="button" class="answer-btn" style="padding:5px 9px; font-size:12px;" onclick="spieleMelodieK22(Array.of(60,65,67,69,70,72,74), Array.of(1,1,1,1,1,2,1), 280)">🔊 Ein Männlein steht im Walde</button>
-              </div>
-            </div>
-            <div>
-              🌤️ <strong>Quinte (5) – weit &amp; offen:</strong><br>
-              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
-                <button type="button" class="answer-btn" style="padding:5px 9px; font-size:12px;" onclick="spieleMelodieK22(Array.of(60,60,67,67,69,69,67), Array.of(1,1,1,1,1,1,2))">🔊 Morgen kommt der Weihnachtsmann</button>
-                <button type="button" class="answer-btn" style="padding:5px 9px; font-size:12px;" onclick="spieleMelodieK22(Array.of(65,65,72,72,74,74,72), Array.of(1,1,1,1,1,1,2))">🔊 Funkel, funkel, kleiner Stern</button>
-                <button type="button" class="answer-btn" style="padding:5px 9px; font-size:12px;" onclick="spieleMelodieK22(Array.of(60,67,65,64,62,72,67), Array.of(3,3,1,1,1,3,3), 260)">🔊 Star Wars</button>
-              </div>
-            </div>
-          </div>
-          <button type="button" class="btn-primary" style="margin-top:6px;" onclick="k22Start4()">Lieder-Detektiv starten! ▶️</button>
-        </div>`;
-      return;
+    if (i >= aufgaben.length) {
+      return abschliessenSpiel("kap22_5", 130, "Intervall-Baumeister! 🎹⭐", "Du baust alle Intervalle von der Prime bis zur Quinte sicher auf dem Klavier!");
     }
-
-    if (i >= runden.length) return abschliessenSpiel("kap22_4", 120, "Klang-Detektiv:in! 🌤️🎵", "Du erkennst Terz, Quarte und Quinte in Melodien und an ihrer Stimmung!");
-    const r = runden.at(i);
+    const akt = aufgaben.at(i);
+    const startTon = K22_TON.at(akt.start);
 
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>22.4 Intervall-Klangdetektiv</span><span>${i + 1} / ${runden.length}</span></div>
-        <h2>Welches Intervall steckt am Anfang dieser Melodie? 🎧</h2>
-        <button type="button" class="btn-primary" style="background:#0d9488; margin:10px auto;" onclick="k22Play4()">🔊 Melodie nochmals hören</button>
-        <p class="quiz-hint" style="font-weight:800; min-height:22px;">${fb || "Hör auf den ersten Sprung der Melodie: Weich (Terz), zielt nach oben (Quarte) oder himmelweit offen (Quinte)?"}</p>
-        <div class="answer-grid" style="grid-template-columns:repeat(3, 1fr); margin-top:8px;">
-          <button type="button" class="answer-btn" onclick="k22A4(3)">😊 Terz (3)</button>
-          <button type="button" class="answer-btn" onclick="k22A4(4)">🎯 Quarte (4)</button>
-          <button type="button" class="answer-btn" onclick="k22A4(5)">🌤️ Quinte (5)</button>
-        </div>
+        <div class="quiz-meta"><span>22.5 Intervall-Klavier</span><span>${i + 1} / ${aufgaben.length}</span></div>
+        <h2>Startton: <span style="color:#059669;">${startTon.n}</span> → Spiele eine <strong>${akt.label}</strong>! 🎹</h2>
+        <div id="k22-klavier" style="max-width:480px; margin:12px auto;"></div>
+        <p class="quiz-hint" style="font-weight:800; min-height:22px;">${fb || "Zähle die grüne Start-Taste als 1 mit!"}</p>
       </div>`;
-    setTimeout(() => spieleMelodieK22(r.toene, r.zeiten || null, r.tempo || 430), 250);
+
+    baueKlaviatur("k22-klavier", {
+      startMidi: 60,
+      endMidi: 72,
+      highlightMidis: Array.of(startTon.m),
+      zeigeNotennamen: true,
+      onKeyClick: (midi) => {
+        const zielTon = K22_TON.at(akt.ziel);
+        spieleK22(midi, 0.55);
+        if (midi === zielTon.m) {
+          i++;
+          show(akt.info + " ✅");
+        } else {
+          klavierAudio?.spieleQuietsch?.();
+          show(`Nicht ganz! Starte bei ${startTon.n} (= 1) und zähle ab: ${akt.label} ❌`);
+        }
+      }
+    });
+  };
+  show();
+}
+
+// 22.6 Boss-Challenge: Intervall-Meister
+function starteKap22Mix(skipIntro = false) {
+  if (!skipIntro) { zeigeKap22Intro(6, () => starteKap22Mix(true)); return; }
+
+  const runden = Array.of(
+    { a: 0, b: 4, z: 5, info: "c’ bis g’ = Quinte (5)!" },
+    { a: 2, b: 4, z: 3, info: "e’ bis g’ = Terz (3)!" },
+    { a: 0, b: 3, z: 4, info: "c’ bis f’ = Quarte (4)!" },
+    { a: 1, b: 2, z: 2, info: "d’ bis e’ = Sekunde (2)!" },
+    { a: 3, b: 3, z: 1, info: "f’ bis f’ = Prime (1)!" },
+    { a: 1, b: 5, z: 5, info: "d’ bis a’ = Quinte (5)!" },
+    { a: 3, b: 6, z: 4, info: "f’ bis h’ = Quarte (4)!" },
+    { a: 4, b: 6, z: 3, info: "g’ bis h’ = Terz (3)!" },
+    { a: 5, b: 6, z: 2, info: "a’ bis h’ = Sekunde (2)!" },
+    { a: 3, b: 7, z: 5, info: "f’ bis c’’ = Quinte (5)!" }
+  );
+  let i = 0;
+
+  const show = (fb = "") => {
+    if (i >= runden.length) {
+      return abschliessenSpiel("kap22_6", 150, "Intervall-Meister:in! 🏆📏", "Du hast alle 10 Boss-Runden über Prime, Sekunde, Terz, Quarte und Quinte gemeistert!");
+    }
+    const akt = runden.at(i);
+    const btns = Array.of(1, 2, 3, 4, 5).map((n) => `<button type="button" class="answer-btn" style="padding:10px 6px; font-size:14px;" onclick="k22A6(${n})">${K22_NAME.at(n)}</button>`).join("");
+
+    document.getElementById("main-content").innerHTML = `
+      <div class="card" style="text-align:center;">
+        <div class="quiz-meta"><span>22.6 Boss-Challenge: Intervall-Meister</span><span>${i + 1} / ${runden.length}</span></div>
+        <h2>Welches Intervall siehst du? 🏆</h2>
+        <div id="k22-n6" style="margin:6px 0;"></div>
+        <p class="quiz-hint" style="font-weight:800; min-height:22px;">${fb || "Startton = 1! Bestimme das Intervall."}</p>
+        <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:8px;">${btns}</div>
+      </div>`;
+    notenK22("k22-n6", akt.a, akt.b, "#e11d48", false);
   };
 
-  window.k22Start4 = () => { i = 0; show(); };
-  window.k22Play4 = () => spieleMelodieK22(runden.at(i).toene, runden.at(i).zeiten || null, runden.at(i).tempo || 430);
-  window.k22A4 = (w) => {
-    const r = runden.at(i);
-    if (w === r.z) { i++; show(`„${r.lied}“ – ${r.t} ✅`); }
-    else { klavierAudio?.spieleQuietsch?.(); show(`Hör nochmal genau hin (${r.lied}): ${r.t} ❌`); }
+  window.k22A6 = (w) => {
+    const akt = runden.at(i);
+    if (w === akt.z) {
+      spieleIntervallK22(K22_TON.at(akt.a).m, K22_TON.at(akt.b).m);
+      i++;
+      show(akt.info + " ✅");
+    } else {
+      klavierAudio?.spieleQuietsch?.();
+      show("Nicht ganz – zähle vom Startton (= 1) bis zum Zielton! ❌");
+    }
   };
   show();
 }
