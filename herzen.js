@@ -113,6 +113,7 @@ if (!document.getElementById("msam-ipad-touch-fix")) {
       const onclickCode = btn.getAttribute("onclick") || "";
 
       if (onclickCode.startsWith("starteKap")) {
+        if (typeof appMusik !== "undefined") appMusik.stop();
         let gefSpiel = null;
         let gefKapitel = null;
 

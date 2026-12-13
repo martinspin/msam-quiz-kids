@@ -1893,6 +1893,8 @@ function ergaenzeGlobalenSpielZurueckButton() {
   if (istStartOderUebersicht || hatSchonZurueck) return;
   if (!main.querySelector(".quiz-meta") && !main.querySelector(".card")) return;
 
+  if (typeof appMusik !== "undefined") appMusik.stop();
+
   const leiste = document.createElement("div");
   leiste.setAttribute("data-global-zurueck", "1");
   leiste.style.cssText = "margin-bottom: 12px; text-align: left;";
