@@ -334,7 +334,7 @@ function starteKap28Kompass() {
 
     baueKlaviatur("kap28-4-klavier", {
       startMidi: 60,
-      endMidi: 79,
+      endMidi: 84,
       highlightMidis: leuchtMidi >= 0 ? Array.of(leuchtMidi) : Array.of(),
       zeigeNotennamen: false,
       onKeyClick: (midi) => {
