@@ -251,7 +251,7 @@ function mischeZufallKap17(liste) {
   return kopie;
 }
 
-function baueKap17RhythmusSVG(symbole, taktArt = "") {
+function baueKap17RhythmusSVG(symbole, taktArt = "", zeigeSilben = true) {
   const istAchtelTakt = taktArt === "3/8" || taktArt === "6/8";
   const pxProEinheit = istAchtelTakt ? 86 : 134;
   const einheitenMap = {
@@ -348,7 +348,11 @@ function baueKap17RhythmusSVG(symbole, taktArt = "") {
     curNoteX += w;
   });
 
+    if (!zeigeSilben) {
+    innerSvg = innerSvg.replace(/<text[^>]*y="132"[^>]*>.*?<\/text>/g, "");
+  }
   const taktEndeX = curNoteX;
+
   const gesamtBreite = Math.max(360, taktEndeX + 34);
   const svg = `<svg viewBox="0 0 ${gesamtBreite} 144" style="width:100%; max-width:${gesamtBreite}px; height:auto; display:inline-block; vertical-align:middle;">${innerSvg}</svg>`;
   return { svg, ersteNoteX, taktEndeX, gesamtBreite };
@@ -490,7 +494,7 @@ function starteKap17Notenwerte() {
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
         <div class="quiz-meta"><span>17.1 Süssigkeiten-Notenwerte</span><span>${idx + 1} / ${runden.length}</span></div>
-        <div style="margin:6px 0;">${baueKap17RhythmusSVG(r.svg, r.takt || "").svg}</div>
+        <div style="margin:6px 0;">${baueKap17RhythmusSVG(r.svg, r.takt || "", false).svg}</div>
         ${hinweis ? `<div style="font-weight:800; color:#dc2626; margin:4px 0;">${hinweis}</div>` : ""}
         <p class="quiz-hint">${r.f}</p>
         <div class="answer-grid" style="grid-template-columns:1fr; max-width:460px; margin:14px auto 0;">${btns}</div>
@@ -535,7 +539,7 @@ function starteKap17Notenwerte() {
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
         <div class="quiz-meta"><span>17.2 Schläge zählen & Takte füllen</span><span>${idx + 1} / ${runden.length}</span></div>
-        <div style="margin:6px 0;">${baueKap17RhythmusSVG(r.svg, r.takt || "").svg}</div>
+        <div style="margin:6px 0;">${baueKap17RhythmusSVG(r.svg, r.takt || "", false).svg}</div>
         ${hinweis ? `<div style="font-weight:800; color:#dc2626; margin:4px 0;">${hinweis}</div>` : ""}
         <p class="quiz-hint">${r.f}</p>
         <div class="answer-grid" style="grid-template-columns:1fr; max-width:460px; margin:14px auto 0;">${btns}</div>
