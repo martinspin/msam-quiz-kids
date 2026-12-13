@@ -34,8 +34,10 @@ function zeichneKap18BassNote(containerId, stufeNr, be = false) {
 
 
 function starteKap18Spiel(nr) {
+  if (typeof appMusik !== "undefined") appMusik.stop();
   stoppeKap18Aktivitaet();
   window._istBossChallenge = (nr === 6);
+
   if (nr === 1) starteKap18PiratenSchatz();
   else if (nr === 2) starteKap18FlappyNoten();
   else if (nr === 3) starteKap18MarioParcours();
@@ -49,13 +51,14 @@ function starteKap18Spiel(nr) {
 // =========================================================
 function starteKap18PiratenSchatz() {
   const etappen = mischeKap18(Array.of(
-    { titel: "Insel 1: Bass-Schneemann", bassNote: { stufe: 6, be: false }, frage: "Welche Note liegt auf der 4. Linie (zwischen den Bass-Punkten)?", ok: "f", opt: Array.of("f|f (Schneemann-Beine)", "a|a (Schneemann-Bauch)", "c1|c’ (Schneemann-Kopf)") },
-    { titel: "Insel 2: Schneemann-Hut", bassNote: { stufe: 11, be: false }, frage: "Welche Note sitzt ganz oben über der 5. Linie?", ok: "d1", opt: Array.of("d1|d’ (Schneemann-Hut!)", "c1|c’ (Schneemann-Kopf)", "a|a (Schneemann-Bauch)") },
-    { titel: "Insel 3: ♭-Bucht", bassNote: { stufe: 9, be: true }, frage: "Aus H wird mit einem ♭ davor …?", ok: "B", opt: Array.of("B|B (Achtung: nicht Hes!)", "Hes|Hes", "As|As") },
+    { titel: "Insel 1: Bass-Schneemann", bassNote: { stufe: 6, be: false }, frage: "Welche Note liegt auf der 4. Linie (zwischen den Bass-Punkten)?", ok: "f", opt: Array.of("f|f", "a|a", "c1|c’") },
+    { titel: "Insel 2: Schneemann-Hut", bassNote: { stufe: 11, be: false }, frage: "Welche Note sitzt ganz oben über der 5. Linie?", ok: "d1", opt: Array.of("d1|d’", "c1|c’", "a|a") },
+    { titel: "Insel 3: ♭-Bucht", bassNote: { stufe: 9, be: true }, frage: "Aus H wird mit einem ♭ davor …?", ok: "B", opt: Array.of("B|B", "Hes|Hes", "As|As") },
     { titel: "Insel 4: ♭-Riff", bassNote: { stufe: 7, be: true }, frage: "Wie heisst der Ton G mit einem ♭ davor?", ok: "Ges", opt: Array.of("Ges|Ges", "Gis|Gis", "Es|Es") },
-    { titel: "Insel 5: ♭-Klippe", bassNote: null, frage: "Welche schwarze Taste liegt links vom D?", ok: "Des", opt: Array.of("Des|Des (D mit ♭)", "Dis|Dis", "Es|Es") },
-    { titel: "Schatztruhe: Piraten-Groove", bassNote: null, frage: "Wie viele Schläge dauert «da-a-li» zusammen mit «sch»?", ok: "3", opt: Array.of("3|3 Schläge (2 + 1)", "2|2 Schläge", "4|4 Schläge") }
+    { titel: "Insel 5: ♭-Klippe", bassNote: null, frage: "Welche schwarze Taste liegt links vom D?", ok: "Des", opt: Array.of("Des|Des", "Dis|Dis", "Es|Es") },
+    { titel: "Schatztruhe: Piraten-Groove", bassNote: null, frage: "Wie viele Schläge dauert «da-a-li» zusammen mit «sch»?", ok: "3", opt: Array.of("3|3 Schläge", "2|2 Schläge", "4|4 Schläge") }
   ));
+
   let idx = 0;
 
   const render = (hinweis = "") => {
@@ -113,7 +116,7 @@ function starteKap18PiratenSchatz() {
 // =========================================================
 function starteKap18FlappyNoten() {
   const aufgaben = mischeKap18(Array.of(
-    { f: "Fliege durch den Bass-Schneemann (f – a – c’ – d’)!", ok: "f – a – c’ – d’", falsch: "g – h – d’ – e’" },
+    { f: "Fliege durch die Töne des Bass-Schneemanns!", ok: "f – a – c’ – d’", falsch: "g – h – d’ – e’" },
     { f: "Fliege durch die Schreibweise für H mit ♭!", ok: "B", falsch: "Hes" },
     { f: "Fliege durch den 6/8-Spruch!", ok: "scho-ko-la ko-ko-na", falsch: "da-a-li bon-bon" },
     { f: "Fliege durch die Bedeutung von «crescendo»!", ok: "lauter werden", falsch: "leiser werden" },
@@ -224,6 +227,7 @@ function starteKap18MarioParcours() {
     { f: "?-Block 3: Was bedeutet «p» (piano) in der Musik?", ok: "leise", opt: Array.of("leise|leise", "sehr laut|sehr laut", "immer schneller|immer schneller") },
     { f: "?-Block 4: Wie sprechen wir 3 Achtel im 3/8-Takt?", ok: "scho-ko-la", opt: Array.of("scho-ko-la|🍫 scho-ko-la", "da-a-li|🦘 da-a-li", "bon-bon|🍬 bon-bon") },
     { f: "?-Block 5: Wie heisst der Ton A mit einem ♭ davor?", ok: "As", opt: Array.of("As|As (Achtung: nicht Aes!)", "Aes|Aes", "B|B") }
+
   ));
   let idx = 0, frageOffen = false, marioX = 32, marioY = 176, velY = 0, amBoden = true;
 
@@ -393,11 +397,11 @@ function starteKap18DynamikRakete() {
 // =========================================================
 function starteKap18VorzeichenRitter() {
   const burgen = mischeKap18(Array.of(
-    { f: "Der Torwächter verlangt den Ton <strong>Fis</strong> (F erhöht). Welches Zeichen setzt du vor das F?", ok: "♯", opt: Array.of("♯|♯ (Kreuz – erhöht um einen Halbton)", "♭|♭ (Be – erniedrigt um einen Halbton)", "p|p (piano)") },
-    { f: "Jetzt soll ein Ton um einen Halbton <strong>tiefer</strong> klingen (z. B. Es statt E). Welches Zeichen brauchst du?", ok: "♭", opt: Array.of("♭|♭ (Be – erniedrigt um einen Halbton)", "♯|♯ (Kreuz – erhöht)", "f|f (forte)") },
+    { f: "Der Torwächter verlangt den Ton <strong>Fis</strong>. Welches Zeichen setzt du vor das F?", ok: "♯", opt: Array.of("♯|♯ (Kreuz)", "♭|♭ (Be)", "p|p (piano)") },
+    { f: "Jetzt soll ein Ton um einen Halbton <strong>tiefer</strong> klingen (z. B. Es statt E). Welches Zeichen brauchst du?", ok: "♭", opt: Array.of("♭|♭ (Be)", "♯|♯ (Kreuz)", "f|f (forte)") },
     { f: "Auf dem Klavier liegt die schwarze Taste links vom E. Wie heisst sie mit ♭?", ok: "Es", opt: Array.of("Es|Es", "Eis|Eis", "Des|Des") },
     { f: "Relatives Lesen: Startnote ist <strong>f</strong> im Bassschlüssel. Zwei Schritte höher liegt …?", ok: "a", opt: Array.of("a|a (oberste Linie)", "g|g", "c1|c’") },
-    { f: "Relatives Lesen: Startnote ist <strong>c’</strong> (über der 5. Linie). Einen Schritt höher sitzt …?", ok: "d1", opt: Array.of("d1|d’ (der Schneemann-Hut!)", "h|h", "a|a") }
+    { f: "Relatives Lesen: Startnote ist <strong>c’</strong> (über der 5. Linie). Einen Schritt höher sitzt …?", ok: "d1", opt: Array.of("d1|d’", "h|h", "a|a") }
   ));
   let idx = 0;
 
@@ -444,7 +448,7 @@ function starteKap18DrachenBoss() {
     { titel: "Phase 1 · Bass-Schneemann", bassNote: { stufe: 8, be: false }, f: "Welche Note liegt auf der 5. (obersten) Linie im Bassschlüssel?", ok: "a", opt: Array.of("a|a", "f|f", "c1|c’") },
     { titel: "Phase 2 · ♭-Geheimnis", bassNote: { stufe: 9, be: true }, f: "Wie heisst H mit einem ♭ davor?", ok: "B", opt: Array.of("B|B", "Hes|Hes", "Des|Des") },
     { titel: "Phase 3 · ♭-Schreibweise", bassNote: null, f: "Wie schreibt man den Ton A mit einem ♭ davor?", ok: "As", opt: Array.of("As|As", "Aes|Aes", "Des|Des") },
-    { titel: "Phase 4 · Dynamik-Feuer", bassNote: null, f: "Welches Zeichen bedeutet «immer lauter werden»?", ok: "cresc", opt: Array.of("cresc|crescendo (<)", "decresc|decrescendo (>)", "p|piano (p)") },
+    { titel: "Phase 4 · Dynamik-Feuer", bassNote: null, f: "Welches Zeichen bedeutet «immer lauter werden»?", ok: "cresc", opt: Array.of("cresc|crescendo", "decresc|decrescendo", "p|piano") },
     { titel: "Phase 5 · 6/8-Finale", bassNote: null, f: "Wie viele Achtelschläge hat ein voller 6/8-Takt («scho-ko-la ko-ko-na»)?", ok: "6", opt: Array.of("6|6 Achtelschläge", "4|4 Achtelschläge", "3|3 Achtelschläge") }
   );
   let idx = 0;
