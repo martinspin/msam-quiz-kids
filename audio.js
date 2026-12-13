@@ -297,7 +297,7 @@ function starteFanfareUndKonfetti(erzwingen = false) {
 }
 
 const appMusik = (() => {
-  let aktiv = false;
+  let aktiv = true;
   let imSpiel = false;
   let pfadIndex = 0;
   const pfade = Array.of("sounds/hintergrund.mp3");
