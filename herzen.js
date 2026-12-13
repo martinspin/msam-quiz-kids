@@ -15,11 +15,20 @@ if (!document.getElementById("msam-ipad-touch-fix")) {
     button[onpointerdown], [id$="-tap-pad"] {
       touch-action: none !important;
     }
+    #main-content {
+      overflow-anchor: none !important;
+    }
+    #main-content .quiz-hint {
+      min-height: 44px !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
   `;
   document.head.appendChild(st);
 
   document.addEventListener("touchstart", function (e) {
-    if (e.target.closest('[id$="-tap-pad"], .msam-klaviatur-wrapper, [onpointerdown]')) {
+    if (e.target.closest('[id$="-tap-pad"], [onpointerdown]')) {
       e.preventDefault();
     }
   }, { passive: false });
