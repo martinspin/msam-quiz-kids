@@ -155,6 +155,11 @@ function renderNotenSystem(containerId, config) {
     if (note.label) {
       svg += `<text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="13" font-weight="800" fill="${istWeisseNote ? rahmenFarbe : "#ffffff"}">${note.label}</text>`;
     }
+    if (note.akzent) {
+      const halsUnten = note.mitHals && note.stufe > 4;
+      const ay = halsUnten ? y - 22 : y + 22;
+      svg += `<polyline points="${x - 10},${ay - 6} ${x + 10},${ay} ${x - 10},${ay + 6}" fill="none" stroke="${rahmenFarbe}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />`;
+    }
     svg += `</g>`;
 
     // Taktstrich optional
