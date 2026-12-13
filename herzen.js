@@ -333,4 +333,22 @@ if (!document.getElementById("msam-ipad-touch-fix")) {
       bereinigeSpickerImSpiel();
     }
   }, 120);
+
+  const mainBeobachter = new MutationObserver(function () {
+    if (window._msamHerzen.aktiv && !window._msamHerzen.istMemory) {
+      if (!document.getElementById("msam-herzen-bar")) {
+        zeichneHerzLeiste();
+      }
+      bereinigeSpickerImSpiel();
+    }
+  });
+  const starteBeobachter = () => {
+    const main = document.getElementById("main-content");
+    if (main) mainBeobachter.observe(main, { childList: true });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", starteBeobachter);
+  } else {
+    starteBeobachter();
+  }
 })();
