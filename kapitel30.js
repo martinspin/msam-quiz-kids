@@ -116,9 +116,12 @@ function starteKap30ZaehlAkademie() {
 // 30.2 Back-Beat-Klatsch: Klatsche genau auf 2 und 4 mit dem Beat mit!
 function starteKap30BackBeat() {
   const ziele = Array.of(2, 4);
+  const STEP_MS = 850;
+  const TOLERANZ_MS = 260;
   let runde = 0;
   let treffer = 0;
   let aktuellBeat = 0;
+  let lastBeatTime = Date.now();
   let timer = null;
   let geklatscht = new Set();
 
@@ -155,18 +158,31 @@ function starteKap30BackBeat() {
   };
 
   window.klatscheKap30BackBeat = () => {
-    if (ziele.includes(aktuellBeat) && !geklatscht.has(`${runde}-${aktuellBeat}`)) {
-      geklatscht.add(`${runde}-${aktuellBeat}`);
+    const dt = Date.now() - lastBeatTime;
+    let zielBeat = aktuellBeat;
+    let zielRunde = runde;
+    if (!ziele.includes(zielBeat) && aktuellBeat > 0) {
+      const naechster = (aktuellBeat % 4) + 1;
+      const vorheriger = ((aktuellBeat + 2) % 4) + 1;
+      if (dt >= STEP_MS - TOLERANZ_MS && ziele.includes(naechster)) {
+        zielBeat = naechster;
+      } else if (dt <= TOLERANZ_MS && ziele.includes(vorheriger)) {
+        zielBeat = vorheriger;
+        if (aktuellBeat === 1) zielRunde = Math.max(1, runde - 1);
+      }
+    }
+
+    if (ziele.includes(zielBeat) && !geklatscht.has(`${zielRunde}-${zielBeat}`)) {
+      geklatscht.add(`${zielRunde}-${zielBeat}`);
       spieleKap30Drum("snare");
       treffer++;
-      render(`Super Back-Beat auf ${aktuellBeat}! (${treffer} / 6) 👏✅`);
-    } else if (!ziele.includes(aktuellBeat)) {
+      render(`Super Back-Beat auf ${zielBeat}! (${treffer} / 6) 👏✅`);
+    } else if (!ziele.includes(zielBeat)) {
       if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
       render(`Hoppla, das war Schlag ${aktuellBeat || 1} – warte auf die 2 und die 4! ❌`);
     }
   };
 
-  // 2. Am Ende von 30.2 (starteKap30BackBeat):
   render();
   let step = 0;
   timer = setInterval(() => {
@@ -174,21 +190,24 @@ function starteKap30BackBeat() {
       stopTimer();
       return;
     }
+    lastBeatTime = Date.now();
     aktuellBeat = (step % 4) + 1;
     if (aktuellBeat === 1) runde++;
     spieleKap30Drum(ziele.includes(aktuellBeat) ? "hat" : "kick");
     render();
     step++;
-  }, 850);
-
+  }, STEP_MS);
 }
 
 // 30.3 Off-Beat-Reggae-Rakete: Zünde die Rakete genau auf jedem «+» (1 + 2 + 3 + 4 +)!
 function starteKap30OffBeat() {
   const silben = Array.of("1", "+", "2", "+", "3", "+", "4", "+");
+  const STEP_MS = 620;
+  const TOLERANZ_MS = 240;
   let stepIdx = 0;
   let runde = 0;
   let treffer = 0;
+  let lastStepTime = Date.now();
   let timer = null;
   let gezuendet = new Set();
 
@@ -225,19 +244,32 @@ function starteKap30OffBeat() {
   };
 
   window.zuendeKap30OffBeat = () => {
-    const aktSilbe = silben[stepIdx];
-    if (aktSilbe === "+" && !gezuendet.has(`${runde}-${stepIdx}`)) {
-      gezuendet.add(`${runde}-${stepIdx}`);
+    const dt = Date.now() - lastStepTime;
+    let zielIdx = stepIdx;
+    let zielRunde = runde;
+    if (silben[zielIdx] !== "+") {
+      const naechster = (stepIdx + 1) % 8;
+      const vorheriger = (stepIdx + 7) % 8;
+      if (dt >= STEP_MS - TOLERANZ_MS && silben[naechster] === "+") {
+        zielIdx = naechster;
+      } else if (dt <= TOLERANZ_MS && silben[vorheriger] === "+") {
+        zielIdx = vorheriger;
+        if (stepIdx === 0) zielRunde = Math.max(1, runde - 1);
+      }
+    }
+
+    const zielSilbe = silben[zielIdx];
+    if (zielSilbe === "+" && !gezuendet.has(`${zielRunde}-${zielIdx}`)) {
+      gezuendet.add(`${zielRunde}-${zielIdx}`);
       spieleKap30Drum("reggae");
       treffer++;
       render(`Reggae-Schub auf «+» gezündet! (${treffer} / 6) 🚀✅`);
-    } else if (aktSilbe !== "+") {
+    } else if (zielSilbe !== "+") {
       if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
-      render(`Das war Hauptschlag «${aktSilbe}» – warte auf das «+» dazwischen! ❌`);
+      render(`Das war Hauptschlag «${zielSilbe}» – warte auf das «+» dazwischen! ❌`);
     }
   };
 
-  // 3. Am Ende von 30.3 (starteKap30OffBeat):
   render();
   let tick = 0;
   timer = setInterval(() => {
@@ -245,13 +277,13 @@ function starteKap30OffBeat() {
       stopTimer();
       return;
     }
+    lastStepTime = Date.now();
     stepIdx = tick % 8;
     if (stepIdx === 0) runde++;
     spieleKap30Drum(silben[stepIdx] === "+" ? "hat" : "kick");
     render();
     tick++;
-  }, 620);
-
+  }, STEP_MS);
 }
 
 // 30.4 Groove-Detektiv: Alle 8 Achtel (1 + 2 + 3 + 4 +) laufen durch – nur die gesuchten Schläge sind laut betont!
