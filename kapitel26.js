@@ -4,10 +4,11 @@
 
 const KAP26_AGENTEN = Array.of(
   { code: "eis", tarnung: "f", midi: 65, emoji: "🕵️‍♂️🧊", merksatz: "e + Halbton hoch (#) = f! Agent Eis trägt einen Eiswürfel-Tarnanzug." },
-  { code: "his", tarnung: "c", midi: 60, emoji: "🕵️‍♀️🎩", merksatz: "h + Halbton hoch (#) = c! Agentin His versteckt sich unter dem Zylinder." },
+  { code: "his", tarnung: "c", midi: 72, emoji: "🕵️‍♀️🎩", merksatz: "h + Halbton hoch (#) = c! Agentin His versteckt sich unter dem Zylinder." },
   { code: "ces", tarnung: "h", midi: 71, emoji: "🥷🕶️", merksatz: "c − Halbton tief (b) = h! Agent Ces schleicht ein Stockwerk tiefer." },
   { code: "fes", tarnung: "e", midi: 64, emoji: "🦊🧣", merksatz: "f − Halbton tief (b) = e! Agentin Fes tarnt sich mit einem roten Schal." }
 );
+
 
 function spieleKap26Ton(midi) {
   const ctx = (typeof klavierAudio !== "undefined" && klavierAudio.ctx)
