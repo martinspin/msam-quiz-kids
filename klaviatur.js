@@ -62,11 +62,14 @@ function baueKlaviatur(containerId, optionen = {}) {
     endMidi = 72;   // c''
   }
 
+  const kapMatch = aktiveStartFn.match(/^starteKap(\d+)/);
+  const kapNr = kapMatch ? parseInt(kapMatch[1], 10) : (window._aktivesKapitelId ?? 0);
   const verbergeCAnker =
+    kapNr >= 7 ||
     aktiveStartFn.startsWith("starteKap2Spiel") ||
     aktiveStartFn.startsWith("starteKap6") ||
-    aktiveStartFn.startsWith("starteKap14") ||
     istTastenSuchAufgabe();
+
 
   const schwarzeReste = Array.of(1, 3, 6, 8, 10);
   const notenNamen = Array.of("C", "Cis", "D", "Dis", "E", "F", "Fis", "G", "Gis", "A", "Ais", "H");
