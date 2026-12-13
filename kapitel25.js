@@ -75,13 +75,14 @@ function baueFelsKartenHtml(akzentIndizes = [], aktivIdx = -1, klickFunktion = "
     const hatAkzent = akzentIndizes.includes(i);
     const aktiv = i === aktivIdx;
     const bg = aktiv ? (hatAkzent ? "#fef08a" : "#dbeafe") : (hatAkzent ? "#fff7ed" : "#f8fafc");
-    const border = hatAkzent ? "#ea580c" : "#cbd5e1";
+    const border = aktiv ? "#2563eb" : (hatAkzent ? "#ea580c" : "#cbd5e1");
+    const shadow = aktiv ? "0 0 0 4px rgba(37, 99, 235, 0.35)" : "none";
     const clickAttr = klickFunktion ? `onclick="${klickFunktion}(${i})"` : "";
     return `
-      <div ${clickAttr} style="flex:1; padding:12px 6px; border-radius:14px; border:3px solid ${border}; background:${bg}; cursor:${klickFunktion ? "pointer" : "default"}; transition:transform 0.1s; transform:${aktiv ? "scale(1.07)" : "scale(1)"};">
-        <div style="font-size:24px; font-weight:900; color:${hatAkzent ? "#ea580c" : "#94a3b8"}; height:28px;">${hatAkzent ? "&gt;" : "·"}</div>
-        <div style="font-size:28px; margin:2px 0;">${hatAkzent ? "⚡🪨" : "🪨"}</div>
-        <div style="font-weight:800; font-size:14px; color:#1e293b;">Fels ${i + 1}</div>
+      <div ${clickAttr} style="flex:1; min-width:0; padding:12px 4px; border-radius:14px; border:3px solid ${border}; background:${bg}; box-shadow:${shadow}; cursor:${klickFunktion ? "pointer" : "default"};">
+        <div style="font-size:24px; font-weight:900; color:${hatAkzent ? "#ea580c" : "#94a3b8"}; height:28px; line-height:28px;">${hatAkzent ? "&gt;" : "·"}</div>
+        <div style="font-size:26px; height:36px; line-height:36px; white-space:nowrap; margin:2px 0;">${hatAkzent ? "⚡🪨" : "🪨"}</div>
+        <div style="font-weight:800; font-size:14px; height:20px; line-height:20px; color:#1e293b;">Fels ${i + 1}</div>
       </div>`;
   }).join("");
 }
