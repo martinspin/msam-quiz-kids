@@ -371,6 +371,7 @@ function toggleBgMusic() {
 
 window.addEventListener("DOMContentLoaded", () => {
   ladeAlleSteinwaySamples();
+  appMusik.resumeWennAktiv();
 });
 
 document.addEventListener("pointerdown", () => {
@@ -378,3 +379,4 @@ document.addEventListener("pointerdown", () => {
   ladeAlleSteinwaySamples();
   appMusik.resumeWennAktiv();
 }, { once: true });
+
