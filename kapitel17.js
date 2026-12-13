@@ -497,10 +497,10 @@ function starteKap17Notenwerte() {
       </div>`;
   };
 
-  window.checkKap17_1 = (w) => {
-    if (w === runden.at(idx).ok) { idx++; render(""); }
-    else { klavierAudio.spieleQuietsch(); render("Schau genau auf den Punkt oder zähle die Achtel!"); }
-  };
+window.checkKap17_1 = (w) => {
+  if (w === runden.at(idx).ok) { klavierAudio.spieleErfolg(); idx++; render(""); }
+  else { klavierAudio.spieleQuietsch(); render("Schau genau auf den Punkt oder zähle die Achtel!"); }
+};
   render();
 }
 
@@ -542,9 +542,10 @@ function starteKap17Zaehlen() {
   };
 
   window.checkKap17_2 = (w) => {
-    if (w === runden.at(idx).ok) { idx++; render(""); }
-    else { klavierAudio.spieleQuietsch(); render("Zähle die Viertel- oder Achtelschläge noch einmal zusammen!"); }
-  };
+  if (w === runden.at(idx).ok) { klavierAudio.spieleErfolg(); idx++; render(""); }
+  else { klavierAudio.spieleQuietsch(); render("Zähle die Viertel- oder Achtelschläge noch einmal zusammen!"); }
+};
+
   render();
 }
 // =========================================================
@@ -649,12 +650,16 @@ function starteKap17LiveTapRunde(cfg) {
         if (trefferImLoop.size === cfg.zieleNorm.length) {
           gelungeneLoops++;
           loopEl.textContent = `Ziel: 2 saubere Takte im Groove schaffen (${gelungeneLoops} / 2)`;
-          if (gelungeneLoops >= 2) {
+                   if (gelungeneLoops >= 2) {
             funkBand17.stop();
             window.removeEventListener("keydown", onKeyDown);
+            klavierAudio.spieleErfolg();
             cfg.onErfolg();
             return;
+          } else {
+            klavierAudio.spieleMidi(72, 0.4, 0.8);
           }
+
         }
         planeLoop();
       }, cfg.taktDauerMs);
@@ -829,9 +834,10 @@ function starteKap17Hoeren() {
   };
 
   window.checkKap17_5 = (w) => {
-    if (w === runden.at(idx).ok) { funkBand17.stop(); klavierAudio.stopAlle(); idx++; render("", true); }
-    else { klavierAudio.spieleQuietsch(); render("Hör genau hin: Ist ein Ton extra lang (da-a-li) oder schaukelt es im Dreier-Takt?", false); }
-  };
+  if (w === runden.at(idx).ok) { funkBand17.stop(); klavierAudio.stopAlle(); klavierAudio.spieleErfolg(); idx++; render("", true); }
+  else { klavierAudio.spieleQuietsch(); render("Hör genau hin: Ist ein Ton extra lang (da-a-li) oder schaukelt es im Dreier-Takt?", false); }
+};
+
   render("", true);
 }
 
