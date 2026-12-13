@@ -6,26 +6,32 @@ if (!document.getElementById("msam-ipad-touch-fix")) {
   const st = document.createElement("style");
   st.id = "msam-ipad-touch-fix";
   st.textContent = `
-    button, .answer-btn, .stamm-card, .msam-klaviatur-wrapper, [onclick], [onpointerdown] {
+    button, button *, .answer-btn, .answer-btn *, .stamm-card, .msam-klaviatur-wrapper, .msam-klaviatur-wrapper *, [id$="-tap-pad"], [id$="-tap-pad"] *, [onclick], [onpointerdown] {
       -webkit-user-select: none !important;
       user-select: none !important;
       -webkit-touch-callout: none !important;
       touch-action: manipulation !important;
     }
-    button[onpointerdown] {
+    button[onpointerdown], [id$="-tap-pad"] {
       touch-action: none !important;
     }
   `;
   document.head.appendChild(st);
 
+  document.addEventListener("touchstart", function (e) {
+    if (e.target.closest('[id$="-tap-pad"], .msam-klaviatur-wrapper, [onpointerdown]')) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
   document.addEventListener("contextmenu", function (e) {
-    if (e.target.closest("button, .msam-klaviatur-wrapper, [onpointerdown]")) {
+    if (e.target.closest('button, [id$="-tap-pad"], .msam-klaviatur-wrapper, [onpointerdown]')) {
       e.preventDefault();
     }
   }, { passive: false });
 
   document.addEventListener("selectstart", function (e) {
-    if (e.target.closest("button, .msam-klaviatur-wrapper, [onpointerdown]")) {
+    if (e.target.closest('button, [id$="-tap-pad"], .msam-klaviatur-wrapper, [onpointerdown]')) {
       e.preventDefault();
     }
   }, { passive: false });
@@ -89,18 +95,17 @@ if (!document.getElementById("msam-ipad-touch-fix")) {
     const istIntro = !!main.querySelector('button[onclick*="IntroGo"]');
     if (istIntro) return;
 
-       main.querySelectorAll(".quiz-hint").forEach((hint) => {
-      hint.dataset.msamBereinigt = "1";
+    main.querySelectorAll(".answer-btn").forEach((btn) => {
+      if (btn.dataset.msamBereinigt === "1") return;
+      const orig = btn.innerHTML;
+      const ohneKlammer = orig.replace(/\s*\([^)]{4,}\)\s*$/g, "").trim();
+      if (ohneKlammer && ohneKlammer !== orig) {
+        btn.innerHTML = ohneKlammer;
+      }
+      btn.dataset.msamBereinigt = "1";
     });
 
-
     main.querySelectorAll(".quiz-hint").forEach((hint) => {
-      if (hint.dataset.msamBereinigt === "1") return;
-      const txt = (hint.innerText || "").trim();
-      const istFehlerTipp = /^(tipp:|hör nochmal|hör auf|schau dir|leider|nicht ganz|falsch)/i.test(txt);
-      if (!istFehlerTipp && (txt.includes("(") || txt.length > 75)) {
-        hint.innerText = "Wähle die richtige Antwort:";
-      }
       hint.dataset.msamBereinigt = "1";
     });
   }
@@ -128,7 +133,6 @@ if (!document.getElementById("msam-ipad-touch-fix")) {
           }
         }
 
-        // Memory-Spiele von der 3-Herzen-Regel ausnehmen
         if (pruefeObMemory(onclickCode, gefSpiel, btn.innerText)) {
           window._msamHerzen.aktiv = false;
           window._msamHerzen.istMemory = true;
@@ -202,7 +206,6 @@ if (!document.getElementById("msam-ipad-touch-fix")) {
     const main = document.getElementById("main-content");
     if (!main || !h.aktiv) return;
 
-    // Falls ein Memory im DOM erkannt wird, Herzen sofort deaktivieren & entfernen
     if (h.istMemory || istMemoryImDOM()) {
       h.aktiv = false;
       h.istMemory = true;
@@ -223,7 +226,6 @@ if (!document.getElementById("msam-ipad-touch-fix")) {
       return;
     }
 
-    // Alte eigene 3-Herzen-Anzeige aus frühen Kapiteln automatisch ausblenden
     main.querySelectorAll(".quiz-meta span").forEach((sp) => {
       if ((sp.textContent || "").includes("❤️") || (sp.textContent || "").includes("🤍")) {
         sp.style.display = "none";
