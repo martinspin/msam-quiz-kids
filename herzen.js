@@ -89,15 +89,10 @@ if (!document.getElementById("msam-ipad-touch-fix")) {
     const istIntro = !!main.querySelector('button[onclick*="IntroGo"]');
     if (istIntro) return;
 
-    main.querySelectorAll(".answer-btn").forEach((btn) => {
-      if (btn.dataset.msamBereinigt === "1") return;
-      const orig = btn.innerHTML;
-      const ohneKlammer = orig.replace(/\s*\([^)]{4,}\)\s*$/g, "").trim();
-      if (ohneKlammer && ohneKlammer !== orig) {
-        btn.innerHTML = ohneKlammer;
-      }
-      btn.dataset.msamBereinigt = "1";
+       main.querySelectorAll(".quiz-hint").forEach((hint) => {
+      hint.dataset.msamBereinigt = "1";
     });
+
 
     main.querySelectorAll(".quiz-hint").forEach((hint) => {
       if (hint.dataset.msamBereinigt === "1") return;
