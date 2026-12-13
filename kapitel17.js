@@ -568,10 +568,10 @@ function starteKap17LiveTapRunde(cfg) {
   document.getElementById("main-content").innerHTML = `
     <div class="card" style="text-align:center;">
       <div class="quiz-meta"><span>${cfg.titel}</span><span>${cfg.fortschritt}</span></div>
-      <div style="display:inline-block; max-width:100%; margin:8px 0; padding:6px 10px; background:#fffbeb; border:3px solid #f59e0b; border-radius:16px;">
-        <div style="position:relative; display:inline-block; width:100%; max-width:${svgInfo.gesamtBreite}px;">
+           <div style="display:block; width:100%; max-width:660px; margin:12px auto; padding:14px 16px; background:#fffbeb; border:3px solid #f59e0b; border-radius:18px;">
+        <div style="position:relative; width:100%;">
           <div id="kap17-fill-bar" style="position:absolute; top:2px; bottom:2px; left:${startPct.toFixed(2)}%; width:0%; background:rgba(217,119,6,0.28); border-right:3px solid #d97706; border-radius:4px; pointer-events:none; z-index:1;"></div>
-          <div style="position:relative; z-index:2;">${svgInfo.svg}</div>
+          <div style="position:relative; z-index:2;">${svgInfo.svg.replace(`max-width:${svgInfo.gesamtBreite}px;`, "max-width:100%;")}</div>
         </div>
       </div>
       <div id="kap17-band-status" style="font-size:18px; font-weight:900; color:#b45309; margin:6px 0;">🎧 Bereit? Tippe auf Start – die Band zählt ein!</div>
@@ -579,7 +579,7 @@ function starteKap17LiveTapRunde(cfg) {
         <button type="button" id="kap17-start-btn" class="btn-primary" style="background:#d97706;">🎸 Funk-Band starten</button>
         <button type="button" id="kap17-stop-btn" class="answer-btn" style="max-width:130px; display:none;">⏹ Stopp</button>
       </div>
-      <button type="button" id="kap17-tap-pad" disabled style="width:100%; max-width:440px; height:118px; margin-top:8px; border-radius:20px; border:4px solid #d97706; background:linear-gradient(180deg, #fef3c7, #fde68a); color:#78350f; font-size:21px; font-weight:900; cursor:pointer; box-shadow:0 6px 0 #b45309; opacity:0.55; user-select:none;">
+      <button type="button" id="kap17-tap-pad" disabled style="width:100%; max-width:420px; height:76px; margin-top:8px; border-radius:18px; border:3px solid #d97706; background:linear-gradient(180deg, #fef3c7, #fde68a); color:#78350f; font-size:18px; font-weight:900; cursor:pointer; box-shadow:0 5px 0 #b45309; opacity:0.55; user-select:none;">
         🥁 HIER (ODER LEERTASTE) MITKLOPFEN!
       </button>
       <div id="kap17-loop-info" style="margin-top:8px; font-weight:800; color:#475569;">Ziel: 2 saubere Takte im Groove schaffen (0 / 2)</div>
