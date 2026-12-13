@@ -41,7 +41,6 @@ function spieleTonMitAkzent(midi, akzent = false, dauer = 0.36) {
   gain1.connect(filter);
 
   if (akzent) {
-    // Sub-Bass-Punch + kurzer Blitz-Knack im Einschlag
     const sub = ctx.createOscillator();
     const subGain = ctx.createGain();
     sub.type = "triangle";
@@ -59,7 +58,6 @@ function spieleTonMitAkzent(midi, akzent = false, dauer = 0.36) {
   osc1.start(t0);
   osc1.stop(t0 + dauer + 0.02);
 }
-
 
 function spieleAkzentFolge(akzentIndizes = Array.of(0), motivIdx = 0, onBeat = null) {
   const motiv = KAP25_MOTIVE[motivIdx % KAP25_MOTIVE.length];
@@ -164,11 +162,19 @@ function zeigeKap25Intro(nr, startFn) {
   document.getElementById("btn-kap25-intro-start").onclick = () => startFn();
 }
 
-// 25.1 Das Donner-Labor: Akzent (>) selbst ausprobieren!
 function starteKap25Labor(skipIntro = false) {
   if (!skipIntro) { zeigeKap25Intro(1, () => starteKap25Labor(true)); return; }
   let gewaehlt = Array.of(0);
   let probiert = 0;
+
+  const updateLabor = (aktivIdx, fb) => {
+    const felsEl = document.getElementById("k25-1-felsen");
+    const fbEl = document.getElementById("k25-1-fb");
+    if (felsEl && fbEl) {
+      felsEl.innerHTML = baueFelsKartenHtml(gewaehlt, aktivIdx, "toggleKap25LaborFels");
+      fbEl.innerHTML = fb;
+    }
+  };
 
   const render = (aktivIdx = -1, fb = "") => {
     document.getElementById("main-content").innerHTML = `
@@ -177,8 +183,8 @@ function starteKap25Labor(skipIntro = false) {
         <div style="font-size:48px;">🦅⚡</div>
         <h2>Adler Aquilas Donner-Echo</h2>
         <p class="quiz-hint">Ein <b>Akzent ( &gt; )</b> macht einen einzelnen Ton extra kräftig – wie ein Blitz auf einem Felsen! Tippe auf die Felsen, um Blitze zu setzen, und hör den Unterschied:</p>
-        <div style="display:flex; gap:8px; margin:14px 0;">${baueFelsKartenHtml(gewaehlt, aktivIdx, "toggleKap25LaborFels")}</div>
-        <p style="font-weight:800; color:#ea580c; min-height:24px;">${fb || "Tippe Felsen an oder drück auf Anhören!"}</p>
+        <div id="k25-1-felsen" style="display:flex; gap:8px; margin:14px 0;">${baueFelsKartenHtml(gewaehlt, aktivIdx, "toggleKap25LaborFels")}</div>
+        <p id="k25-1-fb" style="font-weight:800; color:#ea580c; min-height:28px;">${fb || "Tippe Felsen an oder drück auf Anhören!"}</p>
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
           <button type="button" class="btn-primary" style="background:#ea580c;" onclick="hoereKap25Labor()">⚡ Gewitter abspielen</button>
           ${probiert >= 3 ? `<button type="button" class="btn-primary" style="background:#16a34a;" onclick="abschliessenSpiel('kap25_1', 120, 'Donner-Meister:in! ⚡🦅', 'Du weisst jetzt genau, wie ein Akzent (>) einen Ton kräftig hervorhebt!')">Weiter zum nächsten Abenteuer ▶</button>` : ""}
@@ -186,26 +192,39 @@ function starteKap25Labor(skipIntro = false) {
       </div>`;
   };
 
-   window.toggleKap25LaborFels = (i) => {
+  window.toggleKap25LaborFels = (i) => {
     gewaehlt = gewaehlt.includes(i) ? gewaehlt.filter((x) => x !== i) : [...gewaehlt, i];
     spieleTonMitAkzent(KAP25_MOTIVE[0][i], gewaehlt.includes(i));
-    render(i, gewaehlt.includes(i) ? `⚡ Blitz auf Fels ${i + 1} gesetzt! (>)` : `Fels ${i + 1} klingt wieder leise.`);
+    updateLabor(i, gewaehlt.includes(i) ? `⚡ Blitz auf Fels ${i + 1} gesetzt! (>)` : `Fels ${i + 1} klingt wieder leise.`);
   };
 
   window.hoereKap25Labor = () => {
     probiert++;
     spieleAkzentFolge(gewaehlt, probiert, (beatIdx, istAkz) => {
-      render(beatIdx, istAkz ? `⚡ KRACH auf Fels ${beatIdx + 1}!` : `... leise auf Fels ${beatIdx + 1}`);
-      if (beatIdx === 3) setTimeout(() => render(-1, probiert >= 3 ? "Super! Du kannst jetzt weiter oder noch weiter experimentieren! ✅" : `Noch ${3 - probiert}x testen, dann geht’s weiter!`), 450);
+      updateLabor(beatIdx, istAkz ? `⚡ KRACH auf Fels ${beatIdx + 1}!` : `... leise auf Fels ${beatIdx + 1}`);
+      if (beatIdx === 3) {
+        setTimeout(() => {
+          if (probiert === 3) render(-1, "Super! Du kannst jetzt weiter oder noch weiter experimentieren! ✅");
+          else updateLabor(-1, probiert > 3 ? "Super! Du kannst jetzt weiter oder noch weiter experimentieren! ✅" : `Noch ${3 - probiert}x testen, dann geht’s weiter!`);
+        }, 450);
+      }
     });
   };
   render();
 }
-// 25.2 Wo schlägt der Blitz ein? (1 Akzent unter 4 Felsen orten)
 function starteKap25BlitzOrtung(skipIntro = false) {
   if (!skipIntro) { zeigeKap25Intro(2, () => starteKap25BlitzOrtung(true)); return; }
   const runden = Array.of(0, 2, 1, 3, 2, 0);
   let idx = 0;
+
+  const updateBeat25_2 = (fb, aktivIdx) => {
+    const fbEl = document.getElementById("k25-2-fb");
+    const felsEl = document.getElementById("k25-2-felsen");
+    if (fbEl && felsEl) {
+      fbEl.innerHTML = fb;
+      felsEl.innerHTML = baueFelsKartenHtml([], aktivIdx, "checkKap25_2");
+    }
+  };
 
   const render = (fb = "", aktivIdx = -1) => {
     if (idx >= runden.length) {
@@ -218,31 +237,31 @@ function starteKap25BlitzOrtung(skipIntro = false) {
         <div style="font-size:48px;">🌩️🪨</div>
         <h2>Welcher Fels bekommt den Akzent (&gt;)?</h2>
         <button type="button" class="btn-primary" style="background:#2563eb; margin:8px auto;" onclick="spieleKap25_2Runde()">🔊 Echo nochmals hören</button>
-        <p class="quiz-hint" style="font-weight:700; min-height:24px;">${fb || "Hör genau hin und klicke auf den getroffenen Felsen!"}</p>
-        <div style="display:flex; gap:8px; margin-top:12px;">${baueFelsKartenHtml([], aktivIdx, "checkKap25_2")}</div>
+        <p id="k25-2-fb" class="quiz-hint" style="font-weight:700; min-height:28px;">${fb || "Hör genau hin und klicke auf den getroffenen Felsen!"}</p>
+        <div id="k25-2-felsen" style="display:flex; gap:8px; margin-top:12px;">${baueFelsKartenHtml([], aktivIdx, "checkKap25_2")}</div>
       </div>`;
   };
 
   window.spieleKap25_2Runde = () => {
-    spieleAkzentFolge([runden[idx]], idx, (beat) => render("Hör genau auf den lauten Schlag...", beat));
-    setTimeout(() => render("Welcher der 4 Felsen hatte den Akzent (>)?", -1), 1850);
+    spieleAkzentFolge([runden[idx]], idx, (beat) => updateBeat25_2("Hör genau auf den lauten Schlag...", beat));
+    setTimeout(() => updateBeat25_2("Welcher der 4 Felsen hatte den Akzent (>)?", -1), 1850);
   };
 
   window.checkKap25_2 = (wahl) => {
     if (wahl === runden[idx]) {
-      spieleTonMitAkzent(72, true);
+      klavierAudio?.spieleErfolg?.();
       idx++;
       render("Volltreffer! Genau dort hat der Blitz eingeschlagen! ⚡✅");
       if (idx < runden.length) setTimeout(() => spieleKap25_2Runde(), 700);
     } else {
       if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
-      render(`Fels ${wahl + 1} war leise – hör nochmal genau hin! ❌`);
+      updateBeat25_2(`Fels ${wahl + 1} war leise – hör nochmal genau hin! ❌`, -1);
     }
   };
   render();
   setTimeout(() => spieleKap25_2Runde(), 250);
 }
-// 25.3 Tier-Geschichten: Akzent (>) vs. Bogen vs. Punkt
+
 function starteKap25ZeichenStory(skipIntro = false) {
   if (!skipIntro) { zeigeKap25Intro(3, () => starteKap25ZeichenStory(true)); return; }
 
@@ -267,7 +286,7 @@ function starteKap25ZeichenStory(skipIntro = false) {
         <div style="font-size:58px; margin:6px 0;">${akt.bild}</div>
         <h2>${akt.titel}</h2>
         <p style="font-size:16px; color:#334155; margin:6px 0 12px;">${akt.text}</p>
-        <p class="quiz-hint" style="font-weight:700; min-height:24px;">${fb || "Welches Zeichen schreibt der Komponist über die Note?"}</p>
+        <p class="quiz-hint" style="font-weight:700; min-height:28px;">${fb || "Welches Zeichen schreibt der Komponist über die Note?"}</p>
         <div class="answer-grid" style="grid-template-columns:1fr; margin-top:10px;">
           <button type="button" class="answer-btn" style="font-size:17px;" onclick="checkKap25_3('akzent')">⚡ Spitzer Keil &gt; (Akzent – extra betont)</button>
           <button type="button" class="answer-btn" style="font-size:17px;" onclick="checkKap25_3('legato')">🌊 Weicher Bogen (legato – verbunden)</button>
@@ -278,7 +297,7 @@ function starteKap25ZeichenStory(skipIntro = false) {
 
   window.checkKap25_3 = (wahl) => {
     if (wahl === karten[idx].richtig) {
-      spieleTonMitAkzent(67, wahl === "akzent");
+      klavierAudio?.spieleErfolg?.();
       idx++;
       render("Genau richtig! ✅");
     } else {
@@ -288,7 +307,6 @@ function starteKap25ZeichenStory(skipIntro = false) {
   };
   render();
 }
-// 25.4 Aquilas Echo-Radar: 2 Takte (8 Schläge) senden für echten Groove & Upbeat-Schwung!
 function starteKap25EchoRadar(skipIntro = false) {
   if (!skipIntro) { zeigeKap25Intro(4, () => starteKap25EchoRadar(true)); return; }
 
@@ -301,6 +319,15 @@ function starteKap25EchoRadar(skipIntro = false) {
   );
   let idx = 0;
 
+  const updateBeat25_4 = (fb, aktivIdx) => {
+    const fbEl = document.getElementById("k25-4-fb");
+    const felsEl = document.getElementById("k25-4-felsen");
+    if (fbEl && felsEl) {
+      fbEl.innerHTML = fb;
+      felsEl.innerHTML = baueFelsKartenHtml([], aktivIdx);
+    }
+  };
+
   const render = (fb = "", aktivIdx = -1) => {
     if (idx >= runden.length) {
       abschliessenSpiel("kap25_4", 150, "Echo-Radar-Ass! 🦅📡", "Du erkennst Downbeats, Backbeat und Upbeat sofort am Groove!");
@@ -312,8 +339,8 @@ function starteKap25EchoRadar(skipIntro = false) {
         <div style="font-size:48px;">🦅📡</div>
         <h2>Welches Groove-Muster sendet das Echo-Radar?</h2>
         <button type="button" class="btn-primary" style="background:#2563eb; margin:8px auto;" onclick="spieleKap25_4Runde()">🔊 2 Takte nochmals senden</button>
-        <p class="quiz-hint" style="font-weight:700; min-height:24px;">${fb || "Hör auf beide Takte (1-2-3-4 | 1-2-3-4) – wo knallen die Blitze?"}</p>
-        <div style="display:flex; gap:8px; margin:10px 0;">${baueFelsKartenHtml([], aktivIdx)}</div>
+        <p id="k25-4-fb" class="quiz-hint" style="font-weight:700; min-height:28px;">${fb || "Hör auf beide Takte (1-2-3-4 | 1-2-3-4) – wo knallen die Blitze?"}</p>
+        <div id="k25-4-felsen" style="display:flex; gap:8px; margin:10px 0;">${baueFelsKartenHtml([], aktivIdx)}</div>
         <div class="answer-grid" style="grid-template-columns:1fr; margin-top:10px;">
           <button type="button" class="answer-btn" style="font-size:16px;" onclick="checkKap25_4('0,2')">⚡ Fels 1 &amp; 3 · Downbeats (Marsch-Schritt)</button>
           <button type="button" class="answer-btn" style="font-size:16px;" onclick="checkKap25_4('1,3')">⚡ Fels 2 &amp; 4 · Backbeat (Pop- &amp; Rock-Groove)</button>
@@ -324,30 +351,27 @@ function starteKap25EchoRadar(skipIntro = false) {
 
   window.spieleKap25_4Runde = () => {
     const akz = runden[idx].akz;
-    spieleAkzentFolge(akz, idx, (beat) => render(`Takt 1: Fels ${beat + 1}...`, beat));
+    spieleAkzentFolge(akz, idx, (beat) => updateBeat25_4(`Takt 1: Fels ${beat + 1}...`, beat));
     setTimeout(() => {
-      spieleAkzentFolge(akz, idx, (beat) => render(`Takt 2: Fels ${beat + 1}...`, beat));
+      spieleAkzentFolge(akz, idx, (beat) => updateBeat25_4(`Takt 2: Fels ${beat + 1}...`, beat));
     }, 1760);
-    setTimeout(() => render("Welches Groove-Muster hast du gehört?", -1), 3600);
+    setTimeout(() => updateBeat25_4("Welches Groove-Muster hast du gehört?", -1), 3600);
   };
 
   window.checkKap25_4 = (wahl) => {
     if (wahl === runden[idx].akz.join(",")) {
-      spieleTonMitAkzent(72, true);
+      klavierAudio?.spieleErfolg?.();
       idx++;
       render("Radar-Treffer! Perfekt geortet! 📡✅");
       if (idx < runden.length) setTimeout(() => spieleKap25_4Runde(), 700);
     } else {
       if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
-      render("Knapp daneben – zähl beim Hören 1-2-3-4 | 1-2-3-4 mit! ❌");
+      updateBeat25_4("Knapp daneben – zähl beim Hören 1-2-3-4 | 1-2-3-4 mit! ❌", -1);
     }
   };
   render();
   setTimeout(() => spieleKap25_4Runde(), 250);
 }
-
-
-// 25.5 Gewitter-Dirigent:in: Setze die Blitze (>) genau nach Auftrag!
 function starteKap25Dirigent(skipIntro = false) {
   if (!skipIntro) { zeigeKap25Intro(5, () => starteKap25Dirigent(true)); return; }
   const auftraege = Array.of(
@@ -358,6 +382,15 @@ function starteKap25Dirigent(skipIntro = false) {
   );
   let idx = 0;
   let gesetzt = [];
+
+  const updateBeat25_5 = (fb, aktivIdx = -1) => {
+    const fbEl = document.getElementById("k25-5-fb");
+    const felsEl = document.getElementById("k25-5-felsen");
+    if (fbEl && felsEl) {
+      fbEl.innerHTML = fb;
+      felsEl.innerHTML = baueFelsKartenHtml(gesetzt, aktivIdx, "toggleKap25_5Fels");
+    }
+  };
 
   const render = (fb = "", aktivIdx = -1) => {
     if (idx >= auftraege.length) {
@@ -372,8 +405,8 @@ function starteKap25Dirigent(skipIntro = false) {
           <div style="font-size:19px; font-weight:900; margin-bottom:4px;">${akt.titel}</div>
           <div style="font-size:15px; color:#cbd5e1;">${akt.text}</div>
         </div>
-        <div style="display:flex; gap:8px; margin:12px 0;">${baueFelsKartenHtml(gesetzt, aktivIdx, "toggleKap25_5Fels")}</div>
-        <p class="quiz-hint" style="font-weight:700; min-height:24px;">${fb || "Tippe auf die Felsen, um > ein- oder auszuschalten!"}</p>
+        <div id="k25-5-felsen" style="display:flex; gap:8px; margin:12px 0;">${baueFelsKartenHtml(gesetzt, aktivIdx, "toggleKap25_5Fels")}</div>
+        <p id="k25-5-fb" class="quiz-hint" style="font-weight:700; min-height:28px;">${fb || "Tippe auf die Felsen, um > ein- oder auszuschalten!"}</p>
         <button type="button" class="btn-primary" style="background:#16a34a; margin-top:8px;" onclick="pruefeKap25_5()">⚡ Gewitter zünden &amp; prüfen</button>
       </div>`;
   };
@@ -381,27 +414,28 @@ function starteKap25Dirigent(skipIntro = false) {
   window.toggleKap25_5Fels = (i) => {
     gesetzt = gesetzt.includes(i) ? gesetzt.filter((x) => x !== i) : [...gesetzt, i];
     spieleTonMitAkzent(KAP25_MOTIVE[idx % KAP25_MOTIVE.length][i], gesetzt.includes(i));
-    render(gesetzt.includes(i) ? `⚡ Akzent (>) auf Fels ${i + 1}` : `Akzent auf Fels ${i + 1} entfernt`);
+    updateBeat25_5(gesetzt.includes(i) ? `⚡ Akzent (>) auf Fels ${i + 1}` : `Akzent auf Fels ${i + 1} entfernt`, i);
   };
 
   window.pruefeKap25_5 = () => {
     const sortiert = [...gesetzt].sort((a, b) => a - b).join(",");
     const zielStr = [...auftraege[idx].ziel].sort((a, b) => a - b).join(",");
-    spieleAkzentFolge(gesetzt, idx, (beat) => render("⚡ Gewitter klingt...", beat));
+    spieleAkzentFolge(gesetzt, idx, (beat) => updateBeat25_5("⚡ Gewitter klingt...", beat));
     setTimeout(() => {
       if (sortiert === zielStr) {
+        klavierAudio?.spieleErfolg?.();
         idx++;
         gesetzt = [];
         render("Perfekt dirigiert! Das Echo kracht genau richtig! 👏✅");
       } else {
         if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
-        render("Fast! Schau nochmal genau, welche Felsen einen Blitz (>) brauchen! ❌");
+        updateBeat25_5("Fast! Schau nochmal genau, welche Felsen einen Blitz (>) brauchen! ❌", -1);
       }
     }, 1850);
   };
   render();
 }
-// 25.6 Das grosse Adler-Schlucht-Finale (3 Herzen!)
+
 function starteKap25Finale(skipIntro = false) {
   if (!skipIntro) { zeigeKap25Intro(6, () => starteKap25Finale(true)); return; }
   const fragen = Array.of(
@@ -435,7 +469,7 @@ function starteKap25Finale(skipIntro = false) {
         <div class="quiz-meta"><span>🏆 Finale ${idx + 1} / ${fragen.length}</span><span>${herzen}</span></div>
         ${visuell}
         <h2>${akt.frage}</h2>
-        <p class="quiz-hint" style="min-height:24px; font-weight:700;">${fb || "Zeig Adler Aquila dein Meister-Gehör!"}</p>
+        <p class="quiz-hint" style="min-height:28px; font-weight:700;">${fb || "Zeig Adler Aquila dein Meister-Gehör!"}</p>
         <div class="answer-grid" style="grid-template-columns:1fr; margin-top:10px;">${btns}</div>
       </div>`;
     if (akt.typ === "hoeren") setTimeout(() => spieleKap25_6Ton(), 250);
@@ -444,7 +478,7 @@ function starteKap25Finale(skipIntro = false) {
   window.spieleKap25_6Ton = () => spieleAkzentFolge(fragen[idx].akz, idx);
   window.checkKap25_6 = (wahl) => {
     if (wahl === fragen[idx].richtig) {
-      spieleTonMitAkzent(72, true);
+      klavierAudio?.spieleErfolg?.();
       idx++;
       render("Volltreffer! Aquila kreist begeistert! 🦅✅");
     } else {
