@@ -177,7 +177,7 @@ function starteKap27Faehrtenleser(skipIntro = false) {
   const runden = Array.of(
     { midi: 65, richtig: "eis", opt: Array.of("eis", "fes", "his", "ces") },
     { midi: 71, richtig: "ces", opt: Array.of("ces", "his", "eis", "fes") },
-    { midi: 60, richtig: "his", opt: Array.of("his", "ces", "fes", "eis") },
+    { midi: 72, richtig: "his", opt: Array.of("his", "ces", "fes", "eis") },
     { midi: 64, richtig: "fes", opt: Array.of("fes", "eis", "ces", "his") },
     { midi: 72, richtig: "his", opt: Array.of("his", "eis", "ces", "fes") },
     { midi: 65, richtig: "eis", opt: Array.of("eis", "his", "fes", "ces") }
@@ -283,7 +283,7 @@ function starteKap27Doppelgaenger(skipIntro = false) {
     { name: "ces", midi: 71, richtig: "h", opt: Array.of("h", "b", "c", "ais") },
     { name: "ais", midi: 70, richtig: "b", opt: Array.of("b", "h", "as", "a") },
     { name: "fes", midi: 64, richtig: "e", opt: Array.of("e", "f", "es", "fis") },
-    { name: "his", midi: 60, richtig: "c", opt: Array.of("c", "cis", "h", "ces") }
+    { name: "his", midi: 72, richtig: "c", opt: Array.of("c", "cis", "h", "ces") }
   );
   let idx = 0;
 
