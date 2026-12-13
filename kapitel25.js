@@ -340,7 +340,7 @@ function starteKap25EchoRadar(skipIntro = false) {
         <div style="font-size:48px;">🦅📡</div>
         <h2>Welches Groove-Muster sendet das Echo-Radar?</h2>
         <button type="button" class="btn-primary" style="background:#2563eb; margin:8px auto;" onclick="spieleKap25_4Runde()">🔊 2 Takte nochmals senden</button>
-        <p id="k25-4-fb" class="quiz-hint" style="font-weight:700; min-height:28px;">${fb || "Hör auf beide Takte (1-2-3-4 | 1-2-3-4) – wo knallen die Blitze?"}</p>
+        <p id="k25-4-fb" class="quiz-hint" style="font-weight:700; height:52px; display:flex; align-items:center; justify-content:center; margin:6px 0;">${fb || "Hör auf beide Takte (1-2-3-4 | 1-2-3-4) – wo knallen die Blitze?"}</p>
         <div id="k25-4-felsen" style="display:flex; gap:8px; margin:10px 0;">${baueFelsKartenHtml([], aktivIdx)}</div>
         <div class="answer-grid" style="grid-template-columns:1fr; margin-top:10px;">
           <button type="button" class="answer-btn" style="font-size:16px;" onclick="checkKap25_4('0,2')">⚡ Fels 1 &amp; 3 · Downbeats (Marsch-Schritt)</button>
