@@ -9,7 +9,6 @@ const KAP26_AGENTEN = Array.of(
   { code: "fes", tarnung: "e", midi: 64, emoji: "🦊🧣", merksatz: "f − Halbton tief (b) = e! Agentin Fes tarnt sich mit einem roten Schal." }
 );
 
-
 function spieleKap26Ton(midi) {
   const ctx = (typeof klavierAudio !== "undefined" && klavierAudio.ctx)
     ? klavierAudio.ctx
@@ -29,6 +28,7 @@ function spieleKap26Ton(midi) {
   osc.start(t0);
   osc.stop(t0 + 0.4);
 }
+
 const KAP26_INTROS = {
   1: {
     titel: "26.1 Agenten-Hauptquartier: eis, his, ces &amp; fes 🕵️",
@@ -36,7 +36,7 @@ const KAP26_INTROS = {
     farbe: "#4f46e5",
     text: "Auf dem Klavier liegt zwischen <b>E–F</b> und <b>H–C</b> keine schwarze Taste! Darum verkleiden sich 4 besondere Vorzeichen-Töne als weisse Tasten: <b>eis = f</b> • <b>his = c</b> • <b>ces = h</b> • <b>fes = e</b>!",
     merksatz: "💡 <b>Geheim-Formel:</b> <b>♯ (-is)</b> = 1 Taste nach rechts (<i>eis → f, his → c</i>) • <b>♭ (-es)</b> = 1 Taste nach links (<i>ces → h, fes → e</i>)!",
-    highlight: Array.of(60, 64, 65, 71)
+    highlight: Array.of(64, 65, 71, 72)
   },
   2: {
     titel: "26.2 Tarnanzug-Scanner: Deckname → Stammton 🔍",
@@ -52,7 +52,7 @@ const KAP26_INTROS = {
     farbe: "#7c3aed",
     text: "Decke immer zwei passende Karten auf: Jeder der <b>4 Geheimagenten</b> (<i>eis, his, ces, fes</i>) gehört zu genau einer <b>weissen Tarn-Taste</b> (<i>f, c, h, e</i>)!",
     merksatz: "💡 <b>Merk-Paare:</b> <b>eis ↔ f</b> • <b>his ↔ c</b> • <b>ces ↔ h</b> • <b>fes ↔ e</b>!",
-    highlight: Array.of(60, 64)
+    highlight: Array.of(64, 72)
   },
   4: {
     titel: "26.4 Geheimcode-Funkspruch übersetzen 📻",
@@ -60,7 +60,7 @@ const KAP26_INTROS = {
     farbe: "#0284c7",
     text: "Aus der Adler-Station treffen verschlüsselte Tonfolgen ein (z. B. <b>«eis – a – his»</b>)! Übersetze jeden Geheimnamen in seinen echten Stammton, um die geheime Melodie abzuspielen.",
     merksatz: "💡 <b>Funk-Tipp:</b> Übersetze den Code Wort für Wort von links nach rechts – normale Buchstaben wie <b>a, e, g</b> bleiben einfach gleich!",
-    highlight: Array.of(60, 65)
+    highlight: Array.of(65, 72)
   },
   5: {
     titel: "26.5 Agenten-Verhör: Wahrheit oder Schummler? 💬",
@@ -76,10 +76,9 @@ const KAP26_INTROS = {
     farbe: "#e11d48",
     text: "In der grossen Abschluss-Mission knackst du <b>6 Geheimakten</b> rund um <b>eis, his, ces</b> und <b>fes</b> – du hast <b>3 Herzen ❤️❤️❤️</b> für das Agenten-Abzeichen!",
     merksatz: "💡 <b>Spickzettel:</b> <b>eis = f</b> • <b>his = c</b> • <b>ces = h</b> • <b>fes = e</b>!",
-    highlight: Array.of(60, 64, 65, 71)
+    highlight: Array.of(64, 65, 71, 72)
   }
 };
-
 function zeigeKap26Intro(nr, startFn) {
   const info = KAP26_INTROS[nr];
   if (!info) { startFn(); return; }
@@ -111,7 +110,6 @@ function zeigeKap26Intro(nr, startFn) {
   document.getElementById("btn-kap26-intro-start").onclick = () => startFn();
 }
 
-// 26.1 Agenten-Hauptquartier: Lerne die 4 Geheimnamen & sieh ihre Taste auf der Klaviatur!
 function starteKap26Hauptquartier(skipIntro = false) {
   if (!skipIntro) { zeigeKap26Intro(1, () => starteKap26Hauptquartier(true)); return; }
   let idx = 0;
@@ -167,16 +165,14 @@ function starteKap26Hauptquartier(skipIntro = false) {
   };
   render();
 }
-
-// 26.2 Tarnanzug-Scanner: Deckname gegeben -> Welche weisse Taste steckt darunter? (mit unbeschrifteter Klaviatur als Seh-Hilfe!)
 function starteKap26Scanner(skipIntro = false) {
   if (!skipIntro) { zeigeKap26Intro(2, () => starteKap26Scanner(true)); return; }
   const runden = Array.of(
     { code: "eis", richtig: "f", midi: 65, emoji: "🕵️‍♂️🧊" },
     { code: "ces", richtig: "h", midi: 71, emoji: "🥷🕶️" },
-    { code: "his", richtig: "c", midi: 60, emoji: "🕵️‍♀️🎩" },
+    { code: "his", richtig: "c", midi: 72, emoji: "🕵️‍♀️🎩" },
     { code: "fes", richtig: "e", midi: 64, emoji: "🦊🧣" },
-    { code: "his", richtig: "c", midi: 60, emoji: "🕵️‍♀️🎩" },
+    { code: "his", richtig: "c", midi: 72, emoji: "🕵️‍♀️🎩" },
     { code: "eis", richtig: "f", midi: 65, emoji: "🕵️‍♂️🧊" },
     { code: "fes", richtig: "e", midi: 64, emoji: "🦊🧣" },
     { code: "ces", richtig: "h", midi: 71, emoji: "🥷🕶️" }
@@ -226,14 +222,13 @@ function starteKap26Scanner(skipIntro = false) {
   render();
 }
 
-// 26.3 Doppelagenten-Memory: Finde die 4 geheimen Agenten-Paare!
 function starteKap26Memory(skipIntro = false) {
   if (!skipIntro) { zeigeKap26Intro(3, () => starteKap26Memory(true)); return; }
   const paare = Array.of(
     { id: "eis", text: "🕵️‍♂️ eis", midi: 65 },
     { id: "eis", text: "🎹 f", midi: 65 },
-    { id: "his", text: "🕵️‍♀️ his", midi: 60 },
-    { id: "his", text: "🎹 c", midi: 60 },
+    { id: "his", text: "🕵️‍♀️ his", midi: 72 },
+    { id: "his", text: "🎹 c", midi: 72 },
     { id: "ces", text: "🥷 ces", midi: 71 },
     { id: "ces", text: "🎹 h", midi: 71 },
     { id: "fes", text: "🦊 fes", midi: 64 },
@@ -286,13 +281,12 @@ function starteKap26Memory(skipIntro = false) {
   };
   render();
 }
-// 26.4 Geheimcode-Funkspruch: Verschlüsselte Agenten-Codes übersetzen!
 function starteKap26Funkspruch(skipIntro = false) {
   if (!skipIntro) { zeigeKap26Intro(4, () => starteKap26Funkspruch(true)); return; }
   const sprueche = Array.of(
     { code: "eis – a – his", opt: Array.of("f – a – c", "e – a – h", "fis – a – cis"), richtig: "f – a – c", toene: Array.of(65, 69, 72) },
     { code: "ces – a – fes", opt: Array.of("h – a – e", "c – a – f", "b – a – es"), richtig: "h – a – e", toene: Array.of(71, 69, 64) },
-    { code: "his – e – g", opt: Array.of("c – e – g", "h – e – g", "cis – e – g"), richtig: "c – e – g", toene: Array.of(60, 64, 67) },
+    { code: "his – e – g", opt: Array.of("c – e – g", "h – e – g", "cis – e – g"), richtig: "c – e – g", toene: Array.of(72, 64, 67) },
     { code: "a – fes – eis", opt: Array.of("a – e – f", "a – f – e", "a – es – fis"), richtig: "a – e – f", toene: Array.of(69, 64, 65) },
     { code: "g – ces – his", opt: Array.of("g – h – c", "g – c – h", "g – b – cis"), richtig: "g – h – c", toene: Array.of(67, 71, 72) }
   );
@@ -331,7 +325,7 @@ function starteKap26Funkspruch(skipIntro = false) {
   };
   render();
 }
-// 26.5 Agenten-Verhör: Stimmt die Aussage des Agenten oder schummelt er?
+
 function starteKap26Verhoer(skipIntro = false) {
   if (!skipIntro) { zeigeKap26Intro(5, () => starteKap26Verhoer(true)); return; }
   const aussagen = Array.of(
@@ -377,13 +371,13 @@ function starteKap26Verhoer(skipIntro = false) {
   };
   render();
 }
-// 26.6 Geheimdienst-Finale: Die grosse Abschluss-Mission (3 Herzen!)
+
 function starteKap26Finale(skipIntro = false) {
   if (!skipIntro) { zeigeKap26Intro(6, () => starteKap26Finale(true)); return; }
   const fragen = Array.of(
     { emoji: "🕵️‍♂️🧊", frage: "Finale 1: Welcher Stammton versteckt sich hinter «eis»?", opt: Array.of("f", "e", "fis", "d"), richtig: "f", midi: 65 },
     { emoji: "🥷🕶️", frage: "Finale 2: Welcher Stammton versteckt sich hinter «ces»?", opt: Array.of("h", "c", "b", "a"), richtig: "h", midi: 71 },
-    { emoji: "🕵️‍♀️🎩", frage: "Finale 3: Welcher Agent tarnt sich als «c»?", opt: Array.of("his", "ces", "eis", "fes"), richtig: "his", midi: 60 },
+    { emoji: "🕵️‍♀️🎩", frage: "Finale 3: Welcher Agent tarnt sich als «c»?", opt: Array.of("his", "ces", "eis", "fes"), richtig: "his", midi: 72 },
     { emoji: "🦊🧣", frage: "Finale 4: Welcher Stammton versteckt sich hinter «fes»?", opt: Array.of("e", "f", "es", "g"), richtig: "e", midi: 64 },
     { emoji: "📻🔐", frage: "Finale 5: Übersetze den Geheimcode «his – eis – ces»!", opt: Array.of("c – f – h", "h – e – c", "cis – fis – ces"), richtig: "c – f – h", midi: 72 },
     { emoji: "🎭🏆", frage: "Finale 6: Welcher Agent tarnt sich als «e»?", opt: Array.of("fes", "eis", "his", "ces"), richtig: "fes", midi: 64 }
