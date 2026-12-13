@@ -305,7 +305,7 @@ function starteKap28Kompass() {
     { tonart: "G", titel: "G-Dur (1 ♯)", note: { stufe: 1, farbe: "#0d9488", mitHals: true }, rest: 6, hint: "G-Dur hat ein ♯ – aus f' wird die schwarze Taste fis!" },
     { tonart: "", titel: "C-Dur (kein Vorzeichen)", note: { stufe: 0, kreuz: true, farbe: "#4f46e5", mitHals: true }, rest: 5, hint: "Da steht ein ♯ vor dem e' -> eis' = weisse Taste f!" },
     { tonart: "F", titel: "F-Dur (1 ♭)", note: { stufe: 4, aufloesung: true, farbe: "#ea580c", mitHals: true }, rest: 11, hint: "Das ♮ hebt das ♭ auf -> spiele die weisse Taste h!" },
-    { tonart: "G", titel: "G-Dur (1 ♯)", note: { stufe: 8, farbe: "#0d9488", mitHals: true }, rest: 6, hint: "Auch das hohe f'' wird in G-Dur zum fis!" },
+    { tonart: "G", titel: "G-Dur (1 ♯)", note: { stufe: 1, farbe: "#0d9488", mitHals: true }, rest: 6, hint: "G-Dur hat oben ein ♯ auf der f-Linie – aus f' wird fis'!" },
     { tonart: "", titel: "C-Dur (kein Vorzeichen)", note: { stufe: 5, be: true, farbe: "#7c3aed", mitHals: true }, rest: 11, hint: "Da steht ein ♭ vor dem c'' -> ces'' = weisse Taste h!" }
   );
   let idx = 0;
@@ -334,7 +334,7 @@ function starteKap28Kompass() {
 
     baueKlaviatur("kap28-4-klavier", {
       startMidi: 60,
-      endMidi: 84,
+      endMidi: 72,
       highlightMidis: leuchtMidi >= 0 ? Array.of(leuchtMidi) : Array.of(),
       zeigeNotennamen: false,
       onKeyClick: (midi) => {
