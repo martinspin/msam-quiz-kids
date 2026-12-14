@@ -119,31 +119,32 @@ function starteKap38Sprung(skipIntro = false) {
     {
       tonartCode: "D",
       frage: "Radar 1: Bei Kreuz-Tonarten ist das neue ♯ immer der Leitton (7. Ton). Welches neue Kreuz kommt bei D-Dur dazu?",
-      opt: Array.of("gis", "cis (1 Halbton unter d)", "fis", "dis"),
+      opt: Array.of("gis", "cis", "fis", "dis"),
       richtig: 1,
       midis: Array.of(61, 62)
     },
     {
       tonartCode: "A",
       frage: "Radar 2: Welches neue Kreuz (7. Ton) kommt bei A-Dur als 3. Vorzeichen dazu?",
-      opt: Array.of("gis (1 Halbton unter a)", "cis", "dis", "ais"),
+      opt: Array.of("gis", "cis", "dis", "ais"),
       richtig: 0,
       midis: Array.of(68, 69)
     },
     {
       tonartCode: "B",
       frage: "Radar 3: Bei Be-Tonarten ist das neue ♭ immer der Gleitton (4. Ton). Welches neue Be kommt bei B-Dur dazu?",
-      opt: Array.of("b", "as", "es (4. Ton von B)", "des"),
+      opt: Array.of("b", "as", "es", "des"),
       richtig: 2,
       midis: Array.of(65, 63)
     },
     {
       tonartCode: "Es",
       frage: "Radar 4: Welches neue Be (4. Ton) kommt bei Es-Dur als 3. Vorzeichen nach dem Violinschlüssel dazu?",
-      opt: Array.of("es", "b", "des", "as (4. Ton von Es)"),
+      opt: Array.of("es", "b", "des", "as"),
       richtig: 3,
       midis: Array.of(70, 68)
     }
+
   );
   let idx = 0;
 
@@ -192,7 +193,7 @@ function starteKap38Vorzeichen(skipIntro = false) {
     {
       tonartCode: "D",
       frage: "Spur 1: «Geh Du Alter Esel Hole Fische» – welche 2 Vorzeichen stehen bei D-Dur nach dem Violinschlüssel?",
-      opt: Array.of("fis und cis (Leitton cis = 7. Ton)", "b und es", "cis und gis", "fis und gis"),
+      opt: Array.of("fis und cis", "b und es", "cis und gis", "fis und gis"),
       richtig: 0,
       midis: Array.of(62, 66, 69)
     },
@@ -206,10 +207,11 @@ function starteKap38Vorzeichen(skipIntro = false) {
     {
       tonartCode: "B",
       frage: "Spur 3: «Frida, Berta, Esther assen Dessert gestern» – welche 2 Vorzeichen stehen bei B-Dur nach dem Violinschlüssel?",
-      opt: Array.of("fis und cis", "b und es (Gleitton es = 4. Ton)", "es und as", "b und as"),
+      opt: Array.of("fis und cis", "b und es", "es und as", "b und as"),
       richtig: 1,
       midis: Array.of(58, 62, 65)
     },
+
     {
       tonartCode: "Es",
       frage: "Spur 4: Welche Dur-Tonart hat 3 Bes («Frida, Berta, Esther» = b, es, as) nach dem Violinschlüssel?",
@@ -217,6 +219,7 @@ function starteKap38Vorzeichen(skipIntro = false) {
       richtig: 3,
       midis: Array.of(63, 67, 70)
     }
+
   );
   let idx = 0;
 
@@ -335,7 +338,7 @@ function starteKap38Moll(skipIntro = false) {
   const aufgaben = Array.of(
     {
       frage: "Parallele 1: Wie viele Halbtonschritte gehst du vom Dur-Grundton abwärts zur parallelen Moll-Tonart?",
-      opt: Array.of("3 Halbtonschritte (gleiche Vorzeichen!)", "2 Halbtonschritte", "4 Halbtonschritte", "5 Halbtonschritte"),
+      opt: Array.of("3 Halbtonschritte", "2 Halbtonschritte", "4 Halbtonschritte", "5 Halbtonschritte"),
       richtig: 0,
       midis: Array.of(60, 57)
     },
@@ -400,17 +403,18 @@ function starteKap38Groove(skipIntro = false) {
     {
       gruppen: Array.of("1 – 2 – 3", "1 – 2 – 3", "1 – 2"),
       frage: "Groove 1: Wie viele Achtel ergeben die Gruppe «3 + 3 + 2» zusammen?",
-      opt: Array.of("6 Achtel", "8 Achtel (1 voller 4/4-Takt)", "7 Achtel", "9 Achtel"),
+      opt: Array.of("6 Achtel", "8 Achtel", "7 Achtel", "9 Achtel"),
       richtig: 1,
       pattern: Array.of("accent", "tick", "tick", "accent", "tick", "tick", "accent", "tick")
     },
     {
       gruppen: Array.of("1", "1 – 2", "1 – 2", "1 – 2 – 3"),
       frage: "Groove 2: Welche Achtel-Aufteilung passt ebenfalls genau in einen 4/4-Takt (8 Achtel)?",
-      opt: Array.of("3 + 2 + 2 (= 7)", "1 + 2 + 2 + 3 (= 8)", "3 + 3 + 3 (= 9)", "2 + 2 + 1 (= 5)"),
+      opt: Array.of("3 + 2 + 2", "1 + 2 + 2 + 3", "3 + 3 + 3", "2 + 2 + 1"),
       richtig: 1,
       pattern: Array.of("accent", "accent", "tick", "accent", "tick", "accent", "tick", "tick")
     },
+
     {
       gruppen: Array.of("1 – 2 – 3", "1 – 2", "1", "1 – 2"),
       frage: "Groove 3: Wo sitzt bei «3 + 2 + 1 + 2» jeweils der neue Groove-Akzent?",
@@ -478,17 +482,17 @@ function starteKap38Groove() {
     {
       gruppen: Array.of("1 – 2 – 3", "1 – 2 – 3", "1 – 2"),
       frage: "Groove 1: Wie viele Achtel ergeben die Gruppe «3 + 3 + 2» zusammen?",
-      opt: Array.of("6 Achtel", "8 Achtel (1 voller 4/4-Takt)", "7 Achtel", "9 Achtel"),
-      richtig: 1,
+      opt: Array.of("6 Achtel", "8 Achtel", "7 Achtel", "9 Achtel"),
       pattern: Array.of("accent", "tick", "tick", "accent", "tick", "tick", "accent", "tick")
     },
     {
       gruppen: Array.of("1", "1 – 2", "1 – 2", "1 – 2 – 3"),
       frage: "Groove 2: Welche Achtel-Aufteilung passt ebenfalls genau in einen 4/4-Takt (8 Achtel)?",
-      opt: Array.of("3 + 2 + 2 (= 7)", "1 + 2 + 2 + 3 (= 8)", "3 + 3 + 3 (= 9)", "2 + 2 + 1 (= 5)"),
+      opt: Array.of("3 + 2 + 2", "1 + 2 + 2 + 3", "3 + 3 + 3", "2 + 2 + 1"),
       richtig: 1,
       pattern: Array.of("accent", "accent", "tick", "accent", "tick", "accent", "tick", "tick")
     },
+
     {
       gruppen: Array.of("1 – 2 – 3", "1 – 2", "1", "1 – 2"),
       frage: "Groove 3: Wo sitzt bei «3 + 2 + 1 + 2» jeweils der neue Groove-Akzent?",
@@ -591,10 +595,11 @@ function starteKap38Finale(skipIntro = false) {
     },
     {
       frage: "Meisterfrage 6: Welche Achtel-Aufteilung ergibt genau einen vollen 4/4-Takt (8 Achtel)?",
-      opt: Array.of("3 + 2 + 2 (= 7)", "3 + 3 + 3 (= 9)", "1 + 2 + 2 + 3 (= 8)", "2 + 2 + 1 (= 5)"),
+      opt: Array.of("3 + 2 + 2", "3 + 3 + 3", "1 + 2 + 2 + 3", "2 + 2 + 1"),
       richtig: 2,
       midis: Array.of(60, 64, 67, 72)
     }
+
   );
   let idx = 0;
   let leben = 3;
