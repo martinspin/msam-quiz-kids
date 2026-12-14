@@ -25,16 +25,14 @@ function spieleKap33Ton(midis, alsAkkord = false) {
   });
 }
 
-// Nutzt direkt euer originales renderNotenSystem (violin.svg + sharp.svg)!
 function zeichneKap33Vorzeichen(containerId, anzahlKreuze = 2, hinweisText = "", beispielNote = null) {
   const el = document.getElementById(containerId);
   if (!el) return;
 
   const tonartCode = anzahlKreuze === 1 ? "G" : anzahlKreuze === 2 ? "D" : anzahlKreuze === 3 ? "A" : "";
-  // Stufe in renderNotenSystem: 1 = f' (1. Zwischenraum), 2 = g' (2. Linie)
   const notenListe = beispielNote
     ? Array.of({ stufe: beispielNote.stufe, farbe: "#0f172a", mitHals: true, label: "?" })
-    : [];
+    : Array.of();
 
   el.innerHTML = `
     <div style="max-width:460px; margin:8px auto;">
@@ -48,6 +46,7 @@ function zeichneKap33Vorzeichen(containerId, anzahlKreuze = 2, hinweisText = "",
     noten: notenListe
   });
 }
+
 const KAP33_INTROS = {
   1: {
     titel: "33.1 Merkspruch-Karte: Geh Du Alter Esel Hole Fische!",
@@ -106,10 +105,10 @@ const KAP33_INTROS = {
     midis: Array.of(66, 61, 68)
   },
   6: {
-    titel: "33.6 Kreuz-Fährten-Finale (3 Herzen)",
+    titel: "33.6 Kreuz-Fährten-Finale",
     icon: "🏆",
     farbe: "#e11d48",
-    text: "Bestehe alle 5 Prüfungsfragen zur <b>Kreuz-Fährte (G-, D- und A-Dur)</b> mit deinen <b>3 Herzen ❤️❤️❤️</b> und schalte die Be-Fährte frei!",
+    text: "Bestehe alle 5 Prüfungsfragen zur <b>Kreuz-Fährte (G-, D- und A-Dur)</b> und schalte die Be-Fährte frei!",
     merksatz: "💡 <b>Prüfungs-Tipp:</b> «Geh Du Alter Esel Hole Fische» + letztes ♯ 1 Halbton hoch = Dur-Tonart!",
     kreuze: 3,
     hinweis: "G-Dur (1♯) · D-Dur (2♯) · A-Dur (3♯)",
@@ -144,8 +143,6 @@ function zeigeKap33Intro(nr, startFn) {
   document.getElementById("btn-kap33-intro-sound").onclick = () => spieleKap33Ton(info.midis, false);
   document.getElementById("btn-kap33-intro-start").onclick = () => startFn();
 }
-
-
 // 33.1 Merkspruch-Karte: Geh Du Alter Esel Hole Fische!
 function starteKap33Merkspruch(skipIntro = false) {
   if (!skipIntro) { zeigeKap33Intro(1, () => starteKap33Merkspruch(true)); return; }
@@ -233,9 +230,10 @@ function starteKap33Merkspruch(skipIntro = false) {
   };
   render();
 }
+
 // 33.2 D-Dur Spur: 2 Vorzeichen (fis von G-Dur + Leitton cis von D-Dur!)
-function starteKap33Merkspruch(skipIntro = false) {
-  if (!skipIntro) { zeigeKap33Intro(1, () => starteKap33Merkspruch(true)); return; }
+function starteKap33DDur(skipIntro = false) {
+  if (!skipIntro) { zeigeKap33Intro(2, () => starteKap33DDur(true)); return; }
   const aufgaben = Array.of(
     {
       frage: "«Geh (1) – Du (2)»: Wie viele Vorzeichen stehen bei D-Dur vorne im System?",
@@ -305,8 +303,8 @@ function starteKap33Merkspruch(skipIntro = false) {
   render();
 }
 // 33.3 A-Dur Gipfel: 3 Vorzeichen (fis, cis + Leitton gis von A-Dur!)
-function starteKap33Merkspruch(skipIntro = false) {
-  if (!skipIntro) { zeigeKap33Intro(1, () => starteKap33Merkspruch(true)); return; }
+function starteKap33ADur(skipIntro = false) {
+  if (!skipIntro) { zeigeKap33Intro(3, () => starteKap33ADur(true)); return; }
   const aufgaben = Array.of(
     {
       frage: "«Geh (1) – Du (2) – Alter (3)»: Wie viele Vorzeichen stehen bei A-Dur vorne im System?",
@@ -375,31 +373,8 @@ function starteKap33Merkspruch(skipIntro = false) {
   };
   render();
 }
+
 // 33.4 Kreuz-Vorzeichen-Scanner: Vorzeichen + Note im Takt erkennen!
-// Nutzt direkt euer originales renderNotenSystem (violin.svg + sharp.svg)!
-function zeichneKap33Vorzeichen(containerId, anzahlKreuze = 2, hinweisText = "", beispielNote = null) {
-  const el = document.getElementById(containerId);
-  if (!el) return;
-
-  const tonartCode = anzahlKreuze === 1 ? "G" : anzahlKreuze === 2 ? "D" : anzahlKreuze === 3 ? "A" : "";
-  const notenListe = beispielNote
-    ? Array.of({ stufe: beispielNote.stufe, farbe: "#0f172a", mitHals: true, label: "?" })
-    : Array.of();
-
-  el.innerHTML = `
-    <div style="max-width:460px; margin:8px auto;">
-      <div id="${containerId}-svg"></div>
-      ${hinweisText ? `<div style="font-size:13px; font-weight:800; color:#92400e; margin-top:4px;">${hinweisText}</div>` : ""}
-    </div>`;
-
-  renderNotenSystem(`${containerId}-svg`, {
-    schluessel: "violin",
-    tonart: tonartCode,
-    noten: notenListe
-  });
-}
-
-// 33.4 Kreuz-Vorzeichen-Scanner:
 function starteKap33Scanner(skipIntro = false) {
   if (!skipIntro) { zeigeKap33Intro(4, () => starteKap33Scanner(true)); return; }
   const scans = Array.of(
@@ -486,9 +461,7 @@ function starteKap33Scanner(skipIntro = false) {
   };
   render();
 }
-
 // 33.5 D-Dur & A-Dur auf dem Klavier spielen
-// 33.5 D-Dur & A-Dur auf dem Klavier:
 function starteKap33Klavier(skipIntro = false) {
   if (!skipIntro) { zeigeKap33Intro(5, () => starteKap33Klavier(true)); return; }
   const missionen = Array.of(
@@ -543,7 +516,8 @@ function starteKap33Klavier(skipIntro = false) {
   };
   render();
 }
-// 33.6 Kreuz-Fährten-Finale:
+
+// 33.6 Kreuz-Fährten-Finale
 function starteKap33Finale(skipIntro = false) {
   if (!skipIntro) { zeigeKap33Intro(6, () => starteKap33Finale(true)); return; }
   const fragen = Array.of(
@@ -632,3 +606,6 @@ function starteKap33Finale(skipIntro = false) {
   };
   render();
 }
+
+window.starteKap33Spur = starteKap33DDur;
+window.starteKap33Gipfel = starteKap33ADur;
