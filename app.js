@@ -1683,6 +1683,10 @@ function zeigeKapitel(kapitelId) {
     return;
   }
   const daten = ladeFortschritt();
+  if (window._msamMemoryStand && Array.isArray(window._msamMemoryStand.erledigt)) {
+    daten.erledigt = Array.from(new Set([...(daten.erledigt || []), ...window._msamMemoryStand.erledigt]));
+  }
+
 
   let infoBoxHTML = "";
   if (kap.intro) {
