@@ -471,7 +471,7 @@ function starteKap38Groove(skipIntro = false) {
       render("Groove-Treffer! 🥁✅");
     } else {
       if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
-      render("Zähle die Achtel-Zahlen zusammen (= 8)! ❌");
+      render("Zähle die Achtel-Zahlen zusammen! ❌");
     }
   };
   render();
@@ -483,8 +483,10 @@ function starteKap38Groove() {
       gruppen: Array.of("1 – 2 – 3", "1 – 2 – 3", "1 – 2"),
       frage: "Groove 1: Wie viele Achtel ergeben die Gruppe «3 + 3 + 2» zusammen?",
       opt: Array.of("6 Achtel", "8 Achtel", "7 Achtel", "9 Achtel"),
+      richtig: 1,
       pattern: Array.of("accent", "tick", "tick", "accent", "tick", "tick", "accent", "tick")
     },
+
     {
       gruppen: Array.of("1", "1 – 2", "1 – 2", "1 – 2 – 3"),
       frage: "Groove 2: Welche Achtel-Aufteilung passt ebenfalls genau in einen 4/4-Takt (8 Achtel)?",
