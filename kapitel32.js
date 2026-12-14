@@ -223,7 +223,7 @@ function starteKap32Zaehlen(skipIntro = false) {
   window.checkKap32_1 = (optIdx) => {
     const akt = aufgaben[idx];
     if (optIdx === akt.richtig) {
-      spieleKap32Intervall(akt.midi1, akt.midi2, true);
+      klavierAudio?.spieleErfolg?.();
       idx++;
       render("Perfekt gezählt! 📏✅");
     } else {
@@ -325,7 +325,7 @@ function starteKap32Trick(skipIntro = false) {
   window.checkKap32_2 = (optIdx) => {
     const akt = aufgaben[idx];
     if (optIdx === akt.richtig) {
-      spieleKap32Intervall(akt.midi1, akt.midi2, true);
+      klavierAudio?.spieleErfolg?.();
       idx++;
       render("Fuchs-Trick geknackt! 🦊✅");
     } else {
@@ -375,10 +375,10 @@ function starteKap32Hoeren(skipIntro = false) {
   window.checkKap32_3 = (optIdx) => {
     const akt = runden[idx];
     if (optIdx === akt.richtig) {
-      spieleKap32Intervall(akt.midi1, akt.midi2, true);
+      klavierAudio?.spieleErfolg?.();
       idx++;
       render("Super gehört! 👂✅");
-      if (idx < runden.length) setTimeout(spieleAkt, 450);
+      if (idx < runden.length) setTimeout(spieleAkt, 650);
     } else {
       if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
       render("Hör nochmal genau hin und sing die beiden Töne leise nach! ❌");
@@ -423,7 +423,7 @@ function starteKap32Klavier(skipIntro = false) {
       zeigeNotennamen: false,
       onKeyClick: (midi) => {
         if (midi === akt.zielMidi) {
-          spieleKap32Intervall(akt.startMidi, midi, true);
+          klavierAudio?.spieleErfolg?.();
           idx++;
           render("Perfekter Sprung auf dem Klavier! 🎹✅", Array.of(midi));
         } else {
@@ -478,7 +478,7 @@ function starteKap32Alle8(skipIntro = false) {
   window.checkKap32_5 = (optIdx) => {
     const akt = mix[idx];
     if (optIdx === akt.richtig) {
-      spieleKap32Intervall(akt.midi1, akt.midi2, true);
+      klavierAudio?.spieleErfolg?.();
       idx++;
       render("Treffer! 🎯✅");
     } else {
@@ -573,7 +573,7 @@ function starteKap32Finale(skipIntro = false) {
   window.checkKap32_6 = (optIdx) => {
     const akt = fragen[idx];
     if (optIdx === akt.richtig) {
-      spieleKap32Intervall(akt.midi1, akt.midi2, true);
+      klavierAudio?.spieleErfolg?.();
       idx++;
       render("Meister-Sprung! 🦊✅");
     } else {
