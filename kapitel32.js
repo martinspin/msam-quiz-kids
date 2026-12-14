@@ -85,11 +85,10 @@ const KAP32_INTROS = {
     midi2: 72
   },
   6: {
-    titel: "32.6 Sprung-Meisterprüfung (3 Herzen)",
+    titel: "32.6 Sprung-Meisterprüfung",
     icon: "🏆",
     farbe: "#e11d48",
-    text: "Bestehe alle 5 Prüfungsfragen zu <b>Sexte, Septime und Oktave</b> mit deinen <b>3 Herzen ❤️❤️❤️</b> und hol dir das Fuchs-Wald-Abzeichen!",
-    merksatz: "💡 <b>Prüfungs-Tipp:</b> Erst schauen (gleich oder ungleich?), dann Startton als 1 mitzählen, dann antworten!",
+    text: "Bestehe alle 5 Prüfungsfragen zu <b>Sexte, Septime und Oktave</b> und hol dir das Fuchs-Wald-Abzeichen!",
     noten: Array.of({ stufe: 1, farbe: "#ea580c", mitHals: true }, { stufe: 7, farbe: "#2563eb", mitHals: true }),
     klangText: "🔊 Septime f’ – e’’ anhören",
     midi1: 65,
@@ -425,8 +424,9 @@ function starteKap32Klavier(skipIntro = false) {
         if (midi === akt.zielMidi) {
           klavierAudio?.spieleErfolg?.();
           idx++;
-          render("Perfekter Sprung auf dem Klavier! 🎹✅", Array.of(midi));
+          render("Perfekter Sprung auf dem Klavier! 🎹✅");
         } else {
+
           spieleKap32Intervall(akt.startMidi, midi, false);
           if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
           render(`Noch nicht – ${akt.hinweis} ❌`);
