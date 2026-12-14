@@ -464,7 +464,7 @@ function starteKap38Groove(skipIntro = false) {
 
   window.checkKap38_5 = (optIdx) => {
     const akt = aufgaben[idx];
-    if (optIdx === akt.richtig) {
+    if (Number(optIdx) === Number(akt.richtig)) {
       if (typeof spieleKap37Groove === "function") spieleKap37Groove(akt.pattern);
       else spieleKap38Ton(Array.of(60, 67), true);
       idx++;
@@ -549,7 +549,7 @@ function starteKap38Groove() {
       render("Groove-Treffer! 🥁✅");
     } else {
       if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
-      render("Zähle die Achtel-Zahlen zusammen (= 8)! ❌");
+      render("Zähle die Achtel-Zahlen zusammen! ❌");
     }
   };
   render();
