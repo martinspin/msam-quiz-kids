@@ -1700,8 +1700,9 @@ function zeigeKapitel(kapitelId) {
       </div>`;
   }
 
+  const erledigtAlles = Array.from(new Set([...(daten.erledigt || []), ...((window._msamMemoryStand && window._msamMemoryStand.erledigt) || [])]));
   const spieleHTML = kap.spiele.map((sp) => {
-    const istFertig = daten.erledigt.includes(sp.id);
+    const istFertig = erledigtAlles.includes(sp.id);
     return `
       <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:12px; border-left:6px solid ${istFertig ? "#16a34a" : kap.farbe};">
         <div>
