@@ -1283,7 +1283,6 @@ function speichereFortschritt(daten) {
     } catch (e2) {}
   }
 
-
   aktualisiereSterneAnzeige();
 
   if (typeof synchronisiereFortschrittMitCloud === "function") {

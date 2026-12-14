@@ -208,7 +208,7 @@ async function synchronisiereFortschrittMitCloud(direktStand = null) {
       lehrpersonName: { stringValue: profil.lehrpersonName },
       sterne: { integerValue: String(besteSterne) },
       erledigtAnzahl: { integerValue: String(alleErledigt.length) },
-      erledigt: { arrayValue: { values: alleErledigt.map((id) => ({ stringValue: String(id) })) } },
+      erledigt: { arrayValue: { values: alleErledigt.slice(-180).map((id) => ({ stringValue: String(id) })) } },
       letztesSpiel: { stringValue: new Date().toISOString() }
     }
   });
