@@ -8,7 +8,9 @@ function spieleKap33Ton(midis, alsAkkord = false) {
     : (window._artCtx || (window._artCtx = new (window.AudioContext || window.webkitAudioContext)()));
   if (ctx.state === "suspended") ctx.resume();
 
-  midis.forEach((midi, idx) => {
+  const liste = alsAkkord ? Array.of(midis[0]) : midis;
+  liste.forEach((midi, idx) => {
+
     const t0 = ctx.currentTime + 0.02 + (alsAkkord ? 0 : idx * 0.22);
     const freq = 440 * Math.pow(2, (midi - 69) / 12);
     const osc = ctx.createOscillator();
