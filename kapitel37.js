@@ -315,8 +315,9 @@ function starteKap37Synkope(skipIntro = false) {
   let treffer = 0;
   let timer = null;
   let geklatscht = new Set();
-
+  let lastStepTime = performance.now();
   const stopTimer = () => {
+
     if (timer) {
       clearInterval(timer);
       timer = null;
@@ -351,12 +352,15 @@ function starteKap37Synkope(skipIntro = false) {
   };
 
   window.tapKap37_3 = () => {
-    if (ziele.includes(stepIdx) && !geklatscht.has(`${runde}-${stepIdx}`)) {
-      geklatscht.add(`${runde}-${stepIdx}`);
-      spieleKap37Groove(Array.of("accent"), 120);
-      treffer++;
-      render(`Super 3+3+2 Treffer! (${treffer} / 6) 👏✅`);
-    } else if (!ziele.includes(stepIdx)) {
+    const key = window.msamPruefeTapMarge({ stepIdx, totalSteps: 8, runde, ziele, lastStepTime, stepMs: 850 });
+    if (key) {
+      if (!geklatscht.has(key)) {
+        geklatscht.add(key);
+        spieleKap37Groove(Array.of("accent"), 85);
+        treffer++;
+        render(`Super 3+3+2 Treffer! (${treffer} / 6) 👏✅`);
+      }
+    } else {
       if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
       render("Das war Achtel 2 oder 3 der Gruppe – warte auf die nächste «1»! ❌");
     }
@@ -369,7 +373,9 @@ function starteKap37Synkope(skipIntro = false) {
       stopTimer();
       return;
     }
+    lastStepTime = performance.now();
     stepIdx = tick % 8;
+
     if (stepIdx === 0) runde++;
     spieleKap37Groove(Array.of(ziele.includes(stepIdx) ? "beat" : "tick"), 120);
     render();
@@ -388,8 +394,10 @@ function starteKap37Hoeren(skipIntro = false) {
   let treffer = 0;
   let timer = null;
   let geklatscht = new Set();
+  let lastStepTime = performance.now();
 
   const stopTimer = () => {
+
     if (timer) {
       clearInterval(timer);
       timer = null;
@@ -424,12 +432,15 @@ function starteKap37Hoeren(skipIntro = false) {
   };
 
   window.tapKap37_4 = () => {
-    if (ziele.includes(stepIdx) && !geklatscht.has(`${runde}-${stepIdx}`)) {
-      geklatscht.add(`${runde}-${stepIdx}`);
-      spieleKap37Groove(Array.of("accent"), 120);
-      treffer++;
-      render(`1 + 2 + 2 + 3 sitzt! (${treffer} / 8) ⚡✅`);
-    } else if (!ziele.includes(stepIdx)) {
+    const key = window.msamPruefeTapMarge({ stepIdx, totalSteps: 8, runde, ziele, lastStepTime, stepMs: 880 });
+    if (key) {
+      if (!geklatscht.has(key)) {
+        geklatscht.add(key);
+        spieleKap37Groove(Array.of("accent"), 85);
+        treffer++;
+        render(`1 + 2 + 2 + 3 sitzt! (${treffer} / 8) ⚡✅`);
+      }
+    } else {
       if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
       render("Warte auf die nächste «1» (⚡)! ❌");
     }
@@ -442,7 +453,9 @@ function starteKap37Hoeren(skipIntro = false) {
       stopTimer();
       return;
     }
+    lastStepTime = performance.now();
     stepIdx = tick % 8;
+
     if (stepIdx === 0) runde++;
     spieleKap37Groove(Array.of(ziele.includes(stepIdx) ? "beat" : "tick"), 120);
     render();
@@ -461,8 +474,10 @@ function starteKap37Baukasten(skipIntro = false) {
   let treffer = 0;
   let timer = null;
   let geklatscht = new Set();
+  let lastStepTime = performance.now();
 
   const stopTimer = () => {
+
     if (timer) {
       clearInterval(timer);
       timer = null;
@@ -497,12 +512,15 @@ function starteKap37Baukasten(skipIntro = false) {
   };
 
   window.tapKap37_5 = () => {
-    if (ziele.includes(stepIdx) && !geklatscht.has(`${runde}-${stepIdx}`)) {
-      geklatscht.add(`${runde}-${stepIdx}`);
-      spieleKap37Groove(Array.of("accent"), 125);
-      treffer++;
-      render(`3 + 2 + 1 + 2 Volltreffer! (${treffer} / 8) 🦊✅`);
-    } else if (!ziele.includes(stepIdx)) {
+    const key = window.msamPruefeTapMarge({ stepIdx, totalSteps: 8, runde, ziele, lastStepTime, stepMs: 820 });
+    if (key) {
+      if (!geklatscht.has(key)) {
+        geklatscht.add(key);
+        spieleKap37Groove(Array.of("accent"), 90);
+        treffer++;
+        render(`3 + 2 + 1 + 2 Volltreffer! (${treffer} / 8) 🦊✅`);
+      }
+    } else {
       if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
       render("Achte auf die «1» jeder Gruppe (🦊)! ❌");
     }
@@ -515,7 +533,9 @@ function starteKap37Baukasten(skipIntro = false) {
       stopTimer();
       return;
     }
+    lastStepTime = performance.now();
     stepIdx = tick % 8;
+
     if (stepIdx === 0) runde++;
     spieleKap37Groove(Array.of(ziele.includes(stepIdx) ? "beat" : "tick"), 125);
     render();
