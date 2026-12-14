@@ -300,8 +300,62 @@ if (!document.getElementById("msam-ipad-touch-fix")) {
     `;
   }
 
+  let letzterErfolgTs = 0;
+  let letzterErfolgText = "";
+
+  function pruefeAutoErfolgUndIntroText() {
+    const main = document.getElementById("main-content");
+    if (!main) return;
+
+    // 1. In Intros (Kapitel 33–51) alte "3 Herzen"-Hinweise automatisch ausblenden
+    const introBtn = document.getElementById("btn-kap" + (window._aktivesKapitelId || "") + "-intro-start") || main.querySelector('[id$="-intro-start"]');
+    if (introBtn) {
+      main.querySelectorAll("h2, p, div").forEach((el) => {
+        if (el.children.length === 0 || el.tagName === "H2" || el.tagName === "P") {
+          const html = el.innerHTML;
+          if (html.includes("3 Herzen") || html.includes("❤️❤️❤️")) {
+            el.innerHTML = html
+              .replace(/\s*\(mit 3 Herzen!?\)/gi, "")
+              .replace(/\s*mit deinen\s*<b>\s*3 Herzen\s*❤️❤️❤️\s*<\/b>\s*(und)?/gi, " ")
+              .replace(/\s*–\s*du hast\s*<b>\s*3 Herzen\s*❤️❤️❤️\s*<\/b>[^<]*/gi, "!");
+          }
+        }
+      });
+    }
+
+    // 2. Globaler Bestätigungston, sobald ein neues "✅" im Feedback erscheint
+    if (!window._msamHerzen.aktiv) {
+      letzterErfolgText = "";
+      return;
+    }
+    const hints = main.querySelectorAll(".quiz-hint, [id$='-fb']");
+    hints.forEach((h) => {
+      const txt = (h.textContent || "").trim();
+      if (txt.includes("✅") && txt !== letzterErfolgText) {
+        letzterErfolgText = txt;
+        if (Date.now() - letzterErfolgTs > 350 && typeof klavierAudio !== "undefined" && typeof klavierAudio.spieleErfolg === "function") {
+          klavierAudio.spieleErfolg();
+        }
+      } else if (!txt.includes("✅") && txt === "") {
+        letzterErfolgText = "";
+      }
+    });
+  }
+
   setInterval(function () {
     if (typeof klavierAudio !== "undefined") {
+      if (
+        typeof klavierAudio.spieleErfolg === "function" &&
+        !klavierAudio.spieleErfolg._hatErfolgHook
+      ) {
+        const origE = klavierAudio.spieleErfolg.bind(klavierAudio);
+        klavierAudio.spieleErfolg = function () {
+          letzterErfolgTs = Date.now();
+          return origE.apply(this, arguments);
+        };
+        klavierAudio.spieleErfolg._hatErfolgHook = true;
+      }
+
       if (
         typeof klavierAudio.spieleQuietsch === "function" &&
         !klavierAudio.spieleQuietsch._hatHerzHook
@@ -327,6 +381,8 @@ if (!document.getElementById("msam-ipad-touch-fix")) {
       }
     }
 
+    pruefeAutoErfolgUndIntroText();
+
     if (window._msamHerzen.aktiv) {
       if (window._msamHerzen.istMemory || istMemoryImDOM()) {
         window._msamHerzen.aktiv = false;
@@ -344,6 +400,7 @@ if (!document.getElementById("msam-ipad-touch-fix")) {
   }, 120);
 
   const mainBeobachter = new MutationObserver(function () {
+    pruefeAutoErfolgUndIntroText();
     if (window._msamHerzen.aktiv && !window._msamHerzen.istMemory) {
       if (!document.getElementById("msam-herzen-bar")) {
         zeichneHerzLeiste();
@@ -351,6 +408,7 @@ if (!document.getElementById("msam-ipad-touch-fix")) {
       bereinigeSpickerImSpiel();
     }
   });
+
   const starteBeobachter = () => {
     const main = document.getElementById("main-content");
     if (main) mainBeobachter.observe(main, { childList: true });
