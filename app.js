@@ -1274,10 +1274,15 @@ function speichereFortschritt(daten) {
     localStorage.setItem(profilKey, JSON.stringify(sichererStand));
   } catch (e) {
     try {
-      localStorage.removeItem("klavierEntdeckerFortschritt");
+      Object.keys(localStorage).forEach((k) => {
+        if (k !== "msamSchuelerProfil" && k !== profilKey) {
+          localStorage.removeItem(k);
+        }
+      });
       localStorage.setItem(profilKey, JSON.stringify(sichererStand));
     } catch (e2) {}
   }
+
 
   aktualisiereSterneAnzeige();
 
@@ -1796,11 +1801,8 @@ function abschliessenSpiel(spielId, punkte, titel, text) {
       <h2>${titel}</h2>
       <p class="quiz-hint" style="margin:10px 0 18px;">${text}</p>
       ${stufeKomplett ? `<div style="font-size:20px; font-weight:900; color:#2563eb; margin-bottom:8px;">🎓 Ganze Stufe ${kapStufe} gemeistert! 🎓</div>` : (kapitelKomplett ? `<div style="font-size:18px; font-weight:800; color:#16a34a; margin-bottom:10px;">🌟 Kapitel komplett geschafft! 🌟</div>` : "")}
-      <div style="font-size:20px; font-weight:900; color:#d97706; margin-bottom:8px;">
+      <div style="font-size:20px; font-weight:900; color:#d97706; margin-bottom:22px;">
         +${neu ? punkte : Math.round(punkte / 4)} ⭐ gesammelt!
-      </div>
-      <div style="font-size:12px; color:#64748b; margin-bottom:18px;">
-        Gespeichert: <b>${spielId}</b> (Kapitel ${kapId} · Gesamt: ${daten.erledigt.length} Spiele)
       </div>
 
       <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
