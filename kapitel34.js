@@ -52,8 +52,8 @@ function starteKap34Merkspruch() {
   const fragen = Array.of(
     {
       bes: 1,
-      hinweis: "1. Wort des Merkspruchs → 1 Vorzeichen (b)",
-      frage: "Wie lautet unser Merkspruch für die Be-Tonarten (1 ♭, 2 ♭, 3 ♭, 4 ♭, 5 ♭, 6 ♭)?",
+      hinweis: "Schau auf die Vorzeichen nach dem Violinschlüssel",
+      frage: "Wie lautet unser Merkspruch für die Be-Tonarten?",
       opt: Array.of(
         "Geh Du Alter Esel Hole Fische",
         "Frida, Berta, Esther assen Dessert gestern",
@@ -65,7 +65,7 @@ function starteKap34Merkspruch() {
     },
     {
       bes: 2,
-      hinweis: "Zähle die Wörter im Be-Merkspruch bis B-Dur!",
+      hinweis: "Schau auf die Vorzeichen nach dem Violinschlüssel",
       frage: "Wie viele Vorzeichen (♭) stehen bei B-Dur nach dem Violinschlüssel?",
       opt: Array.of("1 Be", "3 Bes", "2 Bes", "0 Bes"),
       richtig: 2,
@@ -73,7 +73,7 @@ function starteKap34Merkspruch() {
     },
     {
       bes: 3,
-      hinweis: "3. Wort im Be-Merkspruch → 3 Bes!",
+      hinweis: "Schau auf die Vorzeichen nach dem Violinschlüssel",
       frage: "Welche Dur-Tonart hat 3 Bes nach dem Violinschlüssel?",
       opt: Array.of("Es-Dur", "B-Dur", "F-Dur", "As-Dur"),
       richtig: 0,
@@ -507,3 +507,4 @@ function starteKap34Finale() {
   };
   render();
 }
+window.starteKap34Merkspruch = starteKap34Merkspruch;
