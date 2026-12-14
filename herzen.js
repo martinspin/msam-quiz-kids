@@ -334,6 +334,10 @@ if (!document.getElementById("msam-ipad-touch-fix")) {
       if (txt.includes("✅") && txt !== letzterErfolgText) {
         letzterErfolgText = txt;
         if (Date.now() - letzterErfolgTs > 350 && typeof klavierAudio !== "undefined" && typeof klavierAudio.spieleErfolg === "function") {
+          if (window._artCtx && window._artCtx.state === "running") {
+            window._artCtx.suspend().catch(() => {});
+            setTimeout(() => { if (window._artCtx) window._artCtx.resume().catch(() => {}); }, 350);
+          }
           klavierAudio.spieleErfolg();
         }
       } else if (!txt.includes("✅") && txt === "") {
