@@ -1233,10 +1233,8 @@ window._msamMemoryStand = window._msamMemoryStand || { sterne: 0, erledigt: [] }
 
 function ladeFortschritt() {
   const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
-  const schluessel = Array.of(
-    "klavierEntdeckerFortschritt",
-    profil && profil.id ? `msam_quizkids_stand_${profil.id}` : null
-  ).filter(Boolean);
+  const profilKey = profil && profil.id ? `msam_quizkids_stand_${profil.id}` : "klavierEntdeckerFortschritt";
+  const schluessel = Array.from(new Set([profilKey, "klavierEntdeckerFortschritt"]));
 
   let besteSterne = Number(window._msamMemoryStand.sterne) || 0;
   const erledigtSet = new Set(window._msamMemoryStand.erledigt || []);
@@ -1270,16 +1268,16 @@ function speichereFortschritt(daten) {
   window._msamMemoryStand = sichererStand;
 
   const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
-  const schluessel = Array.of(
-    "klavierEntdeckerFortschritt",
-    profil && profil.id ? `msam_quizkids_stand_${profil.id}` : null
-  ).filter(Boolean);
+  const profilKey = profil && profil.id ? `msam_quizkids_stand_${profil.id}` : "klavierEntdeckerFortschritt";
 
-  schluessel.forEach((key) => {
+  try {
+    localStorage.setItem(profilKey, JSON.stringify(sichererStand));
+  } catch (e) {
     try {
-      localStorage.setItem(key, JSON.stringify(sichererStand));
-    } catch (e) {}
-  });
+      localStorage.removeItem("klavierEntdeckerFortschritt");
+      localStorage.setItem(profilKey, JSON.stringify(sichererStand));
+    } catch (e2) {}
+  }
 
   aktualisiereSterneAnzeige();
 
@@ -1289,6 +1287,7 @@ function speichereFortschritt(daten) {
     });
   }
 }
+
 
 function aktualisiereSterneAnzeige() {
   const el = document.getElementById("star-count");
