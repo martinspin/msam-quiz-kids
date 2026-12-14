@@ -1895,7 +1895,7 @@ function ergaenzeGlobalenSpielZurueckButton() {
   const main = document.getElementById("main-content");
   if (!main) return;
 
-  const istStartOderUebersicht = main.querySelector(".hero-box") || main.querySelector(".chapters-grid");
+  const istStartOderUebersicht = main.querySelector(".hero-box") || main.querySelector(".chapters-grid") || (main.innerText || "").includes("gesammelt!");
   const hatSchonZurueck = main.querySelector("[data-global-zurueck]") ||
     Array.from(main.querySelectorAll("button")).some((b) => b.textContent.includes("← Zurück"));
 
