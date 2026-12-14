@@ -1963,3 +1963,26 @@ if (_mainEl) {
     start();
   }
 })();
+
+// =========================================================
+// GLOBALER TAP-MARGEN-HELFER (VOR & NACH DEM SCHLAG)
+// =========================================================
+window.msamPruefeTapMarge = function ({ stepIdx, totalSteps, runde, ziele, lastStepTime, stepMs, margeMs = 280 }) {
+  const elapsed = performance.now() - lastStepTime;
+  const prevIdx = (stepIdx + totalSteps - 1) % totalSteps;
+  const prevRunde = stepIdx === 0 ? runde - 1 : runde;
+  const nextIdx = (stepIdx + 1) % totalSteps;
+  const nextRunde = stepIdx === totalSteps - 1 ? runde + 1 : runde;
+
+  if (ziele.includes(stepIdx)) {
+    return `${runde}-${stepIdx}`;
+  }
+  if (elapsed <= margeMs && ziele.includes(prevIdx) && prevRunde >= 1) {
+    return `${prevRunde}-${prevIdx}`;
+  }
+  if (stepMs - elapsed <= margeMs && ziele.includes(nextIdx)) {
+    return `${nextRunde}-${nextIdx}`;
+  }
+  return null;
+};
+

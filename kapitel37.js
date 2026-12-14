@@ -340,16 +340,25 @@ function starteKap37Synkope(skipIntro = false) {
       </div>`;
     }).join("");
 
+    const leisteEl = document.getElementById("kap37-3-leiste");
+    if (leisteEl) {
+      leisteEl.innerHTML = leiste;
+      document.getElementById("kap37-3-score").textContent = `Treffer: ${treffer} / 6`;
+      if (fb) document.getElementById("kap37-3-hint").textContent = fb;
+      return;
+    }
+
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>37.3 Live-Tap: 3 + 3 + 2 Achtel</span><span>Treffer: ${treffer} / 6</span></div>
+        <div class="quiz-meta"><span>37.3 Live-Tap: 3 + 3 + 2 Achtel</span><span id="kap37-3-score">Treffer: ${treffer} / 6</span></div>
         <div style="font-size:36px; margin:2px 0;">🔥🥁</div>
         <h2>Klatsche im Takt immer auf der «1» von 3 + 3 + 2!</h2>
-        <div style="display:flex; gap:4px; margin:12px 0;">${leiste}</div>
+        <div id="kap37-3-leiste" style="display:flex; gap:4px; margin:12px 0;">${leiste}</div>
         <button type="button" class="btn-primary" style="font-size:20px; padding:16px 32px; background:#f59e0b;" onpointerdown="tapKap37_3()">👏 3 + 3 + 2 TAPPEN!</button>
-        <p class="quiz-hint" style="font-weight:700; min-height:24px; margin-top:10px;">${fb || "Zähl laut mit: 1-2-3 · 1-2-3 · 1-2 (immer auf der 1 👏)!"}</p>
+        <p id="kap37-3-hint" class="quiz-hint" style="font-weight:700; min-height:24px; margin-top:10px;">${fb || "Zähl laut mit: 1-2-3 · 1-2-3 · 1-2 (immer auf der 1 👏)!"}</p>
       </div>`;
   };
+
 
   window.tapKap37_3 = () => {
     const key = window.msamPruefeTapMarge({ stepIdx, totalSteps: 8, runde, ziele, lastStepTime, stepMs: 850 });
@@ -420,16 +429,25 @@ function starteKap37Hoeren(skipIntro = false) {
       </div>`;
     }).join("");
 
+    const leisteEl = document.getElementById("kap37-4-leiste");
+    if (leisteEl) {
+      leisteEl.innerHTML = leiste;
+      document.getElementById("kap37-4-score").textContent = `Treffer: ${treffer} / 8`;
+      if (fb) document.getElementById("kap37-4-hint").textContent = fb;
+      return;
+    }
+
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>37.4 Live-Tap: 1 + 2 + 2 + 3 Achtel</span><span>Treffer: ${treffer} / 8</span></div>
+        <div class="quiz-meta"><span>37.4 Live-Tap: 1 + 2 + 2 + 3 Achtel</span><span id="kap37-4-score">Treffer: ${treffer} / 8</span></div>
         <div style="font-size:36px; margin:2px 0;">⚡🥁</div>
         <h2>Klatsche im Takt immer auf der «1» von 1 + 2 + 2 + 3!</h2>
-        <div style="display:flex; gap:4px; margin:12px 0;">${leiste}</div>
+        <div id="kap37-4-leiste" style="display:flex; gap:4px; margin:12px 0;">${leiste}</div>
         <button type="button" class="btn-primary" style="font-size:20px; padding:16px 32px; background:#db2777;" onpointerdown="tapKap37_4()">⚡ 1 + 2 + 2 + 3 TAPPEN!</button>
-        <p class="quiz-hint" style="font-weight:700; min-height:24px; margin-top:10px;">${fb || "Zähl mit: 1 · 1-2 · 1-2 · 1-2-3 (immer auf der 1 ⚡)!"}</p>
+        <p id="kap37-4-hint" class="quiz-hint" style="font-weight:700; min-height:24px; margin-top:10px;">${fb || "Zähl mit: 1 · 1-2 · 1-2 · 1-2-3 (immer auf der 1 ⚡)!"}</p>
       </div>`;
   };
+
 
   window.tapKap37_4 = () => {
     const key = window.msamPruefeTapMarge({ stepIdx, totalSteps: 8, runde, ziele, lastStepTime, stepMs: 880 });
@@ -500,16 +518,25 @@ function starteKap37Baukasten(skipIntro = false) {
       </div>`;
     }).join("");
 
+    const leisteEl = document.getElementById("kap37-5-leiste");
+    if (leisteEl) {
+      leisteEl.innerHTML = leiste;
+      document.getElementById("kap37-5-score").textContent = `Treffer: ${treffer} / 8`;
+      if (fb) document.getElementById("kap37-5-hint").textContent = fb;
+      return;
+    }
+
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
-        <div class="quiz-meta"><span>37.5 Live-Tap: 3 + 2 + 1 + 2 Achtel</span><span>Treffer: ${treffer} / 8</span></div>
+        <div class="quiz-meta"><span>37.5 Live-Tap: 3 + 2 + 1 + 2 Achtel</span><span id="kap37-5-score">Treffer: ${treffer} / 8</span></div>
         <div style="font-size:36px; margin:2px 0;">🦊🎸🥁</div>
         <h2>Fuchs-Band-Challenge: Klatsche auf jeder «1» von 3 + 2 + 1 + 2!</h2>
-        <div style="display:flex; gap:4px; margin:12px 0;">${leiste}</div>
+        <div id="kap37-5-leiste" style="display:flex; gap:4px; margin:12px 0;">${leiste}</div>
         <button type="button" class="btn-primary" style="font-size:20px; padding:16px 32px; background:#059669;" onpointerdown="tapKap37_5()">🦊 3 + 2 + 1 + 2 TAPPEN!</button>
-        <p class="quiz-hint" style="font-weight:700; min-height:24px; margin-top:10px;">${fb || "Zähl mit: 1-2-3 · 1-2 · 1 · 1-2 (immer auf der 1 🦊)!"}</p>
+        <p id="kap37-5-hint" class="quiz-hint" style="font-weight:700; min-height:24px; margin-top:10px;">${fb || "Zähl mit: 1-2-3 · 1-2 · 1 · 1-2 (immer auf der 1 🦊)!"}</p>
       </div>`;
   };
+
 
   window.tapKap37_5 = () => {
     const key = window.msamPruefeTapMarge({ stepIdx, totalSteps: 8, runde, ziele, lastStepTime, stepMs: 820 });
