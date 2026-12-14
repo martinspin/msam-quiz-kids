@@ -525,7 +525,7 @@ function starteKap33Finale(skipIntro = false) {
   const fragen = Array.of(
     {
       kreuze: 1,
-      frage: "Prüfung 1: «Geh Du Alter Esel Hole Fische» – welche Tonart hat 1 Vorzeichen (fis)?",
+      frage: "Prüfung 1: Welche Dur-Tonart hat genau 1 Vorzeichen (fis)?",
       opt: Array.of("D-Dur", "G-Dur", "A-Dur", "F-Dur"),
       richtig: 1,
       midis: Array.of(67, 71, 74)
