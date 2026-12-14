@@ -117,7 +117,7 @@ function starteRundenDuell(stufeNr) {
     { minStufe: 5, typ: "wissen", frage: "Wie zählt man 8 Achtel im 4/4-Takt richtig?", antworten: Array.of("1 2 3 4 5 6 7 8", "1 + 2 + 3 + 4 +"), richtig: 1 },
     { minStufe: 5, typ: "wissen", frage: "Auf welchen Zählzeiten klatscht man den Pop- & Rock-Back-Beat?", antworten: Array.of("Auf 2 und 4", "Auf 1 und 3"), richtig: 0 },
     { minStufe: 5, typ: "wissen", frage: "Wo liegt der typische Reggae-Off-Beat im 4/4-Takt?", antworten: Array.of("Immer auf der 1", "Immer auf dem «+» dazwischen"), richtig: 1 },
-    { minStufe: 5, typ: "ton", frage: "Hör genau hin: Welcher Ton hat den lauten Donner-Akzent (>)?", midi1: 64, midi2: 72, antworten: Array.of("1. Ton", "2. Ton"), richtig: 1 },
+    { minStufe: 5, typ: "ton", frage: "Hör genau hin: Welcher Ton hat den lauten Donner-Akzent (>)?", midi1: 67, midi2: 67, vol1: 0.14, vol2: 1.0, antworten: Array.of("1. Ton", "2. Ton"), richtig: 1 },
     { minStufe: 5, typ: "ton", frage: "Hör genau hin: Welches Intervall erklingt hier vom Schloss-C aus?", midi1: 60, midi2: 67, antworten: Array.of("Quinte (c’–g’)", "Sekunde (c’–d’)"), richtig: 0 },
     // --- STUFE 6 (Kapitel 32–38) ---
     { minStufe: 6, typ: "wissen", frage: "Wie lautet der Merkspruch für die Kreuz-Tonarten (1 ♯ bis 6 ♯)?", antworten: Array.of("Geh Du Alter Esel Hole Fische", "Frida, Berta, Esther assen Dessert gestern"), richtig: 0 },
@@ -181,12 +181,15 @@ function starteRundenDuell(stufeNr) {
   let botPunkte = 0;
   let sperre = false;
 
-  function spieleTonPaar(m1, m2) {
+  function spieleTonPaar(f) {
     if (typeof klavierAudio !== "undefined" && typeof klavierAudio.spieleMidi === "function") {
-      klavierAudio.spieleMidi(m1);
-      setTimeout(() => klavierAudio.spieleMidi(m2), 550);
+      const v1 = f.vol1 ?? 0.85;
+      const v2 = f.vol2 ?? 0.85;
+      klavierAudio.spieleMidi(f.midi1, 0.9, v1);
+      setTimeout(() => klavierAudio.spieleMidi(f.midi2, 1.1, v2), 600);
     }
   }
+
 
   function zeichneRunde(feedback = "", feedbackFarbe = "#475569") {
     const f = fragen[runde];
@@ -226,10 +229,11 @@ function starteRundenDuell(stufeNr) {
       </div>`;
 
     if (f.typ === "ton") {
-      spieleTonPaar(f.midi1, f.midi2);
+      spieleTonPaar(f);
       const hoerBtn = document.getElementById("duell-hoer-btn");
-      if (hoerBtn) hoerBtn.onclick = () => spieleTonPaar(f.midi1, f.midi2);
+      if (hoerBtn) hoerBtn.onclick = () => spieleTonPaar(f);
     }
+
 
     document.querySelectorAll(".duell-ant-btn").forEach((btn) => {
       btn.onclick = () => {
