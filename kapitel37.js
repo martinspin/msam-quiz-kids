@@ -2,7 +2,7 @@
 // KAPITEL 37: Fuchs-Groove-Werkstatt – Achtel-Gruppen (3+3+2, 1+2+2+3, 3+2+1+2)
 // =========================================================
 
-function spieleKap37Groove(pattern, tempoBpm = 104) {
+function spieleKap37Groove(pattern, tempoBpm = 76) {
   const ctx = (typeof klavierAudio !== "undefined" && klavierAudio.ctx)
     ? klavierAudio.ctx
     : (window._artCtx || (window._artCtx = new (window.AudioContext || window.webkitAudioContext)()));
@@ -265,7 +265,7 @@ function starteKap37Offbeat(skipIntro = false) {
   );
   let idx = 0;
 
-  const spieleAkt = () => spieleKap37Groove(runden[idx].pattern, 102);
+  const spieleAkt = () => spieleKap37Groove(runden[idx].pattern, 72);
 
   const render = (fb = "") => {
     if (idx >= runden.length) {
@@ -374,7 +374,7 @@ function starteKap37Synkope(skipIntro = false) {
     spieleKap37Groove(Array.of(ziele.includes(stepIdx) ? "beat" : "tick"), 120);
     render();
     tick++;
-  }, 600);
+  }, 850);
 }
 // 37.4 Live-Tap 2: 1 + 2 + 2 + 3 Achtel im laufenden Takt mitklatschen!
 // 37.4 Live-Tap 2 (1 + 2 + 2 + 3):
@@ -447,7 +447,7 @@ function starteKap37Hoeren(skipIntro = false) {
     spieleKap37Groove(Array.of(ziele.includes(stepIdx) ? "beat" : "tick"), 120);
     render();
     tick++;
-  }, 620);
+  }, 880);
 }
 // 37.5 Live-Tap 3: 3 + 2 + 1 + 2 Achtel im Fuchs-Band-Tempo mitklatschen!
 // 37.5 Live-Tap 3 (3 + 2 + 1 + 2):
@@ -520,7 +520,7 @@ function starteKap37Baukasten(skipIntro = false) {
     spieleKap37Groove(Array.of(ziele.includes(stepIdx) ? "beat" : "tick"), 125);
     render();
     tick++;
-  }, 580);
+  }, 820);
 }
 
 // Leertaste (Space) am Computer für 37.3, 37.4 & 37.5 Live-Tap aktivieren
