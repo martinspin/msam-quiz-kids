@@ -597,10 +597,11 @@ function starteKap37Finale(skipIntro = false) {
     },
     {
       frage: "Prüfung 2: Welche Achtel-Aufteilung ergibt ebenfalls genau 8 Achtel für einen 4/4-Takt?",
-      opt: Array.of("3 + 2 + 2 (= 7)", "1 + 2 + 2 + 3 (= 8)", "3 + 3 + 3 (= 9)", "2 + 2 + 1 (= 5)"),
+      opt: Array.of("3 + 2 + 2", "1 + 2 + 2 + 3", "3 + 3 + 3", "2 + 2 + 1"),
       richtig: 1,
       pattern: Array.of("accent", "accent", "tick", "accent", "tick", "accent", "tick", "tick")
     },
+
     {
       frage: "Prüfung 3: Wo sitzt bei «3 + 2 + 1 + 2» jeweils der neue Groove-Akzent?",
       opt: Array.of(
