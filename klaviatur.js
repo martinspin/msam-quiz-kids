@@ -47,6 +47,7 @@ function baueKlaviatur(containerId, optionen = {}) {
     aktiveStartFn.startsWith("starteKap29") ||
     aktiveStartFn.startsWith("starteKap31") ||
     aktiveStartFn.startsWith("starteKap32") ||
+    aktiveStartFn.startsWith("starteKap36") ||
     aktiveStartFn.startsWith("starteKap38") ||
     aktiveStartFn.startsWith("starteKap39") ||
     aktiveStartFn.startsWith("starteKap40") ||
