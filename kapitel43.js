@@ -356,16 +356,19 @@ function starteKap43Zuordnung(skipIntro = false) {
   setTimeout(spieleAkt, 250);
 }
 // Live-Tap-Engine: Man tappt NUR den pinken Anfang jeder Balkengruppe (z.B. 3 + 3 + 2 = 3 Taps pro Takt!)
-function starteKap43Tap1(skipIntro = false) {
-  if (!skipIntro) { zeigeKap43Intro(3, () => starteKap43Tap1(true)); return; }
+function starteKap43SongTrackEngine(cfg) {
   let songIdx = 0, animId = null, aktiv = false, startZeit = 0, gruppenListe = Array.of(), gedrueckt = false;
+  let audioTimeouts = Array.of();
   const pxProBeat = 115, zielX = 85;
 
   const stopSong = () => {
     aktiv = false; gedrueckt = false;
+    audioTimeouts.forEach((id) => clearTimeout(id));
+    audioTimeouts = Array.of();
     if (typeof klavierAudio !== "undefined" && klavierAudio.stopAlle) klavierAudio.stopAlle();
     if (animId) cancelAnimationFrame(animId);
   };
+
 
   const starteSong = () => {
     stopSong();
@@ -515,8 +518,8 @@ function starteKap43Tap1(skipIntro = false) {
 
 
 // 43.3 Live-Tap: 3 + 3 + 2 Gruppen-Anfänge mitklatschen
-function starteKap43Tap2(skipIntro = false) {
-  if (!skipIntro) { zeigeKap43Intro(4, () => starteKap43Tap2(true)); return; }
+function starteKap43Tap1(skipIntro = false) {
+  if (!skipIntro) { zeigeKap43Intro(3, () => starteKap43Tap1(true)); return; }
   starteKap43SongTrackEngine({
     svgId: "kap43-svg-3", msgId: "kap43-msg-3", padId: "kap43-pad-3", tapFnName: "tapKap43_3",
     zoneFill: "#fce7f3", zoneStroke: "#db2777", btnBorder: "#be185d", btnBg: "linear-gradient(135deg,#ec4899,#be185d)", btnShadow: "#831843",
@@ -545,8 +548,8 @@ function starteKap43Tap2(skipIntro = false) {
 }
 
 // 43.5 Live-Tap: 3 + 2 + 1 + 2 & Mix
-function starteKap43Tap2(skipIntro = false) {
-  if (!skipIntro) { zeigeKap43Intro(4, () => starteKap43Tap2(true)); return; }
+function starteKap43Tap3(skipIntro = false) {
+  if (!skipIntro) { zeigeKap43Intro(5, () => starteKap43Tap3(true)); return; }
   starteKap43SongTrackEngine({
     svgId: "kap43-svg-5", msgId: "kap43-msg-5", padId: "kap43-pad-5", tapFnName: "tapKap43_5",
     zoneFill: "#fef3c7", zoneStroke: "#d97706", btnBorder: "#b45309", btnBg: "linear-gradient(135deg,#f59e0b,#b45309)", btnShadow: "#78350f",
