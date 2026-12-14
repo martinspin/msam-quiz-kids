@@ -469,7 +469,7 @@ function starteKap33Klavier(skipIntro = false) {
   const missionen = Array.of(
     { titel: "Spiele den D-Dur-Dreiklang (d' – fis' – a')! Vergiss das Vorzeichen fis' nicht!", ziel: Array.of(62, 66, 69) },
     { titel: "Spiele die 3 Vorzeichen von A-Dur: fis' – cis' – gis'!", ziel: Array.of(66, 61, 68) },
-    { titel: "Spiele den A-Dur-Dreiklang (a – cis' – e')! Vergiss das Vorzeichen cis' nicht!", ziel: Array.of(57, 61, 64) }
+    { titel: "Spiele den A-Dur-Dreiklang (a' – cis'' – e'')! Vergiss das Vorzeichen cis'' nicht!", ziel: Array.of(69, 73, 76) }
   );
   let idx = 0;
   let schritt = 0;
