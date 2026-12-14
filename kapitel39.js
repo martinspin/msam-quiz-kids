@@ -17,8 +17,8 @@ function starteKap39Labor(skipIntro = false) {
   if (!skipIntro) { zeigeKap39Intro(1, () => starteKap39Labor(true)); return; }
   const fragen = Array.of(
     {
-      titel: "Kleine Sekunde (kl. 2) = 1 Halbtonschritt",
-      beispiel: "z. B. e' → f' oder c' → cis'",
+      titel: "Kleine Sekunde (kl. 2)",
+      beispiel: "Beispiel: e' → f' oder c' → cis'",
       frage: "Wie viele Halbtonschritte hat eine KLEINE Sekunde (direkt zur Nachbartaste)?",
       opt: Array.of("1 Halbtonschritt", "2 Halbtonschritte", "3 Halbtonschritte", "4 Halbtonschritte"),
       richtig: 0,
@@ -26,8 +26,8 @@ function starteKap39Labor(skipIntro = false) {
       m2: 65
     },
     {
-      titel: "Grosse Sekunde (gr. 2) = 2 Halbtonschritte",
-      beispiel: "z. B. c' → d' (1 Taste dazwischen)",
+      titel: "Grosse Sekunde (gr. 2)",
+      beispiel: "Beispiel: c' → d' (1 Taste dazwischen)",
       frage: "Wie viele Halbtonschritte hat eine GROSSE Sekunde (ein Ganztonschritt)?",
       opt: Array.of("1 Halbtonschritt", "2 Halbtonschritte", "3 Halbtonschritte", "4 Halbtonschritte"),
       richtig: 1,
@@ -35,8 +35,8 @@ function starteKap39Labor(skipIntro = false) {
       m2: 62
     },
     {
-      titel: "Kleine Terz (kl. 3) = 3 Halbtonschritte",
-      beispiel: "z. B. d' → f' oder c' → es' (Moll-Baustein!)",
+      titel: "Kleine Terz (kl. 3)",
+      beispiel: "Beispiel: d' → f' oder c' → es' (Moll-Baustein)",
       frage: "Wie viele Halbtonschritte hat eine KLEINE Terz (der typische Moll-Sprung)?",
       opt: Array.of("2 Halbtonschritte", "4 Halbtonschritte", "3 Halbtonschritte", "5 Halbtonschritte"),
       richtig: 2,
@@ -44,8 +44,8 @@ function starteKap39Labor(skipIntro = false) {
       m2: 63
     },
     {
-      titel: "Grosse Terz (gr. 3) = 4 Halbtonschritte",
-      beispiel: "z. B. c' → e' oder f' → a' (Dur-Baustein!)",
+      titel: "Grosse Terz (gr. 3)",
+      beispiel: "Beispiel: c' → e' oder f' → a' (Dur-Baustein)",
       frage: "Wie viele Halbtonschritte hat eine GROSSE Terz (der strahlende Dur-Sprung)?",
       opt: Array.of("2 Halbtonschritte", "3 Halbtonschritte", "5 Halbtonschritte", "4 Halbtonschritte"),
       richtig: 3,
@@ -54,8 +54,8 @@ function starteKap39Labor(skipIntro = false) {
     },
     {
       titel: "Natürliche Halbtöne beachten!",
-      beispiel: "Zwischen E–F und H–C liegt keine schwarze Taste (= 1 HT)",
-      frage: "Welches Intervall bilden h' und c'' (ohne schwarze Taste dazwischen)?",
+      beispiel: "Tipp: Denk an die Engstellen E–F und H–C auf dem Klavier",
+      frage: "Welches Intervall bilden h' und c''?",
       opt: Array.of("Kleine Sekunde (1 HT)", "Grosse Sekunde (2 HT)", "Kleine Terz (3 HT)", "Grosse Terz (4 HT)"),
       richtig: 0,
       m1: 59,
@@ -63,7 +63,7 @@ function starteKap39Labor(skipIntro = false) {
     },
     {
       titel: "Sekunde auf weissen Tasten",
-      beispiel: "Von f' nach g' liegt fis' dazwischen (= 2 HT)",
+      beispiel: "Tipp: Schau nach, ob eine schwarze Taste dazwischenliegt",
       frage: "Welches Intervall bilden f' und g'?",
       opt: Array.of("Kleine Sekunde (1 HT)", "Grosse Sekunde (2 HT)", "Kleine Terz (3 HT)", "Grosse Terz (4 HT)"),
       richtig: 1,
@@ -72,8 +72,8 @@ function starteKap39Labor(skipIntro = false) {
     },
     {
       titel: "Terzen-Vergleich",
-      beispiel: "e' → g' enthält den Halbton e'–f' (1 + 2 = 3 HT)",
-      frage: "Ist e' → g' eine kleine Terz (3 HT) oder eine grosse Terz (4 HT)?",
+      beispiel: "Tipp: Zähle alle Halbtonschritte von e' bis g'",
+      frage: "Welches Intervall bilden e' und g'?",
       opt: Array.of("Grosse Terz (4 HT)", "Kleine Terz (3 HT)", "Grosse Sekunde (2 HT)", "Kleine Sekunde (1 HT)"),
       richtig: 1,
       m1: 64,
@@ -81,7 +81,7 @@ function starteKap39Labor(skipIntro = false) {
     },
     {
       titel: "Drachen-Merkregel für Sekunden & Terzen",
-      beispiel: "kl. 2 = 1 HT · gr. 2 = 2 HT · kl. 3 = 3 HT · gr. 3 = 4 HT",
+      beispiel: "Von kl. 2 über gr. 2 und kl. 3 bis gr. 3",
       frage: "Wie merkst du dir die Halbtonschritte von kl. 2 bis gr. 3 ganz leicht?",
       opt: Array.of(
         "Einfach der Reihe nach: 1, 2, 3, 4 Halbtonschritte!",
@@ -120,12 +120,15 @@ function starteKap39Labor(skipIntro = false) {
       </div>`;
   };
 
+  let gesperrt = false;
   window.checkKap39_1 = (optIdx) => {
+    if (gesperrt) return;
     const akt = fragen[idx];
     if (optIdx === akt.richtig) {
+      gesperrt = true;
       spieleKap39Intervall(akt.m1, akt.m2);
-      idx++;
-      render("Halbton-Treffer! 🔢✅");
+      render("Richtig! Halbton-Treffer! 🔢✅");
+      setTimeout(() => { gesperrt = false; idx++; render(); }, 950);
     } else {
       if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
       render("Zähle die Tasten-Schritte genau (1, 2, 3, 4)! ❌");
@@ -133,8 +136,6 @@ function starteKap39Labor(skipIntro = false) {
   };
   render();
 }
-
-
 // 39.2 Noten-Radar: Feinbestimmung im Notenbild (8 Übungen)
 function starteKap39Noten(skipIntro = false) {
   if (!skipIntro) { zeigeKap39Intro(2, () => starteKap39Noten(true)); return; }
@@ -144,7 +145,7 @@ function starteKap39Noten(skipIntro = false) {
         { stufe: 0, farbe: "#dc2626", mitHals: true },
         { stufe: 1, farbe: "#2563eb", mitHals: true }
       ),
-      frage: "e' → f': Zwei Nachbartöne ohne schwarze Taste dazwischen (1 HT). Welches Intervall ist das?",
+      frage: "e' → f': Welches Intervall bilden diese beiden Noten?",
       opt: Array.of("Kleine Sekunde (1 HT)", "Grosse Sekunde (2 HT)", "Kleine Terz (3 HT)", "Grosse Terz (4 HT)"),
       richtig: 0,
       m1: 64,
@@ -155,7 +156,7 @@ function starteKap39Noten(skipIntro = false) {
         { stufe: -2, farbe: "#dc2626", mitHals: true },
         { stufe: -1, farbe: "#2563eb", mitHals: true }
       ),
-      frage: "c' → d': Ein Ganztonschritt (cis' liegt dazwischen = 2 HT). Welches Intervall ist das?",
+      frage: "c' → d': Welches Intervall bilden diese beiden Noten?",
       opt: Array.of("Kleine Sekunde (1 HT)", "Grosse Sekunde (2 HT)", "Kleine Terz (3 HT)", "Grosse Terz (4 HT)"),
       richtig: 1,
       m1: 60,
@@ -166,7 +167,7 @@ function starteKap39Noten(skipIntro = false) {
         { stufe: -2, farbe: "#dc2626", mitHals: true },
         { stufe: 0, farbe: "#2563eb", mitHals: true }
       ),
-      frage: "c' → e': Linie zu Linie (c'–d'–e' = 4 Halbtonschritte). Welches Intervall ist das?",
+      frage: "c' → e': Welches Intervall bilden diese beiden Noten?",
       opt: Array.of("Grosse Sekunde (2 HT)", "Kleine Terz (3 HT)", "Grosse Terz (4 HT)", "Reine Quarte (5 HT)"),
       richtig: 2,
       m1: 60,
@@ -177,7 +178,7 @@ function starteKap39Noten(skipIntro = false) {
         { stufe: -1, farbe: "#dc2626", mitHals: true },
         { stufe: 1, farbe: "#2563eb", mitHals: true }
       ),
-      frage: "d' → f': Zwischenraum zu Zwischenraum, aber e'–f' ist ein Halbton (2 + 1 = 3 HT)!",
+      frage: "d' → f': Welches Intervall bilden diese beiden Noten?",
       opt: Array.of("Grosse Terz (4 HT)", "Kleine Terz (3 HT)", "Grosse Sekunde (2 HT)", "Kleine Sekunde (1 HT)"),
       richtig: 1,
       m1: 62,
@@ -188,7 +189,7 @@ function starteKap39Noten(skipIntro = false) {
         { stufe: -2, farbe: "#dc2626", mitHals: true },
         { stufe: 0, be: true, farbe: "#2563eb", mitHals: true }
       ),
-      frage: "c' → es': Das ♭ drückt e' einen Halbton tiefer (3 HT). Welches Intervall entsteht?",
+      frage: "c' → es': Welches Intervall entsteht durch das ♭ vor dem e'?",
       opt: Array.of("Grosse Terz (4 HT)", "Grosse Sekunde (2 HT)", "Kleine Terz (3 HT)", "Kleine Sekunde (1 HT)"),
       richtig: 2,
       m1: 60,
@@ -199,7 +200,7 @@ function starteKap39Noten(skipIntro = false) {
         { stufe: 1, farbe: "#dc2626", mitHals: true },
         { stufe: 3, farbe: "#2563eb", mitHals: true }
       ),
-      frage: "f' → a': Zwei Ganztöne (f'–g' = 2 HT, g'–a' = 2 HT → zusammen 4 HT). Welches Intervall?",
+      frage: "f' → a': Welches Intervall bilden diese beiden Noten?",
       opt: Array.of("Kleine Terz (3 HT)", "Grosse Terz (4 HT)", "Grosse Sekunde (2 HT)", "Kleine Sekunde (1 HT)"),
       richtig: 1,
       m1: 65,
@@ -210,7 +211,7 @@ function starteKap39Noten(skipIntro = false) {
         { stufe: 2, farbe: "#dc2626", mitHals: true },
         { stufe: 3, be: true, farbe: "#2563eb", mitHals: true }
       ),
-      frage: "g' → as': Durch das ♭ vor a' rückt der Ton direkt an g' heran (1 HT)!",
+      frage: "g' → as': Welches Intervall entsteht durch das ♭ vor dem a'?",
       opt: Array.of("Kleine Sekunde (1 HT)", "Grosse Sekunde (2 HT)", "Kleine Terz (3 HT)", "Grosse Terz (4 HT)"),
       richtig: 0,
       m1: 67,
@@ -221,7 +222,7 @@ function starteKap39Noten(skipIntro = false) {
         { stufe: -1, farbe: "#dc2626", mitHals: true },
         { stufe: 1, kreuz: true, farbe: "#2563eb", mitHals: true }
       ),
-      frage: "d' → fis': Das ♯ hebt f' um einen Halbton höher (aus 3 HT werden 4 HT)!",
+      frage: "d' → fis': Welches Intervall entsteht durch das ♯ vor dem f'?",
       opt: Array.of("Kleine Terz (3 HT)", "Grosse Sekunde (2 HT)", "Grosse Terz (4 HT)", "Kleine Sekunde (1 HT)"),
       richtig: 2,
       m1: 62,
@@ -255,12 +256,15 @@ function starteKap39Noten(skipIntro = false) {
     }
   };
 
+  let gesperrt = false;
   window.checkKap39_2 = (optIdx) => {
+    if (gesperrt) return;
     const akt = aufgaben[idx];
     if (optIdx === akt.richtig) {
+      gesperrt = true;
       spieleKap39Intervall(akt.m1, akt.m2);
-      idx++;
-      render("Noten-Treffer! 🔍✅");
+      render("Richtig! Noten-Treffer! 🔍✅");
+      setTimeout(() => { gesperrt = false; idx++; render(); }, 950);
     } else {
       if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
       render("Zähle die Halbtonschritte zwischen den beiden Noten! ❌");
@@ -354,62 +358,61 @@ function zeigeKap39Intro(nr, startFn) {
   document.getElementById("btn-kap39-intro-start").onclick = () => startFn();
 }
 
-
 // 39.3 Gehör-Duell: Kleine Terz (Moll) vs. Grosse Terz (Dur) – 8 Übungen in warmer Mittellage
 function starteKap39Hoeren(skipIntro = false) {
   if (!skipIntro) { zeigeKap39Intro(3, () => starteKap39Hoeren(true)); return; }
   const runden = Array.of(
     {
-      frage: "Hör genau hin (c' → e'): Klingt diese Terz strahlend (grosse Terz = 4 HT) oder weich/nachdenklich (kleine Terz = 3 HT)?",
+      frage: "Hör genau hin: Klingt diese Terz strahlend (Dur) oder weich/nachdenklich (Moll)?",
       opt: Array.of("Grosse Terz (4 HT – Dur-Klang)", "Kleine Terz (3 HT – Moll-Klang)"),
       richtig: 0,
       m1: 60,
       m2: 64
     },
     {
-      frage: "Und wie klingt diese Terz (c' → es') in der gleichen Lage?",
+      frage: "Und wie klingt diese Terz in der gleichen Lage?",
       opt: Array.of("Grosse Terz (4 HT – Dur-Klang)", "Kleine Terz (3 HT – Moll-Klang)"),
       richtig: 1,
       m1: 60,
       m2: 63
     },
     {
-      frage: "Hör auf d' → f': Dur-Strahlen oder sanftes Moll?",
+      frage: "Hör genau hin: Dur-Strahlen oder sanftes Moll?",
       opt: Array.of("Grosse Terz (4 HT – Dur-Klang)", "Kleine Terz (3 HT – Moll-Klang)"),
       richtig: 1,
       m1: 62,
       m2: 65
     },
     {
-      frage: "Jetzt d' → fis': Welche Terz erklingt hier?",
+      frage: "Jetzt diese Terz: Welche Terz erklingt hier?",
       opt: Array.of("Grosse Terz (4 HT – Dur-Klang)", "Kleine Terz (3 HT – Moll-Klang)"),
       richtig: 0,
       m1: 62,
       m2: 66
     },
     {
-      frage: "Hör auf e' → g': Weiche kleine Terz oder strahlende grosse Terz?",
+      frage: "Hör genau auf dieses Intervall: Kleine Terz oder grosse Terz?",
       opt: Array.of("Grosse Terz (4 HT – Dur-Klang)", "Kleine Terz (3 HT – Moll-Klang)"),
       richtig: 1,
       m1: 64,
       m2: 67
     },
     {
-      frage: "Und jetzt e' → gis': Was hörst du?",
+      frage: "Und jetzt dieses Intervall: Was hörst du?",
       opt: Array.of("Grosse Terz (4 HT – Dur-Klang)", "Kleine Terz (3 HT – Moll-Klang)"),
       richtig: 0,
       m1: 64,
       m2: 68
     },
     {
-      frage: "Hör auf f' → as': Dur- oder Moll-Terz?",
+      frage: "Hör auf den Klang-Charakter: Dur- oder Moll-Terz?",
       opt: Array.of("Grosse Terz (4 HT – Dur-Klang)", "Kleine Terz (3 HT – Moll-Klang)"),
       richtig: 1,
       m1: 65,
       m2: 68
     },
     {
-      frage: "Letzter Hör-Check (f' → a'): Welche Terz erklingt zum Schluss?",
+      frage: "Letzter Hör-Check: Welche Terz erklingt zum Schluss?",
       opt: Array.of("Grosse Terz (4 HT – Dur-Klang)", "Kleine Terz (3 HT – Moll-Klang)"),
       richtig: 0,
       m1: 65,
@@ -443,11 +446,18 @@ function starteKap39Hoeren(skipIntro = false) {
 
   window.hoereKap39_3 = spieleAkt;
 
+  let gesperrt = false;
   window.checkKap39_3 = (optIdx) => {
+    if (gesperrt) return;
     if (optIdx === runden[idx].richtig) {
-      idx++;
+      gesperrt = true;
       render("Genau richtig gehört! 👂✅");
-      if (idx < runden.length) setTimeout(spieleAkt, 550);
+      setTimeout(() => {
+        gesperrt = false;
+        idx++;
+        render();
+        if (idx < runden.length) setTimeout(spieleAkt, 300);
+      }, 950);
     } else {
       if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
       render("Hör nochmal genau auf den Unterschied zwischen Dur-Strahlen und weichem Moll! ❌");
@@ -457,6 +467,7 @@ function starteKap39Hoeren(skipIntro = false) {
   setTimeout(spieleAkt, 300);
 }
 
+// 39.4 Klaviatur-Sprung: Tasten-Abstände bauen (8 Übungen)
 
 // 39.4 Klaviatur-Sprung: Tasten-Abstände bauen (8 Übungen)
 function starteKap39Tasten(skipIntro = false) {
@@ -500,7 +511,7 @@ function starteKap39Tasten(skipIntro = false) {
       zielMidi: 65,
       zielLabel: "f'",
       intervall: "Kleine Terz (3 Halbtonschritte) ab d'",
-      hinweis: "Zähle von d' aus 3 Halbtonschritte hoch (dis' – e' – f')!"
+      hinweis: "Zähle von d' aus 3 Halbtonschritte (weisse und schwarze Tasten) nach oben!"
     },
     {
       startName: "d'",
@@ -508,7 +519,7 @@ function starteKap39Tasten(skipIntro = false) {
       zielMidi: 66,
       zielLabel: "fis'",
       intervall: "Grosse Terz (4 Halbtonschritte) ab d'",
-      hinweis: "Zähle von d' aus 4 Halbtonschritte hoch (dis' – e' – f' – fis')!"
+      hinweis: "Zähle von d' aus 4 Halbtonschritte (weisse und schwarze Tasten) nach oben!"
     },
     {
       startName: "e'",
@@ -516,7 +527,7 @@ function starteKap39Tasten(skipIntro = false) {
       zielMidi: 65,
       zielLabel: "f'",
       intervall: "Kleine Sekunde (1 Halbtonschritt) ab e'",
-      hinweis: "Direkt rechts neben e' liegt f' (1 Halbtonschritt)!"
+      hinweis: "Gehe von e' genau 1 Halbtonschritt nach oben!"
     },
     {
       startName: "f'",
@@ -524,10 +535,11 @@ function starteKap39Tasten(skipIntro = false) {
       zielMidi: 69,
       zielLabel: "a'",
       intervall: "Grosse Terz (4 Halbtonschritte) ab f'",
-      hinweis: "Zähle von f' aus 4 Halbtonschritte hoch bis a'!"
+      hinweis: "Zähle von f' aus 4 Halbtonschritte (weisse und schwarze Tasten) nach oben!"
     }
   );
   let idx = 0;
+  let gesperrt = false;
 
   const render = (fb = "") => {
     if (idx >= aufgaben.length) {
@@ -552,10 +564,12 @@ function starteKap39Tasten(skipIntro = false) {
         endMidi: 72,
         highlightMidi: Array.of(akt.startMidi),
         onKeyClick: (midi) => {
+          if (gesperrt) return;
           if (midi === akt.zielMidi) {
+            gesperrt = true;
             spieleKap39Intervall(akt.startMidi, akt.zielMidi);
-            idx++;
             render(`Volltreffer! ${akt.startName} → ${akt.zielLabel} ist eine ${akt.intervall}! 🎹✅`);
+            setTimeout(() => { gesperrt = false; idx++; render(); }, 1100);
           } else {
             if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
             render(`Noch nicht – zähle die Halbtonschritte ab ${akt.startName} ganz genau! ❌`);
@@ -579,11 +593,13 @@ function starteKap39Tasten(skipIntro = false) {
   };
 
   window.checkKap39_4Fallback = (midi) => {
+    if (gesperrt) return;
     const akt = aufgaben[idx];
     if (midi === akt.zielMidi) {
+      gesperrt = true;
       spieleKap39Intervall(akt.startMidi, akt.zielMidi);
-      idx++;
       render("Volltreffer! 🎹✅");
+      setTimeout(() => { gesperrt = false; idx++; render(); }, 1100);
     } else {
       render("Falscher Abstand – zähle nochmal! ❌");
     }
@@ -591,7 +607,6 @@ function starteKap39Tasten(skipIntro = false) {
 
   render();
 }
-
 // 39.5 Drachen-Terzen-Finale (3 Herzen!)
 function starteKap39Finale(skipIntro = false) {
   if (!skipIntro) { zeigeKap39Intro(5, () => starteKap39Finale(true)); return; }
@@ -625,7 +640,7 @@ function starteKap39Finale(skipIntro = false) {
       m2: 64
     },
     {
-      frage: "Prüfung 5: Welches Intervall liegt zwischen e' und g' (e'–f' = 1 HT, f'–g' = 2 HT → zusammen 3 HT)?",
+      frage: "Prüfung 5: Welches Intervall liegt zwischen e' und g'?",
       opt: Array.of("Kleine Terz (3 HT)", "Grosse Terz (4 HT)", "Grosse Sekunde (2 HT)", "Reine Quarte (5 HT)"),
       richtig: 0,
       m1: 64,
@@ -660,12 +675,15 @@ function starteKap39Finale(skipIntro = false) {
       </div>`;
   };
 
+  let gesperrt = false;
   window.checkKap39_5 = (optIdx) => {
+    if (gesperrt) return;
     const akt = fragen[idx];
     if (optIdx === akt.richtig) {
+      gesperrt = true;
       spieleKap39Intervall(akt.m1, akt.m2);
-      idx++;
-      render("Drachen-Treffer! 🐉✅");
+      render("Richtig! Drachen-Treffer! 🐉✅");
+      setTimeout(() => { gesperrt = false; idx++; render(); }, 950);
     } else {
       leben--;
       if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
