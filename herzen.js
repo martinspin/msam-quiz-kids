@@ -323,8 +323,9 @@ if (!document.getElementById("msam-ipad-touch-fix")) {
       });
     }
 
-    // 2. Globaler Bestätigungston, sobald ein neues "✅" im Feedback erscheint
-    if (!window._msamHerzen.aktiv) {
+    // 2. Globaler Bestätigungston (nur ab Kapitel 33, damit Kapitel 0–32 unberührt bleiben)
+    const aktKap = window._msamHerzen.kapitelId ?? 0;
+    if (!window._msamHerzen.aktiv || aktKap < 33) {
       letzterErfolgText = "";
       return;
     }
@@ -336,14 +337,16 @@ if (!document.getElementById("msam-ipad-touch-fix")) {
         if (Date.now() - letzterErfolgTs > 350 && typeof klavierAudio !== "undefined" && typeof klavierAudio.spieleErfolg === "function") {
           if (window._artCtx && window._artCtx.state === "running") {
             window._artCtx.suspend().catch(() => {});
-            setTimeout(() => { if (window._artCtx) window._artCtx.resume().catch(() => {}); }, 350);
+            setTimeout(() => { if (window._artCtx) window._artCtx.resume().catch(() => {}); }, 450);
           }
           klavierAudio.spieleErfolg();
         }
-      } else if (!txt.includes("✅") && txt === "") {
+      } else if (!txt.includes("✅")) {
         letzterErfolgText = "";
       }
     });
+
+
   }
 
   setInterval(function () {
