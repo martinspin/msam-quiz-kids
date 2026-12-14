@@ -25,13 +25,11 @@ function spieleKap34Ton(midis, alsAkkord = false) {
   });
 }
 
-// Nutzt direkt euer originales renderNotenSystem (violin.svg + flat.svg)!
 function zeichneKap34Vorzeichen(containerId, anzahlBes = 2, hinweisText = "", beispielNote = null) {
   const el = document.getElementById(containerId);
   if (!el) return;
 
   const tonartCode = anzahlBes === 1 ? "F" : anzahlBes === 2 ? "B" : anzahlBes === 3 ? "Es" : "";
-  // Stufen in renderNotenSystem: 2 = g' (2. Linie), 3 = a' (2. Lücke), 4 = h' (3. Linie), 7 = e'' (4. Lücke)
   const notenListe = beispielNote
     ? Array.of({ stufe: beispielNote.stufe, farbe: "#0f172a", mitHals: true, label: "?" })
     : Array.of();
@@ -54,7 +52,7 @@ function starteKap34Merkspruch() {
   const fragen = Array.of(
     {
       bes: 1,
-      hinweis: "1. Wort: FRIDA → F-Dur hat 1 Vorzeichen (b)!",
+      hinweis: "1. Wort des Merkspruchs → 1 Vorzeichen (b)",
       frage: "Wie lautet unser Merkspruch für die Be-Tonarten (1 ♭, 2 ♭, 3 ♭, 4 ♭, 5 ♭, 6 ♭)?",
       opt: Array.of(
         "Geh Du Alter Esel Hole Fische",
@@ -67,23 +65,23 @@ function starteKap34Merkspruch() {
     },
     {
       bes: 2,
-      hinweis: "1. Frida (1 ♭) · 2. BERTA (2 ♭) → B-Dur!",
-      frage: "«Frida (1) – Berta (2)»: Wie viele Vorzeichen (♭) stehen bei B-Dur nach dem Violinschlüssel?",
+      hinweis: "Zähle die Wörter im Be-Merkspruch bis B-Dur!",
+      frage: "Wie viele Vorzeichen (♭) stehen bei B-Dur nach dem Violinschlüssel?",
       opt: Array.of("1 Be", "3 Bes", "2 Bes", "0 Bes"),
       richtig: 2,
       midis: Array.of(58, 62, 65)
     },
     {
       bes: 3,
-      hinweis: "1. Frida (1 ♭) · 2. Berta (2 ♭) · 3. ESTHER (3 ♭) → Es-Dur!",
-      frage: "«Frida (1) – Berta (2) – Esther (3)»: Welche Tonart hat 3 Bes nach dem Violinschlüssel?",
+      hinweis: "3. Wort im Be-Merkspruch → 3 Bes!",
+      frage: "Welche Dur-Tonart hat 3 Bes nach dem Violinschlüssel?",
       opt: Array.of("Es-Dur", "B-Dur", "F-Dur", "As-Dur"),
       richtig: 0,
       midis: Array.of(63, 67, 70)
     },
     {
       bes: 2,
-      hinweis: "Gleitton-Regel: Der 4. Ton der Tonleiter ist jeweils das neue Be!",
+      hinweis: "Schau auf die Stufe in der Tonleiter!",
       frage: "Welcher Ton der Tonleiter ist in jeder Be-Tonart das neue Be?",
       opt: Array.of(
         "Der 1. Ton (Grundton)",
@@ -107,12 +105,16 @@ function starteKap34Merkspruch() {
       `<button type="button" class="answer-btn" style="font-size:16px; font-weight:800; text-align:center;" onclick="checkKap34_1(${i})">${o}</button>`
     ).join("");
 
+    const merksatzBox = idx === 0
+      ? `<div style="background:#ccfbf1; border:2px solid #0d9488; border-radius:14px; padding:8px 12px; font-size:14px; font-weight:900; color:#115e59; margin:6px 0;">
+          🦊 Merkspruch: <strong>F</strong>rida (1♭), <strong>B</strong>erta (2♭), <strong>Es</strong>ther (3♭) <strong>as</strong>sen <strong>Des</strong>sert <strong>ges</strong>tern
+        </div>`
+      : "";
+
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="text-align:center;">
         <div class="quiz-meta"><span>34.1 Merkspruch-Karte (♭)</span><span>Karte ${idx + 1} / ${fragen.length}</span></div>
-        <div style="background:#ccfbf1; border:2px solid #0d9488; border-radius:14px; padding:8px 12px; font-size:14px; font-weight:900; color:#115e59; margin:6px 0;">
-          🦊 Merkspruch: <strong>F</strong>rida (1♭), <strong>B</strong>erta (2♭), <strong>Es</strong>ther (3♭) <strong>as</strong>sen <strong>Des</strong>sert <strong>ges</strong>tern
-        </div>
+        ${merksatzBox}
         <div id="kap34-1-vz"></div>
         <h2>${akt.frage}</h2>
         <p class="quiz-hint" style="font-weight:700; min-height:24px;">${fb || "Schau auf die Vorzeichen direkt nach dem Violinschlüssel!"}</p>
@@ -130,7 +132,7 @@ function starteKap34Merkspruch() {
       render("Volltreffer! 📜✅");
     } else {
       if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
-      render("Zähle die Wörter: Frida (1) – Berta (2) – Esther (3)! ❌");
+      render("Zähle die Wörter im Be-Merkspruch der Reihe nach! ❌");
     }
   };
   render();
@@ -139,13 +141,13 @@ function starteKap34Merkspruch() {
 function starteKap34BDur() {
   const aufgaben = Array.of(
     {
-      frage: "«Frida (1) – Berta (2)»: Wie viele Vorzeichen (♭) stehen bei B-Dur nach dem Violinschlüssel?",
+      frage: "Wie viele Vorzeichen (♭) stehen bei B-Dur nach dem Violinschlüssel?",
       opt: Array.of("1 Be", "2 Bes", "3 Bes", "0 Bes"),
       richtig: 1,
       midis: Array.of(58, 62, 65)
     },
     {
-      frage: "B-Dur übernimmt das «b» von F-Dur. Welcher Ton ist der Gleitton (4. Ton: B – C – D – ?)?",
+      frage: "B-Dur übernimmt das «b» von F-Dur. Welcher Ton ist der 4. Ton (Gleitton) der B-Dur-Tonleiter?",
       opt: Array.of("as", "des", "es", "ges"),
       richtig: 2,
       midis: Array.of(58, 60, 62, 63)
@@ -172,7 +174,7 @@ function starteKap34BDur() {
 
   const render = (fb = "") => {
     if (idx >= aufgaben.length) {
-      abschliessenSpiel("kap34_2", 140, "B-Dur-Pfadfinder:in! 🌲♭♭", "B-Dur («Berta» = 2 ♭): b + Gleitton es (4. Ton) als Vorzeichen sitzt!");
+      abschliessenSpiel("kap34_2", 140, "B-Dur-Pfadfinder:in! 🌲♭♭", "B-Dur = 2 ♭: b + Gleitton es (4. Ton) als Vorzeichen sitzt!");
       return;
     }
     const akt = aufgaben[idx];
@@ -185,11 +187,11 @@ function starteKap34BDur() {
         <div class="quiz-meta"><span>34.2 B-Dur Pfad (2 Vorzeichen)</span><span>Aufgabe ${idx + 1} / ${aufgaben.length}</span></div>
         <div id="kap34-2-vz"></div>
         <h2>${akt.frage}</h2>
-        <p class="quiz-hint" style="font-weight:700; min-height:24px;">${fb || "Gleitton-Trick: B (1) – C (2) – D (3) – Es (4 = neues Be)!"}</p>
+        <p class="quiz-hint" style="font-weight:700; min-height:24px;">${fb || "Schau auf die Vorzeichen nach dem Violinschlüssel!"}</p>
         <div class="answer-grid" style="grid-template-columns:1fr; margin-top:8px;">${btns}</div>
       </div>`;
 
-    zeichneKap34Vorzeichen("kap34-2-vz", 2, "B-Dur Vorzeichen nach dem Violinschlüssel: b & es");
+    zeichneKap34Vorzeichen("kap34-2-vz", 2, "B-Dur: 2 Vorzeichen nach dem Violinschlüssel");
   };
 
   window.checkKap34_2 = (optIdx) => {
@@ -200,22 +202,23 @@ function starteKap34BDur() {
       render("B-Dur-Pfad gemeistert! 🌲✅");
     } else {
       if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
-      render("Zähle 4 Schritte ab B hoch: B (1) – C (2) – D (3) – Es (4)! ❌");
+      render("Zähle 4 Schritte von B nach oben – dort liegt das neue Be! ❌");
     }
   };
   render();
 }
+
 // 34.3 Es-Dur Höhle: 3 Vorzeichen (b, es + Gleitton as als 4. Ton von Es-Dur!)
 function starteKap34EsDur() {
   const aufgaben = Array.of(
     {
-      frage: "«Frida (1) – Berta (2) – Esther (3)»: Wie viele Vorzeichen (♭) stehen bei Es-Dur nach dem Violinschlüssel?",
+      frage: "Wie viele Vorzeichen (♭) stehen bei Es-Dur nach dem Violinschlüssel?",
       opt: Array.of("2 Bes", "1 Be", "3 Bes", "4 Bes"),
       richtig: 2,
       midis: Array.of(63, 67, 70)
     },
     {
-      frage: "Es-Dur übernimmt b und es von B-Dur. Welcher Ton ist der Gleitton (4. Ton: Es – F – G – ?)?",
+      frage: "Es-Dur übernimmt b und es von B-Dur. Welcher Ton ist der 4. Ton (Gleitton) der Es-Dur-Tonleiter?",
       opt: Array.of("as", "des", "ges", "ces"),
       richtig: 0,
       midis: Array.of(63, 65, 67, 68)
@@ -227,7 +230,7 @@ function starteKap34EsDur() {
       midis: Array.of(63, 67, 70, 75)
     },
     {
-      frage: "Du siehst 3 Bes nach dem Violinschlüssel (b, es, as). Welches Be steht an vorletzter Stelle und verrät sofort die Tonart?",
+      frage: "Du siehst 3 Bes nach dem Violinschlüssel (b, es, as). Welches Be verrät dir an vorletzter Stelle sofort die Tonart?",
       opt: Array.of(
         "es → also Es-Dur!",
         "b → also B-Dur",
@@ -242,7 +245,7 @@ function starteKap34EsDur() {
 
   const render = (fb = "") => {
     if (idx >= aufgaben.length) {
-      abschliessenSpiel("kap34_3", 150, "Es-Dur-Schatzjäger:in! 💎♭♭♭", "Es-Dur («Esther» = 3 ♭): b, es + Gleitton as (4. Ton) gemeistert!");
+      abschliessenSpiel("kap34_3", 150, "Es-Dur-Schatzjäger:in! 💎♭♭♭", "Es-Dur = 3 ♭: b, es + Gleitton as (4. Ton) gemeistert!");
       return;
     }
     const akt = aufgaben[idx];
@@ -255,11 +258,11 @@ function starteKap34EsDur() {
         <div class="quiz-meta"><span>34.3 Es-Dur Höhle (3 Vorzeichen)</span><span>Aufgabe ${idx + 1} / ${aufgaben.length}</span></div>
         <div id="kap34-3-vz"></div>
         <h2>${akt.frage}</h2>
-        <p class="quiz-hint" style="font-weight:700; min-height:24px;">${fb || "Gleitton-Trick: Es (1) – F (2) – G (3) – As (4 = neues Be)!"}</p>
+        <p class="quiz-hint" style="font-weight:700; min-height:24px;">${fb || "Nutze den Gleitton-Trick (4. Stufe) oder das vorletzte Be!"}</p>
         <div class="answer-grid" style="grid-template-columns:1fr; margin-top:8px;">${btns}</div>
       </div>`;
 
-    zeichneKap34Vorzeichen("kap34-3-vz", 3, "Es-Dur Vorzeichen nach dem Violinschlüssel: b, es & as");
+    zeichneKap34Vorzeichen("kap34-3-vz", 3, "Es-Dur: 3 Vorzeichen nach dem Violinschlüssel");
   };
 
   window.checkKap34_3 = (optIdx) => {
@@ -270,7 +273,7 @@ function starteKap34EsDur() {
       render("Schatz gefunden! 💎✅");
     } else {
       if (typeof klavierAudio !== "undefined" && klavierAudio.spieleQuietsch) klavierAudio.spieleQuietsch();
-      render("Zähle 4 Schritte ab Es hoch: Es (1) – F (2) – G (3) – As (4)! ❌");
+      render("Zähle 4 Schritte von Es nach oben – dort liegt das 3. Be! ❌");
     }
   };
   render();
@@ -281,8 +284,8 @@ function starteKap34Scanner() {
     {
       bes: 1,
       note: null,
-      hinweis: "1 Vorzeichen (b) → 1. Wort: FRIDA = ?",
-      frage: "Scanner-Bild 1: 1 Be nach dem Violinschlüssel (b). Welche Dur-Tonart ist das?",
+      hinweis: "1 Vorzeichen nach dem Violinschlüssel",
+      frage: "Scanner-Bild 1: 1 Be nach dem Violinschlüssel. Welche Dur-Tonart ist das?",
       opt: Array.of("B-Dur", "F-Dur", "Es-Dur", "C-Dur"),
       richtig: 1,
       midis: Array.of(65, 69, 72)
@@ -290,8 +293,8 @@ function starteKap34Scanner() {
     {
       bes: 2,
       note: null,
-      hinweis: "2 Vorzeichen (b, es) → 2. Wort: BERTA = ?",
-      frage: "Scanner-Bild 2: 2 Bes nach dem Violinschlüssel (b, es). Welche Dur-Tonart ist das?",
+      hinweis: "2 Vorzeichen nach dem Violinschlüssel",
+      frage: "Scanner-Bild 2: 2 Bes nach dem Violinschlüssel. Welche Dur-Tonart ist das?",
       opt: Array.of("B-Dur", "F-Dur", "Es-Dur", "G-Dur"),
       richtig: 0,
       midis: Array.of(58, 62, 65)
@@ -299,8 +302,8 @@ function starteKap34Scanner() {
     {
       bes: 3,
       note: null,
-      hinweis: "3 Vorzeichen (b, es, as) → 3. Wort: ESTHER = ?",
-      frage: "Scanner-Bild 3: 3 Bes nach dem Violinschlüssel (b, es, as). Welche Dur-Tonart ist das?",
+      hinweis: "3 Vorzeichen nach dem Violinschlüssel",
+      frage: "Scanner-Bild 3: 3 Bes nach dem Violinschlüssel. Welche Dur-Tonart ist das?",
       opt: Array.of("B-Dur", "F-Dur", "As-Dur", "Es-Dur"),
       richtig: 3,
       midis: Array.of(63, 67, 70)
@@ -308,7 +311,7 @@ function starteKap34Scanner() {
     {
       bes: 2,
       note: { stufe: 7 },
-      hinweis: "B-Dur (b & es vorne) · Im Takt steht ein e'' (4. Zwischenraum)!",
+      hinweis: "2 Vorzeichen (b & es) · Im Takt steht ein e''",
       frage: "Nach dem Violinschlüssel stehen b & es (B-Dur). Im Takt steht ein e'' ohne eigenes Versetzungszeichen. Wie spielst du es?",
       opt: Array.of("Als weisses e''", "Als fis''", "Als es'' (wegen dem Vorzeichen vorne!)", "Als d''"),
       richtig: 2,
@@ -317,7 +320,7 @@ function starteKap34Scanner() {
     {
       bes: 3,
       note: { stufe: 3 },
-      hinweis: "Es-Dur (b, es & as vorne) · Im Takt steht ein a' (2. Zwischenraum)!",
+      hinweis: "3 Vorzeichen (b, es & as) · Im Takt steht ein a'",
       frage: "Nach dem Violinschlüssel stehen b, es & as (Es-Dur). Im Takt steht ein a' ohne eigenes Versetzungszeichen. Wie spielst du es?",
       opt: Array.of("Als as' (weil as vorne als Vorzeichen steht!)", "Als weisses a'", "Als b'", "Als g'"),
       richtig: 0,
@@ -341,7 +344,7 @@ function starteKap34Scanner() {
         <div class="quiz-meta"><span>34.4 Be-Vorzeichen-Scanner</span><span>Scan ${idx + 1} / ${scans.length}</span></div>
         <div id="kap34-4-vz"></div>
         <h2>${akt.frage}</h2>
-        <p class="quiz-hint" style="font-weight:700; min-height:24px;">${fb || "Frida (1♭), Berta (2♭), Esther (3♭) · Der Gleitton (4. Ton) ist das neue Be!"}</p>
+        <p class="quiz-hint" style="font-weight:700; min-height:24px;">${fb || "Zähle die Bes vorne oder prüfe, welche Note im Takt betroffen ist!"}</p>
         <div class="answer-grid" style="grid-template-columns:1fr; margin-top:8px;">${btns}</div>
       </div>`;
 
@@ -361,11 +364,12 @@ function starteKap34Scanner() {
   };
   render();
 }
-// 34.5 B-Dur & Es-Dur auf dem Klavier spielen
+
+// 34.5 B-Dur & Es-Dur auf dem Klavier spielen (komplett im Bereich c' bis c'' = MIDI 60–72)
 function starteKap34Klavier() {
   const missionen = Array.of(
-    { titel: "Spiele den B-Dur-Dreiklang (b – d' – f')! Vergiss das Vorzeichen b nicht!", ziel: Array.of(58, 62, 65) },
-    { titel: "Spiele die 3 Vorzeichen von Es-Dur: b – es' – as'!", ziel: Array.of(58, 63, 68) },
+    { titel: "Spiele den B-Dur-Dreiklang (b' – d' – f')! Vergiss das Vorzeichen b' nicht!", ziel: Array.of(70, 62, 65) },
+    { titel: "Spiele die 3 Vorzeichen von Es-Dur: b' – es' – as'!", ziel: Array.of(70, 63, 68) },
     { titel: "Spiele den Es-Dur-Dreiklang (es' – g' – b')!", ziel: Array.of(63, 67, 70) }
   );
   let idx = 0;
@@ -390,8 +394,8 @@ function starteKap34Klavier() {
       </div>`;
 
     baueKlaviatur("kap34-5-klavier", {
-      startMidi: 57,
-      endMidi: 74,
+      startMidi: 60,
+      endMidi: 72,
       highlightMidis: gespielte,
       zeigeNotennamen: true,
       onKeyClick: (midi) => {
@@ -415,34 +419,34 @@ function starteKap34Klavier() {
   };
   render();
 }
-// 34.6 Be-Fährten-Finale (3 Herzen!)
+// 34.6 Be-Fährten-Finale
 function starteKap34Finale() {
   const fragen = Array.of(
     {
       bes: 1,
-      frage: "Prüfung 1: «Frida, Berta, Esther assen Dessert gestern» – welche Tonart hat 1 Vorzeichen (b)?",
+      frage: "Prüfung 1: Welche Dur-Tonart hat genau 1 Vorzeichen (b)?",
       opt: Array.of("B-Dur", "F-Dur", "Es-Dur", "G-Dur"),
       richtig: 1,
       midis: Array.of(65, 69, 72)
     },
     {
       bes: 2,
-      frage: "Prüfung 2: Welche 2 Vorzeichen stehen bei B-Dur («Berta» = 2 ♭) nach dem Violinschlüssel?",
+      frage: "Prüfung 2: Welche 2 Vorzeichen stehen bei B-Dur nach dem Violinschlüssel?",
       opt: Array.of("b und es", "es und as", "fis und cis", "b und as"),
       richtig: 0,
       midis: Array.of(58, 62, 65)
     },
     {
       bes: 3,
-      frage: "Prüfung 3: Welcher Gleitton (4. Ton: Es – F – G – ?) kommt bei Es-Dur («Esther» = 3 ♭) neu dazu?",
+      frage: "Prüfung 3: Welcher Gleitton (4. Ton der Tonleiter) kommt bei Es-Dur als 3. Be neu dazu?",
       opt: Array.of("des", "ges", "as", "ces"),
       richtig: 2,
       midis: Array.of(63, 65, 67, 68)
     },
     {
       bes: 3,
-      frage: "Prüfung 4: Vorletztes-Be-Trick – nach dem Violinschlüssel stehen «b, es, as». Das vorletzte Be zeigt die Tonart:",
-      opt: Array.of("B-Dur", "F-Dur", "As-Dur", "Es-Dur"),
+      frage: "Prüfung 4: Nach dem Violinschlüssel stehen 3 Bes (b, es, as). Welches Be verrät an vorletzter Stelle die Tonart?",
+      opt: Array.of("b → B-Dur", "F → F-Dur", "as → As-Dur", "es → Es-Dur"),
       richtig: 3,
       midis: Array.of(63, 67, 70)
     },
@@ -464,7 +468,7 @@ function starteKap34Finale() {
 
   const render = (fb = "") => {
     if (leben <= 0) {
-      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔♭</div><h2>Be-Finale gestoppt!</h2><p class="quiz-hint">Alle 3 Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap34Finale(true)">Be-Fährten-Finale neu starten</button></div>`;
+      document.getElementById("main-content").innerHTML = `<div class="card" style="text-align:center; padding:28px;"><div style="font-size:50px;">💔♭</div><h2>Be-Finale gestoppt!</h2><p class="quiz-hint">Alle Herzen weg – starte gleich den nächsten Versuch!</p><button type="button" class="btn-primary" onclick="starteKap34Finale()">Be-Fährten-Finale neu starten</button></div>`;
       return;
     }
     if (idx >= fragen.length) {
@@ -482,7 +486,7 @@ function starteKap34Finale() {
         <div class="quiz-meta"><span>🏆 Be-Fährten-Finale ${idx + 1} / ${fragen.length}</span><span>${herzen}</span></div>
         <div id="kap34-6-vz"></div>
         <h2>${akt.frage}</h2>
-        <p class="quiz-hint" style="min-height:24px; font-weight:700;">${fb || "Frida, Berta, Esther assen Dessert gestern · Der Gleitton (4. Ton) ist das neue Be!"}</p>
+        <p class="quiz-hint" style="min-height:24px; font-weight:700;">${fb || "Nutze den Be-Merkspruch und die Gleitton-Regel!"}</p>
         <div class="answer-grid" style="grid-template-columns:1fr; margin-top:8px;">${btns}</div>
       </div>`;
 
