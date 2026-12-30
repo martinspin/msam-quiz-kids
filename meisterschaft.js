@@ -274,8 +274,14 @@ async function zeigeMsamAnmeldung(alsModal = false) {
           <button class="btn-primary" onclick="speichereMsamLogin()">Mitspielen ▶</button>
           ${alsModal ? `<button class="btn-ghost" onclick="zeigeStartseite()">Abbrechen</button>` : ""}
         </div>
-        <button class="btn-ghost" style="margin-top:14px; font-size:13px;" onclick="zeigeLpRegistrierung()">➕ Neue Lehrperson / Musikschule eintragen</button>
+        <hr style="border:none; border-top:1px solid #e2e8f0; margin:16px 0 12px;" />
+        <div style="font-size:12px; color:#64748b; margin-bottom:8px;">Für Lehrpersonen:</div>
+        <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn-ghost" style="font-size:13px;" onclick="zeigeMsamLehrpersonenLogin()">👩‍🏫 Cockpit öffnen</button>
+          <button class="btn-ghost" style="font-size:13px;" onclick="zeigeLpRegistrierung()">➕ Neue Musikschule / LP</button>
+        </div>
       </div>`;
+
 
     const fuelleLps = (schule) => {
       const lpSel = document.getElementById("msam-lehrperson");
