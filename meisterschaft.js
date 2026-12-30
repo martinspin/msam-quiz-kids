@@ -81,7 +81,10 @@ async function holeAlleLPs() {
         extern: true
       };
     });
-    return [...MSAM_LEHRPERSONEN, ...ext];
+    const map = new Map();
+    [...MSAM_LEHRPERSONEN, ...ext].forEach((lp) => map.set(lp.id, { ...(map.get(lp.id) || {}), ...lp }));
+    return Array.from(map.values());
+
   } catch (e) {
     return MSAM_LEHRPERSONEN;
   }
@@ -427,9 +430,11 @@ async function zeigeMsamLehrpersonenLogin() {
       <p id="lp-login-fehler" style="color:#dc2626; font-weight:700; margin-top:8px;"></p>
       <div style="margin-top:12px; display:flex; gap:10px; justify-content:center;">
         <button class="btn-primary" onclick="pruefeMsamLehrpersonenPin()">Öffnen</button>
-        <button class="btn-ghost" onclick="zeigeStartseite()">Zurück</button>
+        <button class="btn-ghost" onclick="ladeMsamProfil() ? zeigeStartseite() : zeigeMsamAnmeldung(false)">Zurück</button>
       </div>
+      <button class="btn-ghost" style="margin-top:12px; font-size:13px;" onclick="zeigeLpPinReset()">🔑 PIN vergessen / neu setzen</button>
     </div>`;
+
 
   document.getElementById("lp-login-schule").onchange = (e) => {
     const schule = e.target.value;
@@ -454,13 +459,92 @@ window.loescheMsamSchueler = async (schuelerId, name) => {
   pruefeMsamLehrpersonenPin();
 };
 
+window.zeigeLpPinReset = async () => {
+  const lps = await holeAlleLPs();
+  const schulen = Array.from(new Set([MSAM_SCHULE, AFF_SCHULE, ...lps.map((lp) => lp.schule || MSAM_SCHULE)]));
+  const schulOpts = `<option value="">1. Musikschule auswählen ...</option>` +
+    schulen.map((s) => `<option value="${s}">${s}</option>`).join("");
+
+  document.getElementById("main-content").innerHTML = `
+    <div class="card" style="max-width:440px; margin:20px auto; text-align:center; border-top:6px solid #0284c7;">
+      <h2>🔑 Neuen Cockpit-PIN setzen</h2>
+      <p class="quiz-hint">Wähle deinen Namen, gib den Freischalt-Code ein und vergib deinen eigenen PIN.</p>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+        <select id="reset-schule" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; background:#fff;">${schulOpts}</select>
+        <select id="reset-lp-id" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; background:#fff; display:none;"></select>
+        <input id="reset-code" placeholder="Freischalt-Code (von Admin / Schulleitung)" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1;" />
+        <input id="reset-pin" type="password" placeholder="Neuer eigener PIN (mind. 4 Zeichen)" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1;" />
+      </div>
+      <p id="reset-fehler" style="color:#dc2626; font-weight:700; margin-top:8px;"></p>
+      <div style="margin-top:12px; display:flex; gap:10px; justify-content:center;">
+        <button class="btn-primary" onclick="speichereNeuenLpPin()">PIN speichern ✅</button>
+        <button class="btn-ghost" onclick="zeigeMsamLehrpersonenLogin()">Zurück</button>
+      </div>
+    </div>`;
+
+  document.getElementById("reset-schule").onchange = (e) => {
+    const schule = e.target.value;
+    const lpSel = document.getElementById("reset-lp-id");
+    if (!schule) { lpSel.style.display = "none"; lpSel.innerHTML = ""; return; }
+    const passend = lps.filter((lp) => (lp.schule || MSAM_SCHULE) === schule);
+    lpSel.innerHTML = `<option value="">2. Lehrperson auswählen ...</option>` +
+      passend.map((lp) => `<option value="${lp.id}">${lp.name}</option>`).join("");
+    lpSel.style.display = "block";
+  };
+};
+
+window.speichereNeuenLpPin = async () => {
+  const lpId = document.getElementById("reset-lp-id")?.value || "";
+  const code = document.getElementById("reset-code").value.trim();
+  const neuerPin = document.getElementById("reset-pin").value.trim();
+  const fehlerEl = document.getElementById("reset-fehler");
+
+  if (!lpId) { fehlerEl.textContent = "Bitte Musikschule und Lehrperson auswählen!"; return; }
+  if (code !== LP_REG_CODE) { fehlerEl.textContent = "Falscher Freischalt-Code!"; return; }
+  if (neuerPin.length < 4) { fehlerEl.textContent = "Der neue PIN muss mindestens 4 Zeichen lang sein!"; return; }
+
+  const lp = (await holeAlleLPs()).find((l) => l.id === lpId);
+  if (!lp) return;
+
+  fehlerEl.style.color = "#0284c7";
+  fehlerEl.textContent = "⏳ Speichere neuen PIN...";
+
+  try {
+    const res = await fetch(`${MSAM_LP_URL}/${encodeURIComponent(lp.id)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        fields: {
+          name: { stringValue: lp.name },
+          schule: { stringValue: lp.schule || MSAM_SCHULE },
+          pin: { stringValue: neuerPin }
+        }
+      })
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    await zeigeMsamLehrpersonenLogin();
+    document.getElementById("lp-login-fehler").style.color = "#16a34a";
+
+    document.getElementById("lp-login-fehler").textContent = "✅ Neuer PIN gespeichert! Jetzt damit einloggen.";
+  } catch (e) {
+    fehlerEl.style.color = "#dc2626";
+    fehlerEl.textContent = "Fehler beim Speichern: " + e.message;
+  }
+};
+
 window.pruefeMsamLehrpersonenPin = async () => {
   const lpId = document.getElementById("lp-login-id").value;
   const pin = document.getElementById("lp-login-pin").value.trim();
-  const lp = (await holeAlleLPs()).find((l) => l.id === lpId);
-  if (!lp || (lp.extern ? pin !== lp.pin : pin !== "meister2027")) {
+  const alle = await holeAlleLPs();
+  const cloudEintrag = alle.find((l) => l.id === lpId && l.extern);
+  const basisEintrag = MSAM_LEHRPERSONEN.find((l) => l.id === lpId);
+  const lp = cloudEintrag || basisEintrag;
+  const erwarteterPin = cloudEintrag?.pin || LP_REG_CODE;
+
+  if (!lp || pin !== erwarteterPin) {
     return (document.getElementById("lp-login-fehler").textContent = "Falscher PIN!");
   }
+
 
   const meine = (await ladeAlleMsamSchuelerAusCloud()).filter((s) => s.lehrpersonId === lp.id).sort((a, b) => b.sterne - a.sterne);
   const liste = meine.map((s) => {
