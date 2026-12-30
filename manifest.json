@@ -1,6 +1,6 @@
 {
-  "name": "msam quiz kids · Musikschule Appenzeller Mittelland",
-  "short_name": "msam quiz kids",
+  "name": "music quiz kids",
+  "short_name": "music quiz kids",
   "description": "Spielerisch Musiktheorie, Gehörbildung & Rhythmus lernen",
   "start_url": "./index.html",
   "display": "standalone",

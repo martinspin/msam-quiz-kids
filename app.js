@@ -1318,9 +1318,10 @@ function zeigeStartseite() {
   aktualisiereSterneAnzeige();
   const daten = ladeFortschritt();
   const profil = typeof ladeMsamProfil === "function" ? ladeMsamProfil() : null;
+  const schulUntertitel = (profil?.schule || "music quiz kids").toLowerCase();
   const begruessung = profil
     ? `Hallo ${profil.vorname}! 🎹`
-    : `Willkommen bei <span style="text-transform:lowercase;">msam quiz kids</span>! 🎹`;
+    : `Willkommen bei <span style="text-transform:lowercase;">music quiz kids</span>! 🎹`;
 
   const stufenMeta = Array.of(
     { nr: 1, titel: "Stufe 1 · Einsteiger-Kids", untertitel: "Gehör, Stammtöne, Klaviatur, Violinschlüssel (c'–g') & Rhythmus", farbe: "#e11d48", duellTitel: "🐎 Musik-Pferderennen gegen Blitz-Huf" },
@@ -1409,7 +1410,7 @@ function zeigeStartseite() {
   document.getElementById("main-content").innerHTML = `
     <div class="hero-box">
       <div style="font-size:13px; font-weight:800; color:#e11d48; text-transform:lowercase; margin-bottom:4px;">
-        musikschule appenzeller mittelland
+        ${schulUntertitel}
       </div>
       <h1>${begruessung}</h1>
       <p>Wähle eine Stufe und ein Kapitel aus, um Sterne zu sammeln!</p>
@@ -1566,8 +1567,8 @@ function druckeMsamDiplom(name, sterne, stufeNr = 1) {
     ${ipadHinweis}
 
     <div style="width:100%; max-width:900px; background:${info.bgUrkunde}; border:8px double ${info.farbe}; border-radius:24px; padding:36px 28px; text-align:center; color:#0f172a; box-shadow:0 16px 40px rgba(0,0,0,0.3);">
-      <div style="font-size:15px; font-weight:800; color:#e11d48; letter-spacing:0.6px; margin-bottom:10px;">
-        🎶 musikschule appenzeller mittelland · msam quiz kids
+      <div style="font-size:15px; font-weight:800; color:#e11d48; letter-spacing:0.6px; margin-bottom:10px; text-transform:lowercase;">
+        🎶 ${(ladeMsamProfil()?.schule || "music quiz kids").toLowerCase()} · music quiz kids
       </div>
       <div style="font-size:54px; margin:8px 0;">${info.emoji}</div>
       <h1 style="font-size:34px; font-weight:900; color:${info.farbe}; margin:6px 0 16px;">Offizielles Musik-Diplom</h1>
@@ -1587,9 +1588,9 @@ function druckeMsamDiplom(name, sterne, stufeNr = 1) {
         </div>
         <div style="font-size:32px;">🌟</div>
         <div style="text-align:center; min-width:160px;">
-          <div style="font-weight:700; color:#e11d48; margin-bottom:4px;">msam quiz kids</div>
+          <div style="font-weight:700; color:#e11d48; margin-bottom:4px; text-transform:lowercase;">music quiz kids</div>
           <div style="border-top:1.5px solid #94a3b8; margin-bottom:6px;"></div>
-          <div>musikschule appenzeller mittelland</div>
+          <div style="text-transform:lowercase;">${(ladeMsamProfil()?.schule || "music quiz kids").toLowerCase()}</div>
         </div>
       </div>
     </div>
@@ -1605,7 +1606,7 @@ function druckeMsamDiplom(name, sterne, stufeNr = 1) {
         try {
           await navigator.share({
             title: `Musik-Diplom Stufe ${nr} – ${name}`,
-            text: `🎉 ${name} hat bei msam quiz kids die ${info.titel} mit ${sterne} ⭐ gemeistert!`
+            text: `🎉 ${name} hat bei music quiz kids die ${info.titel} mit ${sterne} ⭐ gemeistert!`
           });
           return;
         } catch (e) {}
@@ -1632,11 +1633,13 @@ function baueMsamDiplomBox(daten, profil) {
     return gesamt > 0 && erledigt >= gesamt;
   });
 
+  const diplomSchule = (profil?.schule || "music quiz kids").toLowerCase();
+
   if (fertigeStufen.length === 0) {
     return `
       <div class="card" style="margin-top:20px; text-align:center; border:2px dashed #cbd5e1; background:#f8fafc;">
         <div style="font-size:34px;">🎓</div>
-        <h3 style="margin:6px 0;">Dein musikschule appenzeller mittelland Diplom</h3>
+        <h3 style="margin:6px 0;">Dein persönliches Musik-Diplom</h3>
         <p style="font-size:14px; color:#64748b; max-width:460px; margin:6px auto 0;">
           Meistere alle Spiele einer Stufe, um dein persönliches Musik-Diplom freizuschalten und auszudrucken!
         </p>
@@ -1648,7 +1651,7 @@ function baueMsamDiplomBox(daten, profil) {
     return `
       <div id="msam-diplom-karte-${nr}" style="margin-top:16px; text-align:center; border:4px double ${d.farbe}; border-radius:16px; background:${d.bgKarte}; padding:22px 18px;">
         <div style="font-size:12px; font-weight:800; color:#e11d48; text-transform:lowercase; letter-spacing:0.5px;">
-          musikschule appenzeller mittelland · msam quiz kids
+          ${diplomSchule} · music quiz kids
         </div>
         <div style="font-size:40px; margin:6px 0;">${d.emoji}</div>
         <h3 style="font-size:21px; color:${d.farbe}; margin:4px 0;">Offizielles Musik-Diplom · Stufe ${nr}</h3>
@@ -1883,9 +1886,9 @@ window.installiereMsamPwa = async function () {
     await window._msamPwaPrompt.userChoice;
     window._msamPwaPrompt = null;
   } else if (/iphone|ipad|ipod/i.test(window.navigator.userAgent)) {
-    alert("📲 So speicherst du msam quiz kids auf deinem iPad/iPhone:\n\n1. Tippe im Safari-Browser auf das Teilen-Symbol (Viereck mit Pfeil nach oben ⬆️).\n2. Scrolle nach unten und tippe auf «Zum Home-Bildschirm».\n3. Tippe oben rechts auf «Hinzufügen».");
+    alert("📲 So speicherst du music quiz kids auf deinem iPad/iPhone:\n\n1. Tippe im Safari-Browser auf das Teilen-Symbol (Viereck mit Pfeil nach oben ⬆️).\n2. Scrolle nach unten und tippe auf «Zum Home-Bildschirm».\n3. Tippe oben rechts auf «Hinzufügen».");
   } else {
-    alert("📲 So installierst du msam quiz kids in Chrome:\n\n• Am Computer: Klicke oben rechts in der Adressleiste auf das Installieren-Symbol (⬇️) oder auf die drei Punkte (⋮) → «Speichern und teilen» → «Seite als App installieren...».\n• Auf Android: Tippe oben rechts auf die drei Punkte (⋮) → «App installieren».");
+    alert("📲 So installierst du music quiz kids in Chrome:\n\n• Am Computer: Klicke oben rechts in der Adressleiste auf das Installieren-Symbol (⬇️) oder auf die drei Punkte (⋮) → «Speichern und teilen» → «Seite als App installieren...».\n• Auf Android: Tippe oben rechts auf die drei Punkte (⋮) → «App installieren».");
   }
 };
 

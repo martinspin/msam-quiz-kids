@@ -264,7 +264,7 @@ async function zeigeMsamAnmeldung(alsModal = false) {
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="max-width:480px; margin:20px auto; text-align:center; border-top:6px solid #e11d48;">
         <div style="font-size:48px;">🏆🎶</div>
-        <h2 style="margin:6px 0;"><span style="text-transform:lowercase;">msam quiz kids</span></h2>
+        <h2 style="margin:6px 0;">music quiz kids</h2>
         <p class="quiz-hint">Gib deinen Namen ein und wähle zuerst deine Musikschule!</p>
         <div style="text-align:left; margin-top:14px; display:flex; flex-direction:column; gap:10px;">
           <input id="msam-vorname" type="text" placeholder="Vorname (z. B. Mia)" value="${p?.vorname || ""}" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px;" />
@@ -340,15 +340,22 @@ window.speichereMsamLogin = async () => {
   zeigeStartseite();
 };
 
-window.zeigeLpRegistrierung = () => {
+window.zeigeLpRegistrierung = async () => {
+  const lps = await holeAlleLPs();
+  const schulen = Array.from(new Set([MSAM_SCHULE, AFF_SCHULE, ...lps.map((lp) => lp.schule || MSAM_SCHULE)]));
+  const schulOpts = `<option value="">1. Bestehende Musikschule wählen ...</option>` +
+    schulen.map((s) => `<option value="${s}">${s}</option>`).join("") +
+    `<option value="__NEU__">➕ Neue Musikschule anlegen ...</option>`;
+
   document.getElementById("main-content").innerHTML = `
     <div class="card" style="max-width:440px; margin:20px auto; text-align:center; border-top:6px solid #4f46e5;">
       <h2>👩‍🏫 Lehrperson registrieren</h2>
       <p class="quiz-hint">Trage dich ein, damit dich deine Schülerinnen und Schüler auswählen können.</p>
       <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+        <select id="reg-schule-wahl" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; background:#fff;">${schulOpts}</select>
+        <input id="reg-schule" placeholder="Name der neuen Musikschule (z. B. Musikschule Romanshorn)" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; display:none;" />
         <input id="reg-name" placeholder="Name & Instrument (z. B. Anna Meier (Klavier))" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1;" />
-        <input id="reg-schule" placeholder="Musikschule (z. B. MS Romanshorn)" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1;" />
-        <input id="reg-pin" placeholder="Eigener Cockpit-PIN (mind. 4 Zeichen)" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1;" />
+        <input id="reg-pin" type="password" placeholder="Eigener Cockpit-PIN (mind. 4 Zeichen)" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1;" />
         <input id="reg-code" placeholder="Freischalt-Code" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1;" />
       </div>
       <p id="reg-fehler" style="color:#dc2626; font-weight:700; margin-top:8px;"></p>
@@ -357,14 +364,21 @@ window.zeigeLpRegistrierung = () => {
         <button class="btn-ghost" onclick="zeigeMsamAnmeldung(false)">Zurück</button>
       </div>
     </div>`;
+
+  document.getElementById("reg-schule-wahl").onchange = (e) => {
+    const neuInput = document.getElementById("reg-schule");
+    neuInput.style.display = e.target.value === "__NEU__" ? "block" : "none";
+  };
 };
 
 window.speichereNeueLp = async () => {
+  const wahl = document.getElementById("reg-schule-wahl")?.value || "";
+  const schule = wahl === "__NEU__" ? document.getElementById("reg-schule").value.trim() : wahl;
   const name = document.getElementById("reg-name").value.trim();
-  const schule = document.getElementById("reg-schule").value.trim();
   const pin = document.getElementById("reg-pin").value.trim();
   const code = document.getElementById("reg-code").value.trim();
   const fehlerEl = document.getElementById("reg-fehler");
+
 
   if (!name || !schule || pin.length < 4) {
     fehlerEl.textContent = "Bitte alle Felder ausfüllen (PIN min. 4 Zeichen).";
