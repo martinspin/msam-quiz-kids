@@ -8,7 +8,7 @@ const MSAM_FIRESTORE_URL = `${MSAM_BASE_URL}/msam_schueler`;
 const MSAM_LP_URL = `${MSAM_BASE_URL}/msam_lehrpersonen`;
 const LP_REG_CODE = "meister2027";
 const MSAM_SCHULE = "Musikschule Appenzeller Mittelland (MSAM)";
-
+const AFF_SCHULE = "Musikschule Affeltrangen";
 const MSAM_LEHRPERSONEN = Array.of(
   { id: "adrian_popp", name: "Adrian Popp (Drumset / Perkussion)", pin: "1001" },
   { id: "albert_graf", name: "Albert Graf (Hackbrett)", pin: "1002" },
@@ -49,7 +49,20 @@ const MSAM_LEHRPERSONEN = Array.of(
   { id: "stephane_boelingen", name: "Stéphane Bölingen (Klavier)", pin: "1037" },
   { id: "thorsten_pabst", name: "Thorsten Pabst (Klavier)", pin: "1038" },
   { id: "ute_weyrich", name: "Ute Weyrich (Trompete)", pin: "1039" },
-  { id: "wolfgang_wahl", name: "Wolfgang Wahl (Drums)", pin: "1040" }
+  { id: "wolfgang_wahl", name: "Wolfgang Wahl (Drums)", pin: "1040" },
+  { id: "aff_sandra_brander", name: "Sandra Brander (Gesang)", pin: "2001", schule: AFF_SCHULE },
+  { id: "aff_romeo_brenn", name: "Romeo Brenn (Violine)", pin: "2002", schule: AFF_SCHULE },
+  { id: "aff_regina_buehler", name: "Regina Maria Bühler (Querflöte / El-Ki-Si)", pin: "2003", schule: AFF_SCHULE },
+  { id: "aff_willi_forster", name: "Willi Forster (Schlagzeug / Perkussion)", pin: "2004", schule: AFF_SCHULE },
+  { id: "aff_anna_fronczak", name: "Anna Fronczak (Leitung Klangbandi Juniors)", pin: "2005", schule: AFF_SCHULE },
+  { id: "aff_jasmin_knobel", name: "Jasmin Knobel (Akkordeon / Schwyzerörgeli / Keyboard / Gitarre / Ukulele)", pin: "2006", schule: AFF_SCHULE },
+  { id: "aff_aledin_qizmolli", name: "Aledin Qizmolli (Gitarre / E-Gitarre / Ukulele)", pin: "2007", schule: AFF_SCHULE },
+  { id: "aff_hansjoerg_rechsteiner", name: "Hansjörg Rechsteiner (Panflöte / Gitarre)", pin: "2008", schule: AFF_SCHULE },
+  { id: "aff_hanspeter_schneider", name: "Hanspeter Schneider (Klavier / E-Piano / Orgel)", pin: "2009", schule: AFF_SCHULE },
+  { id: "aff_andreas_signer", name: "Andreas Signer (Posaune / Euphonium / Tuba)", pin: "2010", schule: AFF_SCHULE },
+  { id: "aff_kristin_thielemann", name: "Kristin Thielemann (Trompete / Cornet)", pin: "2011", schule: AFF_SCHULE },
+  { id: "aff_vitalij_vosnjak", name: "Vitalij Vosnjak (Klarinette / Saxophon / Blockflöte)", pin: "2012", schule: AFF_SCHULE },
+  { id: "aff_ute_weyrich", name: "Ute Weyrich (Trompete / Cornet)", pin: "2013", schule: AFF_SCHULE }
 );
 
 window._msamMemoryProfil = window._msamMemoryProfil || null;
@@ -128,7 +141,7 @@ async function msamSafeFirestorePatch(profil, body) {
   const docUrl = `${MSAM_FIRESTORE_URL}/${encodeURIComponent(profil.id)}`;
   let finalSterne = Number(body.fields.sterne?.integerValue || 0);
   let finalErledigt = (body.fields.erledigt?.arrayValue?.values || []).map((v) => v.stringValue).filter(Boolean);
-
+  if (finalSterne === 0 && finalErledigt.length === 0) return;
   try {
     const getRes = await fetch(docUrl);
     if (getRes.ok && body?.fields) {
@@ -239,21 +252,22 @@ async function zeigeMsamAnmeldung(alsModal = false) {
   const p = ladeMsamProfil();
 
   const baueFormular = (lps) => {
-    const gruppen = { [MSAM_SCHULE]: [] };
-    lps.forEach((lp) => { (gruppen[lp.schule || MSAM_SCHULE] ||= []).push(lp); });
-    const opts = Object.entries(gruppen).map(([schule, liste]) =>
-      `<optgroup label="${schule}">${liste.map((lp) => `<option value="${lp.id}" ${p?.lehrpersonId === lp.id ? "selected" : ""}>${lp.name}</option>`).join("")}</optgroup>`
-    ).join("");
+    const schulen = Array.from(new Set([MSAM_SCHULE, AFF_SCHULE, ...lps.map((lp) => lp.schule || MSAM_SCHULE)]));
+    const aktSchule = p?.schule && schulen.includes(p.schule) ? p.schule : "";
+
+    const schulOpts = `<option value="">1. Musikschule auswählen ...</option>` +
+      schulen.map((s) => `<option value="${s}" ${aktSchule === s ? "selected" : ""}>${s}</option>`).join("");
 
     document.getElementById("main-content").innerHTML = `
       <div class="card" style="max-width:480px; margin:20px auto; text-align:center; border-top:6px solid #e11d48;">
         <div style="font-size:48px;">🏆🎶</div>
         <h2 style="margin:6px 0;"><span style="text-transform:lowercase;">msam quiz kids</span></h2>
-        <p class="quiz-hint">Gib deinen Namen ein und wähle deine Lehrperson aus!</p>
+        <p class="quiz-hint">Gib deinen Namen ein und wähle zuerst deine Musikschule!</p>
         <div style="text-align:left; margin-top:14px; display:flex; flex-direction:column; gap:10px;">
           <input id="msam-vorname" type="text" placeholder="Vorname (z. B. Mia)" value="${p?.vorname || ""}" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px;" />
           <input id="msam-nachname" type="text" placeholder="Nachname (z. B. Muster)" value="${p?.nachname || ""}" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px;" />
-          <select id="msam-lehrperson" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px; background:#fff;">${opts}</select>
+          <select id="msam-schule" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px; background:#fff;">${schulOpts}</select>
+          <select id="msam-lehrperson" style="padding:12px; border-radius:12px; border:2px solid #cbd5e1; font-size:16px; background:#fff; display:${aktSchule ? "block" : "none"};"></select>
         </div>
         <p id="msam-login-fehler" style="color:#dc2626; font-weight:700; margin-top:8px;"></p>
         <div style="margin-top:14px; display:flex; gap:10px; justify-content:center;">
@@ -262,11 +276,23 @@ async function zeigeMsamAnmeldung(alsModal = false) {
         </div>
         <button class="btn-ghost" style="margin-top:14px; font-size:13px;" onclick="zeigeLpRegistrierung()">➕ Neue Lehrperson / Musikschule eintragen</button>
       </div>`;
+
+    const fuelleLps = (schule) => {
+      const lpSel = document.getElementById("msam-lehrperson");
+      if (!schule) { lpSel.style.display = "none"; lpSel.innerHTML = ""; return; }
+      const passend = lps.filter((lp) => (lp.schule || MSAM_SCHULE) === schule);
+      lpSel.innerHTML = `<option value="">2. Lehrperson auswählen ...</option>` +
+        passend.map((lp) => `<option value="${lp.id}" ${p?.lehrpersonId === lp.id ? "selected" : ""}>${lp.name}</option>`).join("");
+      lpSel.style.display = "block";
+    };
+
+    document.getElementById("msam-schule").onchange = (e) => fuelleLps(e.target.value);
+    if (aktSchule) fuelleLps(aktSchule);
   };
 
   baueFormular(MSAM_LEHRPERSONEN);
   holeAlleLPs().then((alle) => {
-    if (document.getElementById("msam-lehrperson") && alle.length > MSAM_LEHRPERSONEN.length) {
+    if (document.getElementById("msam-schule") && alle.length > MSAM_LEHRPERSONEN.length) {
       baueFormular(alle);
     }
   });
@@ -276,9 +302,14 @@ async function zeigeMsamAnmeldung(alsModal = false) {
 window.speichereMsamLogin = async () => {
   const vorname = document.getElementById("msam-vorname").value.trim();
   const nachname = document.getElementById("msam-nachname").value.trim();
-  const lpId = document.getElementById("msam-lehrperson").value;
+  const schule = document.getElementById("msam-schule")?.value || "";
+  const lpId = document.getElementById("msam-lehrperson")?.value || "";
   if (!vorname || !nachname) {
     document.getElementById("msam-login-fehler").textContent = "Bitte Vor- und Nachname eingeben!";
+    return;
+  }
+  if (!schule || !lpId) {
+    document.getElementById("msam-login-fehler").textContent = "Bitte Musikschule und Lehrperson auswählen!";
     return;
   }
 
@@ -376,17 +407,16 @@ window.speichereNeueLp = async () => {
 
 async function zeigeMsamLehrpersonenLogin() {
   const lps = await holeAlleLPs();
-  const gruppen = { [MSAM_SCHULE]: [] };
-  lps.forEach((lp) => { (gruppen[lp.schule || MSAM_SCHULE] ||= []).push(lp); });
-  const opts = Object.entries(gruppen).map(([schule, liste]) =>
-    `<optgroup label="${schule}">${liste.map((lp) => `<option value="${lp.id}">${lp.name}</option>`).join("")}</optgroup>`
-  ).join("");
+  const schulen = Array.from(new Set([MSAM_SCHULE, AFF_SCHULE, ...lps.map((lp) => lp.schule || MSAM_SCHULE)]));
+  const schulOpts = `<option value="">1. Musikschule auswählen ...</option>` +
+    schulen.map((s) => `<option value="${s}">${s}</option>`).join("");
 
   document.getElementById("main-content").innerHTML = `
     <div class="card" style="max-width:440px; margin:20px auto; text-align:center;">
       <div style="font-size:44px;">👩‍🏫👨‍🏫</div>
       <h2>Lehrpersonen-Cockpit</h2>
-      <select id="lp-login-id" style="width:100%; padding:12px; border-radius:12px; border:2px solid #cbd5e1; margin-top:10px;">${opts}</select>
+      <select id="lp-login-schule" style="width:100%; padding:12px; border-radius:12px; border:2px solid #cbd5e1; margin-top:10px; background:#fff;">${schulOpts}</select>
+      <select id="lp-login-id" style="width:100%; padding:12px; border-radius:12px; border:2px solid #cbd5e1; margin-top:10px; background:#fff; display:none;"></select>
       <input id="lp-login-pin" type="password" placeholder="PIN" style="width:100%; padding:12px; border-radius:12px; border:2px solid #cbd5e1; text-align:center; margin-top:10px; box-sizing:border-box;" />
       <p id="lp-login-fehler" style="color:#dc2626; font-weight:700; margin-top:8px;"></p>
       <div style="margin-top:12px; display:flex; gap:10px; justify-content:center;">
@@ -394,6 +424,16 @@ async function zeigeMsamLehrpersonenLogin() {
         <button class="btn-ghost" onclick="zeigeStartseite()">Zurück</button>
       </div>
     </div>`;
+
+  document.getElementById("lp-login-schule").onchange = (e) => {
+    const schule = e.target.value;
+    const lpSel = document.getElementById("lp-login-id");
+    if (!schule) { lpSel.style.display = "none"; lpSel.innerHTML = ""; return; }
+    const passend = lps.filter((lp) => (lp.schule || MSAM_SCHULE) === schule);
+    lpSel.innerHTML = `<option value="">2. Lehrperson auswählen ...</option>` +
+      passend.map((lp) => `<option value="${lp.id}">${lp.name}</option>`).join("");
+    lpSel.style.display = "block";
+  };
 }
 
 window.loescheMsamSchueler = async (schuelerId, name) => {
